@@ -1,10 +1,10 @@
 # AI Berkshire · AI 伯克希尔
 
-**[Open the three-minute demo · 打开三分钟互动演示](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/)**
+**[Open the public website · 打开公开网站](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/)** · **[Case library · 案例库](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/#cases)** · **[Interactive sandbox · 互动沙盒](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/#demo)**
 
-Follow one fictional company from peer screening and valuation to a sector-cap check and a post-earnings re-underwriting decision.
+The website introduces the research system and links five interactive company studies: Xiaomi, POP MART, PDD, NVIDIA and Mastercard.
 
-用同一个合成案例走完晨会筛选、研究估值、赛道限额试算和财报后重估。
+网站从系统介绍进入五个真实公司案例。小米、泡泡玛特、拼多多、英伟达和万事达卡均附公开证据与可调参数试算。
 
 [Buy-side research terminal / 买方研究终端](#buy-side-research-terminal--买方研究终端) · [Mastercard case / 万事达卡案例](#mastercard--万事达卡) · [Alphabet report / 谷歌研报](#alphabet--谷歌) · [English](#english) · [简体中文](#简体中文) · [Install / 安装](#install--安装)
 
