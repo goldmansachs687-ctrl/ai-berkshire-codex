@@ -1,5 +1,11 @@
 # AI Berkshire · AI 伯克希尔
 
+**[Open the three-minute demo · 打开三分钟互动演示](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/)**
+
+Follow one fictional company from peer screening and valuation to a sector-cap check and a post-earnings re-underwriting decision.
+
+用同一个合成案例走完晨会筛选、研究估值、赛道限额试算和财报后重估。
+
 [Buy-side research terminal / 买方研究终端](#buy-side-research-terminal--买方研究终端) · [Mastercard case / 万事达卡案例](#mastercard--万事达卡) · [Alphabet report / 谷歌研报](#alphabet--谷歌) · [English](#english) · [简体中文](#简体中文) · [Install / 安装](#install--安装)
 
 **From how a company makes money to what would change your valuation.**
