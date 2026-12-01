@@ -241,6 +241,7 @@ tbody th { color: var(--ink); font-weight: 630; }
       </a>
       <nav class="top-links" aria-label="页面导航" data-label="topNav">
         <a href="#demo" data-copy="navDemo">互动演示</a>
+        <a href="cases/mastercard/index.html" data-copy="caseLink">万事达卡案例</a>
         <a href="#methods" data-copy="methodLink">研究方法</a>
       </nav>
       <div class="languages" aria-label="语言 / Language">
@@ -258,7 +259,7 @@ tbody th { color: var(--ink); font-weight: 630; }
           <p class="hero-lead" data-copy="heroLead">沿一个案例走完选股、估值、仓位试算和财报重估。先看生意值不值得长期持有，再看新证据是否伤及核心假设。</p>
           <div class="hero-actions">
             <a class="button primary" href="#demo" data-copy="start">开始三分钟演示</a>
-            <a class="button quiet" href="#methods" data-copy="methodLink">研究方法</a>
+            <a class="button quiet" href="cases/mastercard/index.html" data-copy="caseLink">万事达卡案例</a>
             <a class="github-link" href="https://github.com/goldmansachs687-ctrl/ai-berkshire-codex" data-copy="github">GitHub ↗</a>
           </div>
         </div>
@@ -1091,7 +1092,7 @@ tbody th { color: var(--ink); font-weight: 630; }
         </div>
         <div class="method-evidence">
           <div><h3 data-copy="checksTitle">每项判断都能回到它的依据</h3><p data-copy="checksBody">证据核验保留财期、币种和原文位置。预测检验冻结原预测，再用首次同口径披露和简单基准复查。</p></div>
-          <a class="button secondary" href="https://github.com/goldmansachs687-ctrl/ai-berkshire-codex#mastercard--万事达卡" data-copy="publicCase">看已公开的万事达卡质询 ↗</a>
+          <a class="button secondary" href="cases/mastercard/index.html" data-copy="publicCase">打开万事达卡完整案例 ↗</a>
         </div>
       </div>
     </section>
@@ -1156,7 +1157,8 @@ tbody th { color: var(--ink); font-weight: 630; }
     epvBody: ["用跨周期盈利与资产重置成本核对保守价值。", "Cross-check conservative value using through-cycle earnings and replacement cost."],
     checksTitle: ["每项判断都能回到它的依据", "Trace each judgment back to its evidence"],
     checksBody: ["证据核验保留财期、币种和原文位置。预测检验冻结原预测，再用首次同口径披露和简单基准复查。", "Evidence checks retain period, currency and the original source. Freeze the forecast, then assess it against the first comparable disclosure and a simple benchmark."],
-    publicCase: ["看已公开的万事达卡质询 ↗", "Read the public Mastercard debate ↗"],
+    caseLink: ["万事达卡案例", "Mastercard case"],
+    publicCase: ["打开万事达卡完整案例 ↗", "Open the full Mastercard case ↗"],
     footer: ["模拟研究仅供演示。实际交易与仓位由投资者决定。", "Illustrative research only. Actual trades and position sizes are the investor’s decision."],
     quote: ["报价", "Quote"],
     quoteDate: ["报价时点", "Quote as of"],
@@ -1199,7 +1201,7 @@ tbody th { color: var(--ink); font-weight: 630; }
   const next = $("#next-step");
   const currentCase = fixture.market.candidates[fixture.hero_symbol];
   const valuationKeys = ["bear", "first_tier", "base", "bull"];
-  let lang = "zh";
+  let lang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
   let step = 0;
   let released = false;
 
@@ -1407,6 +1409,9 @@ tbody th { color: var(--ink); font-weight: 630; }
     });
     document.querySelectorAll("[data-risk-lang]").forEach((block) => {
       block.hidden = block.dataset.riskLang !== locale;
+    });
+    document.querySelectorAll('a[href^="cases/mastercard/index.html"]').forEach((link) => {
+      link.href = "cases/mastercard/index.html" + (locale === "en" ? "?lang=en" : "");
     });
     renderQuotes();
     renderResearch();
