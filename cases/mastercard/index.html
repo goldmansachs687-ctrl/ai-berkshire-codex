@@ -230,6 +230,91 @@ img { display: block; max-width: 100%; height: auto; }
   .business-grid > *, .evidence-grid > *, .monitor-grid > *, .debate-box, .case-progress { break-inside: avoid; }
 }
 </style>
+  <style>#valuation-workbench { display: grid; gap: 1.05rem; min-width: 0; }
+.val-snapshot, .val-lab, .val-section { min-width: 0; border: 1px solid var(--line); border-radius: .56rem; background: var(--paper); }
+.val-snapshot { padding: clamp(.82rem, 3vw, 1.48rem); }
+.val-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: .55rem 1.1rem; }
+.val-heading h3, .val-section h3, .val-lab h3 { font-size: clamp(1.08rem, 2.45vw, 1.36rem); }
+.val-heading p, .val-section > p, .val-lab p { color: var(--muted); font-size: .84rem; margin-top: .37rem; }
+.val-quote { color: var(--ink); text-align: end; }
+.val-quote strong { font-size: clamp(1.23rem, 3vw, 1.86rem); }
+.val-quote small { display: block; color: var(--muted); font-size: .72rem; }
+.val-scoreboard, .val-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin: .7rem 0; }
+.val-score { padding: .52rem .6rem; border-radius: .32rem; background: #f0f4ed; min-width: 0; }
+.val-score strong, .val-card-value { display: block; font-size: clamp(1rem, 2.55vw, 1.28rem); color: var(--ink); font-weight: 730; }
+.val-score span { display: block; color: var(--muted); font-size: .74rem; overflow-wrap: anywhere; }
+.val-base { background: #e4eee7; box-shadow: inset 0 2px var(--green); }
+.val-rails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem .72rem; font-size: .82rem; }
+.val-rails div { padding-block: .45rem 0; border-top: 1px solid var(--line); }
+.val-rails strong { color: var(--ink); display: block; }
+.val-rails small { color: var(--muted); }
+.val-ruler { margin: .68rem 0 .52rem; min-width: 0; }
+.val-ruler svg { display: block; width: 100%; height: 3.1rem; overflow: visible; }
+.val-ruler text { fill: var(--muted); font-size: 14px; }
+.val-ruler .mark-quote { fill: #a0442b; }
+.val-ruler .mark-value { fill: var(--green); }
+.val-tablist { display: flex; align-items: stretch; gap: .34rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: .63rem; }
+.val-tablist button, .val-button { min-height: 2.4rem; padding: .34rem .62rem; border: 1px solid #c2d0ca; background: #f5f5ed; color: var(--ink); border-radius: .31rem; font-size: .83rem; line-height: 1.27; }
+.val-tablist button { font-weight: 680; }
+.val-tablist button[aria-pressed="true"], .val-button[aria-pressed="true"] { color: #fff; border-color: var(--green); background: var(--green); }
+.val-tablist button:hover:not([aria-pressed="true"]), .val-button:hover:not([aria-pressed="true"]) { background: #e6eee5; }
+.val-interface { padding: clamp(.8rem, 3vw, 1.5rem); display: grid; gap: .95rem; }
+.val-analysis { display: grid; gap: .72rem; min-width: 0; }
+.val-bars { display: flex; flex-wrap: wrap; gap: .34rem; margin-top: .52rem; }
+.val-form-grid { display: grid; grid-template-columns: repeat(3, minmax(7.3rem, 1fr)); gap: .45rem .62rem; }
+.val-field { min-width: 0; color: var(--ink); font-size: .78rem; font-weight: 620; }
+.val-field span { display: block; margin-bottom: .2rem; }
+.val-field input {
+  display: block; min-height: 2.35rem; width: 100%; max-width: 100%; padding: .28rem .46rem;
+  font: inherit; font-size: .91rem; font-variant-numeric: tabular-nums; color: var(--ink); background: #fff;
+  border: 1px solid #bacac5; border-radius: .27rem;
+}
+.val-field input:focus-visible { outline: 2px solid #158275; outline-offset: 2px; border-color: #158275; }
+.val-field input[aria-invalid="true"] { border-color: #a3442c; }
+.val-help { color: var(--muted); font-size: .74rem; display: block; margin-top: .2rem; font-weight: 450; }
+.val-formula { padding: .51rem .61rem; background: #eef3ed; border-left: 3px solid var(--green); color: var(--ink); font-size: .83rem; }
+.val-guard { padding: .5rem .63rem; background: #f5e8df; border: 1px solid #dbb5a8; border-radius: .3rem; color: #823a2a; font-size: .83rem; }
+.val-block { padding: .7rem; border: 1px solid var(--line); border-radius: .4rem; background: #fcfbf6; min-width: 0; }
+.val-block > h4 { margin-bottom: .45rem; font-size: 1rem; }
+.val-controls summary, .val-detail summary { color: var(--ink); cursor: pointer; font-size: .86rem; font-weight: 675; }
+.val-controls[open] > summary, .val-detail[open] > summary { margin-bottom: .48rem; }
+.val-section { padding: clamp(.8rem, 3vw, 1.5rem); }
+.val-section > * + .val-table-scroll { margin-top: .53rem; }
+.val-table { border-collapse: collapse; width: 100%; font-size: .79rem; }
+.val-table caption { text-align: left; color: var(--ink); font-weight: 650; padding-bottom: .35rem; }
+.val-table :is(th, td) { padding: .35rem .44rem; border-bottom: 1px solid var(--line); text-align: right; }
+.val-table :is(th, td):first-child { text-align: left; }
+.val-table thead th { vertical-align: bottom; color: var(--ink); background: #ecf2eb; font-size: .74rem; }
+.val-table tbody tr:hover { background: #f2f5ee; }
+.val-table-scroll { max-width: 100%; overflow: auto; }
+.val-table-scroll:focus-visible { outline: 2px solid #087267; outline-offset: 2px; }
+.val-wide { min-width: 44rem; }
+.val-matrix .val-matrix-current { background: #e2eee1; color: #173d32; font-weight: 720; }
+.val-facts { margin-top: .68rem; }
+.val-result { display: grid; gap: .55rem; min-width: 0; }
+.val-comparison-line { font-size: .82rem; color: var(--muted); margin-top: .5rem; }
+.val-reverse-head { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
+.val-reverse-head .val-field { width: min(15rem, 100%); }
+.val-reverse-result { margin-top: .6rem; }
+.val-sources { display: flex; gap: .43rem .77rem; flex-wrap: wrap; font-size: .77rem; color: var(--muted); margin-top: .5rem; }
+.val-source-list { margin: .55rem 0 0; padding-left: 1.12rem; font-size: .8rem; }
+.val-source-list li { margin-bottom: .23rem; scroll-margin-top: .75rem; overflow-wrap: anywhere; }
+.val-policy { margin: .45rem 0 0; padding-left: 1.12rem; }
+.val-policy li + li { margin-top: .26rem; }
+@media (max-width: 45rem) {
+  .val-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .val-tablist button { flex: 1 1 10rem; }
+  .val-quote { text-align: start; }
+}
+@media (max-width: 25rem) {
+  .val-scoreboard, .val-rails { grid-template-columns: 1fr; }
+  .val-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .val-tablist, .val-bars, .val-reverse-head, .val-controls { display: none; }
+  .val-snapshot, .val-section { break-inside: avoid; }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main" data-copy="skip">跳至正文</a>
@@ -241,6 +326,7 @@ img { display: block; max-width: 100%; height: auto; }
       </a>
       <nav class="top-links" aria-label="案例导航" data-label="topNav">
         <a href="#business" data-copy="navBusiness">商业与证据</a>
+        <a href="#valuation" data-copy="navValuation">五法估值</a>
         <a href="#debate" data-copy="navDebate">质询与估值</a>
         <a href="#audit" data-copy="navAudit">研究复核</a>
         <a href="#monitor" data-copy="navMonitor">后续跟踪</a>
@@ -262,7 +348,7 @@ img { display: block; max-width: 100%; height: auto; }
           <p class="hero-lead" data-copy="heroLead">回看两条多空质询。沿着公开证据还原原始假设，再逐项查看它们对现金流折现的影响。</p>
           <div class="case-meta" id="case-meta"></div>
           <div class="hero-actions">
-            <a class="button primary" href="#debate" data-copy="startDebate">查看两条质询</a>
+            <a class="button primary" href="#valuation" data-copy="navValuation">五法估值</a>
             <a class="button secondary" href="#sources" data-copy="startSources">查阅公开来源</a>
           </div>
         </div>
@@ -283,6 +369,14 @@ img { display: block; max-width: 100%; height: auto; }
       <div class="business-grid" id="business-grid"></div>
       <h3 class="subheading" data-copy="evidenceTitle">四角色取证</h3>
       <div class="evidence-grid" id="evidence-grid"></div>
+    </section>
+
+    <section class="wrap section" id="valuation" aria-labelledby="valuation-title">
+      <header class="section-intro">
+        <h2 id="valuation-title" data-copy="valuationTitle">估值分析与假设试算</h2>
+        <p data-copy="valuationLead">以公开财报重建五法。切换方法或调整假设，可以复算每股价值和安全边际。</p>
+      </header>
+      <div id="valuation-workbench"></div>
     </section>
 
     <section class="debate-section" id="debate" aria-labelledby="debate-title">
@@ -353,6 +447,9 @@ img { display: block; max-width: 100%; height: auto; }
     brand: ["AI 伯克希尔", "AI Berkshire"],
     topNav: ["案例导航", "Case navigation"],
     navBusiness: ["商业与证据", "Business and evidence"],
+    navValuation: ["五法估值", "Five-method valuation"],
+    valuationTitle: ["估值分析与假设试算", "Valuation and assumption workbench"],
+    valuationLead: ["用公开财报重建五法。切换方法或调整假设，可以复算每股价值和安全边际。", "Five methods rebuilt from public filings. Switch methods or edit assumptions to recalculate per-share values and margins of safety."],
     navDebate: ["质询与估值", "Debate and valuation"],
     navAudit: ["研究复核", "Research review"],
     navMonitor: ["后续跟踪", "Follow-up"],
@@ -367,7 +464,7 @@ img { display: block; max-width: 100%; height: auto; }
     businessTitle: ["商业模式与公开证据", "Business model and public evidence"],
     businessLead: ["2026 年第三季财报已在研究开始前披露。这些数字是当时可查的经营证据。", "The Q3 2026 results were already available when this research began. They are the operating evidence available at the time."],
     evidenceTitle: ["按四个研究角色重读公开证据", "Public evidence through the four research roles"],
-    debateTitle: ["多空质询与估值改动", "Cross-examination and valuation"],
+    debateTitle: ["原模型回放 · 多空质询", "Original model replay · Cross-examination"],
     debateLead: ["每次只替换一项假设。两个结果各自对照同一基准。", "Each test replaces one assumption and compares the result with the same base case."],
     scenarioLabel: ["估值争点", "Valuation sensitivities"],
     scenarioContent: ["当前争点的估值影响", "Valuation effect of the selected sensitivity"],
@@ -409,8 +506,8 @@ img { display: block; max-width: 100%; height: auto; }
     ],
     limits: ["公开回放的边界", "Scope of the public replay"],
     limitsBody: [
-      "这里只能比较已公开的估值输出点。原模型全量输入、反向 DCF、同日一致预期和事后预测评分未公开，因此不生成这些结果。",
-      "This page compares the published valuation outputs. The full original model inputs, reverse DCF, date-matched consensus and forecast scorecard were not published and are unavailable for replay.",
+      "两条质询沿用原模型已公开的独立试算。上方五法和反向 DCF 根据公开财报重新建模，假设与估值另行列示。同日卖方一致预期和事后预测评分暂无可核实的公开快照。",
+      "The two debates retain the original model’s published sensitivities. The five methods and reverse DCF above are a separate rebuild from public filings, with their own assumptions and values. The same-date sell-side consensus and forecast scorecard lack a verified public snapshot.",
     ],
   };
   let language = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
@@ -634,6 +731,951 @@ img { display: block; max-width: 100%; height: auto; }
     });
   });
   renderLanguage();
+})();
+</script>
+  <script id="valuation-data" type="application/json">{"as_of":"2026-11-10","currency":"USD","unit":"USD millions except per share; millions of shares","basis":"Public-source incremental rebuild of 2026-11-10 research snapshot","quote":{"value":"655.81","currency":"USD","symbol":"NYSE:MA","timestamp":"2026-11-09T16:00:00-05:00","source":"ma_quote","cross_check":"ma_quote_check"},"sources":{"ma_10k":{"url":"https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm","label":{"zh":"万事达卡 2025 年 Form 10-K","en":"Mastercard 2025 Form 10-K"},"location":"Item 8, consolidated statements of operations and cash flows; Note 3, net revenue"},"ma_10q":{"url":"https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm","label":{"zh":"万事达卡 2026 年第三季度 Form 10-Q","en":"Mastercard Q3 2026 Form 10-Q"},"location":"Cover, consolidated statements, Notes 3, 5, 7, 8, 9 and 17"},"ma_quote":{"url":"https://chartexchange.com/symbol/nyse-ma/historical/","label":{"zh":"ChartExchange 2026-11-09 收盘行情","en":"ChartExchange November 9, 2026 close"},"location":"NYSE:MA, Historical Prices, November 9, 2026, Close (not adjusted close)"},"ma_quote_check":{"url":"https://www.schwab.wallst.com/ser/perfMonitor/public/dmFetch.asp?doctag=SERP_C_1261_20261111\u0026feed=7276\u0026pageID=C#page=4","label":{"zh":"嘉信理财 11 月 9 日行情交叉核对","en":"Schwab November 9 close cross-check"},"location":"Schwab Equity Ratings performance report, period ended November 9, 2026, Mastercard Cl A end price"}},"financials":[{"id":"revenue","label":{"zh":"净收入","en":"Net revenue"},"value":"36288","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":32791,"9M2025":23985,"9M2026":27482}},{"id":"network_revenue","label":{"zh":"支付网络净收入","en":"Payment network net revenue"},"value":"21068","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":19476,"9M2025":14556,"9M2026":16148}},{"id":"services_revenue","label":{"zh":"增值服务净收入","en":"Value-added services net revenue"},"value":"15220","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":13315,"9M2025":9429,"9M2026":11334}},{"id":"ebit","label":{"zh":"GAAP 营业利润","en":"GAAP operating income"},"value":"21266","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":18897,"9M2025":13987,"9M2026":16356}},{"id":"ocf","label":{"zh":"经营现金流","en":"Operating cash flow"},"value":"16861","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":17648,"9M2025":12646,"9M2026":11859}},{"id":"da","label":{"zh":"折旧与摊销","en":"Depreciation and amortization"},"value":"1231","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":1143,"9M2025":846,"9M2026":934}},{"id":"ppe","label":{"zh":"固定资产购置","en":"PP\u0026E purchases"},"value":"779","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":489,"9M2025":377,"9M2026":667}},{"id":"software","label":{"zh":"资本化软件","en":"Capitalized software"},"value":"652","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":726,"9M2025":548,"9M2026":474}},{"id":"capex","label":{"zh":"资本开支（含资本化软件）","en":"Capex including capitalized software"},"value":"1431","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30"},{"id":"sbc","label":{"zh":"股份支付","en":"Stock-based compensation"},"value":"637","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30","period_inputs":{"FY2025":597,"9M2025":485,"9M2026":525}},{"id":"cash_proxy","label":{"zh":"历史现金指标（已扣股份支付）","en":"Historical cash proxy after stock compensation"},"value":"14793","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30"},{"id":"net_interest","label":{"zh":"净利息支出","en":"Net interest expense"},"value":"469","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30"},{"id":"receivables","label":{"zh":"应收款","en":"Accounts receivable"},"value":"5258","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"payables","label":{"zh":"应付款","en":"Accounts payable"},"value":"1083","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"incentive_assets_current","label":{"zh":"短期客户激励资产","en":"Current incentive assets"},"value":"2716","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"incentive_assets_noncurrent","label":{"zh":"长期客户激励资产","en":"Long-term incentive assets"},"value":"8908","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"incentive_liabilities_current","label":{"zh":"短期客户激励负债","en":"Current incentive liabilities"},"value":"10333","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"incentive_liabilities_noncurrent","label":{"zh":"长期客户激励负债","en":"Long-term incentive liabilities"},"value":"2550","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"nwc","label":{"zh":"经营营运资金代理值","en":"Operating working capital proxy"},"value":"2916","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"cash","label":{"zh":"非受限现金及现金等价物","en":"Unrestricted cash and equivalents"},"value":"10147","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"investments","label":{"zh":"可出售债务证券","en":"Available-for-sale debt securities"},"value":"317","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"restricted_cash","label":{"zh":"受限现金（未加入权益桥）","en":"Restricted cash excluded from equity bridge"},"value":"564","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"customer_deposits","label":{"zh":"受限客户保证金（未加入权益桥）","en":"Restricted customer deposits excluded from equity bridge"},"value":"2231","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"operating_reserve","label":{"zh":"运营现金储备（模型假设）","en":"Operating cash reserve (assumed)"},"value":"725.76","source":"ma_10q","sources":["ma_10q","ma_10k"],"period":"LTM 2026-09-30"},{"id":"short_debt","label":{"zh":"短期债务","en":"Short-term debt"},"value":"1749","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"long_debt","label":{"zh":"长期债务","en":"Long-term debt"},"value":"22189","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"book_minority","label":{"zh":"非控股权益账面额","en":"Book value of minority interests"},"value":"-13","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"net_cash","label":{"zh":"资本桥净调整","en":"Net equity bridge adjustment"},"value":"-14199.76","source":"ma_10q","sources":["ma_10q"],"period":"2026-09-30"},{"id":"shares","label":{"zh":"实际流通 A+B 股（百万股）","en":"Class A+B common outstanding (millions)"},"value":"871.176114","source":"ma_10q","sources":["ma_10q"],"period":"2026-10-26"}],"policies":{"baseline":{"zh":"滚动十二个月＝2025 年全年＋2026 年前三季度−2025 年前三季度。营业利润从 GAAP 合并报表取值，保留股份支付及诉讼费用。预测以这一年化流水为起点，按整数年折现，不做零碎期调整。","en":"LTM = FY2025 + 9M2026 − 9M2025. Start from reported GAAP operating income, with stock compensation and litigation expenses included. Cash flows use full annual periods without a stub adjustment."},"cash_proxy":{"zh":"历史现金核对用经营现金流减固定资产购置和资本化软件，再扣股份支付，体现它对股东的经济成本。这个观察值用于对照，不直接作为企业自由现金流。","en":"The cash cross-check subtracts PP\u0026E purchases, capitalized software and stock compensation from operating cash flow. It is a historical cash proxy for comparison with modeled unlevered cash flow."},"operating_working_capital":{"zh":"经营营运资金代理值用应收款加短期与长期客户激励资产，减应付款及短期与长期客户激励负债。客户结算余额及税款不纳入代理值。预测取营收约 8%，逐年仅扣其增量。","en":"Working capital uses receivables plus current and long-term incentive assets less payables and current and long-term incentive liabilities. Settlement balances and tax items are outside the proxy. The forecast charges only the annual change, with the balance at about 8% of revenue."},"capital_bridge":{"zh":"用非受限现金和可出售债务证券减 2% 滚动收入运营储备，再扣债务账面额。受限现金、客户保证金和战略股权投资未纳入。少数权益账面为负 1,300 万美元，按不重大估计为零。用 10 月 26 日 A、B 股实际流通总数。","en":"Use unrestricted cash and available-for-sale debt securities, less an assumed operating reserve of 2% of LTM revenue and book debt. Restricted cash, customer deposits and strategic equity investments are excluded. Negative $13m book minority interest is treated as immaterial and valued at zero. Shares are the actual Class A and B shares outstanding on October 26."},"terminal":{"zh":"终值现金流取第十年自由现金流按永续增速延伸值，与第十一年税后经营利润扣除永续再投资后的较低值。永续再投资率＝永续增速÷稳态投入资本回报率。","en":"Terminal cash flow is the lower of year-ten FCFF grown at the perpetual rate and year-eleven NOPAT after sustainable reinvestment. The reinvestment rate is perpetual growth divided by terminal ROIC."},"reverse":{"zh":"分别反解首年与第五年营收增速锚点。每次只移动一个锚点，相邻年度线性过渡。折现率、稳态增长率、回报率、资本桥和其余经营参数均固定为基准情景。","en":"Solve the year-one and year-five revenue growth anchors independently. Neighboring years interpolate from the changed anchor. Discount rate, perpetual growth, terminal ROIC, the capital bridge and remaining operating assumptions stay at base case."},"assumptions":{"zh":"最近九个月收入同比增长 15%（按汇率中性 13%），集团 GAAP 营业利润率约 59.5%。基准假定增速降至首年 11%、第五年 7%，利润率稳定在 58.5%。保守情景反映费率、激励及客户迁移压力，顺利情景反映网络活跃度和服务带动高增长。回报要求与永续增长为情景设定。","en":"Nine-month revenue rose 15% as reported and 13% currency-neutral, with a group GAAP margin near 59.5%. Base growth fades to 11% in year one and 7% in year five at a stable 58.5% margin. The bear case reflects fee, incentive and migration pressure. The bull case reflects stronger network activity and services growth. Return requirements and perpetual growth are model assumptions."},"unmodeled":{"zh":"按集团经营现金流估值，固定股数，未把未来回购或新增并购计入预测。业务收入拆分依据公开附注，单独服务利润率仍缺披露。","en":"This group cash-flow model holds the share count constant and leaves future buybacks and acquisitions outside the forecast. Public filings break out revenue categories. Standalone services operating margin is unavailable."}},"baseline":{"revenue":"36288","network_revenue":"21068","services_revenue":"15220","ebit":"21266","pretax_income":"20915","tax_expense":"3957","net_income":"16958","interest_income":"343","interest_expense":"812","ocf":"16861","da":"1231","sbc":"637","ppe":"779","software":"652","cash":"10147","investments":"317","restricted_cash":"564","customer_deposits":"2231","short_debt":"1749","long_debt":"22189","book_minority":"-13","receivables":"5258","payables":"1083","incentive_assets_current":"2716","incentive_assets_noncurrent":"8908","incentive_liabilities_current":"10333","incentive_liabilities_noncurrent":"2550","class_a_shares":"864.657109","class_b_shares":"6.519005","capex":"1431","cash_proxy":"14793","debt":"23938","shares":"871.176114","minority":"0","operating_reserve":"725.76","net_cash":"-14199.76","net_interest":"469","nwc":"2916","opm":"0.586033950617283950617283950617283950617284","nwc_to_revenue":"0.0803571428571428571428571428571428571428571","effective_tax":"0.189194358116184556538369591202486253884772"},"scenarios":{"bear":{"assumptions":{"y1_growth":"0.07","y5_growth":"0.05","y10_growth":"0.03","y1_opm":"0.55","y10_opm":"0.53","tax":"0.20","wacc":"0.10","terminal_growth":"0.025","terminal_roic":"0.18","da_rate":"0.034","capex_rate":"0.044","nwc_rate":"0.08"},"years":[{"year":1,"revenue_growth":"0.07","revenue":"38828.16","opm":"0.55","ebit":"21355.4880","nopat":"17084.390400","da":"1320.15744","capex":"1708.43904","delta_nwc":"190.2528","fcff":"16505.856000","pv_fcff":"15005.3236363636363636363636363636363636364"},{"year":2,"revenue_growth":"0.065","revenue":"41351.99040","opm":"0.547777777777777777777777777777777777777778","ebit":"22651.7014080000000000000000000000000000000","nopat":"18121.3611264000000000000000000000000000000","da":"1405.96767360","capex":"1819.48757760","delta_nwc":"201.9064320","fcff":"17505.9347904000000000000000000000000000000","pv_fcff":"14467.7147028099173553719008264462809917355"},{"year":3,"revenue_growth":"0.06","revenue":"43833.1098240","opm":"0.545555555555555555555555555555555555555556","ebit":"23913.3965817600000000000000000000000000000","nopat":"19130.7172654080000000000000000000000000000","da":"1490.3257340160","capex":"1928.6568322560","delta_nwc":"198.489553920","fcff":"18493.8966132480000000000000000000000000000","pv_fcff":"13894.7382518767843726521412471825694966191"},{"year":4,"revenue_growth":"0.055","revenue":"46243.9308643200","opm":"0.543333333333333333333333333333333333333333","ebit":"25125.8691029472000000000000000000000000000","nopat":"20100.6952823577600000000000000000000000000","da":"1572.2936493868800","capex":"2034.7329580300800","delta_nwc":"192.865683225600","fcff":"19445.3902904889600000000000000000000000000","pv_fcff":"13281.4632132292602964278396284406802814015"},{"year":5,"revenue_growth":"0.05","revenue":"48556.127407536000","opm":"0.541111111111111111111111111111111111111111","ebit":"26274.2600527444800000000000000000000000000","nopat":"21019.4080421955840000000000000000000000000","da":"1650.908331856224000","capex":"2136.469605931584000","delta_nwc":"184.97572345728000","fcff":"20348.8710446629440000000000000000000000000","pv_fcff":"12635.0479318122482940186648949711582045439"},{"year":6,"revenue_growth":"0.046","revenue":"50789.709268282656000","opm":"0.538888888888888888888888888888888888888889","ebit":"27370.0099945745424000000000000000000000000","nopat":"21896.0079956596339200000000000000000000000","da":"1726.850115121610304000","capex":"2234.747207804436864000","delta_nwc":"178.68654885973248000","fcff":"21209.4243541170748800000000000000000000000","pv_fcff":"11972.1671193467652990780447300431653214312"},{"year":7,"revenue_growth":"0.042","revenue":"52922.877057550527552000","opm":"0.536666666666666666666666666666666666666667","ebit":"28401.9440208854497862400000000000000000000","nopat":"22721.5552167083598289920000000000000000000","da":"1799.377819956717936768000","capex":"2328.606590532223212288000","delta_nwc":"170.65342314142972416000","fcff":"22021.6730229914248293120000000000000000000","pv_fcff":"11300.6002887701990346941585312716761196379"},{"year":8,"revenue_growth":"0.038","revenue":"54933.946385737447598976000","opm":"0.534444444444444444444444444444444444444444","ebit":"29359.1424572663469945638400000000000000000","nopat":"23487.3139658130775956510720000000000000000","da":"1867.754177115073218365184000","capex":"2417.093640972447694354944000","delta_nwc":"160.88554625495360375808000","fcff":"22777.0889557007495159032320000000000000000","pv_fcff":"10625.6800975280093554431421014928698009018"},{"year":9,"revenue_growth":"0.034","revenue":"56801.700562852520817341184000","opm":"0.532222222222222222222222222222222222222222","ebit":"30231.1272995626194127849190400000000000000","nopat":"24184.9018396500955302279352320000000000000","da":"1931.257819136985707789600256000","capex":"2499.274824765510915963012096000","delta_nwc":"149.42033416920585746921472000","fcff":"23467.4644998523644645853086720000000000000","pv_fcff":"9952.49580362822580723030495420773946252907"},{"year":10,"revenue_growth":"0.03","revenue":"58505.75157973809644186141952000","opm":"0.53","ebit":"31008.0483372611911141865523456000","nopat":"24806.438669808952891349241876480000","da":"1989.19555371109527902328826368000","capex":"2574.25306950847624344190245888000","delta_nwc":"136.3240813508460499616188416000","fcff":"24085.057072660725876969008839680000","pv_fcff":"9285.83212989162488552539111810177980746393"}],"enterprise_value":"234974.656045415872670318805007960628249577","pv_fcff":"122421.063175256671064077951668521555849900","pv_terminal":"112553.592870159201606240853339439072399677","terminal_fcff":"21895.1274648105410589617266840320000000000","terminal_uncapped":"24687.183499477244023893234060672000000","terminal_cap":"21895.1274648105410589617266840320000000000","terminal_value":"291935.0328641405474528230224537600000000","terminal_share":"0.479003117886913118815686654662629500792505","net_cash":"-14199.76","equity_value":"220774.896045415872670318805007960628249577","per_share":"253.421658947614204985329527765221336462833"},"base":{"assumptions":{"y1_growth":"0.11","y5_growth":"0.07","y10_growth":"0.04","y1_opm":"0.585","y10_opm":"0.585","tax":"0.20","wacc":"0.09","terminal_growth":"0.03","terminal_roic":"0.25","da_rate":"0.034","capex_rate":"0.04","nwc_rate":"0.08"},"years":[{"year":1,"revenue_growth":"0.11","revenue":"40279.68","opm":"0.585","ebit":"23563.61280","nopat":"18850.8902400","da":"1369.50912","capex":"1611.1872","delta_nwc":"306.3744","fcff":"18302.8377600","pv_fcff":"16791.5942752293577981651376146788990825688"},{"year":2,"revenue_growth":"0.10","revenue":"44307.6480","opm":"0.585","ebit":"25919.9740800","nopat":"20735.979264000","da":"1506.4600320","capex":"1772.305920","delta_nwc":"322.237440","fcff":"20147.895936000","pv_fcff":"16958.0809157478326740173386078612911371097"},{"year":3,"revenue_growth":"0.09","revenue":"48295.336320","opm":"0.585","ebit":"28252.771747200","nopat":"22602.21739776000","da":"1642.041434880","capex":"1931.81345280","delta_nwc":"319.01506560","fcff":"21993.43031424000","pv_fcff":"16982.9635585303495134085800395203505095253"},{"year":4,"revenue_growth":"0.08","revenue":"52158.96322560","opm":"0.585","ebit":"30512.99348697600","nopat":"24410.3947895808000","da":"1773.40474967040","capex":"2086.3585290240","delta_nwc":"309.0901524480","fcff":"23788.3508577792000","pv_fcff":"16852.2674773151798145060844197311411559123"},{"year":5,"revenue_growth":"0.07","revenue":"55810.0906513920","opm":"0.585","ebit":"32648.9030310643200","nopat":"26119.122424851456000","da":"1897.5430821473280","capex":"2232.403626055680","delta_nwc":"292.090194063360","fcff":"25492.171686879744000","pv_fcff":"16568.1624842091843347264916549883360976912"},{"year":6,"revenue_growth":"0.064","revenue":"59381.9364530810880","opm":"0.585","ebit":"34738.4328250524364800","nopat":"27790.746260041949184000","da":"2018.9858394047569920","capex":"2375.277458123243520","delta_nwc":"285.747664135127040","fcff":"27148.706977188335616000","pv_fcff":"16187.8869375152105270267425757729569845267"},{"year":7,"revenue_growth":"0.058","revenue":"62826.0887673597911040","opm":"0.585","ebit":"36753.2619289054777958400","nopat":"29402.609543124382236672000","da":"2136.0870180902328975360","capex":"2513.043550694391644160","delta_nwc":"275.532185142296248320","fcff":"28750.120825377927241728000","pv_fcff":"15727.3006348647495499113321437469643163453"},{"year":8,"revenue_growth":"0.052","revenue":"66093.0453832625002414080","opm":"0.585","ebit":"38664.4315492085626412236800","nopat":"30931.545239366850112978944000","da":"2247.1635430309250082078720","capex":"2643.721815330500009656320","delta_nwc":"261.356529272216730992640","fcff":"30273.630437795058380537856000","pv_fcff":"15193.3142800044863892746102778934613456999"},{"year":9,"revenue_growth":"0.046","revenue":"69133.3254708925752525127680","opm":"0.585","ebit":"40442.9954004721565227199692800","nopat":"32354.396320377725218175975424000","da":"2350.5330660103475585854341120","capex":"2765.333018835703010100510720","delta_nwc":"243.222407010406000888381440","fcff":"31696.373960541963765772517376000","pv_fcff":"14593.8910813706462592902188112154509521529"},{"year":10,"revenue_growth":"0.04","revenue":"71898.658489728278262613278720","opm":"0.585","ebit":"42060.715216491042783628768051200","nopat":"33648.57217319283422690301444096000","da":"2444.554388650761460928851476480","capex":"2875.94633958913113050453114880","delta_nwc":"221.22664150685624080804085760","fcff":"32995.95358074760831651929391104000","pv_fcff":"13937.8473763363020497160451123025223298189"}],"enterprise_value":"374512.225715356978366172316689291667694527","pv_fcff":"159793.309021123298910042581257711373911351","pv_terminal":"214718.916694233679456129735431580293783176","terminal_fcff":"30499.065817781984943264892289286144000","terminal_uncapped":"33985.8321881700365660148727283712000","terminal_cap":"30499.065817781984943264892289286144000","terminal_value":"508317.7636296997490544148714881024000","terminal_share":"0.573329525582505090260585762678994062940191","net_cash":"-14199.76","equity_value":"360312.465715356978366172316689291667694527","per_share":"413.593141415441721312129910725825602347182"},"bull":{"assumptions":{"y1_growth":"0.14","y5_growth":"0.10","y10_growth":"0.045","y1_opm":"0.60","y10_opm":"0.62","tax":"0.20","wacc":"0.085","terminal_growth":"0.0325","terminal_roic":"0.35","da_rate":"0.034","capex_rate":"0.042","nwc_rate":"0.08"},"years":[{"year":1,"revenue_growth":"0.14","revenue":"41368.32","opm":"0.60","ebit":"24820.9920","nopat":"19856.793600","da":"1406.52288","capex":"1737.46944","delta_nwc":"393.4656","fcff":"19132.381440","pv_fcff":"17633.5312811059907834101382488479262672811"},{"year":2,"revenue_growth":"0.13","revenue":"46746.2016","opm":"0.602222222222222222222222222222222222222222","ebit":"28151.6014080000000000000000000000000000000","nopat":"22521.2811264000000000000000000000000000000","da":"1589.3708544","capex":"1963.3404672","delta_nwc":"430.230528","fcff":"21717.0809856000000000000000000000000000000","pv_fcff":"18447.6892570239334027055150884495317377732"},{"year":3,"revenue_growth":"0.12","revenue":"52355.745792","opm":"0.604444444444444444444444444444444444444444","ebit":"31646.1396787200000000000000000000000000000","nopat":"25316.9117429760000000000000000000000000000","da":"1780.095356928","capex":"2198.941323264","delta_nwc":"448.76353536","fcff":"24449.3022412800000000000000000000000000000","pv_fcff":"19141.5567256786907975905611816745092854368"},{"year":4,"revenue_growth":"0.11","revenue":"58114.87782912","opm":"0.606666666666666666666666666666666666666667","ebit":"35256.3592163328000000000000000000000000000","nopat":"28205.0873730662400000000000000000000000000","da":"1975.90584619008","capex":"2440.82486882304","delta_nwc":"460.7305629696","fcff":"27279.4377874636800000000000000000000000000","pv_fcff":"19684.1407967212617000919440325644562318274"},{"year":5,"revenue_growth":"0.10","revenue":"63926.3656120320","opm":"0.608888888888888888888888888888888888888889","ebit":"38924.0537282150400000000000000000000000000","nopat":"31139.2429825720320000000000000000000000000","da":"2173.4964308090880","capex":"2684.9073557053440","delta_nwc":"464.919022632960","fcff":"30162.9130350428160000000000000000000000000","pv_fcff":"20059.7072670023372443248389885823193159595"},{"year":6,"revenue_growth":"0.089","revenue":"69615.8121515028480","opm":"0.611111111111111111111111111111111111111111","ebit":"42542.9963148072960000000000000000000000000","nopat":"34034.3970518458368000000000000000000000000","da":"2366.9376131510968320","capex":"2923.8641103631196160","delta_nwc":"455.155723157667840","fcff":"33022.3148314761461760000000000000000000000","pv_fcff":"20240.8657558184847797033957514098580914337"},{"year":7,"revenue_growth":"0.078","revenue":"75045.8454993200701440","opm":"0.613333333333333333333333333333333333333333","ebit":"46028.1185729163096883200000000000000000000","nopat":"36822.4948583330477506560000000000000000000","da":"2551.5587469768823848960","capex":"3151.9255109714429460480","delta_nwc":"434.402667825377771520","fcff":"35787.7254265131094179840000000000000000000","pv_fcff":"20217.4291276567684436784090145331414660917"},{"year":8,"revenue_growth":"0.067","revenue":"80073.9171477745148436480","opm":"0.615555555555555555555555555555555555555556","ebit":"49289.9445554078680259788800000000000000000","nopat":"39431.9556443262944207831040000000000000000","da":"2722.5131830243335046840320","capex":"3363.1045202065296234332160","delta_nwc":"402.245731876355575971840","fcff":"38389.1185752677427260620800000000000000000","pv_fcff":"19988.0411669197465614833515514721000841295"},{"year":9,"revenue_growth":"0.056","revenue":"84558.0565080498876748922880","opm":"0.617777777777777777777777777777777777777778","ebit":"52238.0882427508194969334579200000000000000","nopat":"41790.4705942006555975467663360000000000000","da":"2874.9739212736961809463377920","capex":"3551.4383733380952823454760960","delta_nwc":"358.731148822029826499543040","fcff":"40755.2749933142266696480849920000000000000","pv_fcff":"19557.6281311664444527359437388596844671049"},{"year":10,"revenue_growth":"0.045","revenue":"88363.1690509121326202624409600","opm":"0.62","ebit":"54785.164811565522224562713395200","nopat":"43828.13184925241777965017071616000","da":"3004.3477477310125090889229926400","capex":"3711.2531001383095700510225203200","delta_nwc":"304.409003428979595629612236800","fcff":"42816.81749341614112305845895168000","pv_fcff":"18937.2538956345520615958143031617947056483"}],"enterprise_value":"539737.329916373701375513010564648935591548","pv_fcff":"193907.843404728210227319911899555321652687","pv_terminal":"345829.486511645491148193098665093613938861","terminal_fcff":"41050.5239933060458028648411470233600000000","terminal_uncapped":"44208.364061952165709557858867609600000","terminal_cap":"41050.5239933060458028648411470233600000000","terminal_value":"781914.742729638967673616021848064000000","terminal_share":"0.640736646037115730441222505221348177363131","net_cash":"-14199.76","equity_value":"525537.569916373701375513010564648935591548","per_share":"603.250664786217613601275815701082152938307"}},"entry_lines":{"first_tier":"330.874513132353377049703928580660481877746","second_tier":"253.421658947614204985329527765221336462833"},"reverse":{"sample_price":"655.81","sample_is_market_quote":true,"min_growth":"-0.20","max_growth":"0.60","y1_growth":"0.331538685799242276594534785183990433874646","y1_growth_reprice":"655.809999999999999999999999999999999857433","y5_growth":"0.203948712195115718486449743851535833767544","y5_growth_reprice":"655.809999999999999999999999999999999408971"},"matrix":{"waccs":["0.08","0.085","0.09","0.095","0.10"],"terminal_growths":["0.02","0.025","0.03","0.035","0.04"],"per_share":[["456.228963097281716300533544540037309609553","476.494050595690551526079470475003875920800","500.740593487045199643450149755780888004916","530.295743568994264949920500164305161119522","567.150228538010653891402898373481918151051"],["418.313263801178733194998460055108557465238","434.338400816435204045593227557621885067666","453.215079227600370406297929088872721558759","475.798761453446840930145544857482319605117","503.325115432201717004850379609236933058494"],["385.841552286616570952556858602476613351830","398.675078536775742259764019453902149351619","413.593141415441721312129910725825602347182","431.164250912207273858334186169291858791912","452.184321012502271946528361035763759720561"],["357.724631280355286696278676426094326898119","368.113450371551335701162434878402759716182","380.052594076376364157927359566167289567927","393.929643548237616929543742048251940711774","410.273118541781337010971070814016746227389"],["333.145595642816612788530290999320996845717","341.633660415616467785858896188935940159886","351.291759179654398033445830414713344331898","362.389899779062267050581477300383008021255","375.288092672682559529653015010917996107293"]]},"controls":{"y1_growth":["-0.20","0.60","0.001"],"y5_growth":["-0.20","0.60","0.001"],"y10_growth":["-0.10","0.25","0.001"],"y1_opm":["0.20","0.80","0.001"],"y10_opm":["0.20","0.80","0.001"],"tax":["0.10","0.40","0.001"],"da_rate":["0.00","0.10","0.001"],"capex_rate":["0.00","0.15","0.001"],"nwc_rate":["0.00","0.30","0.001"],"wacc":["0.055","0.18","0.0005"],"terminal_growth":["0.00","0.05","0.0005"],"terminal_roic":["0.06","0.70","0.001"]},"other_methods":{"epv":{"per_share":"198.133449844435116007885506476235744","enterprise_value":"186808.888888888888888888888888888889","normalized_ebit":"21266","nopat":"17012.80","normalized_cash":"16812.80","tax":"0.20","discount_rate":"0.09","da":"1231","maintenance_capex":"1431","bridge":"-14199.76","controls":{"discount_rate":"0.09","maintenance_capex":"1431"},"interpretation":{"zh":"以过去十二个月 GAAP 营业利润为无增长起点，保留租赁及股权激励费用。加回折旧摊销，再扣维持性资本开支代理；默认按同期全部设备与资本化软件现金支出。无增长时增量营运资金取零。税后经营现金除以折现率，加资本桥，再除股数。","en":"Start from trailing GAAP operating income, retaining operating lease and stock-based compensation expense. Add D\u0026A and subtract maintenance capex, proxied by all trailing cash capex for property, equipment and capitalized software. Use zero incremental working capital at zero growth. Capitalize the operating cash flow, apply the equity bridge and divide by the share count."}},"sotp":{"per_share":"563.446228738084983813043340625842733","enterprise_value":"505060.656000000000000000000000000000","network":{"revenue":"23385.4800000000000000000000000000000","ebit":"15116.5128000000000000000000000000000","margin":"0.646405923675716726789443706094550978","multiple":"20","ev":"302330.256000000000000000000000000000"},"services":{"revenue":"16894.2000000000000000000000000000000","ebit":"8447.10000000000000000000000000000000","margin":"0.50","multiple":"24","ev":"202730.400000000000000000000000000000"},"group_ebit":"23563.61280","bridge":"-14199.76","services_revenue_share":"0.419422398589065255731922398589065256","controls":{"service_margin":"0.50","network_multiple":"20","service_multiple":"24","services_revenue_share":"0.419422398589065255731922398589065256"},"interpretation":{"zh":"两类收入沿用滚动十二个月占比，首年收入与营业利润来自同一集团 DCF。给定服务利润率后，以集团营业利润减去服务利润求网络利润。两项倍数为可调假设，股权桥只加一次。万事达卡披露一个经营分部，服务与支付网络均缺可独立校验的利润率。","en":"Scale both revenue categories in line with their trailing mix and reconcile to the year-one DCF. Allocate services EBIT using the chosen margin, assigning the remainder to network EBIT. Each multiple is a model input and the equity bridge is applied once. Mastercard reports one operating segment, with no standalone margins for either revenue category."}},"forward":{"market_ev":"585525.76732234","market_cap":"571326.00732234","y1_ebit":"23563.61280","y1_fcff":"18302.8377600","y1_eps":"21.2077557489139331476207117404965949","y1_net_income":"18475.6902400","y1_net_interest":"469","ev_ebit":"24.8487263940417489800205849588565638","ev_fcff":"31.9909827645404424980271474580343983","pe":"30.9231211338137264635153354898420293","controls":{"ev_ebit_multiple":"23","ev_fcff_multiple":"30","pe_multiple":"28","y1_net_interest":"469","reference_price":"655.81","ev_ebit_low":"20","ev_ebit_high":"26","ev_fcff_low":"25","ev_fcff_high":"35","pe_low":"24","pe_high":"32"},"assumed_multiple_ranges":{"ev_ebit":["20","26"],"ev_fcff":["25","35"],"pe":["24","32"]},"implied_values_per_share":{"ev_ebit":["524.661418804694179207030003579735429","686.949703030999309515044853491012955"],"ev_fcff":["508.934045452949597284298361743191687","719.027475080658604925892171556944225"],"pe":["508.986137973934395542897081771918278","678.648183965245860723862775695891037"]},"chosen_values_per_share":{"ev_ebit":"605.805560917846744361037428535374192","ev_fcff":"613.980760266804101105095266650067956","pe":"593.817160969590128133379928733904657"},"interpretation":{"zh":"市场倍数以 2026-11-09 未复权收盘价和首年模型预测计算。每股盈利用集团营业利润扣除过去十二个月净利息，再按正常税率和模型股数换算。选用倍数和区间均为本案假设，Visa 仅作同业背景。","en":"Market multiples use the unadjusted November 9, 2026 close and our first-year forecast. Modeled EPS subtracts trailing net interest from projected EBIT, applies normalized tax and divides by the model share count. Selected multiples and ranges are assumptions. Visa provides peer context."}},"peer":{"symbol":"V","quote_date":"2026-11-09","quote":"422.16","filing_url":"https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm","quote_url":"https://chartexchange.com/symbol/nyse-v/historical/","guidance_url":"https://s1.q4cdn.com/050606653/files/content_files/4Q26-Earnings-Deck_vFINAL.pdf#page=22","reported":{"period_end":"2026-09-30","revenue":"45903","operating_expenses":"17793","da":"1403","capex":"1671","gaap_eps":"12.32","shares_as_converted":"1867","cash":"12938","investments":"1239","debt":"22071"},"assumptions":{"revenue_growth":"0.11","opex_growth":"-0.05","gaap_eps_growth":"0.21","tax":"0.20","nwc_rate":"0.08","operating_reserve_rate":"0.02"},"market_cap":"788172.72","market_ev":"796984.78","operating_reserve":"918.06","y1_revenue":"50952.33","y1_ebit":"34048.98","y1_da":"1557.33","y1_capex":"1854.81","y1_delta_nwc":"403.9464","y1_fcff":"26537.7576","y1_eps":"14.9072","ev_ebit":"23.4070089617956250084437184315066119","ev_fcff":"30.0321071588957463384170786155647152","pe":"28.3192014596973274659225072448212944","interpretation":{"zh":"Visa 同日采用美东未复权收盘，资本桥和折算 A 类股数截至 2026-09-30。根据 Visa 10 月 27 日的 GAAP 定性指引，本案假设 FY2027 营收 +11%、费用 −5%、稀释 EPS +21%。折旧及资本开支随营收增长，增量营运资金按增量营收的 8%，正常税率 20%。这是本案对公司指引的量化，倍数受一次性费用、财年与业务组合影响。","en":"Visa uses the same unadjusted NYSE close date, with September 30, 2026 cash, debt and Class A-equivalent shares. We interpret its qualitative October 27 GAAP guidance as FY2027 revenue +11%, expenses −5%, and diluted EPS +21%. D\u0026A and capital spending scale with revenue. Incremental working capital is 8% of added sales and the normalized tax rate is 20%. One-time charges, fiscal years and business mix limit comparison."},"values_applied_to_mastercard":{"ev_ebit":"616.814358596937037271621650214625975","ev_fcff":"614.655310579605016565183105001713113","pe":"600.586707561547843833822560129872981"}}}}</script>
+  <script>/* Public Mastercard research valuation. Use fixed-point BigInt for browser finance. */
+(() => {
+  "use strict";
+
+  const PRECISION = 24;
+  const ONE = 10n ** BigInt(PRECISION);
+  const ZERO = 0n;
+  const abs = (number) => number < ZERO ? -number : number;
+  const minimum = (a, b) => a < b ? a : b;
+  const multiply = (a, b) => a * b / ONE;
+  const divide = (a, b) => a * ONE / b;
+
+  function fixed(input) {
+    const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/u.exec(String(input).trim());
+    if (!match) throw new RangeError("invalid_decimal");
+    const [, sign, whole, decimal, fraction] = match;
+    const tail = (decimal ?? fraction ?? "").slice(0, PRECISION).padEnd(PRECISION, "0");
+    return (sign === "-" ? -1n : 1n) * (BigInt(whole ?? "0") * ONE + BigInt(tail));
+  }
+
+  function output(number) {
+    const value = abs(number);
+    const fraction = (value % ONE).toString().padStart(PRECISION, "0").replace(/0+$/u, "");
+    return (number < ZERO ? "-" : "") + (value / ONE).toString() + (fraction ? "." + fraction : "");
+  }
+
+  function serialize(value) {
+    if (typeof value === "bigint") return output(value);
+    if (Array.isArray(value)) return value.map(serialize);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, serialize(item)]));
+    }
+    return value;
+  }
+
+  function readRates(row) {
+    return Object.fromEntries(Object.entries(row).map(([key, value]) => [key, fixed(value)]));
+  }
+
+  function interpolate(start, end, index, distance) {
+    return start + (end - start) * BigInt(index) / BigInt(distance);
+  }
+
+  function calculateDcf(baseline, assumptions) {
+    const a = readRates(assumptions);
+    const shareCount = fixed(baseline.shares);
+    const netCash = fixed(baseline.net_cash);
+    let revenue = fixed(baseline.revenue);
+    const g = a.terminal_growth;
+    if (shareCount <= ZERO || revenue <= ZERO || a.wacc <= g || g < ZERO ||
+        a.terminal_roic <= g) {
+      throw new RangeError("invalid_dcf_rates");
+    }
+    for (const growth of [a.y1_growth, a.y5_growth, a.y10_growth]) {
+      if (growth <= -ONE) throw new RangeError("invalid_growth");
+    }
+    for (const ratio of [a.y1_opm, a.y10_opm, a.tax, a.da_rate, a.capex_rate, a.nwc_rate]) {
+      if (ratio < ZERO || ratio > ONE) throw new RangeError("invalid_operating_rates");
+    }
+    const years = [];
+    let priorNwc = fixed(baseline.nwc);
+    let pvCash = ZERO;
+    let discount = ONE;
+    for (let year = 1; year <= 10; year += 1) {
+      const revenueGrowth = year <= 5
+        ? interpolate(a.y1_growth, a.y5_growth, year - 1, 4)
+        : interpolate(a.y5_growth, a.y10_growth, year - 5, 5);
+      const opm = interpolate(a.y1_opm, a.y10_opm, year - 1, 9);
+      revenue = multiply(revenue, ONE + revenueGrowth);
+      const nwc = multiply(revenue, a.nwc_rate);
+      const ebit = multiply(revenue, opm);
+      const nopat = multiply(ebit, ONE - a.tax);
+      const da = multiply(revenue, a.da_rate);
+      const capex = multiply(revenue, a.capex_rate);
+      const deltaNwc = nwc - priorNwc;
+      const fcff = nopat + da - capex - deltaNwc;
+      discount = multiply(discount, ONE + a.wacc);
+      const pvFcf = divide(fcff, discount);
+      pvCash += pvFcf;
+      years.push({year, revenue_growth: revenueGrowth, revenue, opm, ebit, nopat, da, capex,
+        delta_nwc: deltaNwc, fcff, pv_fcff: pvFcf});
+      priorNwc = nwc;
+    }
+    const terminalNopat = multiply(years[9].nopat, ONE + g);
+    const impliedTerminalCash = multiply(terminalNopat, ONE - divide(g, a.terminal_roic));
+    const cappedTerminalCash = multiply(years[9].fcff, ONE + g);
+    const terminalCash = minimum(impliedTerminalCash, cappedTerminalCash);
+    if (terminalCash <= ZERO) throw new RangeError("non_positive_terminal_cash");
+    const terminalValue = divide(terminalCash, a.wacc - g);
+    const pvTerminal = divide(terminalValue, discount);
+    const enterpriseValue = pvCash + pvTerminal;
+    const equityValue = enterpriseValue + netCash;
+    return {
+      assumptions: a, years, pv_fcff: pvCash, pv_terminal: pvTerminal, terminal_fcff: terminalCash,
+      terminal_nopat: terminalNopat, terminal_roic_cash: impliedTerminalCash,
+      terminal_cash_cap: cappedTerminalCash, terminal_capped: cappedTerminalCash < impliedTerminalCash,
+      terminal_uncapped: cappedTerminalCash, terminal_cap: impliedTerminalCash, terminal_value: terminalValue,
+      terminal_share: enterpriseValue > ZERO ? divide(pvTerminal, enterpriseValue) : null,
+      enterprise_value: enterpriseValue, net_cash: netCash, equity_value: equityValue,
+      per_share: divide(equityValue, shareCount)
+    };
+  }
+
+  function dcf(baseline, assumptions) {
+    return serialize(calculateDcf(baseline, assumptions));
+  }
+
+  function reverse(baseline, assumptions, target, anchor, minGrowth, maxGrowth) {
+    if (anchor !== "y1_growth" && anchor !== "y5_growth") throw new RangeError("invalid_anchor");
+    const price = fixed(target);
+    if (price <= ZERO) throw new RangeError("invalid_price");
+    let left = fixed(minGrowth);
+    let right = fixed(maxGrowth);
+    const evaluate = (growth) => calculateDcf(baseline, {...assumptions, [anchor]: output(growth)});
+    const first = evaluate(left).per_share;
+    const last = evaluate(right).per_share;
+    if (price < first || price > last) {
+      return {status: "out_of_range", min_price: output(first), max_price: output(last)};
+    }
+    for (let iteration = 0; iteration < 90 && right - left > 1n; iteration += 1) {
+      const mid = (left + right) / 2n;
+      if (evaluate(mid).per_share < price) left = mid;
+      else right = mid;
+    }
+    const solvedLeft = evaluate(left);
+    const solvedRight = evaluate(right);
+    const useLeft = abs(solvedLeft.per_share - price) <= abs(solvedRight.per_share - price);
+    const growth = useLeft ? left : right;
+    const solved = useLeft ? solvedLeft : solvedRight;
+    return serialize({
+      status: "solved", key: anchor, growth, per_share: solved.per_share,
+      y1_growth: solved.years[0].revenue_growth, y5_growth: solved.years[4].revenue_growth,
+      y1_revenue: solved.years[0].revenue, y5_revenue: solved.years[4].revenue,
+      y1_opm: solved.years[0].opm, y5_opm: solved.years[4].opm,
+      y1_fcff: solved.years[0].fcff, y5_fcff: solved.years[4].fcff,
+    });
+  }
+
+  function matrix(baseline, assumptions, waccs, terminalGrowths) {
+    return waccs.map((wacc) => terminalGrowths.map((terminal_growth) => {
+      try {
+        return dcf(baseline, {...assumptions, wacc, terminal_growth}).per_share;
+      } catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+        return null;
+      }
+    }));
+  }
+
+  function other(method, baseline, settings, currentDcf, assumptions) {
+    const inputs = readRates(settings);
+    const bridge = fixed(baseline.net_cash);
+    const shares = fixed(baseline.shares);
+    const tax = fixed(assumptions.tax);
+    const quote = inputs.reference_price;
+    const year = currentDcf.years[0];
+    const groupEbit = fixed(year.ebit);
+    if (shares <= ZERO || tax < ZERO || tax >= ONE) throw new RangeError("invalid_operating_rates");
+
+    if (method === "epv") {
+      const rate = inputs.discount_rate;
+      const maintenance = inputs.maintenance_capex;
+      if (rate <= ZERO || rate >= ONE || maintenance < ZERO) throw new RangeError("invalid_epv_inputs");
+      const ebit = fixed(baseline.ebit);
+      const nopat = multiply(ebit, ONE - tax);
+      const da = fixed(baseline.da);
+      const cash = nopat + da - maintenance;
+      if (cash <= ZERO) throw new RangeError("non_positive_owner_earnings");
+      const enterpriseValue = divide(cash, rate);
+      return serialize({normalized_ebit: ebit, nopat, da, normalized_cash: cash, bridge, tax,
+        discount_rate: rate, maintenance_capex: maintenance, enterprise_value: enterpriseValue,
+        per_share: divide(enterpriseValue + bridge, shares)});
+    }
+    if (method === "sotp") {
+      const share = inputs.services_revenue_share;
+      const margin = inputs.service_margin;
+      if (share <= ZERO || share >= ONE || margin <= ZERO || margin >= ONE ||
+          inputs.network_multiple <= ZERO || inputs.service_multiple <= ZERO) {
+        throw new RangeError("invalid_sotp_inputs");
+      }
+      const revenue = fixed(year.revenue);
+      const servicesRevenue = multiply(revenue, share);
+      const networkRevenue = revenue - servicesRevenue;
+      const servicesEbit = multiply(servicesRevenue, margin);
+      const networkEbit = groupEbit - servicesEbit;
+      if (networkEbit <= ZERO || networkEbit >= networkRevenue) throw new RangeError("invalid_network_margin");
+      const netValue = multiply(networkEbit, inputs.network_multiple);
+      const svcValue = multiply(servicesEbit, inputs.service_multiple);
+      const enterpriseValue = netValue + svcValue;
+      return serialize({
+        group_ebit: groupEbit, enterprise_value: enterpriseValue, bridge,
+        services_revenue_share: share, per_share: divide(enterpriseValue + bridge, shares),
+        network: {revenue: networkRevenue, ebit: networkEbit, margin: divide(networkEbit, networkRevenue),
+          multiple: inputs.network_multiple, ev: netValue},
+        services: {revenue: servicesRevenue, ebit: servicesEbit, margin, multiple: inputs.service_multiple, ev: svcValue}
+      });
+    }
+    if (method !== "forward" && method !== "pe") throw new RangeError("invalid_method");
+    const interest = inputs.y1_net_interest;
+    const income = multiply(groupEbit - interest, ONE - tax);
+    const eps = divide(income, shares);
+    const fcff = fixed(year.fcff);
+    if (groupEbit <= ZERO || fcff <= ZERO || eps <= ZERO ||
+        inputs.ev_ebit_multiple <= ZERO || inputs.ev_fcff_multiple <= ZERO || inputs.pe_multiple <= ZERO) {
+      throw new RangeError("invalid_forward_inputs");
+    }
+    const marketCap = quote === undefined ? null : multiply(quote, shares);
+    const marketEv = marketCap === null ? null : marketCap - bridge;
+    const valueAt = {
+      ev_ebit: (multiple) => divide(multiply(groupEbit, multiple) + bridge, shares),
+      ev_fcff: (multiple) => divide(multiply(fcff, multiple) + bridge, shares),
+      pe: (multiple) => multiply(eps, multiple)
+    };
+    const chosen = {};
+    const ranges = {};
+    for (const [key, value] of Object.entries(valueAt)) {
+      chosen[key] = value(inputs[key + "_multiple"]);
+      const low = inputs[key + "_low"];
+      const high = inputs[key + "_high"];
+      if (low !== undefined && high !== undefined) ranges[key] = [value(low), value(high)];
+    }
+    return serialize({
+      y1_ebit: groupEbit, y1_fcff: fcff, y1_net_interest: interest, y1_net_income: income, y1_eps: eps,
+      market_ev: marketEv, market_cap: marketCap, ev_ebit: marketEv === null ? null : divide(marketEv, groupEbit),
+      ev_fcff: marketEv === null ? null : divide(marketEv, fcff), pe: quote === undefined ? null : divide(quote, eps),
+      chosen_values_per_share: chosen, per_share: chosen.pe,
+      implied_values_per_share: Object.keys(ranges).length ? ranges : null
+    });
+  }
+
+  const api = {dcf, reverse, matrix, other};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document !== "undefined") globalThis.MastercardValuation = api;
+})();
+</script>
+  <script>(() => {
+  "use strict";
+
+  const mount = document.getElementById("valuation-workbench");
+  const payload = document.getElementById("valuation-data");
+  if (!mount || !payload) return;
+  const data = JSON.parse(payload.textContent);
+  const engine = globalThis.MastercardValuation;
+  const L = (zh, en) => [zh, en];
+  let lang = document.documentElement.lang.startsWith("en") ? 1 : 0;
+  const tr = (label) => typeof label === "string" ? label :
+    Array.isArray(label) ? label[lang] : label?.[lang ? "en" : "zh"] ?? "";
+  const pf = (decimals) => new Intl.NumberFormat(lang ? "en-US" : "zh-CN", {
+    minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+  });
+  const finite = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
+  const fmt = (value, decimals = 2) => finite(value) ? pf(decimals).format(Number(value)).replace("-", "−") : "—";
+  const usd = (value) => finite(value) ? "$" + fmt(value) : "—";
+  const pct = (value) => finite(value) ? fmt(shift(value, 2)) + "%" : "—";
+  const signed = (value, suffix = "") => finite(value) ? (Number(value) > 0 ? "+" : "") + fmt(value) + suffix : "—";
+  const multiple = (value) => finite(value) ? fmt(value) + "×" : "—";
+
+  function shift(value, places) {
+    const match = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(String(value));
+    if (!match || !(match[2] || match[3])) throw new Error("invalid decimal");
+    const [, sign, whole, frac = ""] = match;
+    const digits = whole + frac;
+    const at = whole.length + places;
+    const integer = at < 1 ? "0" : digits.slice(0, at).padEnd(at, "0");
+    const fractional = (at < 0 ? "0".repeat(-at) + digits : digits.slice(at)).replace(/0+$/, "");
+    const normal = (integer.replace(/^0+(?=\d)/, "") || "0") + (fractional ? "." + fractional : "");
+    return sign === "-" && normal !== "0" ? "-" + normal : normal;
+  }
+
+  function ratio(numerator, denominator) {
+    if (![numerator, denominator].every(finite)) return null;
+    const integer = (x) => BigInt((shift(String(x), 12).split(".")[0] || "0"));
+    const a = integer(numerator);
+    const b = integer(denominator);
+    if (b === 0n) return null;
+    return shift((a * 1000000n / b - 1000000n).toString(), -4);
+  }
+
+  const methods = {
+    dcf: {
+      label: L("自由现金流折现", "FCFF discounted cash flow"),
+      rationale: L("主方法。用经营增长、现金利润率和再投资推十年现金流，再折现后续现金与资本桥。报价和披露数据带原始时点。", "Primary method. Forecast ten years of growth, margins and reinvestment, discount the cash flows, and bridge to common equity. The quote and filings are dated below."),
+      formula: L("每股价值 =（十年 FCFF 现值 + 终值现值 + 普通股资本桥）÷ 在外普通股数。", "Value per share = (PV of ten years of FCFF + PV of terminal value + common-equity bridge) ÷ common shares outstanding."),
+    },
+    epv: {
+      label: L("所有者收益／EPV", "Owner earnings / EPV"),
+      rationale: L("用正常化利润和必要维持投入估现有生意。资本化后的现金流不含未来增长价值，适合作为现金底的核验。", "Values today’s business using normalized earnings and required upkeep. The result excludes growth value and checks the cash earnings floor."),
+      formula: L("所有者收益 = 正常化 NOPAT + 折旧摊销 − 维持资本开支 − 其他维持成本。每股 EPV =（所有者收益 ÷ WACC + 资本桥）÷ 股数。", "Owner earnings = normalized NOPAT + D&A − maintenance capital spending − other upkeep. EPV per share = (owner earnings ÷ WACC + equity bridge) ÷ shares."),
+    },
+    sotp: {
+      label: L("分部加总／SOTP", "Sum of the parts"),
+      rationale: L("公司披露两类收入，利润只落到集团。服务利润率由用户设定，支付网络利润是集团营业利润扣去服务利润的剩余。", "Mastercard discloses two revenue categories and group-level profit. The services margin is assumed, with network EBIT reconciled to group EBIT."),
+      formula: L("集团营业利润 = 网络营业利润 + 假设的服务营业利润。两块按各自 EV／EBIT 倍数定价，再统一接资本桥。", "Group EBIT = network EBIT + assumed services EBIT. Capitalize each at its own EV/EBIT multiple, then apply one equity bridge."),
+    },
+    forward: {
+      label: L("前瞻可比倍数", "Forward enterprise multiples"),
+      rationale: L("将万事达卡同一前瞻期的营业利润和自由现金流各自乘可比倍数。两种分母对应不同现金转化程度，分别报值。", "Apply comparable multiples to Mastercard’s forward EBIT and free cash flow on the same basis. The two denominators capture different cash conversion, so each has its own result."),
+      formula: L("每股价值 =（前瞻 EBIT 或 FCFF × 对应倍数 + 资本桥）÷ 股数。", "Value per share = (forward EBIT or FCFF × corresponding multiple + equity bridge) ÷ shares."),
+    },
+    pe: {
+      label: L("前瞻市盈率", "Forward price / earnings"),
+      rationale: L("用正常化每股盈利和所设 P/E 交叉验证普通股价值。EPS 以模型普通股数换算。", "Cross-check common equity value using normalized EPS and the selected P/E. EPS uses the model's common share count."),
+      formula: L("每股价值 = 正常化前瞻 EPS × P/E。", "Value per share = normalized forward EPS × P/E."),
+    },
+  };
+  const presetNames = {
+    bear: L("保守", "Bear"), base: L("基准", "Base"), bull: L("顺利", "Bull"),
+  };
+  const dcfFields = {
+    y1_growth: [L("首年营收增速", "Year 1 growth"), "%", -50, 100],
+    y5_growth: [L("第五年营收增速", "Year 5 growth"), "%", -50, 100],
+    y10_growth: [L("第十年营收增速", "Year 10 growth"), "%", -50, 100],
+    y1_opm: [L("首年营业利润率", "Year 1 operating margin"), "%", 1, 95],
+    y10_opm: [L("第十年营业利润率", "Year 10 operating margin"), "%", 1, 95],
+    tax: [L("正常化税率", "Normalized tax rate"), "%", 0, 60],
+    wacc: [L("折现率 WACC", "Discount rate WACC"), "%", 1, 30],
+    terminal_growth: [L("永续增速", "Terminal growth"), "%", 0, 10],
+    terminal_roic: [L("终期增量资本回报率", "Terminal incremental ROIC"), "%", 1, 100],
+    da_rate: [L("折旧摊销／营收", "D&A / revenue"), "%", 0, 25],
+    capex_rate: [L("资本开支／营收", "Capex / revenue"), "%", 0, 30],
+    nwc_rate: [L("营运资金／营收", "Working capital / revenue"), "%", 0, 50],
+  };
+  let selected = "dcf";
+  let activePreset = "base";
+  let dcfDraft = {...data.scenarios.base.assumptions};
+  const initialOther = data.other_methods;
+  const otherDrafts = {};
+  let currentDcf;
+  let reverseTarget = "";
+  let showReverse = true;
+  let refreshFrame = null;
+
+  function el(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function button(label, click, className = "val-button") {
+    const item = el("button", tr(label), className);
+    item.type = "button";
+    item.addEventListener("click", click);
+    return item;
+  }
+
+  function putLink(url, label) {
+    const link = el("a", tr(label));
+    link.href = url;
+    return link;
+  }
+
+  function quoteInfo() {
+    const quote = data.quote ?? {};
+    return {
+      price: quote.value ?? quote.price ?? data.reverse.price ?? data.reverse.sample_price,
+      date: quote.as_of ?? quote.date ?? quote.timestamp ?? data.valuation_at ?? data.as_of,
+      source: quote.source ?? quote.source_id,
+      reason: quote.note,
+    };
+  }
+
+  function cards(values, className = "val-metrics") {
+    const node = el("div", undefined, className);
+    for (const [label, value, highlight] of values) {
+      const card = el("div", undefined, "val-score" + (highlight ? " val-base" : ""));
+      card.append(el("span", tr(label)), el("strong", value));
+      node.append(card);
+    }
+    return node;
+  }
+
+  function region(label, className = "val-section") {
+    const block = el("section", undefined, className);
+    block.append(el("h3", tr(label)));
+    return block;
+  }
+
+  function table(headers, rows, options = {}) {
+    const scroller = el("div", undefined, "val-table-scroll");
+    scroller.tabIndex = 0;
+    if (options.caption) scroller.setAttribute("aria-label", tr(options.caption));
+    const grid = el("table", undefined, "val-table" + (options.wide ? " val-wide" : "") + (options.className ? " " + options.className : ""));
+    if (options.caption) grid.append(el("caption", tr(options.caption)));
+    const head = el("thead");
+    const columns = el("tr");
+    for (const label of headers) {
+      const th = el("th", tr(label));
+      th.scope = "col";
+      columns.append(th);
+    }
+    head.append(columns);
+    const body = el("tbody");
+    rows.forEach((values, row) => {
+      const line = el("tr");
+      values.forEach((value, column) => {
+        const cell = el(column ? "td" : "th", value);
+        if (!column) cell.scope = "row";
+        if (options.current && options.current(row, column)) cell.className = "val-matrix-current";
+        line.append(cell);
+      });
+      body.append(line);
+    });
+    grid.append(head, body);
+    scroller.append(grid);
+    return scroller;
+  }
+
+  function ruler(positions, label) {
+    const SVG = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 720 44");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", tr(label));
+    const numeric = positions.filter((item) => finite(item[1]));
+    if (!numeric.length) return svg;
+    const min = Math.min(...numeric.map((item) => Number(item[1])));
+    const max = Math.max(...numeric.map((item) => Number(item[1])));
+    const at = (val) => max === min ? 360 : 22 + 676 * (Number(val) - min) / (max - min);
+    const draw = (tag, specs, value) => {
+      const element = document.createElementNS(SVG, tag);
+      Object.entries(specs).forEach(([name, val]) => element.setAttribute(name, String(val)));
+      if (value) element.textContent = value;
+      svg.append(element);
+    };
+    draw("line", {x1: 20, x2: 700, y1: 20, y2: 20, stroke: "#acc2b8", "stroke-width": 3});
+    for (const [key, value, quote] of numeric) {
+      const x = at(value);
+      draw("circle", {cx: x, cy: 20, r: quote ? 6 : 4, class: quote ? "mark-quote" : "mark-value"});
+      if (quote) draw("text", {x, y: 41, "text-anchor": x > 650 ? "end" : x < 70 ? "start" : "middle"}, tr(key));
+    }
+    return svg;
+  }
+
+  function overview() {
+    const quote = quoteInfo();
+    const banner = el("section", undefined, "val-snapshot");
+    const header = el("div", undefined, "val-heading");
+    const intro = el("div");
+    intro.append(el("h3", tr(L("三情景与安全边际", "Scenario values and margin of safety"))));
+    intro.append(el("p", tr(L("公开资料估值 · 美元／普通股。下方个人试算单独显示。", "Public-source valuation · USD per common share. Your edited case is shown separately below."))));
+    const price = el("div", undefined, "val-quote");
+    price.append(el("small", tr(L("研究时点历史收盘", "Historical close at review"))), el("strong", usd(quote.price)), el("small", String(quote.date ?? "")));
+    if (quote.source && data.sources[quote.source]) price.append(putLink("#val-source-" + quote.source, L("报价出处", "Quote source")));
+    header.append(intro, price);
+    banner.append(header, cards(Object.keys(presetNames).map((key) => [presetNames[key], usd(data.scenarios[key].per_share), key === "base"]), "val-scoreboard"));
+    const track = el("div", undefined, "val-ruler");
+    track.append(ruler([
+      ...Object.keys(presetNames).map((key) => [presetNames[key], data.scenarios[key].per_share]),
+      [L("历史收盘", "Historical close"), quote.price, true],
+    ], L("三情景相对历史报价标尺", "Three valuations vs historical quote")));
+    banner.append(track);
+    const rates = el("div", undefined, "val-rails");
+    const first = data.entry_lines.first_tier;
+    const second = data.entry_lines.second_tier;
+    const ranges = [
+      [L("一档线 · 基准值 × 80%", "Tier 1 · 80% of base"), usd(first), ratio(quote.price, first)],
+      [L("二档线 · 保守值", "Tier 2 · Bear value"), usd(second), ratio(quote.price, second)],
+      [L("相对基准安全边际", "Margin of safety vs base"), signed(-Number(ratio(quote.price, data.scenarios.base.per_share)), "%"), null],
+    ];
+    for (const [label, value, distance] of ranges) {
+      const row = el("div");
+      row.append(el("span", tr(label)), el("strong", value));
+      if (distance !== null) row.append(el("small", tr(L("报价相对档线", "Quote vs tier")) + " " + signed(distance, "%")));
+      rates.append(row);
+    }
+    banner.append(rates);
+    return banner;
+  }
+
+  const decimalInput = (value) => /^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value);
+
+  function field(id, definition, value, callback) {
+    const [label, unit, min, max, hint] = definition;
+    const wrapper = el("label", undefined, "val-field");
+    wrapper.append(el("span", tr(label) + (unit ? " · " + unit : "")));
+    const input = el("input");
+    input.type = "number";
+    input.id = "val-input-" + id;
+    input.name = id;
+    input.step = "any";
+    if (finite(min)) input.min = min;
+    if (finite(max)) input.max = max;
+    input.required = true;
+    input.inputMode = "decimal";
+    input.value = unit === "%" ? shift(value, 2) : value;
+    input.addEventListener("input", () => {
+      const valid = input.validity.valid && decimalInput(input.value);
+      input.setAttribute("aria-invalid", String(!valid));
+      callback(input.value, valid);
+    });
+    wrapper.append(input);
+    if (hint) {
+      const message = el("small", tr(hint), "val-help");
+      message.id = input.id + "-hint";
+      input.setAttribute("aria-describedby", message.id);
+      wrapper.append(message);
+    }
+    return wrapper;
+  }
+
+  function schedule(action) {
+    if (refreshFrame !== null) cancelAnimationFrame(refreshFrame);
+    refreshFrame = requestAnimationFrame(() => {
+      refreshFrame = null;
+      action();
+    });
+  }
+
+  function invalid(parent, formula = false) {
+    const card = el("p", tr(formula ? L("目前的参数组合不能产生有效估值。折现率应高于永续增速，终期增量回报需覆盖永续增速，现金流与分母须为正。", "These assumptions do not give a valid valuation. WACC must exceed terminal growth, terminal ROIC must cover it, and cash-flow and valuation denominators must be positive.") :
+      L("有输入为空或超出范围。请检查带边框提示的字段。", "An input is empty or out of range. Check the fields marked in red.")), "val-guard");
+    card.setAttribute("role", "status");
+    parent.replaceChildren(card);
+  }
+
+  function forecast(valuation) {
+    const forecast = region(L("十年经营预测与折现", "Ten-year operating forecast and discounting"));
+    forecast.append(el("p", tr(L("金额为百万美元。FCFF = 税后营业利润 + 折旧摊销 − 资本开支 − 营运资金增加。", "USD millions. FCFF = NOPAT + D&A − capex − change in operating working capital."))));
+    forecast.append(table([
+      L("年份", "Year"), L("营收增速", "Sales growth"), L("营收", "Revenue"), L("营业利润率", "Operating margin"),
+      "EBIT", "NOPAT", "D&A", "Capex", L("营运资金变化", "Δ NWC"), "FCFF", L("FCFF 现值", "PV of FCFF"),
+    ], valuation.years.map((row, i) => [
+      "Y" + (i + 1), pct(row.revenue_growth ?? row.growth), fmt(row.revenue, 0), pct(row.opm), fmt(row.ebit, 0),
+      fmt(row.nopat, 0), fmt(row.da, 0), fmt(row.capex, 0), fmt(row.delta_nwc, 0), fmt(row.fcff, 0), fmt(row.pv_fcff, 0),
+    ]), {wide: true, caption: L("逐年现金流 · 百万美元", "Annual cash flows · USD millions")}));
+    return forecast;
+  }
+
+  function bridge(valuation) {
+    const section = region(L("资本桥 · 从经营价值到每股", "Enterprise-to-equity bridge"));
+    section.append(el("p", tr(L("金额为百万美元，股数为百万股，每股价值为美元。", "Amounts are in USD millions, share count in millions, and per-share values in dollars."))));
+    const rows = [
+      [L("十年 FCFF 现值", "PV of years 1–10 FCFF"), fmt(valuation.pv_fcff)],
+      [L("终值现值", "PV of terminal value"), fmt(valuation.pv_terminal)],
+      [L("终值占经营价值", "Terminal share of enterprise value"), pct(valuation.terminal_share)],
+      [L("经营价值", "Enterprise value"), fmt(valuation.enterprise_value)],
+      [L("普通股资本桥", "Common-equity bridge"), fmt(valuation.net_cash ?? data.baseline.net_cash)],
+      [L("普通股权益价值", "Common-equity value"), fmt(valuation.equity_value)],
+      [L("在外普通股数", "Common shares outstanding"), fmt(data.baseline.shares)],
+      [L("每股价值", "Value per share"), usd(valuation.per_share)],
+    ];
+    const extra = [
+      ["cash", L("可用现金", "Available cash")],
+      ["investments", L("短期投资", "Short-term investments")],
+      ["operating_reserve", L("经营现金储备", "Operating cash reserve")],
+      ["debt", L("有息债务", "Interest-bearing debt")],
+      ["minority", L("资本桥非控股权益调整", "Non-controlling interest adjustment")],
+    ].filter(([key]) => finite(data.baseline[key]));
+    if (extra.length) {
+      rows.splice(4, 0, ...extra.map(([key, name]) => [name, fmt(data.baseline[key])]));
+    }
+    section.append(table([L("项目", "Component"), L("金额", "Amount")], rows.map(([label, value]) => [tr(label), value])));
+    return section;
+  }
+
+  function sensitivity() {
+    if (!data.matrix || !engine.matrix) return null;
+    const section = region(L("折现率 × 永续增速", "WACC × terminal growth sensitivity"));
+    section.append(el("p", tr(L("仅替换横纵轴，其他假设沿用当前个人试算。横轴为永续增速，每格为美元／股。", "Only WACC and terminal growth vary. All other inputs come from your current case. Columns are terminal growth and cells are USD per share."))));
+    const axis = (old, center, base) => {
+      const delta = Number(center) - Number(base);
+      return old.map((value) => (Number(value) + delta).toFixed(8));
+    };
+    const base = data.scenarios.base.assumptions;
+    const wacc = axis(data.matrix.waccs, dcfDraft.wacc, base.wacc);
+    const growth = axis(data.matrix.terminal_growths, dcfDraft.terminal_growth, base.terminal_growth);
+    const result = engine.matrix(data.baseline, dcfDraft, wacc, growth);
+    const values = result.per_share ?? result;
+    section.append(table(["WACC", ...growth.map(pct)], wacc.map((value, row) => [
+      pct(value), ...values[row].map(usd),
+    ]), {
+      className: "val-matrix",
+      current: (row, col) => row === Math.floor(wacc.length / 2) && col === Math.floor(growth.length / 2) + 1,
+    }));
+    return section;
+  }
+
+  function reverseResults(result) {
+    const compare = [
+      [L("首年营收增速", "Y1 growth"), "y1_growth", pct],
+      [L("第五年营收增速", "Y5 growth"), "y5_growth", pct],
+      [L("首年营收 · 百万美元", "Y1 revenue · USDm"), "y1_revenue", fmt],
+      [L("第五年营收 · 百万美元", "Y5 revenue · USDm"), "y5_revenue", fmt],
+      [L("首年 FCFF · 百万美元", "Y1 FCFF · USDm"), "y1_fcff", fmt],
+      [L("第五年 FCFF · 百万美元", "Y5 FCFF · USDm"), "y5_fcff", fmt],
+      [L("正算回代价格", "Forward-repriced value"), "per_share", usd],
+    ];
+    const current = {
+      ...dcfDraft, per_share: currentDcf.per_share,
+      y1_revenue: currentDcf.years[0].revenue, y5_revenue: currentDcf.years[4].revenue,
+      y1_fcff: currentDcf.years[0].fcff, y5_fcff: currentDcf.years[4].fcff,
+    };
+    result.replaceChildren();
+    const bound = data.reverse;
+    const pairs = ["y1_growth", "y5_growth"].map((key) => engine.reverse(
+      data.baseline, dcfDraft, reverseTarget, key, bound.min_growth, bound.max_growth
+    ));
+    const unavailable = tr(L("区间内无解", "Outside search range"));
+    const rows = compare.map(([label, key, format]) => [
+      tr(label), format(current[key]), ...pairs.map((item) => item && item.status !== "out_of_range" ? format(item[key]) : unavailable),
+    ]);
+    result.append(table([
+      L("对照项目", "Metric"), L("当前正算", "Current forward case"),
+      L("只反解首年增速", "Solve Year 1 growth only"), L("只反解第五年增速", "Solve Year 5 growth only"),
+    ], rows));
+    const names = [L("首年锚点", "Year 1 anchor"), L("第五年锚点", "Year 5 anchor")];
+    pairs.forEach((item, index) => {
+      if (item?.status !== "out_of_range") return;
+      const bounds = [item.min_price, item.max_price].map(usd).join(" – ");
+      result.append(el("p", tr(names[index]) + " · " + unavailable + " · " + bounds, "val-guard"));
+    });
+  }
+
+  function reversePanel() {
+    const section = region(L("现价反解 · Y1 与 Y5", "Reverse DCF · Y1 and Y5"));
+    section.append(el("p", tr(L("分别只求解首年和第五年营收增速锚点。其他假设沿用当前试算。两列是各自回代目标价的独立解。", "Solve the Year 1 and Year 5 growth anchors separately. Other assumptions stay fixed. Each column is a separate solution that is repriced to the target."))));
+    const line = el("div", undefined, "val-reverse-head");
+    const result = el("div", undefined, "val-reverse-result");
+    result.setAttribute("aria-live", "polite");
+    const input = field("reverse", [L("待反解报价", "Price to solve"), "USD", ".01", "100000"], reverseTarget, (raw, valid) => {
+      reverseTarget = raw;
+      showReverse = false;
+      result.textContent = valid ? tr(L("点击反解以更新结果", "Select Solve to update results")) : tr(L("请填入大于零的价格", "Enter a price greater than zero"));
+    });
+    line.append(input, button(L("反解并正算核对", "Solve and verify"), () => {
+      const price = input.querySelector("input");
+      if (!price.reportValidity() || !decimalInput(price.value)) return;
+      try {
+        reverseResults(result);
+        showReverse = true;
+      } catch {
+        showReverse = false;
+        invalid(result, true);
+      }
+    }));
+    section.append(line, result);
+    if (showReverse && finite(reverseTarget) && Number(reverseTarget) > 0) reverseResults(result);
+    const source = el("p", tr(L("该历史时点的一致预期未获核验，反解不使用卖方预测。", "Date-matched consensus was not verified. The solve uses no sell-side estimates.")));
+    section.append(source);
+    return section;
+  }
+
+  function showDcf(result) {
+    const valuation = engine.dcf(data.baseline, dcfDraft);
+    if (!valuation) throw new Error("invalid DCF");
+    currentDcf = valuation;
+    result.replaceChildren(
+      cards([
+        [L("个人试算 · 美元／股", "Personal case · USD/share"), usd(valuation.per_share), true],
+        [L("报价相对个人价值", "Historical quote vs personal value"), signed(ratio(quoteInfo().price, valuation.per_share), "%")],
+        [L("终值占经营价值", "Terminal value share"), pct(valuation.terminal_share)],
+      ]),
+      forecast(valuation), bridge(valuation), reversePanel()
+    );
+    const matrix = sensitivity();
+    if (matrix) result.append(matrix);
+  }
+
+  function facts() {
+    const section = region(L("真实输入、假设与查证位置", "Filed inputs, assumptions and source locations"));
+    const financials = [...data.financials, ...(initialOther.financials ?? [])];
+    const rows = financials.map((fact) => [
+      tr(fact.label), String(fact.period ?? "—"), finite(fact.value) ? fmt(fact.value, Number(fact.value) % 1 === 0 ? 0 : 3) : tr(fact.value),
+      tr(data.sources[fact.source]?.label ?? initialOther.sources?.[fact.source]?.label ?? "—"),
+    ]);
+    section.append(table([L("财报项目", "Filed item"), L("期间", "Period"), L("数值", "Value"), L("来源", "Source")], rows, {className: "val-facts", caption: L("金额为百万美元，股数与价格见项目标签", "USD millions except share count and per-share data as labeled")}));
+    const list = el("ul", undefined, "val-source-list");
+    for (const [id, record] of Object.entries({...data.sources, ...initialOther.sources})) {
+      const item = el("li");
+      item.id = "val-source-" + id;
+      item.append(putLink(record.url, record.label));
+      if (record.location) item.append(document.createTextNode(" · " + tr(record.location)));
+      list.append(item);
+    }
+    const policy = el("ul", undefined, "val-policy");
+    for (const record of Array.isArray(data.policies) ? data.policies : Object.values(data.policies ?? {})) {
+      policy.append(el("li", tr(record)));
+    }
+    if (policy.childNodes.length) section.append(policy);
+    section.append(list);
+    return section;
+  }
+
+  const auxiliaryFields = {
+    epv: {
+      discount_rate: [L("资本化折现率", "Capitalization rate"), "%", 1, 40],
+      maintenance_capex: [L("维持性资本开支", "Maintenance capex"), "USDm", 0, 30000,
+        L("默认采用同期全部设备与资本化软件现金支出。", "Defaults to all trailing cash capex for equipment and capitalized software.")],
+    },
+    sotp: {
+      services_revenue_share: [L("服务占集团营收", "Services share of revenue"), "%", 1, 95],
+      service_margin: [L("假设服务营业利润率", "Assumed services operating margin"), "%", 1, 95],
+      network_multiple: [L("支付网络 EV／EBIT", "Network EV/EBIT"), "×", 1, 150],
+      service_multiple: [L("增值服务 EV／EBIT", "Services EV/EBIT"), "×", 1, 150],
+    },
+    forward: {
+      ev_ebit_multiple: [L("假设 EV／EBIT", "Selected EV/EBIT"), "×", 1, 150],
+      ev_fcff_multiple: [L("假设 EV／FCFF", "Selected EV/FCFF"), "×", 1, 150],
+    },
+    pe: {
+      y1_net_interest: [L("首年净利息费用", "Year 1 net interest expense"), "USDm", -10000, 30000],
+      pe_multiple: [L("假设前瞻 P/E", "Selected forward P/E"), "×", 1, 150],
+    },
+  };
+  const metricNames = {ev_ebit: "EV/EBIT", ev_fcff: "EV/FCFF", pe: "P/E"};
+  const settingsKey = (id) => id === "pe" ? "forward" : id;
+
+  function defaultOther(key) {
+    const values = {...initialOther[key].controls};
+    if (key === "sotp") values.services_revenue_share = initialOther.sotp.services_revenue_share;
+    return values;
+  }
+  for (const key of ["epv", "sotp", "forward"]) otherDrafts[key] = defaultOther(key);
+
+  function personalOutputs(result) {
+    const settings = otherDrafts[settingsKey(selected)];
+    const computed = engine.other(selected, data.baseline, {...settings, reference_price: quoteInfo().price}, currentDcf, dcfDraft);
+    if (!computed || computed.status === "invalid") throw new Error("invalid method");
+    const items = [];
+    if (selected === "epv") {
+      items.push(cards([
+        [L("个人每股 EPV", "Personal EPV per share"), usd(computed.per_share), true],
+        [L("正常化所有者收益 · USDm", "Normalized owner earnings · USDm"), fmt(computed.normalized_cash)],
+        [L("零增长经营价值 · USDm", "Zero-growth enterprise value · USDm"), fmt(computed.enterprise_value)],
+      ]));
+      items.push(table([
+        L("项目", "Component"), L("金额（百万美元）", "USD millions"),
+      ], [
+        [tr(L("过去十二个月正常化 EBIT", "Trailing normalized EBIT")), fmt(computed.normalized_ebit)],
+        ["NOPAT", fmt(computed.nopat)],
+        ["D&A", fmt(computed.da)],
+        [tr(L("维持性资本开支", "Maintenance capex")), fmt(computed.maintenance_capex)],
+        [tr(L("正常化所有者收益", "Normalized owner earnings")), fmt(computed.normalized_cash)],
+        [tr(L("普通股资本桥", "Common-equity bridge")), fmt(computed.bridge)],
+      ]));
+    } else if (selected === "sotp") {
+      items.push(cards([
+        [L("条件性每股价值", "Conditional value per share"), usd(computed.per_share), true],
+        [L("合计经营价值 · USDm", "Enterprise value · USDm"), fmt(computed.enterprise_value)],
+        [L("集团 EBIT · USDm", "Group EBIT · USDm"), fmt(computed.group_ebit)],
+      ]));
+      items.push(table([
+        L("收入分类", "Revenue category"), L("首年收入 · USDm", "Y1 revenue · USDm"), L("营业利润率", "Operating margin"),
+        "EBIT · USDm", "EV/EBIT", "EV · USDm",
+      ], [
+        [L("支付网络", "Payment network"), computed.network],
+        [L("增值服务", "Value-added services"), computed.services],
+      ].map(([label, row]) => [tr(label), fmt(row.revenue), pct(row.margin), fmt(row.ebit), multiple(row.multiple), fmt(row.ev)]),
+      {wide: true, caption: L("条件性分拆，与集团 EBIT 对账", "Conditional split, reconciled to group EBIT")}));
+    } else {
+      const keys = selected === "pe" ? ["pe"] : ["ev_ebit", "ev_fcff"];
+      const drivers = {
+        ev_ebit: [L("首年 EBIT", "Year 1 EBIT"), computed.y1_ebit, fmt],
+        ev_fcff: [L("首年 FCFF", "Year 1 FCFF"), computed.y1_fcff, fmt],
+        pe: [L("首年正常化每股盈利（模型普通股股数）", "Year 1 normalized EPS (model common shares)"), computed.y1_eps, usd],
+      };
+      items.push(cards(keys.map((key, index) => [
+        L("个人 " + metricNames[key] + " · USD／股", "Personal " + metricNames[key] + " · USD/share"),
+        usd(computed.chosen_values_per_share[key]), index === 0,
+      ])));
+      items.push(table([
+        L("方法", "Method"), L("首年分母", "Year 1 denominator"), L("历史报价隐含", "Implied by historical quote"),
+        L("Visa 对照", "Visa comparison"), L("所选假设倍数", "Selected multiple"), "USD/share",
+      ], keys.map((key) => [
+        metricNames[key],
+        tr(drivers[key][0]) + " " + drivers[key][2](drivers[key][1]),
+        multiple(computed[key]), multiple(initialOther.peer?.[key]), multiple(settings[key + "_multiple"]),
+        usd(computed.chosen_values_per_share[key]),
+      ]), {wide: true, caption: L("两家公司首年分母与同日市场倍数", "Year 1 denominators and same-date market multiples")}));
+      const rangeInputs = initialOther.forward.assumed_multiple_ranges;
+      if (rangeInputs) {
+        items.push(table([
+          L("方法", "Method"), L("倍数假设区间", "Assumed multiple range"), L("条件性每股区间", "Conditional value per share"),
+        ], keys.map((key) => {
+          const range = computed.implied_values_per_share?.[key] ?? rangeInputs[key].map((bound) => engine.other(selected, data.baseline, {
+            ...settings, reference_price: quoteInfo().price, [key + "_multiple"]: bound,
+          }, currentDcf, dcfDraft).chosen_values_per_share[key]);
+          return [metricNames[key], rangeInputs[key].map(multiple).join(" – "), range.map(usd).join(" – ")];
+        })));
+      }
+      if (initialOther.peer) {
+        const notes = el("div", undefined, "val-block");
+        notes.append(el("h4", "Visa · " + tr(L("同业参照", "Peer reference"))));
+        notes.append(el("p", tr(initialOther.peer.interpretation)));
+        const peerLinks = el("div", undefined, "val-sources");
+        for (const [key, label] of [
+          ["filing_url", L("Visa 财报", "Visa filing")], ["quote_url", L("Visa 历史报价", "Visa historical quote")],
+          ["guidance_url", L("Visa 业绩及管理层指引", "Visa earnings and management outlook")],
+        ]) {
+          if (initialOther.peer[key]) peerLinks.append(putLink(initialOther.peer[key], label));
+        }
+        notes.append(peerLinks);
+        items.push(notes);
+      }
+    }
+    const interpretation = initialOther[settingsKey(selected)].interpretation;
+    result.replaceChildren(el("p", tr(interpretation), "val-comparison-line"), ...items);
+  }
+
+  const invalidFields = {};
+  let controlsMount, resultMount;
+
+  function recompute() {
+    if (invalidFields.dcf?.size || invalidFields[settingsKey(selected)]?.size) {
+      invalid(resultMount);
+      return;
+    }
+    try {
+      if (selected === "dcf") showDcf(resultMount);
+      else {
+        currentDcf = engine.dcf(data.baseline, dcfDraft);
+        personalOutputs(resultMount);
+      }
+    } catch (error) {
+      invalid(resultMount, true);
+    }
+  }
+
+  function replacePreset(key) {
+    dcfDraft = {...data.scenarios[key].assumptions};
+    activePreset = key;
+    invalidFields.dcf = new Set();
+    renderMethod();
+  }
+
+  function methodFields() {
+    const key = settingsKey(selected);
+    const values = selected === "dcf" ? dcfDraft : otherDrafts[key];
+    const definitions = selected === "dcf" ? dcfFields : auxiliaryFields[selected];
+    const wrapper = el("div", undefined, "val-form-grid");
+    if (!invalidFields[key]) invalidFields[key] = new Set();
+    for (const [id, def] of Object.entries(definitions)) {
+      const value = values[id];
+      if (!finite(value)) continue;
+      let definition = def;
+      if (selected === "dcf" && data.controls[id]) {
+        const [min, max] = data.controls[id];
+        definition = [def[0], "%", shift(min, 2), shift(max, 2)];
+      }
+      const control = field(selected + "-" + id, definition, value, (newValue, valid) => {
+        if (valid) {
+          invalidFields[key].delete(id);
+          values[id] = definition[1] === "%" ? shift(newValue, -2) : newValue;
+          if (selected === "dcf") {
+            activePreset = null;
+            controlsMount.querySelectorAll("[data-valuation-preset]").forEach((item) => item.setAttribute("aria-pressed", "false"));
+          }
+        } else invalidFields[key].add(id);
+        schedule(recompute);
+      });
+      if (invalidFields[key].has(id)) {
+        const input = control.querySelector("input");
+        input.value = "";
+        input.setAttribute("aria-invalid", "true");
+      }
+      wrapper.append(control);
+    }
+    return wrapper;
+  }
+
+  function renderMethod() {
+    const spec = methods[selected];
+    const instruction = el("div");
+    instruction.append(el("h3", tr(spec.label)), el("p", tr(spec.rationale)));
+    const actions = el("div", undefined, "val-bars");
+    if (selected === "dcf") {
+      for (const [key, name] of Object.entries(presetNames)) {
+        const option = button(name, () => replacePreset(key));
+        option.dataset.valuationPreset = key;
+        option.setAttribute("aria-pressed", String(activePreset === key));
+        actions.append(option);
+      }
+    }
+    actions.append(button(L("恢复默认参数", "Reset inputs"), () => {
+      if (selected === "dcf") replacePreset("base");
+      else {
+        const key = settingsKey(selected);
+        otherDrafts[key] = defaultOther(key);
+        invalidFields[key] = new Set();
+        renderMethod();
+      }
+    }));
+    if (selected !== "dcf") {
+      actions.append(button(L("去 DCF 调整共用假设", "Edit shared DCF assumptions"), () => selectMethod("dcf")));
+    }
+    instruction.append(actions);
+    const form = el("div", undefined, "val-block");
+    form.append(el("h4", tr(L("可编辑假设", "Editable assumptions"))), methodFields());
+    controlsMount.replaceChildren(instruction, el("div", tr(spec.formula), "val-formula"), form);
+    recompute();
+  }
+
+  function selectMethod(id) {
+    selected = id;
+    mount.querySelectorAll("[data-valuation-method]").forEach((item) => {
+      item.setAttribute("aria-pressed", String(item.dataset.valuationMethod === selected));
+    });
+    renderMethod();
+  }
+
+  function render() {
+    lang = document.documentElement.lang.startsWith("en") ? 1 : 0;
+    const lab = el("section", undefined, "val-lab");
+    const tabs = el("div", undefined, "val-tablist");
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", tr(L("选择估值方法", "Choose a valuation method")));
+    const methodKeys = Object.keys(methods);
+    methodKeys.forEach((id, index) => {
+      const spec = methods[id];
+      const tab = button(tr(spec.label), () => selectMethod(id));
+      tab.dataset.valuationMethod = id;
+      tab.setAttribute("aria-pressed", String(id === selected));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+        const count = methodKeys.length;
+        const destinations = {ArrowRight: (index + 1) % count, ArrowLeft: (index + count - 1) % count,
+          Home: 0, End: count - 1};
+        event.preventDefault();
+        const destination = destinations[event.key];
+        selectMethod(methodKeys[destination]);
+        tabs.children[destination].focus();
+      });
+      tabs.append(tab);
+    });
+    controlsMount = el("div", undefined, "val-analysis");
+    resultMount = el("div", undefined, "val-result");
+    resultMount.id = "valuation-result";
+    const interfaceNode = el("div", undefined, "val-interface");
+    interfaceNode.append(controlsMount, resultMount);
+    lab.append(tabs, interfaceNode);
+    mount.replaceChildren(overview(), lab, facts());
+    renderMethod();
+  }
+
+  reverseTarget = quoteInfo().price;
+  render();
+  const languageObserver = new MutationObserver(() => {
+    const newLanguage = document.documentElement.lang.startsWith("en") ? 1 : 0;
+    if (newLanguage !== lang) render();
+  });
+  languageObserver.observe(document.documentElement, {attributeFilter: ["lang"]});
 })();
 </script>
 </body>
