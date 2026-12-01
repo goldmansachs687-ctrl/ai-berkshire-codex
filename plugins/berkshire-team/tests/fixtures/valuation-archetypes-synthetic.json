@@ -1,0 +1,724 @@
+{
+  "cash-flow": {
+    "archetype": "fcff",
+    "price": 175,
+    "model": {
+      "roic": 0.25,
+      "tax": 0.2,
+      "cashExposure": 8,
+      "fixedBridge": -4,
+      "equityUnits": 5,
+      "rows": [
+        {
+          "revenue": 80,
+          "netReinvestment": 3,
+          "adjustableMargin": true
+        },
+        {
+          "revenue": 90,
+          "netReinvestment": 4,
+          "adjustableMargin": true
+        },
+        {
+          "revenue": 105,
+          "netReinvestment": 5,
+          "adjustableMargin": true
+        },
+        {
+          "revenue": 115,
+          "netReinvestment": 6,
+          "adjustableMargin": true
+        },
+        {
+          "revenue": 125,
+          "netReinvestment": 8,
+          "adjustableMargin": true
+        }
+      ]
+    },
+    "scenarios": [
+      {
+        "label": "基准",
+        "expected": "109.08",
+        "controls": {
+          "margin": 0.48,
+          "wacc": 0.09,
+          "g": 0.025,
+          "rev_scale": 1
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "key": "rev_scale",
+        "expected": "1.5127",
+        "low": 1,
+        "high": 2,
+        "controls": {
+          "margin": 0.48,
+          "wacc": 0.09,
+          "g": 0.025,
+          "rev_scale": 1
+        }
+      }
+    ]
+  },
+  "investing": {
+    "archetype": "capex",
+    "price": 350,
+    "model": {
+      "g": 0.025,
+      "tax": 0.2,
+      "roic": 0.25,
+      "shares": 4,
+      "bridge": 5,
+      "ebitMode": "parallel_shift",
+      "maintStartYear": 3,
+      "rows": [
+        {
+          "ebit": 80,
+          "netReinvestment": 60
+        },
+        {
+          "ebit": 92,
+          "netReinvestment": 45
+        },
+        {
+          "ebit": 100,
+          "netReinvestment": 40
+        },
+        {
+          "ebit": 115,
+          "netReinvestment": 32
+        },
+        {
+          "ebit": 135,
+          "netReinvestment": 20
+        }
+      ]
+    },
+    "scenarios": [
+      {
+        "label": "基准",
+        "expected": "244.79",
+        "controls": {
+          "wacc": 0.095
+        }
+      },
+      {
+        "label": "首年 EBIT 扰动",
+        "expected": "242.05",
+        "controls": {
+          "wacc": 0.095,
+          "core_ebit": 65
+        },
+        "model": {
+          "ebitMode": "y1_only"
+        }
+      },
+      {
+        "label": "显式期 EBIT 平移",
+        "expected": "205.36",
+        "controls": {
+          "wacc": 0.095,
+          "core_ebit": 65
+        }
+      },
+      {
+        "label": "扩建零回报",
+        "expected": "237.94",
+        "controls": {
+          "wacc": 0.095,
+          "extra_capex": 30
+        },
+        "model": {
+          "expansionRoic": 0
+        }
+      },
+      {
+        "label": "扩建 20% 回报",
+        "expected": "256.28",
+        "controls": {
+          "wacc": 0.095,
+          "extra_capex": 30
+        },
+        "model": {
+          "expansionRoic": 0.2
+        }
+      }
+    ]
+  },
+  "bank": {
+    "archetype": "roe",
+    "price": 140,
+    "model": {
+      "bvps": 80,
+      "horizon": 5,
+      "payoutRatio": 0.4
+    },
+    "scenarios": [
+      {
+        "label": "基准",
+        "expected": "145.52",
+        "controls": {
+          "roe": 0.15,
+          "terminal_roe": 0.13,
+          "bv_haircut": 0,
+          "ke": 0.095,
+          "g": 0.035
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "key": "roe",
+        "expected": "0.1303",
+        "low": 0.04,
+        "high": 0.25,
+        "controls": {
+          "ke": 0.095,
+          "g": 0.04
+        }
+      }
+    ]
+  },
+  "cyclical": {
+    "archetype": "epv",
+    "price": 69,
+    "model": {
+      "cycleRevenue": 350,
+      "cycleMargin": 0.2,
+      "cycleExtraCapex": 10,
+      "midRevenue": 280,
+      "tax": 0.2,
+      "da": 20,
+      "normalNwc": 1,
+      "cycleNwc": 3,
+      "horizon": 5,
+      "fixedBridge": -12,
+      "equityUnits": 6,
+      "waccBasis": "real"
+    },
+    "scenarios": [
+      {
+        "label": "基准",
+        "expected": "70.21",
+        "controls": {
+          "mid_margin": 0.155,
+          "cycle_years": 1,
+          "maint_capex": 24,
+          "wacc": 0.07
+        }
+      },
+      {
+        "label": "周期底部",
+        "expected": "66.19",
+        "controls": {
+          "mid_margin": 0.155,
+          "cycle_years": 2,
+          "maint_capex": 24,
+          "wacc": 0.07
+        },
+        "model": {
+          "cycleMode": "trough_to_mid",
+          "cycleRevenue": 240,
+          "cycleMargin": 0.1,
+          "cycleExtraCapex": -5,
+          "cycleNwc": -1
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "key": "mid_margin",
+        "expected": "0.1554",
+        "low": 0.1,
+        "high": 0.3,
+        "controls": {
+          "mid_margin": 0.155,
+          "cycle_years": 0,
+          "maint_capex": 24,
+          "wacc": 0.07
+        }
+      }
+    ]
+  },
+  "bank-fx": {
+    "archetype": "roe",
+    "price": 38,
+    "model": {
+      "bvps": 40,
+      "horizon": 6,
+      "fx": 1.25,
+      "payoutRatio": 0.4
+    },
+    "scenarios": [
+      {
+        "label": "乐观",
+        "expected": "44.42",
+        "controls": {
+          "roe": 0.135,
+          "terminal_roe": 0.125,
+          "bv_haircut": 0,
+          "ke": 0.105,
+          "g": 0.03
+        }
+      },
+      {
+        "label": "基准",
+        "expected": "35.20",
+        "controls": {
+          "roe": 0.125,
+          "terminal_roe": 0.11,
+          "bv_haircut": 0.05,
+          "ke": 0.105,
+          "g": 0.03
+        }
+      },
+      {
+        "label": "混合",
+        "expected": "29.52",
+        "controls": {
+          "roe": 0.13,
+          "terminal_roe": 0.115,
+          "bv_haircut": 0.2,
+          "ke": 0.11,
+          "g": 0.03
+        }
+      },
+      {
+        "label": "危机压力",
+        "expected": "9.60",
+        "controls": {
+          "roe": 0.02,
+          "terminal_roe": 0.085,
+          "bv_haircut": 0.2,
+          "ke": 0.115,
+          "g": 0.02,
+          "dilution_factor": 0.9
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "key": "roe",
+        "expected": "0.1191",
+        "low": 0.03,
+        "high": 0.25,
+        "controls": {
+          "ke": 0.105,
+          "g": 0.03,
+          "bv_haircut": 0
+        },
+        "model": {
+          "payoutRatio": null
+        }
+      },
+      {
+        "key": "roe",
+        "expected": "0.1290",
+        "low": 0.03,
+        "high": 0.25,
+        "controls": {
+          "ke": 0.105,
+          "g": 0.03,
+          "bv_haircut": 0.1
+        },
+        "model": {
+          "payoutRatio": null
+        }
+      },
+      {
+        "key": "roe",
+        "expected": "0.1413",
+        "low": 0.03,
+        "high": 0.25,
+        "controls": {
+          "ke": 0.105,
+          "g": 0.03,
+          "bv_haircut": 0.2
+        },
+        "model": {
+          "payoutRatio": null
+        }
+      }
+    ]
+  },
+  "replacement": {
+    "archetype": "epv",
+    "price": 48,
+    "model": {
+      "cycleRevenue": 600,
+      "cycleMargin": 0.26,
+      "cycleExtraCapex": 25,
+      "midRevenue": 500,
+      "tax": 0.2,
+      "da": 25,
+      "normalNwc": 0,
+      "cycleNwc": 4,
+      "horizon": 5,
+      "fixedBridge": -40,
+      "equityUnits": 20,
+      "fx": 1.2,
+      "waccBasis": "real",
+      "reproductionValuePerShare": 36
+    },
+    "scenarios": [
+      {
+        "label": "乐观",
+        "expected": "59.86",
+        "controls": {
+          "mid_margin": 0.24,
+          "cycle_years": 2,
+          "maint_capex": 25,
+          "wacc": 0.065
+        }
+      },
+      {
+        "label": "基准",
+        "expected": "48.79",
+        "controls": {
+          "mid_margin": 0.21,
+          "cycle_years": 1,
+          "maint_capex": 25,
+          "wacc": 0.07
+        }
+      },
+      {
+        "label": "混合",
+        "expected": "45.84",
+        "controls": {
+          "mid_margin": 0.23,
+          "cycle_years": 2,
+          "maint_capex": 32,
+          "wacc": 0.075
+        }
+      },
+      {
+        "label": "保守",
+        "expected": "31.15",
+        "controls": {
+          "mid_margin": 0.17,
+          "cycle_years": 0,
+          "maint_capex": 30,
+          "wacc": 0.08
+        }
+      },
+      {
+        "label": "周期底部",
+        "expected": "46.68",
+        "controls": {
+          "mid_margin": 0.21,
+          "cycle_years": 2,
+          "maint_capex": 25,
+          "wacc": 0.07
+        },
+        "model": {
+          "cycleMode": "trough_to_mid",
+          "cycleMargin": 0.1,
+          "cycleExtraCapex": -8,
+          "cycleNwc": -6
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "key": "mid_margin",
+        "expected": "0.2086",
+        "low": 0.1,
+        "high": 0.4,
+        "controls": {
+          "cycle_years": 0,
+          "maint_capex": 25,
+          "wacc": 0.07
+        }
+      },
+      {
+        "key": "mid_margin",
+        "expected": "0.2041",
+        "low": 0.1,
+        "high": 0.4,
+        "controls": {
+          "cycle_years": 2,
+          "maint_capex": 25,
+          "wacc": 0.07
+        }
+      },
+      {
+        "key": "mid_margin",
+        "expected": "0.2736",
+        "low": 0.1,
+        "high": 0.4,
+        "controls": {
+          "cycle_years": 2,
+          "maint_capex": 25,
+          "wacc": 0.09
+        },
+        "model": {
+          "waccBasis": "nominal"
+        }
+      }
+    ]
+  },
+  "thin-margin": {
+    "archetype": "fcff",
+    "model": {
+      "roic": 0.2,
+      "tax": 0.2,
+      "cashExposure": 7,
+      "fixedBridge": -3,
+      "equityUnits": 4,
+      "rows": [
+        {
+          "revenue": 80,
+          "netReinvestment": 1,
+          "adjustableMargin": true
+        },
+        {
+          "revenue": 90,
+          "netReinvestment": 1.3,
+          "adjustableMargin": true
+        },
+        {
+          "revenue": 100,
+          "netReinvestment": 1.6,
+          "adjustableMargin": true
+        },
+        {
+          "revenue": 115,
+          "netReinvestment": 1.8,
+          "adjustableMargin": true
+        },
+        {
+          "revenue": 120,
+          "netReinvestment": 2,
+          "adjustableMargin": true
+        }
+      ]
+    },
+    "scenarios": [
+      {
+        "label": "只缩放营收",
+        "expected": "9.50",
+        "controls": {
+          "margin": 0.055,
+          "wacc": 0.085,
+          "g": 0.035,
+          "rev_scale": 0.75
+        },
+        "model": {
+          "scaleReinvestmentWithRev": false
+        }
+      },
+      {
+        "label": "营收和再投资同步缩放",
+        "expected": "11.59",
+        "controls": {
+          "margin": 0.055,
+          "wacc": 0.085,
+          "g": 0.035,
+          "rev_scale": 0.75
+        },
+        "model": {
+          "scaleReinvestmentWithRev": true
+        }
+      }
+    ],
+    "errors": [
+      {
+        "controls": {
+          "margin": 0.014,
+          "wacc": 0.085,
+          "g": 0.035,
+          "rev_scale": 0.75
+        },
+        "message": "永续期自由现金流须为正"
+      }
+    ]
+  },
+  "expansion": {
+    "archetype": "capex",
+    "model": {
+      "g": 0.03,
+      "tax": 0.2,
+      "roic": 0.25,
+      "shares": 4,
+      "bridge": 10,
+      "expansionLag": 5,
+      "rows": [
+        {
+          "ebit": 75,
+          "netReinvestment": 30
+        },
+        {
+          "ebit": 90,
+          "netReinvestment": 29
+        },
+        {
+          "ebit": 105,
+          "netReinvestment": 25
+        },
+        {
+          "ebit": 120,
+          "netReinvestment": 20
+        },
+        {
+          "ebit": 140,
+          "netReinvestment": 16
+        }
+      ]
+    },
+    "scenarios": [
+      {
+        "label": "扩建零回报",
+        "expected": "295.03",
+        "controls": {
+          "wacc": 0.095,
+          "extra_capex": 20
+        }
+      },
+      {
+        "label": "首个永续年计入扩建回报",
+        "expected": "307.61",
+        "controls": {
+          "wacc": 0.095,
+          "extra_capex": 20
+        },
+        "model": {
+          "expansionRoic": 0.25
+        }
+      }
+    ]
+  },
+  "payout-fx": {
+    "archetype": "roe",
+    "model": {
+      "bvps": 24,
+      "horizon": 6,
+      "fx": 1.3
+    },
+    "scenarios": [
+      {
+        "label": "综合资本返还 0.85",
+        "expected": "32.97",
+        "controls": {
+          "roe": 0.175,
+          "terminal_roe": 0.15,
+          "ke": 0.1,
+          "g": 0.025
+        },
+        "model": {
+          "payoutRatio": 0.85
+        }
+      },
+      {
+        "label": "综合资本返还 1",
+        "expected": "31.44",
+        "controls": {
+          "roe": 0.175,
+          "terminal_roe": 0.15,
+          "ke": 0.1,
+          "g": 0.025
+        },
+        "model": {
+          "payoutRatio": 1
+        }
+      },
+      {
+        "label": "综合资本返还 1.1",
+        "expected": "30.51",
+        "controls": {
+          "roe": 0.175,
+          "terminal_roe": 0.15,
+          "ke": 0.1,
+          "g": 0.025
+        },
+        "model": {
+          "payoutRatio": 1.1
+        }
+      }
+    ]
+  },
+  "trough": {
+    "archetype": "epv",
+    "model": {
+      "cycleRevenue": 450,
+      "cycleMargin": 0.2,
+      "cycleExtraCapex": 12,
+      "midRevenue": 350,
+      "tax": 0.2,
+      "da": 25,
+      "normalNwc": 0,
+      "cycleNwc": 4,
+      "horizon": 5,
+      "cashExposure": 80,
+      "fixedBridge": -25,
+      "equityUnits": 12,
+      "fx": 1.1
+    },
+    "scenarios": [
+      {
+        "label": "现金计入 1",
+        "expected": "28.83",
+        "controls": {
+          "mid_margin": 0.08,
+          "cycle_years": 1.5,
+          "maint_capex": 25,
+          "wacc": 0.08,
+          "liquid_credit": 1
+        }
+      },
+      {
+        "label": "现金计入 0.5",
+        "expected": "25.80",
+        "controls": {
+          "mid_margin": 0.08,
+          "cycle_years": 1.5,
+          "maint_capex": 25,
+          "wacc": 0.08,
+          "liquid_credit": 0.5
+        }
+      },
+      {
+        "label": "现金计入 0",
+        "expected": "22.77",
+        "controls": {
+          "mid_margin": 0.08,
+          "cycle_years": 1.5,
+          "maint_capex": 25,
+          "wacc": 0.08,
+          "liquid_credit": 0
+        }
+      },
+      {
+        "label": "周期低谷",
+        "expected": "21.57",
+        "controls": {
+          "mid_margin": 0.08,
+          "cycle_years": 1.5,
+          "maint_capex": 25,
+          "wacc": 0.08,
+          "liquid_credit": 0.7
+        },
+        "model": {
+          "cycleMode": "trough_to_mid",
+          "cycleRevenue": 280,
+          "cycleMargin": -0.04,
+          "cycleExtraCapex": -8,
+          "cycleNwc": -4
+        }
+      }
+    ],
+    "errors": [
+      {
+        "controls": {
+          "mid_margin": 0.02,
+          "cycle_years": 1.5,
+          "maint_capex": 35,
+          "wacc": 0.08
+        },
+        "message": "跨周期常态所有者收益须为正"
+      }
+    ]
+  }
+}

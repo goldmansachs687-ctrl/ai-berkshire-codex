@@ -44,6 +44,24 @@ _CTX = Context(prec=28, rounding=ROUND_HALF_EVEN)
 # 符号位涵盖 ASCII 正负号、Unicode 减号(U+2212)、en-dash(U+2013)、全角正负号。
 _SIGN = r'[+\-−–－＋]?'
 
+# Preserve positions while removing dates, clock times and filing identifiers
+# that would otherwise yield a partial numeric match.
+_NON_AMOUNT = re.compile(
+    r'(?<!\d)(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2}(?!\d)'
+    r'|(?<!\d)[0-9]{10}-[0-9]{2}-[0-9]{6}(?!\d)'
+    r'|(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?(?!\d)'
+    r'|(?<![\d.])(?:[1-9]|1[0-2])\s*月(?:\s*[0-3]?\d\s*[日号])?'
+    r'|(?<!\d)(?:19|20)\d{2}\s*年'
+    r'|\b(?:10|8)-(?:K|Q)(?:/A)?\b'
+    r'|(?:附注\s*|\bNote\s+)\d+(?:\.\d+)?',
+    re.IGNORECASE,
+)
+
+
+def _without_non_amounts(text):
+    return _NON_AMOUNT.sub(lambda match: ' ' * len(match[0]), text)
+
+
 _PATTERNS = [
     # 百分比
     (r'(' + _SIGN + r'[\d,，\.]+)\s*%',                        '%',    'percent'),
@@ -154,7 +172,7 @@ def _parse_md_tables(lines: list) -> list:
                         m = re.search(
                             r'[~约]?\$?(' + _SIGN + r'[\d,，\.]+)\s*'
                             r'(亿[元美港]?元?|万亿|[xX倍]|%|[BMT])?',
-                            cell
+                            _without_non_amounts(cell)
                         )
                         if m:
                             val = _clean_num(m.group(1))
@@ -232,8 +250,9 @@ def extract_data_points(md_text: str) -> list:
         if '|' in stripped:
             continue  # 表格已在上面处理
 
-        for m in _KV_LABEL_RE.finditer(stripped):
-            label = m.group('label')
+        for m in _KV_LABEL_RE.finditer(_without_non_amounts(stripped)):
+            start, end = m.span('label')
+            label = stripped[start:end]
             val = _clean_num(m.group('num'))
             unit = (m.group('unit') or '').strip()
             _add(label, val, unit, lineno, stripped)

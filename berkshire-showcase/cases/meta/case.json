@@ -1,0 +1,491 @@
+{
+  "symbol": "META",
+  "name": {
+    "zh": "Meta 平台",
+    "en": "Meta Platforms"
+  },
+  "headline": {
+    "zh": "推荐系统改善能否让广告收入增长得比算力更新和硬件业务亏损更快？",
+    "en": "Can better recommendations grow advertising faster than compute replacement costs and hardware losses?"
+  },
+  "summary": {
+    "zh": "广告主为 Facebook 和 Instagram 上的展示与转化付费，应用家族的利润同时支持计算基础设施和 Reality Labs。推荐系统改善能否让广告收入增长得比算力更新和硬件业务亏损更快？",
+    "en": "Advertisers pay for reach and conversions on Facebook and Instagram. Family of Apps funds infrastructure and Reality Labs. Can better recommendations grow advertising faster than compute replacement costs and hardware losses?"
+  },
+  "period": {
+    "zh": "2025 财年（截至 2025-12-31）",
+    "en": "FY2025 ended 2025-12-31"
+  },
+  "scope": {
+    "zh": "已披露业务的历史估值试算",
+    "en": "Historical valuation of disclosed operations"
+  },
+  "research_date": "2026-12-01",
+  "archetype": "capex",
+  "quote": {
+    "value": 677.22,
+    "currency": "USD",
+    "date": "2026-02-09T16:00:00-05:00",
+    "source": "price",
+    "symbol": "META"
+  },
+  "sources": [
+    {
+      "id": "annual",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "title": {
+        "zh": "2025 财年年报",
+        "en": "FY2025 annual report"
+      },
+      "note": {
+        "zh": "合并报表、业务分部、租赁和股数附注。模型假设另列。",
+        "en": "Consolidated financials, operating segments, leases and share counts. Forecasts are case assumptions."
+      }
+    },
+    {
+      "id": "price",
+      "url": "https://chartexchange.com/symbol/nasdaq-meta/historical",
+      "title": {
+        "zh": "该证券的历史行情",
+        "en": "Daily trading history"
+      },
+      "note": {
+        "zh": "2026-02-09 常规交易时段未复权收盘。",
+        "en": "2026-02-09 unadjusted regular-session close."
+      }
+    }
+  ],
+  "labs": [],
+  "tradeoff": {
+    "zh": "推荐系统改善能否让广告收入增长得比算力更新和硬件业务亏损更快？",
+    "en": "Can better recommendations grow advertising faster than compute replacement costs and hardware losses?"
+  },
+  "risk": {
+    "zh": "用户时间或广告转化率下降，基础设施承诺却继续增加，控制股东仍为亏损硬件业务追加投入。",
+    "en": "Attention or ad conversion deteriorates while infrastructure obligations grow and the controlling shareholder keeps funding hardware losses."
+  },
+  "business": [
+    {
+      "title": {
+        "zh": "客户为什么留下",
+        "en": "What keeps customers"
+      },
+      "body": {
+        "zh": "广告主按投放效果分配下一笔预算。用户群和广告反馈数据帮助 Meta 匹配买卖双方，但搜索、短视频和零售广告也在竞争同一笔钱。",
+        "en": "Advertisers allocate their next dollar by measured return. Meta’s audience and feedback improve matching, while search, short video and retail media compete for that dollar."
+      },
+      "source": "annual"
+    },
+    {
+      "title": {
+        "zh": "谁决定下一笔投入",
+        "en": "Who allocates capital"
+      },
+      "body": {
+        "zh": "创始人的投票控制使长期设备和硬件投入能持续多年。广告带来的现金既可回购股份，也可补贴尚未盈利的 Reality Labs。",
+        "en": "Founder voting control makes multiyear spending feasible. Advertising cash can buy back shares or subsidize the loss-making Reality Labs unit."
+      },
+      "source": "annual"
+    },
+    {
+      "title": {
+        "zh": "投入和每股现金的关系",
+        "en": "From investment to cash per share"
+      },
+      "body": {
+        "zh": "设备净投入以 696.91 亿美元现金购置加 6.13 亿美元新增融资租赁资产，扣减 186.16 亿美元折旧摊销估算。 股数沿用财年加权平均稀释股数。",
+        "en": "Net investment is approximated by USD 69.691bn in cash purchases plus USD 0.613bn of finance lease additions less USD 18.616bn of depreciation and amortization. Shares use the annual diluted weighted-average count."
+      },
+      "source": "annual"
+    }
+  ],
+  "evidence": [
+    {
+      "label": {
+        "zh": "Reality Labs 营业亏损",
+        "en": "Reality Labs operating loss"
+      },
+      "value": {
+        "zh": "USD 19.193 bn",
+        "en": "USD 19.193 bn"
+      },
+      "note": {
+        "zh": "应用家族营业利润达 1,024.69 亿美元，两者相抵才是集团营业利润。",
+        "en": "Family of Apps earned USD 102.469 billion in operating profit. The two segments reconcile to the group."
+      },
+      "source": "annual"
+    },
+    {
+      "label": {
+        "zh": "全年收入和营业利润",
+        "en": "Annual revenue and operating income"
+      },
+      "value": {
+        "zh": "200.966 / 83.276 十亿美元",
+        "en": "USD 200.966bn / 83.276bn"
+      },
+      "note": {
+        "zh": "模型从披露的营业利润起算，股权薪酬保留在费用中。",
+        "en": "The model starts from reported operating profit after stock compensation."
+      },
+      "source": "annual"
+    }
+  ],
+  "monitor": [
+    {
+      "title": {
+        "zh": "广告价格与展示次数",
+        "en": "Ad pricing and impressions"
+      },
+      "body": {
+        "zh": "在下一季把两项同比拆开。若展示增长却伴随平均价格下跌，下调核心营业利润。",
+        "en": "Separate next-quarter year-over-year impressions and pricing. Reduce core EBIT if rising supply accompanies lower prices."
+      },
+      "source": "annual"
+    },
+    {
+      "title": {
+        "zh": "Reality Labs 亏损和设备开支",
+        "en": "Reality Labs losses and equipment spending"
+      },
+      "body": {
+        "zh": "比较分部季度亏损、集团设备购置与去年同期。若亏损扩大且更新支出不降，调低分部价值。",
+        "en": "Compare the segment loss and group equipment purchases with the prior-year quarter. A wider loss and sticky replacement spending reduce segment value."
+      },
+      "source": "annual"
+    }
+  ],
+  "analysis": [
+    {
+      "title": {
+        "zh": "这组假设的时点",
+        "en": "Basis of this historical reconstruction"
+      },
+      "body": {
+        "zh": "以报价当时已公开的年报重建。本页的增长、维护投入、回报要求和估值倍数均为分析者的条件假设，未引入后续业绩；下一次季报指估值日之后的首次可比披露。",
+        "en": "Reconstructed from the annual filing available at the quoted close. Growth, upkeep, required returns and multiples are illustrative assumptions. Later results are excluded; the next quarter refers to the first comparable release after the valuation date."
+      },
+      "source": "annual"
+    }
+  ],
+  "redline": {
+    "zh": "在下一季把两项同比拆开。若展示增长却伴随平均价格下跌，下调核心营业利润。 若前述永久损失风险持续两个可比季度、且后续披露不能解释恢复路径，重新评估继续持有的依据。",
+    "en": "Separate next-quarter year-over-year impressions and pricing. Reduce core EBIT if rising supply accompanies lower prices. Reconsider holding if the permanent-loss risk persists for two comparable quarters without evidence of recovery."
+  },
+  "valuation": {
+    "model": {
+      "equityUnits": 2.574,
+      "fx": 1,
+      "tax": 0.21,
+      "taxLossRefund": false,
+      "cashExposure": 81.592,
+      "fixedBridge": -59.928,
+      "balance_date": "2025-12-31",
+      "valuation_as_of": "2026-02-09",
+      "rows": [
+        {
+          "ebit": 94.10188,
+          "netReinvestment": 49.1036
+        },
+        {
+          "ebit": 106.3351244,
+          "netReinvestment": 41.3504
+        },
+        {
+          "ebit": 120.15869057,
+          "netReinvestment": 33.5972
+        },
+        {
+          "ebit": 135.77932035,
+          "netReinvestment": 28.4284
+        },
+        {
+          "ebit": 153.43063199,
+          "netReinvestment": 23.2596
+        }
+      ],
+      "ebitMode": "parallel_shift",
+      "maintStartYear": 1,
+      "expansionLag": 1,
+      "expansionRoic": 0,
+      "roic": 0.18,
+      "g": 0.025
+    },
+    "reference_controls": {
+      "wacc": 0.085,
+      "core_ebit": 94.10188,
+      "maint_capex": 4,
+      "extra_capex": 0,
+      "liquid_credit": 1
+    },
+    "case_controls": {
+      "base": {
+        "wacc": 0.085,
+        "core_ebit": 94.10188,
+        "maint_capex": 4,
+        "extra_capex": 0,
+        "liquid_credit": 1
+      },
+      "conservative": {
+        "wacc": 0.105,
+        "core_ebit": 75.281504,
+        "maint_capex": 6.0,
+        "extra_capex": 0,
+        "liquid_credit": 1
+      },
+      "upside": {
+        "wacc": 0.075,
+        "core_ebit": 112.922256,
+        "maint_capex": 2.0,
+        "extra_capex": 0,
+        "liquid_credit": 1
+      }
+    },
+    "reverse_cases": [
+      {
+        "key": "maint_capex",
+        "low": 0,
+        "high": 12
+      },
+      {
+        "key": "core_ebit",
+        "low": 47.05094,
+        "high": 282.30564
+      }
+    ],
+    "controls": [
+      {
+        "key": "core_ebit",
+        "label": {
+          "zh": "首年营业利润（整条路径同步调整）",
+          "en": "Year-one EBIT, parallel shift"
+        },
+        "min": 47.05094,
+        "max": 282.30564,
+        "step": 0.1,
+        "unit": "USD bn"
+      },
+      {
+        "key": "maint_capex",
+        "label": {
+          "zh": "每年额外设备更新支出",
+          "en": "Additional annual replacement spending"
+        },
+        "min": 0,
+        "max": 12,
+        "step": 0.1,
+        "unit": "USD bn"
+      },
+      {
+        "key": "extra_capex",
+        "label": {
+          "zh": "首年一次性扩建",
+          "en": "One-off year-one expansion"
+        },
+        "min": 0,
+        "max": 70.304,
+        "step": 0.1,
+        "unit": "USD bn"
+      },
+      {
+        "key": "wacc",
+        "label": {
+          "zh": "企业资本成本",
+          "en": "Operating discount rate"
+        },
+        "min": 0.055,
+        "max": 0.15,
+        "step": 0.001,
+        "unit": "%"
+      }
+    ],
+    "amount_unit": "USD billion",
+    "fixed_note": {
+      "zh": "五年营业利润从年报基数每年增长 13%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 51.688 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 4 十亿美元更新费用。首年额外扩建没有预设回报。 股权桥按十亿美元计，现金及证券 81.592，扣除债务、融资租赁等已计入索偿 59.928，分摊到 2.574 十亿股。",
+      "en": "Five years of EBIT grow 13% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 51.688bn starting proxy, plus USD 4bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. Equity bridge in USD billions: cash and securities 81.592 less included claims 59.928, across 2.574 billion shares."
+    },
+    "sources": [
+      "annual",
+      "price"
+    ],
+    "views": [
+      {
+        "title": {
+          "zh": "广告价格承压",
+          "en": "Weaker ad pricing"
+        },
+        "body": {
+          "zh": "用户时间或广告转化率下降，基础设施承诺却继续增加，控制股东仍为亏损硬件业务追加投入。",
+          "en": "Attention or ad conversion deteriorates while infrastructure obligations grow and the controlling shareholder keeps funding hardware losses."
+        },
+        "endpoints": [
+          {
+            "scenario": "conservative",
+            "controls": {
+              "wacc": 0.11
+            },
+            "label": {
+              "zh": "要求回报提高半个百分点",
+              "en": "Return hurdle +0.5 points"
+            }
+          },
+          {
+            "scenario": "conservative",
+            "controls": {},
+            "label": {
+              "zh": "原情景假设",
+              "en": "Scenario assumptions"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "广告增长，设备更换更贵",
+          "en": "Ads grow, replacements cost more"
+        },
+        "body": {
+          "zh": "推荐系统改善能否让广告收入增长得比算力更新和硬件业务亏损更快？",
+          "en": "Can better recommendations grow advertising faster than compute replacement costs and hardware losses?"
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "maint_capex": 4.4
+            },
+            "label": {
+              "zh": "设备更新贵一成",
+              "en": "10% costlier upkeep"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {},
+            "label": {
+              "zh": "原情景假设",
+              "en": "Scenario assumptions"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "推荐改善转化",
+          "en": "Recommendations lift conversions"
+        },
+        "body": {
+          "zh": "在下一季把两项同比拆开。若展示增长却伴随平均价格下跌，下调核心营业利润。",
+          "en": "Separate next-quarter year-over-year impressions and pricing. Reduce core EBIT if rising supply accompanies lower prices."
+        },
+        "endpoints": [
+          {
+            "scenario": "upside",
+            "controls": {
+              "wacc": 0.08
+            },
+            "label": {
+              "zh": "要求回报提高半个百分点",
+              "en": "Return hurdle +0.5 points"
+            }
+          },
+          {
+            "scenario": "upside",
+            "controls": {},
+            "label": {
+              "zh": "原情景假设",
+              "en": "Scenario assumptions"
+            }
+          }
+        ]
+      }
+    ],
+    "debate": [
+      {
+        "title": {
+          "zh": "支持利润改善的证据",
+          "en": "What supports an earnings recovery"
+        },
+        "body": {
+          "zh": "广告主按投放效果分配下一笔预算。用户群和广告反馈数据帮助 Meta 匹配买卖双方，但搜索、短视频和零售广告也在竞争同一笔钱。",
+          "en": "Advertisers allocate their next dollar by measured return. Meta’s audience and feedback improve matching, while search, short video and retail media compete for that dollar."
+        },
+        "source": "annual"
+      },
+      {
+        "title": {
+          "zh": "什么会推翻顺利情景",
+          "en": "What would invalidate the upside"
+        },
+        "body": {
+          "zh": "比较分部季度亏损、集团设备购置与去年同期。若亏损扩大且更新支出不降，调低分部价值。",
+          "en": "Compare the segment loss and group equipment purchases with the prior-year quarter. A wider loss and sticky replacement spending reduce segment value."
+        },
+        "source": "annual"
+      }
+    ],
+    "methods": {
+      "epv": {
+        "capital_bridge": 21.664,
+        "shares": 2.574,
+        "normalized_nopat": 65.78804,
+        "depreciation_amortization": 18.616,
+        "maintenance_capex": 22.616,
+        "maintenance_nwc_investment": 0,
+        "wacc": 0.085,
+        "book_equity": 217.243
+      },
+      "forward": {
+        "capital_bridge": 21.664,
+        "shares": 2.574,
+        "ebit": 94.10188,
+        "fcff": 21.2368852,
+        "ev_ebit_multiple": 18,
+        "ev_fcff_multiple": 25
+      },
+      "pe": {
+        "net_income": 74.3404852,
+        "diluted_shares": 2.574,
+        "pe_multiple": 22
+      },
+      "sotp": {
+        "capital_bridge": 21.664,
+        "shares": 2.574,
+        "unallocated_cost_pv": 0,
+        "segments": [
+          {
+            "id": "Family of Apps",
+            "enterprise_value": 1946.911
+          },
+          {
+            "id": "Reality Labs",
+            "enterprise_value": -57.579
+          }
+        ]
+      }
+    },
+    "method_notes": {
+      "dcf": {
+        "zh": "五年营业利润从年报基数每年增长 13%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 51.688 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 4 十亿美元更新费用。首年额外扩建没有预设回报。 股权桥按十亿美元计，现金及证券 81.592，扣除债务、融资租赁等已计入索偿 59.928，分摊到 2.574 十亿股。",
+        "en": "Five years of EBIT grow 13% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 51.688bn starting proxy, plus USD 4bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. Equity bridge in USD billions: cash and securities 81.592 less included claims 59.928, across 2.574 billion shares."
+      },
+      "epv": {
+        "zh": "按常态税后利润加回折旧代理，再扣除设备更新与必要营运资金。账面权益每股 84.40 美元仅供参照，年报未披露复制无形资产的市场成本。",
+        "en": "Add back depreciation and deduct replacement spending and maintenance working capital. Book equity of USD 84.40 per share is a reference; the cost of reproducing intangible assets is unobserved."
+      },
+      "sotp": {
+        "zh": "以年报各分部营业利润乘本案例的条件倍数（按表列顺序）：102.469 × 19 + -19.193 × 3。分部利润合计等于集团营业利润，集团资本桥只计一次。 Reality Labs 按三年当前亏损估计现金负担，此处的 3 倍代表亏损持续期。",
+        "en": "Annual reported segment EBIT times illustrative multiples, in table order: 102.469 × 19 + -19.193 × 3. Segment EBIT sums to group EBIT; apply the equity bridge once. Reality Labs is charged three years of current losses; its factor measures assumed loss duration."
+      },
+      "forward": {
+        "zh": "首年 EBIT、FCFF 分别以 18 倍和 25 倍作条件比较。这些倍数是假设；首年现金为负时 EV/FCFF 无经济意义。",
+        "en": "Apply illustrative 18× EBIT and 25× FCFF to year one. A negative first-year cash flow makes EV/FCFF inapplicable."
+      },
+      "pe": {
+        "zh": "以首年营业利润按 21% 正常税率估算普通股盈利，净利息、投资损益和少数权益利润在本试算中取零。每股盈利直接乘投资人假设的倍数。",
+        "en": "Use Y1 EBIT after an assumed 21% tax and neutral net interest, investment gains and noncontrolling earnings. Multiply this normalized common EPS directly by the assumed multiple."
+      }
+    }
+  },
+  "mixed": true
+}

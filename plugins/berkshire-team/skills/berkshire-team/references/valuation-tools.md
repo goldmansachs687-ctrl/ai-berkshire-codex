@@ -1,16 +1,18 @@
 # 估值工具层：统一调度与实际调用
 
-用户已要求把新装FinanceToolkit、company-valuation链接进伯克希尔，并同意此前讨论的Public Equity Investing / Investment Banking按需支援。它们是本任务中的方法、计算或建模能力，不是新增事实来源，也不启动额外完整研究团队。本页适用于联合和原伯克希尔独立模式；用户明确限制工具时服从。
+完整研究默认使用 FinanceToolkit 与 company-valuation，配合伯克希尔内置复算。Public Equity Investing 仅在用户明确要求时使用。Investment Banking 按交易专项范围使用。这些能力交接给同一财务角色，共用公司证据和模型。
 
 ## 何时选什么
 
 | 需要完成的工作 | 默认路由 | 与主流程衔接 |
 | --- | --- | --- |
 | 进入完整公司研究的估值阶段 | 实际读取company-valuation及相关方法参考，再按下列覆盖规则使用 | 财务角色选适用方法，保存方法选择及拒绝理由；不重复全公司取证 |
+| 新完整研究、单独估值或更新估值 | 内置[多方法复算](valuation-methods.md) | 每轮评估五项基础方法及适用原型扩展项，保存逐年现金流、适用估值结果或具体缺口 |
+| 按四类公司原型做反向估值、投资人视角与价差归因 | 内置 `scripts/valuation_archetypes.py` 与 `scripts/assumption_panel.py` | 按 `fcff`、`capex`、`roe`、`epv` 四类原型反解报价隐含条件、正算回代、拆解多空／视角价差并生成同口径离线试算面板 |
 | 财务比率或简单DCF/DDM的计算复算 | 现有独立环境中的FinanceToolkit | 显式传入已核口径和参数，保存输入、版本、结果；不是数据源或完整估值替代品 |
-| 需要可修改Excel模型、复杂经营预测或主模型尚不足以表达经济驱动 | Public Equity Investing：financials-normalizer（有口径混乱时）→ three-statement-model-builder（确需三表预测时）→ dcf-model-builder / comps-valuation | 只调用缺少的步骤，使用同一证据包与预测；DCF和可比各做适用检验，不按表格机械全跑 |
-| 新生成或实质修改了Excel模型，或存在公式/来源疑点 | Public Equity Investing的model-audit-tieout | 在最终独立复核前检查工作簿，不能替代主插件证据门禁或声称独立代理复核已完成 |
-| 明确并购、私有化、收购融资或交易拆分场景 | Investment Banking：按任务选择comps-valuation、merger-model-builder或lbo-model-build | 公共交易倍数、控制权溢价、协同及融资假设分开，写交易专项附录；普通上市股权估值仍由Public Equity路径承担 |
+| 用户明确要求用 Public Equity 构建工作簿或经营模型 | Public Equity Investing：financials-normalizer（有口径混乱时）→ three-statement-model-builder（确需三表预测时）→ dcf-model-builder / comps-valuation | 只调用缺少的步骤，使用同一证据包与预测；DCF和可比各做适用检验，不按表格机械全跑 |
+| 用户明确要求 Public Equity 核对工作簿公式或来源 | Public Equity Investing 的 model-audit-tieout | 核对实际公式及来源，并继续运行核心证据核对 |
+| 明确并购、私有化、收购融资或交易拆分场景 | Investment Banking：按任务选择comps-valuation、merger-model-builder或lbo-model-build | 公共交易倍数、控制权溢价、协同及融资假设分开，写交易专项附录；普通上市股权估值由伯克希尔财务角色负责 |
 
 SOTP本身不自动触发投行流程；没有并购/交易背景的多业务公司仍由财务角色用公司披露分部和适当同行估值。禁止因两个插件都有DCF就各建一份并平均；若确需第二实现复算，输入假设须相同，差异逐项解释。
 
@@ -20,7 +22,11 @@ SOTP本身不自动触发投行流程；没有并购/交易背景的多业务公
 2. 本项目已安装FinanceToolkit的环境为实际工作区下 `.runtime/valuation-tools/bin/python`。先解析工作区绝对路径，使用该解释器执行company-valuation里的Python步骤；不改系统Python、不改market-data环境，也不自动执行原技能的pip安装。换工作区时先核现有配置，不能假定该相对环境必然存在。
 3. 检查版本与依赖可用性：用上述解释器执行 `from importlib.metadata import version; from financetoolkit.models import intrinsic_model; import numpy, pandas, yfinance; print(version("financetoolkit"))`。缺失如实降级，不在主代理全局环境补装，不把导入通过称在线行情可用。
 4. 两个专业插件从当前会话提供的路由SKILL.md真实路径定位；读取其入口和调用政策，再按精确路径读所属插件的目标技能。两个插件同名的dcf-model-builder等必须带插件身份，不能误用全局或另一插件的同名文件。宿主未提供时用受支持插件查询/发现；只有缓存目录或名称不能证明当前可调用，无法确认时仅记录可读，不称已启用。插件不可用则保留已有主模型及明确缺口，不自动安装或虚构工具。
-5. 每次真实估值在研究目录新增 `valuation-tools.json`，记录工具/插件版本、实际模块/脚本路径与SHA256、解释器、选择原因、输入/来源ID/期间/币种/单位、执行命令、返回码、输出路径、限制。区分available、loaded、executed、failed、skipped；读指令不算执行模型，安装验收不算公司研究。可以引用joint-mode.json，不能给旧研究补造调用记录。
+5. 底稿简记实际使用的工具和执行结果，保留输入、出处、期间、币种、单位及输出位置。已有 `valuation-tools.json` 的工作可接续使用。
+
+内置复算使用 Python 标准库。把原始来源、模型输入和复算输出留在同一研究目录。
+
+
 
 ## FinanceToolkit计算边界与直接入口
 
@@ -59,7 +65,7 @@ from financetoolkit.models.intrinsic_model import (
 - 当前Public Equity 0.1.31模板为六列预测，而示例plan为五年，builder会延长/截断并复制末期参数；真实研究必须先对齐预测期及每年假设，逐项检查运行警告，不能把自动补齐的年度或来源缺失时的0.0价格当已研究数据。缺价格不计算涨跌空间，NWC仅映射到应收代理时明确局限。
 - 构建器不保证计算Excel公式，文件存在、公式数或缓存值不代表重新计算。查看运行记录及工作簿，必要时用已可用的表格引擎重算/独立代码复算；无可用重算器时明确未重算，关键结果不从不明缓存取数。
 - model-audit-tieout的静态脚本是问题线索，不是自动裁决：本次模板冒烟中普通内部单元格公式被标外部引用，折现期指数被标硬编码。逐项查看原公式、来源及经济影响，保留已证实误报的解释；其余项不能批量忽略。静态检查不重算公式、不核实来源，不因退出码0便宣布模型通过。
-- Excel/HTML为估值附属交付，不改变主报告六部分顺序；复用用户已明确的语言、深度和范围，支持模块不重复询问已解决偏好，也不读取未授权账户/私人消息。按目标技能要求检查可视化及来源定位后再交付。
+- Excel/HTML 为估值附属交付，正文沿用[三章顺序](report-template.md)。复用用户已明确的语言、深度和范围。支持模块不重复询问已解决偏好，也不读取未授权账户或私人消息。按目标技能要求检查可视化及来源定位后再交付。
 - Investment Banking只在符合其交易入口政策时进入。控制权价值、交易协同及买方融资案例与普通少数股东价值分开，不把这些模块称拿到了外部投行研报。投行公开观点仍在独立估值后最后参考。
 
-顺序：财务标准化/经营假设 → 选方法并实际计算/建模 → 必要的模型审计和差异修复 → AIVA报告编辑 → 主插件最终证据核验与独立复核 → 交付。模型审计和独立复核各自有明确范围，任何插件的通过标签均不能覆盖主插件FAIL/INCOMPLETE。只问插件整合时不跑真实公司研究；恢复旧研究不重跑或修改已有估值，除非用户本次明确要求。
+先对齐财务与经营假设，选适用方法复算并解决影响结论的差异，再用 AIVA 编辑并核对核心财报证据。恢复旧研究时复用有效模型，按本次请求增量更新。

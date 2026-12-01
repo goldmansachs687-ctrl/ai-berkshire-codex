@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <meta name="description" content="AI 伯克希尔公开投研站。了解财报取证、五法估值、反向 DCF、组合风控和财报后重估，阅读真实公司案例。">
+  <title>AI 伯克希尔 · 投研系统与公开案例</title>
+  <style>{{SHOWCASE_CSS}}</style>
+</head>
+<body>
+  <a class="skip" href="#main" data-copy="skip">跳至正文</a>
+  <header class="masthead">
+    <div class="topbar content-width">
+      <a class="wordmark" href="#home" aria-label="AI Berkshire">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 23.5h26M5 20.5v-6m7 6v-9m7 9V7m7 14V4M5 10l7-3 7-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span data-copy="brand">AI 伯克希尔</span>
+      </a>
+      <nav class="top-links" aria-label="页面导航" data-label="topNav">
+        <a href="#home" data-copy="navIntro">系统介绍</a>
+        <a href="#cases" data-copy="navCases">案例库</a>
+        <a href="#demo" data-copy="navDemo">互动演示</a>
+        <a href="#methods" data-copy="methodLink">研究方法</a>
+      </nav>
+      <div class="languages" aria-label="语言 / Language">
+        <button type="button" data-language="zh" aria-pressed="true" lang="zh-CN">中文</button>
+        <button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-inner content-width">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow" data-copy="heroKicker">基本面投研系统</p>
+          <h1 id="hero-title" data-copy="heroTitle">从公开证据到可复算的投资判断</h1>
+          <p class="hero-lead" data-copy="heroLead">AI 伯克希尔把财报取证、独立多空和现金流估值放进同一套流程。读者可以检查关键证据、调整估值假设，再看新披露会怎样改变判断。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#cases" data-copy="browseCases">浏览真实案例</a>
+            <a class="button quiet" href="#demo" data-copy="start">试用投研沙盒</a>
+            <a class="github-link" href="https://github.com/goldmansachs687-ctrl/ai-berkshire-codex" data-copy="github">GitHub ↗</a>
+          </div>
+        </div>
+        <aside class="hero-preview system-map" aria-labelledby="system-map-title">
+          <h2 id="system-map-title" data-copy="mapTitle">一项研究如何形成</h2>
+          <ol class="system-path">
+            <li>
+              <h3 data-copy="mapEvidenceTitle">取证与研究</h3>
+              <p data-copy="mapEvidence">查财报与公告，由商业、财务、行业、风险四角色独立取证。</p>
+            </li>
+            <li>
+              <h3 data-copy="mapValuationTitle">质询与估值</h3>
+              <p data-copy="mapValuation">结合 AIVA 分析与 LangGraph 多空复核，复算五法和反向 DCF。</p>
+            </li>
+            <li>
+              <h3 data-copy="mapRiskTitle">比较与风控</h3>
+              <p data-copy="mapRisk">比较同赛道的估值与赔率，再试算仓位、限额和压力损失。</p>
+            </li>
+            <li>
+              <h3 data-copy="mapReviewTitle">财报后重估</h3>
+              <p data-copy="mapReview">对照事前预测与首次可比实绩，判断该改参数还是重审前提。</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+    <section class="case-library content-width" id="cases" aria-labelledby="cases-title">
+      <header class="section-intro">
+        <h2 id="cases-title" data-copy="casesTitle">公开案例库</h2>
+        <p data-copy="casesLead">十一家公司各从一项经营分歧出发。进入案例可查看商业模式、反推历史收盘价需要的经营条件，并比较五种估值方法与两档安全边际。</p>
+      </header>
+      <div class="case-grid">
+        <a class="case-card" href="cases/xiaomi/index.html" data-case-link>
+          <span class="case-symbol">HKEX: 1810</span>
+          <h3 data-copy="caseXiaomiName">小米集团</h3>
+          <p data-copy="caseXiaomiBody">拆开手机、AIoT 与汽车业务，检验新业务的盈利门槛。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/pop-mart/index.html" data-case-link>
+          <span class="case-symbol">HKEX: 9992</span>
+          <h3 data-copy="casePopName">泡泡玛特</h3>
+          <p data-copy="casePopBody">从 IP、渠道和库存看增速，检验利润能留下多少现金。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/pdd/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: PDD</span>
+          <h3 data-copy="casePddName">拼多多</h3>
+          <p data-copy="casePddBody">从集团盈利与再投资入手，检验价格对应的经营要求。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/nvidia/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: NVDA</span>
+          <h3 data-copy="caseNvdaName">英伟达</h3>
+          <p data-copy="caseNvdaBody">算力需求能否带来持续复购？把销售、客户回款和再投资放进同一份每股估值。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card featured-case" href="cases/mastercard/index.html" data-case-link>
+          <span class="case-symbol">NYSE: MA</span>
+          <h3 data-copy="caseMastercardName">万事达卡</h3>
+          <p data-copy="caseMastercardBody">银行续约需要更多返利时，支付网络和增值服务还能为股东留下多少现金？</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/apple/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: AAPL</span>
+          <h3 data-copy="caseAppleName">苹果</h3>
+          <p data-copy="caseAppleBody">比较 iPhone 换机、服务毛利与研发投入，反推收盘价需要的集团盈利。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/microsoft/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: MSFT</span>
+          <h3 data-copy="caseMicrosoftName">微软</h3>
+          <p data-copy="caseMicrosoftBody">把软件订阅带来的现金和云基础设施投入放在一起，看设备更新怎样影响每股价值。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/alphabet/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: GOOGL</span>
+          <h3 data-copy="caseAlphabetName">Alphabet（谷歌）</h3>
+          <p data-copy="caseAlphabetBody">搜索广告赚到的现金，能否支付云和 AI 的建设、备货和设备更新？</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/amazon/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: AMZN</span>
+          <h3 data-copy="caseAmazonName">亚马逊</h3>
+          <p data-copy="caseAmazonBody">分别看零售与 AWS 的经营利润，检验物流和算力投资要多久才能收回。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/meta/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: META</span>
+          <h3 data-copy="caseMetaName">Meta Platforms</h3>
+          <p data-copy="caseMetaBody">广告收入和每次展示的价值，要增长多少才能支撑新增算力投入？</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/tesla/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: TSLA</span>
+          <h3 data-copy="caseTeslaName">特斯拉</h3>
+          <p data-copy="caseTeslaBody">从汽车价格、利润率和资本支出出发，检验不同经营情景能留下多少现金。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+      </div>
+    </section>
+    <section class="workflow content-width" id="demo" aria-labelledby="demo-title">
+      <div class="section-intro">
+        <p class="eyebrow" data-copy="demoKicker">投研沙盒</p>
+        <h2 id="demo-title" data-copy="demoTitle">用一个虚构标的走完四个研究环节</h2>
+        <p data-copy="demoLead">这里的证券、报价、披露和组合均为虚构。实际交易与仓位由投资者决定。</p>
+      </div>
+      <noscript><p class="notice">请启用 JavaScript 进行演示 / Enable JavaScript to run the demo.</p></noscript>
+      <nav class="journey" id="journey" aria-label="案例步骤" data-label="stepsNav" role="tablist" hidden>
+        <button type="button" id="tab-screen" role="tab" aria-controls="step-screen" aria-selected="true" data-step="0"><span>01</span><strong data-copy="tabScreen">晨会筛选</strong></button>
+        <button type="button" id="tab-research" role="tab" aria-controls="step-research" aria-selected="false" tabindex="-1" data-step="1"><span>02</span><strong data-copy="tabResearch">公司研究</strong></button>
+        <button type="button" id="tab-risk" role="tab" aria-controls="step-risk" aria-selected="false" tabindex="-1" data-step="2"><span>03</span><strong data-copy="tabRisk">事前风控</strong></button>
+        <button type="button" id="tab-earnings" role="tab" aria-controls="step-earnings" aria-selected="false" tabindex="-1" data-step="3"><span>04</span><strong data-copy="tabEarnings">财报后重估</strong></button>
+      </nav>
+      <div class="workflow-shell" id="workflow-shell" hidden>
+        <section class="step" id="step-screen" role="tabpanel" aria-labelledby="tab-screen" tabindex="0">
+          <header class="step-heading">
+            <h3 data-copy="screenTitle">同赛道，谁值得继续研究？</h3>
+            <p data-copy="screenLead">在同样的赛道风险下，先比较报价离基准和保守估值有多远。</p>
+          </header>
+          <div id="peer-list"></div>
+        </section>
+        <section class="step" id="step-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0" hidden>
+          <header class="step-heading">
+            <h3 data-copy="researchTitle">把价差追到一条经营假设</h3>
+            <p id="case-pitch"></p>
+          </header>
+          <div class="workbench-block" id="reverse-panel"></div>
+          <div class="research-grid">
+            <section class="workbench-block"><h4 data-copy="roleTitle">四角色取证</h4><div id="role-list"></div></section>
+            <section class="workbench-block"><h4 data-copy="debateTitle">LangGraph 多空质询</h4><div id="debate-list"></div></section>
+          </div>
+          <section class="workbench-block"><h4 data-copy="reportTitle">三章报告摘要</h4><div id="report-list"></div></section>
+        </section>
+        <section class="step" id="step-risk" role="tabpanel" aria-labelledby="tab-risk" tabindex="0" hidden>
+          <header class="step-heading">
+            <h3 data-copy="riskTitle">加仓前，先算组合会承担什么</h3>
+            <p data-copy="riskLead">标的起始占比 3%，同赛道的其他仓位合计 12%。模型同时检查单票、赛道和现金。</p>
+          </header>
+          <div class="risk-shortcuts">
+            <button type="button" class="button secondary" data-risk-target="3" data-copy="riskReset">现有仓位 · 3%</button>
+            <button type="button" class="button secondary" data-risk-target="10" data-copy="riskPass">试算 · 10%</button>
+            <button type="button" class="button secondary" data-risk-target="15" data-copy="riskBlock">试算 · 15%</button>
+          </div>
+          <div data-risk-lang="zh">{{RISK_BLOCK}}</div>
+          <div data-risk-lang="en" lang="en" hidden>{{RISK_BLOCK_EN}}</div>
+        </section>
+        <section class="step" id="step-earnings" role="tabpanel" aria-labelledby="tab-earnings" tabindex="0" hidden>
+          <header class="step-heading">
+            <h3 data-copy="earningsTitle">披露之后，哪条假设要改？</h3>
+            <p data-copy="earningsLead">先读公告前冻住的数字，随后按同一口径对照本季实绩。</p>
+          </header>
+          <div id="earnings-card"></div>
+        </section>
+        <div class="workflow-nav">
+          <button type="button" class="button secondary" id="previous-step" data-copy="previous">上一步</button>
+          <span id="step-counter" aria-live="polite"></span>
+          <button type="button" class="button primary" id="next-step" data-copy="next">下一步</button>
+        </div>
+      </div>
+    </section>
+    <section class="methods" id="methods" aria-labelledby="method-title">
+      <div class="content-width">
+        <div class="section-intro">
+          <p class="eyebrow" data-copy="methodKicker">系统如何工作</p>
+          <h2 id="method-title" data-copy="methodTitle">价值判断和证据复核各司其职</h2>
+        </div>
+        <div class="principles">
+          <article><h3 data-copy="strategyTitle">判断企业价值</h3><p data-copy="strategyBody">从商业模式、护城河、资本配置和 5–10 年现金流出发，给出带条件的内在价值与安全边际。</p></article>
+          <article><h3 data-copy="tacticsTitle">检验经营假设</h3><p data-copy="tacticsBody">用市场隐含预期、财报、同赛道证据与组合压力测试，定位需要复查的经营假设。</p></article>
+        </div>
+        <div class="method-grid">
+          <article><span class="model-code">FCFF</span><h3 data-copy="fcffTitle">稳态现金流</h3><p data-copy="fcffBody">从正常化利润扣除维持性再投资，折现企业自由现金流。</p></article>
+          <article><span class="model-code">CAPEX</span><h3 data-copy="capexTitle">重投入双引擎</h3><p data-copy="capexBody">分别看成熟业务能贡献多少现金、新投入何时开始回报。</p></article>
+          <article><span class="model-code">ROE</span><h3 data-copy="roeTitle">金融资产负债表</h3><p data-copy="roeBody">把可持续净资产回报与权益成本对照，结合资本约束估值。</p></article>
+          <article><span class="model-code">EPV</span><h3 data-copy="epvTitle">强周期产能</h3><p data-copy="epvBody">用跨周期盈利与资产重置成本核对保守价值。</p></article>
+        </div>
+        <div class="method-evidence">
+          <article class="method-note">
+            <h3 data-copy="fiveMethodsTitle">五种方法回答不同估值问题</h3>
+            <p data-copy="fiveMethodsBody">自由现金流折现、所有者收益／EPV、分部加总、前瞻企业价值倍数和前瞻 P/E，各自列出输入和适用条件。反向 DCF 用价格反推首年与第五年的经营条件。</p>
+            <a href="cases/mastercard/index.html#valuation-analysis" data-case-link data-copy="openValuation">打开五法试算 →</a>
+          </article>
+          <article class="method-note">
+            <h3 data-copy="checksTitle">证据、预测与交付</h3>
+            <p data-copy="checksBody">证据核验保留财期、币种和原文。事前锁定预测，披露后和实绩、简单基准对账。结果可写入三章研报、一页 IC Memo 或财报快评。</p>
+          </article>
+          <article class="method-note">
+            <h3 data-copy="portfolioTitle">从个股判断到组合风险</h3>
+            <p data-copy="portfolioBody">查看同赛道安全边际、赔率和仓位阶梯。用 Risk X-Ray 比较调仓前后的压力损失。模拟账本记录现金、限额、收益和归因。</p>
+            <a href="#demo" data-copy="openSandbox">打开投研沙盒 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="content-width"><span data-copy="brand">AI 伯克希尔</span><p data-copy="footer">公开案例和沙盒用于研究展示。实际交易与仓位由投资者决定。</p></div>
+  </footer>
+  <script id="case-fixture" type="application/json">{{FIXTURE_JSON}}</script>
+  <script>{{SHOWCASE_JS}}</script>
+</body>
+</html>

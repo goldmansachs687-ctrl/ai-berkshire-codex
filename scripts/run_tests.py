@@ -8,7 +8,12 @@ import sys
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-REQUIRED_SUITES = ('tests', 'plugins/berkshire-team/tests')
+REQUIRED_SUITES = (
+    'tests',
+    'plugins/berkshire-team/tests',
+    'plugins/berkshire-team/skills/berkshire-team/tests',
+    'berkshire-showcase',
+)
 
 
 def main():

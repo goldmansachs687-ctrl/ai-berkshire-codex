@@ -6,6 +6,15 @@ import tempfile
 import unittest
 from make_delivery_examples import example, load, save, review, SCRIPTS, ROLES
 from research_run import checkpoint, update_progress
+from research_conditions import record_conditions
+from research_exchange import final_positions
+
+
+# Each side submits its own synthetic estimate and forecast horizon.
+DEBATE_INPUTS = {
+    "multiple": {"bull": "10", "bear": "9", "unit": "times"},
+    "revenue": {"bull": "100", "bear": "110", "unit": "USD million"},
+}
 
 
 class DeliveryCLI(unittest.TestCase):
@@ -39,6 +48,11 @@ class DeliveryCLI(unittest.TestCase):
         stage('debate')
         with self.assertRaisesRegex(ValueError, 'two valid debate'):
             stage('valuation')
+        issues = {key: dict(dispute_id=key, topic=key, driver=key, period='FY2026', unit=values['unit'])
+                  for key, values in DEBATE_INPUTS.items()}
+        save(self.root, 'debate-brief.json', dict(facts='Synthetic historical revenue and scenario assumptions.',
+             sources={'filing': dict(path='source.md', description='Fictional disclosure', first_line=1, last_line=1)},
+             issues=list(issues.values())))
         roles = {'bull_case': 'bull-case.md', 'bear_case': 'bear-case.md'}
         checkpoint(self.root, 'bull_case', 'running', [], 'Opening', 'fixture-bull')
         with self.assertRaisesRegex(ValueError, 'bull-opening.md'):
@@ -75,11 +89,14 @@ class DeliveryCLI(unittest.TestCase):
             checkpoint(self.root, role, 'running', [], 'Reply round', agent)
             save(self.root, side+'-replies.json', [
                 dict(dispute_id=issue, response='A new observation.', concession='Testable only later.',
-                     position_before='Original estimate', position_after='Unchanged',
+                     position_before='Opening estimate', position_after=DEBATE_INPUTS[issue][side],
+                     period='FY2026', input_low=DEBATE_INPUTS[issue][side], input_high=DEBATE_INPUTS[issue][side],
+                     input_gap='',
                      change_trigger='Observe FY2026 report', source_locator='FY2025 report, page 10')
                 for issue in ('multiple', 'revenue')])
             checkpoint(self.root, role, 'complete',
                        [file, side+'-opening.md', side+'-questions.json', side+'-replies.json'], 'Filed', agent)
+        save(self.root, 'debate-positions.json', final_positions(self.root, issues, load(self.root, 'run.json')['roles']))
         self.add_controlled_debates()
         stage('valuation')
         with self.assertRaisesRegex(ValueError, 'debate-ruling.md'):
@@ -89,6 +106,18 @@ class DeliveryCLI(unittest.TestCase):
         contract = load(self.root, 'delivery.json')
         contract['participants'].extend(['fixture-bull', 'fixture-bear'])
         save(self.root, 'delivery.json', contract)
+        conditions = [dict(
+            dispute_id=driver, parameter=driver, period='FY2026', metric='reported_revenue',
+            metric_kind='operating', unit='USD million', measurement_basis='FY2026 GAAP revenue',
+            observation_period='FY2026', period_end='2026-12-31', deadline='2027-03-01',
+            operator='>=', threshold='105', if_met='Compare realized growth with the 110 forecast.',
+            if_not_met='Revisit the price multiple against the slower revenue outcome.',
+            if_missing='Keep both estimates until the next fictional disclosure.',
+            evidence=dict(source='source.md', locator='line 1', local_file='source.md'),
+        ) for driver in DEBATE_INPUTS]
+        save(self.root, 'conditions-input.json', conditions)
+        registered = record_conditions(self.root, self.root/'conditions-input.json')
+        self.assertEqual({item['dispute_id'] for item in registered['conditions']}, set(DEBATE_INPUTS))
         stage('review')
         with self.assertRaisesRegex(ValueError, 'BLOCKED'):
             stage('complete')
@@ -112,6 +141,11 @@ class DeliveryCLI(unittest.TestCase):
         self.assertNotIn('http-equiv="refresh"', page.read_text(encoding='utf-8'))
         verified = self.run_gate('COMPLETE')
         self.assertEqual([x['delta'] for x in verified['debate_checks']], ['-100', '100'])
+        for result in verified['debate_checks']:
+            expected = DEBATE_INPUTS[result['id']]
+            self.assertEqual(result['side_inputs'], {side: expected[side] for side in ('bull', 'bear')})
+            self.assertEqual(int(result['bull_per_share']) - int(result['bear_per_share']),
+                             int(result['bull_minus_bear_per_share']))
         self.assertIn('最近登记', page.read_text(encoding='utf-8'))
         state_script = (self.root/'progress-state.js').read_text(encoding='utf-8')
         self.assertTrue(state_script.startswith('window.berkshireProgress('))
@@ -131,7 +165,7 @@ class DeliveryCLI(unittest.TestCase):
         original = challenges['disagreements'][0]['verdict']
         challenges['disagreements'][0]['verdict'] = 'update'
         save(self.root, 'challenges.json', challenges)
-        self.assertTrue(any('matches its verdict' in i['reason'] for i in self.run_gate('BLOCKED')['issues']))
+        self.assertTrue(any('independent bull and bear model inputs' in i['reason'] for i in self.run_gate('BLOCKED')['issues']))
         challenges['disagreements'][0]['verdict'] = original
         save(self.root, 'challenges.json', challenges)
         model = load(self.root, 'valuation.json')
@@ -166,8 +200,8 @@ class DeliveryCLI(unittest.TestCase):
             disagreements.append(dict(id=driver, question=driver, metric=driver+' FY2026 USD or multiple',
                 material=True, status='resolved', resolution='Compare same model inputs.', evidence=['source.md'],
                 bull='Upper assumption', bear='Lower assumption', test='Observe FY2026 report.',
-                verdict='unresolved', driver=driver, impact_unit='per_share', base_check=baseline['name'],
-                counter_check=key, adopted_input=str(inputs[driver]),
+                verdict='parallel', driver=driver, impact_unit='per_share', base_check=baseline['name'],
+                counter_check=key, side_inputs={side: DEBATE_INPUTS[driver][side] for side in ('bull', 'bear')},
                 decisive_evidence='Available filings support retaining the base pending disclosure.'))
             for sender, receiver in [('bull','bear'), ('bear','bull')]:
                 questions.append({'question':'What would change your view?', 'response':'A new observation.',
@@ -181,6 +215,13 @@ class DeliveryCLI(unittest.TestCase):
         data=self.run_gate('COMPLETE')
         self.assertEqual(data['evidence_gate']['verdict'],'PASS')
         self.assertEqual(data['model_checks'][0]['recomputed'],'1000')
+        self.assertEqual(data['valuation_methods']['owner_earnings_epv']['values']['per_share'], '12')
+        self.assertEqual({name for name, row in data['valuation_methods'].items()
+                          if row['status'] == 'insufficient_evidence'},
+                         {'sotp', 'forward_comps', 'fcff_dcf', 'forward_pe'})
+        for file in ('review-feedback.json', 'review-resolution.json', 'valuation-methods-input.json',
+                     'valuation-methods.json'):
+            self.assertIn(file, {row['path'] for row in data['dependencies']})
         result=subprocess.run([sys.executable,str(SCRIPTS/'delivery_gate.py'),'--run',str(self.root)],capture_output=True,text=True)
         self.assertEqual(result.returncode,0);self.assertIn('COMPLETE (exit 0)',result.stdout)
 
@@ -210,7 +251,8 @@ class DeliveryCLI(unittest.TestCase):
         (self.root/'reconciliation.json').unlink();self.run_gate('BLOCKED')
 
     def test_each_content_change_invalidates_review(self):
-        for name in ('report.md','evidence.json','model.py','inputs.json','valuation-result.json','source.md','review.md','review.json','delivery.json','challenges.json'):
+        for name in ('report.md','evidence.json','model.py','inputs.json','valuation-result.json','source.md','review.md','review.json','review-feedback.json','review-resolution.json','delivery.json','challenges.json',
+                     'valuation-methods-input.json','valuation-methods.json'):
             with self.subTest(file=name):
                 original=(self.root/name).read_bytes();(self.root/name).write_bytes(original+b'\n')
                 data=self.run_gate('BLOCKED');self.assertTrue(any(i['check']=='review.binding' for i in data['issues']))

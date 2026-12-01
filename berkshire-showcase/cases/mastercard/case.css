@@ -1,0 +1,19 @@
+.ma-detail { margin: 1.2rem 0; border: 1px solid var(--line,#ccd5cf); padding: 1rem; border-radius: .5rem; }
+.ma-detail summary { font-weight: 650; cursor: pointer; }
+.ma-detail > p { margin: .8rem 0 1rem; }
+.ma-detail img { max-width: 100%; height: auto; }
+.ma-detail .scenario-controls, .ma-detail .audit-timeline { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+.ma-detail button { font: inherit; cursor: pointer; }
+.ma-detail .scenario-controls button, .ma-detail .audit-timeline button { border: 1px solid #c4cec7; border-radius: .35rem; background: #f6faf7; color: #26463e; padding: .4rem .7rem; }
+.ma-detail .scenario-controls [aria-pressed=true], .ma-detail .audit-timeline [aria-pressed=true] { background: #234f42; color: white; }
+.ma-detail .chart-comparison, .ma-detail .scenario-debate, .ma-detail .audit-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap: .9rem; }
+.ma-detail .scenario-fact h3, .ma-detail .debate-box h3 { font-size: .96rem; }
+.ma-detail .scenario-viz svg { display: block; max-width: 38rem; width: 100%; }
+.ma-detail .viz-axis, .ma-detail .viz-grid { stroke: #688276; }
+.ma-detail .viz-range { stroke: #6c9080; stroke-width: 4; }
+.ma-detail .viz-base, .ma-detail .viz-tick { fill: #28473b; }
+.ma-detail .viz-stress { fill: #a4543d; }
+.ma-detail .scenario-links { display:flex; flex-wrap:wrap; gap:.7rem; grid-column:1/-1; }
+.ma-detail .audit-stat { display:grid; }
+.ma-detail .audit-timeline button { display:grid; }
+.ma-detail .val-table-scroll { max-width:100%; overflow:auto; }

@@ -6,6 +6,18 @@ from research_progress import DEBATERS, OPENINGS
 
 QUESTIONS = dict(zip(DEBATERS, ('bull-questions.json', 'bear-questions.json')))
 REPLIES = dict(zip(DEBATERS, ('bull-replies.json', 'bear-replies.json')))
+FOLLOW_UP = 'debate-follow-up.json'
+FOLLOW_UP_REPLIES = dict(zip(DEBATERS, ('bull-follow-up.json', 'bear-follow-up.json')))
+FOLLOW_UP_FIELDS = ('position_before', 'decision', 'position_after', 'period', 'parameter',
+                    'source_locator', 'change_trigger')
+
+
+def check_follow_up_reply(row, prior):
+    if row['position_before'] != prior:
+        raise ValueError('follow-up must quote the original prediction verbatim')
+    if (row['decision'] not in {'retain', 'update'}
+            or (row['decision'] == 'retain') != (row['position_after'] == prior)):
+        raise ValueError('follow-up decision and prediction must agree')
 
 
 def text_fields(record, fields):
@@ -50,6 +62,25 @@ def replies(root, role):
 
 def file_hash(root, name):
     return hashlib.sha256(read_file(root, name)[0]).hexdigest()
+
+
+def final_positions(root, issues, roles):
+    positions = {key: dict(driver=issue['driver'], comparison_period=issue['period'], unit=issue['unit'])
+                 for key, issue in issues.items()}
+    for side, role in zip(('bull', 'bear'), DEBATERS):
+        files = {item['path']: item['sha256'] for item in roles[role]['artifacts']}
+        for name in (REPLIES[role], f'{side}-revision.json', FOLLOW_UP_REPLIES[role]):
+            if name != REPLIES[role] and name not in files and not (root / name).exists():
+                continue
+            data, _, rows = read_file(root, name)
+            if hashlib.sha256(data).hexdigest() != files.get(name):
+                raise ValueError('model position differs from the original role checkpoint: ' + name)
+            for row in rows:
+                positions[row['dispute_id']][side] = dict(
+                    source=name, position=row['position_after'], source_locator=row['source_locator'],
+                    period=row['period'].strip(), low=row['input_low'].strip(),
+                    high=row['input_high'].strip(), gap=row['input_gap'].strip())
+    return positions
 
 
 def require_round(root, roles, names, field):
@@ -127,6 +158,49 @@ def check_transcript(root, roles, disputes, transcript):
             if (row['question'] != asked[issue]['question'] or
                     any(row[key] != answered[issue][key] for key in ('response', 'concession'))):
                 raise ValueError('transcript differs from the original agent submissions: ' + issue)
+
+
+def check_follow_up(root, roles, dispute_ids):
+    record = read_file(root, FOLLOW_UP)[2]
+    requests = by_dispute(record['requests'], ('question', 'reason', 'status', 'requested_by'))
+    if not requests.keys() <= dispute_ids:
+        raise ValueError('follow-up must address material debate disputes')
+    asked = {key for key, row in requests.items() if row['status'] == 'asked'}
+    deferred = {key for key, row in requests.items() if row['status'] == 'deferred'}
+    if asked | deferred != requests.keys():
+        raise ValueError('invalid follow-up status')
+    for issue in asked:
+        evidence = requests[issue]['evidence']
+        data, text, _ = read_file(root, evidence['file'])
+        first, last = evidence['first_line'], evidence['last_line']
+        lines = text.splitlines()
+        if (type(first) is not int or type(last) is not int or not 1 <= first <= last <= len(lines)
+                or last - first > 60 or hashlib.sha256(data).hexdigest() != evidence['sha256']
+                or not evidence['excerpt'].strip()
+                or '\n'.join(lines[first - 1:last])[:12000] != evidence['excerpt']):
+            raise ValueError('follow-up evidence does not match its recorded excerpt: ' + issue)
+    if asked:
+        for side, (role, name) in zip(('bull', 'bear'), FOLLOW_UP_REPLIES.items()):
+            if {'path': name, 'sha256': file_hash(root, name)} not in roles[role]['artifacts']:
+                raise ValueError('follow-up must match the original worker checkpoint: ' + name)
+            original = replies(root, role)
+            answers = by_dispute(read_file(root, name)[2], FOLLOW_UP_FIELDS)
+            if answers.keys() != asked:
+                raise ValueError('both original workers must answer the same follow-up disputes')
+            for issue, row in answers.items():
+                prior = original[issue]['position_after']
+                if requests[issue]['predictions'][side] != prior:
+                    raise ValueError('follow-up changed the original prediction: ' + issue)
+                check_follow_up_reply(row, prior)
+    review = read_file(root, 'debate-review-pass-1.json')[2]
+    initial = read_file(root, 'debate-review-pass-0.json')[2]
+    if (not review.get('agent_id') or review['agent_id'] != initial.get('agent_id')
+            or review['agent_id'] in {record.get('agent_id') for record in roles.values()}):
+        raise ValueError('follow-up must return to the original independent debate reviewer')
+    judgments = by_dispute(review['rows'], ('decision', 'independent_judgment', 'assumption_impact'))
+    if judgments.keys() != dispute_ids or any(row['decision'] != 'accept' for row in judgments.values()):
+        raise ValueError('follow-up needs a completed independent debate review')
+    return requests
 
 
 def check_review_judgments(review, dispute_ids):

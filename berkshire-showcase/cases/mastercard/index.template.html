@@ -1,0 +1,28 @@
+<style>{{CASE_CSS}}</style>
+<style>{{VALUATION_CSS}}</style>
+<details class="ma-detail" id="advanced-valuation">
+  <summary><span class="zh">展开所选方法的计算明细</span><span class="en">Open the worksheet for the selected method</span></summary>
+  <p><span class="zh">在上方选择一种方法，这里会打开对应的工作表。工作表从同一组基准假设出发，供你另行检验逐年增长、维护费用或可比倍数。第三章标尺跟随上方的个人经营假设。</span><span class="en">Select a method above to open its worksheet here. Additional sensitivities start from the same base case and let you test annual growth, maintenance costs or peer multiples. The chapter-three ruler follows the personal operating assumptions above.</span></p>
+  <div id="valuation-workbench"></div>
+</details>
+<details class="ma-detail" id="original-replay">
+  <summary><span class="zh">查阅原研究对服务增速和客户返利的质询</span><span class="en">Read the original debate about services growth and customer rebates</span></summary>
+  <p><span class="zh">2026 年 11 月 10 日的原研究按业务分别预测客户返利、服务和并购支出，基准为每股 468.28 美元。下列两项独立试算只与该原始基准比较。本页三章沿用公开财报重建的集团现金流。</span><span class="en">The November 10, 2026 research modeled rebates, services and acquisitions separately and valued the base case at $468.28 per share. Each historical sensitivity below compares with that original base. The three chapters use the group cash-flow reconstruction from public filings.</span></p>
+  <div id="case-scenario-tabs" class="scenario-controls" role="group"></div>
+  <div aria-live="polite">
+    <div id="scenario-summary" class="scenario-summary"></div>
+    <div id="scenario-viz" class="scenario-viz"></div>
+    <div id="scenario-debate" class="scenario-debate"></div>
+  </div>
+  <details><summary><span class="zh">原始研究时间线和截图</span><span class="en">Original research timeline and screenshot</span></summary>
+    <div id="audit-timeline" class="audit-timeline" role="group"></div>
+    <div id="audit-replay" class="audit-replay"></div>
+    <div id="audit-checks" class="audit-checks"></div>
+    {{PROGRESS_IMAGE}}
+  </details>
+</details>
+<script id="case-data" type="application/json">{{CASE_DATA}}</script>
+<script>{{CASE_JS}}</script>
+<script id="valuation-data" type="application/json">{{VALUATION_DATA}}</script>
+<script>{{VALUATION_ENGINE}}</script>
+<script>{{VALUATION_PANEL}}</script>

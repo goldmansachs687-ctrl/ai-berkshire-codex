@@ -11,10 +11,11 @@
     "Community packaging uses its own marketplace name and public-source fallbacks.",
     "Omit optional star-chart renderer, bundled font and logo, and authenticated Xueqiu scraper.",
     "News Pulse uses publicly accessible or expressly authorized sources for investor commentary.",
-    "Match output language to the request and use the same intent-based routing in English and Chinese."
+    "Match output language to the request and use the same intent-based routing in English and Chinese.",
+    "Standalone full studies follow Business Model, Valuation Analysis and Margin of Safety, ending with the next decision-changing disclosure."
   ],
   "upstream_skill_text_modified": true,
-  "local_package_version": "1.2.2",
+  "local_package_version": "1.2.3",
   "modified_upstream_skills": [
     "news-pulse"
   ]

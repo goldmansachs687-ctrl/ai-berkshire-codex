@@ -1,0 +1,48 @@
+.risk-live {
+  --live-navy: #17324b; --live-teal: #086653; --live-muted: #536577; --live-line: #dbe4ec;
+  margin-block: 1.2rem; padding: clamp(.85rem, 2.1vw, 1.3rem); border: 1px solid var(--live-line);
+  border-radius: .65rem; background: #fbfbf7; font-variant-numeric: tabular-nums;
+}
+.risk-live [hidden] { display: none !important; }
+.risk-live-head { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
+.risk-live .risk-live-head h3 { margin: 0; color: var(--live-navy); font-size: 1.12rem; }
+.risk-live-status { display: inline-block; border-radius: .3rem; padding: .23rem .55rem; background: #edf1f4; color: #304253; font-size: .82rem; font-weight: 650; }
+.risk-live-status[data-status="allowed"] { color: #075645; background: #e4f4ed; }
+.risk-live-status[data-status="blocked"] { color: #8e291b; background: #f9e8e2; }
+.risk-live-note, .risk-live-context { color: var(--live-muted); font-size: .86rem; margin: .65rem 0; }
+.risk-live-controls { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(10rem, 1.5fr) minmax(5.5rem, .55fr); gap: 1rem; align-items: start; margin-block: .85rem; }
+.risk-live-controls label { display: grid; gap: .35rem; color: var(--live-navy); font-weight: 650; font-size: .86rem; min-width: 0; }
+.risk-live-controls input, .risk-live-controls select {
+  color: var(--live-navy); font: inherit; min-width: 0; min-height: 2.35rem; width: 100%;
+  padding-inline: .48rem; border: 1px solid #aebfce; border-radius: .29rem; background: #fff;
+}
+.risk-live-controls input[type="range"] { padding: 0; min-height: 1.7rem; background: transparent; accent-color: var(--live-teal); border: none; }
+.risk-live-controls :focus-visible { outline: 2px solid #157691; outline-offset: 2px; }
+.risk-live-range, .risk-live-legend { display: flex; justify-content: space-between; gap: .65rem; color: var(--live-muted); font-size: .77rem; font-weight: 500; }
+.risk-live-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: .85rem 0; }
+.risk-live-metrics div { border: 1px solid var(--live-line); border-radius: .3rem; background: #fff; padding: .55rem .6rem; min-width: 0; }
+.risk-live-metrics dt { font-size: .77rem; color: var(--live-muted); }
+.risk-live-metrics dd { margin: .22rem 0 0; color: var(--live-navy); font-size: 1rem; font-weight: 680; overflow-wrap: anywhere; }
+.risk-live-metrics dd[data-direction="loss"] { color: #8e291b; }
+.risk-live-metrics dd[data-direction="gain"] { color: var(--live-teal); }
+.risk-live-chart { padding: .5rem .4rem; background: #fff; border: 1px solid var(--live-line); border-radius: .35rem; }
+.risk-live-chart svg { display: block; width: 100%; height: auto; overflow: visible; min-width: 18rem; }
+.risk-live-chart text { font-family: inherit; fill: var(--live-muted); font-variant-numeric: tabular-nums; }
+.risk-live-chart text[data-scenario-label] { fill: var(--live-navy); font-weight: 650; }
+.risk-live-chart .live-grid { stroke: var(--live-line); stroke-width: 1; }
+.risk-live-chart .live-current { fill: #4f7395; }
+.risk-live-chart .live-proposed { fill: var(--live-teal); }
+.risk-live-chart[data-blocked="true"] .live-proposed { fill: #a54e3e; }
+.risk-live-legend { justify-content: center; margin: .2rem 0 .3rem; }
+.risk-live-legend span::before { content: ""; display: inline-block; width: .72rem; height: .58rem; border-radius: .1rem; margin-right: .27rem; background: #4f7395; }
+.risk-live-legend span:last-child::before { background: var(--live-teal); }
+.risk-live-chart[data-blocked="true"] .risk-live-legend span:last-child::before { background: #a54e3e; }
+.risk-live-scroll { overflow-x: auto; margin-top: .6rem; }
+.risk-live-table th { white-space: nowrap; }
+.risk-live-table td, .risk-live-table th:not(:first-child) { text-align: right; white-space: nowrap; }
+@media (max-width: 750px) {
+  .risk-live-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .65rem; }
+  .risk-live-controls label:first-child { grid-column: 1 / -1; }
+  .risk-live-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .risk-live-chart { overflow-x: auto; }
+}

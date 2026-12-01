@@ -1,5 +1,6 @@
 """Deterministic synthetic examples. Never label these as real research/review."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -8,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT/'plugins/berkshire-team/skills/berkshire-team/scripts'
 sys.path.insert(0, str(SCRIPTS))
 from research_run import ROLES, initialize, checkpoint
+from review_feedback import review_snapshot
+from valuation_methods import calculate
 
 
 def save(root, name, value):
@@ -19,8 +22,58 @@ def load(root, name):
 
 
 def review(root):
+    """Simulate a fresh independent review of the current fictional inputs."""
+    state, contract = load(root, 'run.json'), load(root, 'delivery.json')
+    finding = dict(id='source-unit', severity='minor', location='source.md',
+                   issue='The report should identify the source units.',
+                   suggestion='Cite the original source containing the year and USD unit.',
+                   evidence='source.md preserves FY2025 revenue in USD million.')
+    save(root, 'review-feedback.json', dict(
+        schema_version=1, reviewer_id='fixture-reviewer',
+        checks=['Compare the dated revenue and units with the synthetic source.'],
+        findings=[finding]))
+    save(root, 'review-resolution.json', dict(
+        schema_version=1, participants=contract['participants'],
+        feedback_sha256=sha256((root/'review-feedback.json').read_bytes()).hexdigest(),
+        resolutions=[dict(id='source-unit', disposition='implemented', rationale='The source records the amount and units.',
+                          location='source.md, line 1')]))
+    final = load(root, 'review.json')
+    final.update(review_snapshot(root, state, contract),
+                 resolution_sha256=sha256((root/'review-resolution.json').read_bytes()).hexdigest(),
+                 confirmed_findings=[dict(id='source-unit', note='Checked the retained source and the units.')])
+    save(root, 'review.json', final)
     checkpoint(root, 'independent_review', 'complete', ['review.md'],
                'Synthetic reviewer checked supplied model, evidence, scope and counterevidence.', 'fixture-reviewer')
+
+
+def add_valuation_methods(root):
+    """Supply one reproducible economic valuation and explain the four unavailable comparisons."""
+    capital = dict(normalized_nopat=12, depreciation_amortization=2, maintenance_capex=2,
+                   maintenance_nwc_investment=0, maintenance_lease_cost=0, sbc_adjustment=0,
+                   wacc='0.10', capital_bridge=0, shares=10)
+    rationale = 'Synthetic scenario assumption for this EPV check.'
+    ledger = load(root, 'evidence.json')
+    ledger['claims'].extend(dict(id='epv_' + name, kind='assumption', reported_value=value, rationale=rationale)
+                            for name, value in capital.items())
+    save(root, 'evidence.json', ledger)
+    claims = {'/' + name: 'epv_' + name for name in capital}
+    methods = {'owner_earnings_epv': dict(status='ready', evidence_ids=list(claims.values()),
+                                         input_claims=claims, **capital)}
+    for name, reason in {
+        'fcff_dcf': 'The synthetic disclosure gives no annual revenue or cash flow forecast.',
+        'sotp': 'The synthetic disclosure contains no separate segment results.',
+        'forward_comps': 'The synthetic disclosure contains no peer EBIT or free cash flow.',
+        'forward_pe': 'The synthetic disclosure contains no normalized forecast EPS or peer share prices.',
+    }.items():
+        methods[name] = dict(status='insufficient_evidence', reason=reason,
+                             attempted_sources=['source.md, line 1 and the synthetic fixture inputs'])
+    inputs = dict(schema_version=2, run_id=root.name, as_of=load(root, 'run.json')['as_of'],
+                  currency='USD', amount_unit='millions', methods=methods)
+    save(root, 'valuation-methods-input.json', inputs)
+    save(root, 'valuation-methods.json', calculate(inputs))
+    with (root/'report.md').open('a', encoding='utf-8') as report:
+        report.write('\nSynthetic zero-growth EPV: USD 12 per share. '
+                     '[Five valuation methods](valuation-methods.json)\n')
 
 
 def example(parent, mode='complete'):
@@ -71,6 +124,8 @@ def example(parent, mode='complete'):
         save(root,'delivery.json',contract)
         (root/'report.md').write_text('Synthetic qualitative overview. Revenue 100. [Source](source.md)\n')
         for name in ('model.py','inputs.json','valuation-result.json','valuation.json'): (root/name).unlink()
+    if mode != 'qualitative':
+        add_valuation_methods(root)
     if mode == 'blocked':
         state=load(root,'run.json')
         for role in ROLES[:-1]:state['roles'][role].update(status='pending',artifacts=[])

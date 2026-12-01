@@ -14,9 +14,12 @@ import subprocess
 import sys
 from uuid import uuid4
 
+from provider_network import dns_failure, dns_incomplete, network_check
+
 
 BASE_FORMS = ('10-K', '10-Q', '20-F', '6-K', '8-K')
 FORMS = BASE_FORMS + tuple(value + '/A' for value in BASE_FORMS)
+WORKER_STATUSES = {'READY', 'FETCHED', 'INCOMPLETE', 'EMPTY', 'ERROR'}
 
 
 def iso_date(value):
@@ -43,6 +46,39 @@ def runtime_config(workspace):
     return python, identity
 
 
+def runtime_incomplete(command, code, dependency=None):
+    if command.startswith('edgar-'):
+        fallback = ['Read the issuer filing on SEC EDGAR and preserve the accession, table and period.']
+    elif command.startswith('ak-'):
+        fallback = ['Use exchange or issuer disclosures, or a verified export for the requested security and dates.']
+    else:
+        fallback = ['Use SEC or issuer disclosures for actual results and an independently dated source for consensus and prices.']
+    return dict(status='INCOMPLETE', error_code=code, unavailable_dependency=dependency,
+                datasets=[], sources=[], network_tested=False,
+                warnings=['Provider runtime unavailable. Public-source verification or manual import is available as a separate step.'],
+                next_steps=fallback)
+
+
+def query_worker(python, script, command, timeout, failure_code):
+    if not python.is_file():
+        return runtime_incomplete(command, 'RUNTIME_MISSING')
+    try:
+        child = subprocess.run([str(python), '-B', str(Path(script).resolve()), '--_worker', *sys.argv[1:]],
+                               capture_output=True, text=True, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired:
+        return dict(status='ERROR', error_code='TIMEOUT')
+    except OSError:
+        return runtime_incomplete(command, 'RUNTIME_NOT_EXECUTABLE')
+    try:
+        result = json.loads(child.stdout)
+        if (isinstance(result, dict) and isinstance(result.get('status'), str) and result['status'] in WORKER_STATUSES
+                and (child.returncode == 0 or result['status'] == 'ERROR')):
+            return result
+    except json.JSONDecodeError:
+        pass
+    return dict(status='ERROR', error_code=failure_code)
+
+
 def validate_query(args):
     if args.command == 'doctor':
         return
@@ -65,7 +101,7 @@ def validate_query(args):
         # SEC ticker or CIK, never silently convert HK codes to US tickers.
         if not re.fullmatch(r'[A-Za-z][A-Za-z0-9.\-]{0,19}|\d{1,10}', args.symbol):
             raise ValueError('SEC symbol must be a ticker or CIK')
-        if args.command == 'edgar-text' and not re.fullmatch(r'\d{10}-\d{2}-\d{6}', args.accession):
+        if args.accession is not None and not re.fullmatch(r'\d{10}-\d{2}-\d{6}', args.accession):
             raise ValueError('invalid SEC accession number')
 
 
@@ -165,7 +201,9 @@ def edgar_result(args, identity):
     edgar.set_identity(identity)
     identifier = int(args.symbol) if args.symbol.isdigit() else args.symbol.upper()
     company = edgar.Company(identifier)
-    filings = company.get_filings(form=args.form, amendments=False)
+    # EdgarTools expands the base form when amendments are requested. Retain
+    # only the exact form and accession in the local filter below.
+    filings = company.get_filings(form=args.form.removesuffix('/A'), amendments=args.form.endswith('/A'))
     if filings is None:
         return dict(datasets=[], sources=[], warnings=['No matching SEC filings returned.'])
     frame = filings.to_pandas()
@@ -181,7 +219,7 @@ def edgar_result(args, identity):
             sources.append(dict(source=row['source_url'], locator=f'SEC accession {accession}',
                                 origin_group=f'sec:{company.cik}:{accession}'))
         return dict(company=dict(name=company.name, cik=company.cik), datasets=[dataset], sources=sources,
-                    warnings=['Filtered by public filing date, not fiscal period end.'])
+                    warnings=['Filtered by SEC filing date. A filing date alone does not establish intraday public availability.'])
     if selected.empty:
         return dict(datasets=[], sources=[], warnings=['No matching SEC filing on or before cutoff.'])
     row = selected.iloc[0]
@@ -192,6 +230,10 @@ def edgar_result(args, identity):
     filing = filings.get(accession)
     if filing is None:
         raise ValueError('selected accession could not be resolved')
+    if (filing.accession_number != accession or filing.cik != company.cik or filing.form != args.form
+            or iso_date(str(filing.filing_date)[:10]) != iso_date(str(row['filing_date'])[:10])):
+        return dict(status='INCOMPLETE', error_code='SEC_FILING_IDENTITY_MISMATCH', datasets=[], sources=[],
+                    warnings=['The resolved filing disagrees with the selected accession, filer, form or filing date.'])
     source = dict(source=filing.url, locator=f'SEC accession {accession}',
                   origin_group=f'sec:{company.cik}:{accession}')
     metadata = dict(company=company.name, cik=company.cik, form=filing.form,
@@ -239,16 +281,25 @@ def worker(args, identity):
             except Exception as exc:
                 packages[package] = dict(importable=False, error=redact(exc))
         ready = all(x['importable'] for x in packages.values())
-        return dict(status='READY' if ready else 'INCOMPLETE', packages=packages,
-                    python=sys.version.split()[0], edgar_identity_configured=identity_valid(identity),
-                    network_tested=False)
+        result = dict(status='READY' if ready else 'INCOMPLETE', packages=packages,
+                      python=sys.version.split()[0], edgar_identity_configured=identity_valid(identity),
+                      network_tested=False)
+        return network_check(result, 'edgartools') if args.network else result
     provider = 'akshare' if args.command.startswith('ak-') else 'edgartools'
-    versions[provider] = importlib.metadata.version(provider)
+    try:
+        versions[provider] = importlib.metadata.version(provider)
+        module = importlib.import_module('akshare' if provider == 'akshare' else 'edgar')
+    except (ImportError, OSError):
+        return runtime_incomplete(args.command, 'DEPENDENCY_UNAVAILABLE', provider)
     if provider == 'akshare':
-        ak = importlib.import_module('akshare')
-        result = price_result(args, ak) if args.command == 'ak-prices' else hk_financial_result(args, ak)
+        result = price_result(args, module) if args.command == 'ak-prices' else hk_financial_result(args, module)
     else:
-        result = edgar_result(args, identity)
+        try:
+            result = edgar_result(args, identity)
+        except Exception as exc:
+            if dns_failure(exc):
+                return dns_incomplete(provider)
+            raise
         result.setdefault('warnings', []).append('Exact form query; amendments (/A) must be queried and reviewed separately.')
     result.update(provider=provider, package_versions=versions)
     if 'status' not in result:
@@ -282,7 +333,7 @@ def parser():
     p.add_argument('--workspace', default='.')
     p.add_argument('--_worker', action='store_true', help=argparse.SUPPRESS)
     sub = p.add_subparsers(dest='command', required=True)
-    sub.add_parser('doctor')
+    sub.add_parser('doctor').add_argument('--network', action='store_true', help='also check public SEC DNS')
     for command in ('ak-prices', 'ak-hk-financials', 'edgar-filings', 'edgar-financials', 'edgar-text'):
         s = sub.add_parser(command)
         s.add_argument('--symbol', required=True)
@@ -300,8 +351,8 @@ def parser():
         else:
             s.add_argument('--as-of', type=iso_date, required=True)
             s.add_argument('--form', choices=FORMS, default='10-K')
-            if command == 'edgar-text':
-                s.add_argument('--accession', required=True)
+            s.add_argument('--accession', required=command == 'edgar-text',
+                           help='Pin the exact SEC filing version')
     return p
 
 
@@ -316,16 +367,7 @@ def main():
                 result = worker(args, identity)
             print(json.dumps(result, ensure_ascii=False, allow_nan=False))
             return 0
-        if not python.is_file():
-            raise ValueError('Data runtime missing; configure .berkshire/data-runtime.json or BERKSHIRE_DATA_PYTHON')
-        try:
-            child = subprocess.run([str(python), '-B', str(Path(__file__).resolve()), '--_worker', *sys.argv[1:]],
-                                   capture_output=True, text=True, timeout=120, check=False)
-            result = json.loads(child.stdout)
-        except subprocess.TimeoutExpired:
-            result = dict(status='ERROR', error_code='TIMEOUT', error='Provider exceeded the 120 second query deadline.')
-        except json.JSONDecodeError:
-            result = dict(status='ERROR', error_code='WORKER_FAILED', error=redact(child.stderr or child.stdout))
+        result = query_worker(python, __file__, args.command, 120, 'WORKER_FAILED')
         result.update(schema_version=1, accessed_at=datetime.now(timezone.utc).isoformat(),
                       query={k: v for k, v in vars(args).items() if k not in ('_worker', 'workspace', 'output')},
                       scope='Data retrieval only; not an evidence audit or investment conclusion.')

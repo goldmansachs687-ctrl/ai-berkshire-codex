@@ -11,9 +11,10 @@ from urllib.parse import unquote, urlsplit
 from research_progress import DEBATE_BASIS, REVIEW_OUTPUTS
 
 RESERVED = {'run.json', 'delivery-result.json', 'progress.html', 'progress-state.js'}
+VALUATION_METHOD_FILES = ('valuation-methods-input.json', 'valuation-methods.json')
 
 
-def strict_json(text):
+def strict_json(text, *, parse_float=float):
     def pairs(items):
         result = {}
         for key, value in items:
@@ -23,7 +24,7 @@ def strict_json(text):
         return result
     def constant(value):
         raise ValueError('non-finite JSON number: ' + value)
-    return json.loads(text, object_pairs_hook=pairs, parse_constant=constant)
+    return json.loads(text, object_pairs_hook=pairs, parse_constant=constant, parse_float=parse_float)
 
 
 def fingerprint(value):
@@ -51,7 +52,7 @@ def dependency_name(root, name):
     return path.relative_to(root).as_posix()
 
 
-def read_file(root, name):
+def read_file(root, name, *, parse_float=float):
     path = root / dependency_name(root, name)
     if not path.is_file():
         raise ValueError('missing or outside run: ' + name)
@@ -68,7 +69,7 @@ def read_file(root, name):
     parsed = None
     if suffix == '.json':
         try:
-            parsed = strict_json(text)
+            parsed = strict_json(text, parse_float=parse_float)
         except ValueError as exc:
             raise ValueError('invalid JSON ' + name + ': ' + str(exc)) from exc
         if not isinstance(parsed, (dict, list)) or not parsed:
@@ -105,6 +106,34 @@ def json_refs(value):
             yield from json_refs(item)
 
 
+def valuation_method_protocol(state, valuation):
+    protocol = state.get('valuation_methods_protocol', 0)
+    if type(protocol) is not int or protocol not in (0, 1, 2):
+        raise ValueError('unknown valuation methods protocol')
+    if 'method_review' in valuation:
+        review = valuation['method_review']
+        if not valuation['required'] or not (review is True or type(review) is int and review == 2):
+            raise ValueError('valuation.method_review requires valuation.required=true and must be true or 2')
+        protocol = max(protocol, int(review))
+    return protocol if valuation['required'] else 0
+
+
+def research_artifact_names(root, state):
+    names = set()
+    if 'progress' in state:
+        names.update(REVIEW_OUTPUTS)
+        protocol = state['progress'].get('debate_protocol', 0)
+        if protocol >= 2:
+            names.add(DEBATE_BASIS)
+        if protocol >= 5:
+            names.add('debate-conditions.json')
+    names.update(name for name in ('debate-follow-up.json', 'debate-revisit.json') if (root / name).exists())
+    for role, record in state['roles'].items():
+        if role != 'independent_review':
+            names.update(a['path'] for a in record.get('artifacts', []))
+    return names
+
+
 def binding(root, state):
     """Derive required closure; no timestamps, acceptance outputs or review state writes."""
     root = Path(root).resolve()
@@ -112,49 +141,80 @@ def binding(root, state):
     if not isinstance(contract, dict):
         raise ValueError('delivery.json must be an object')
     names = {'delivery.json', 'report.md', 'evidence.json', 'review.md', 'review.json'}
-    if 'progress' in state:
-        names.update(REVIEW_OUTPUTS)
-        if state['progress'].get('debate_protocol', 0) >= 2:
-            names.add(DEBATE_BASIS)
+    from review_feedback import RECORDS, protocol
+    if protocol(state, contract):
+        names.update(RECORDS)
+    names.update(research_artifact_names(root, state))
     names.add(contract['challenges'])
     names.update(strings(contract.get('dependencies', []), 'dependencies', False))
-    for role, record in state['roles'].items():
-        if role != 'independent_review':
-            names.update(a['path'] for a in record.get('artifacts', []))
     valuation = contract['valuation']
     if not isinstance(valuation, dict) or type(valuation.get('required')) is not bool:
         raise ValueError('valuation.required must be explicitly boolean')
+    if valuation_method_protocol(state, valuation):
+        names.update(VALUATION_METHOD_FILES)
     if valuation['required']:
         name = valuation['manifest']
         names.add(name)
         _, _, manifest = read_file(root, name)
         for key in ('models', 'inputs', 'outputs'):
             names.update(strings(manifest.get(key), 'valuation.' + key))
+    result = dependency_hashes(root, names)
+    research = {role: {key: record.get(key) for key in ('status', 'agent_id', 'artifacts', 'note')}
+                for role, record in state['roles'].items() if role != 'independent_review'}
+    context = {key: state.get(key) for key in ('schema_version', 'company', 'symbol', 'as_of')}
+    for key in ('run_id', 'valuation_methods_protocol', 'independent_review_protocol', 'review_scope'):
+        if key in state:
+            context[key] = state[key]
+    if 'evidence_cutoff' in state:
+        context['evidence_cutoff'] = state['evidence_cutoff']
+    if state.get('progress', {}).get('debate_protocol', 0) >= 5 and 'cik' in state:
+        context['cik'] = state['cik']
+    return {'schema_version': 1, 'dependencies': [dict(path=k, sha256=v) for k, v in sorted(result.items())],
+            'research_state_sha256': fingerprint({'roles': research, 'context': context})}
+
+
+def markdown_local_links(text, *, clickable_inline=False):
+    if clickable_inline:
+        # Ignore code examples and comments when proving that a reader can follow a link.
+        text = re.sub(r'<!--.*?(?:-->|\Z)', '', text, flags=re.S)
+        text = re.sub(r'^ {0,3}((\x60|~)\2{2,})[^\n]*\n.*?(?:^ {0,3}\1\2*[ \t]*(?=\n|$)|\Z)',
+                      '', text, flags=re.M | re.S)
+        text = re.sub(r'^(?: {4}|\t)[^\n]*', '', text, flags=re.M)
+        text = re.sub(r'(?<!\x60)(\x60+)(?!\x60)[^\n]*?(?<!\x60)\1(?!\x60)', '', text)
+        links = re.findall(r'(?<![!\\])\[[^\]\n]+\]\(([^)\n]+)\)', text)
+    else:
+        # Preserve the historical binding of images and reference definitions.
+        links = re.findall(r'\]\(([^)]+)\)', text)
+        links += re.findall(r'^\s*\[[^\]]+\]:\s*(\S+)', text, re.M)
+    for link in links:
+        link = link.strip().strip('<>')
+        parts = urlsplit(link)
+        if parts.scheme in ('http', 'https'):
+            if not parts.netloc:
+                raise ValueError('invalid remote link: ' + link)
+        elif parts.scheme or parts.netloc:
+            raise ValueError('unsupported link scheme: ' + link)
+        elif parts.path:
+            yield Path(unquote(parts.path))
+
+
+def dependency_hashes(root, names, *, excluded=()):
+    """Read local links and source dependencies from the specified run artifacts."""
+    pending = set(names)
     result = {}
-    while names:
-        name = dependency_name(root, names.pop())
+    while pending:
+        name = dependency_name(root, pending.pop())
+        if name in excluded:
+            continue
         if name in RESERVED:
             raise ValueError('mutable state/output cannot be a dependency: ' + name)
         if name in result:
             continue
         data, text, parsed = read_file(root, name)
         result[name] = hashlib.sha256(data).hexdigest()
-        names.update(json_refs(parsed))
+        pending.update(json_refs(parsed))
         if Path(name).suffix.lower() == '.md':
-            # Inline Markdown links; reference-style definitions are also dependencies.
-            links = re.findall(r'\]\(([^)]+)\)', text)
-            links += re.findall(r'^\s*\[[^\]]+\]:\s*(\S+)', text, re.M)
-            for link in links:
-                link = link.strip().strip('<>')
-                parts = urlsplit(link)
-                if parts.scheme in ('http', 'https'):
-                    if not parts.netloc:
-                        raise ValueError('invalid remote link: ' + link)
-                elif parts.scheme or parts.netloc:
-                    raise ValueError('unsupported link scheme: ' + link)
-                elif parts.path:
-                    target = Path(unquote(parts.path))
-                    names.add(str(Path(name).parent / target))
+            pending.update(str(Path(name).parent / target) for target in markdown_local_links(text))
         if name == 'evidence.json':
             for claim in parsed['claims']:
                 for observation in claim.get('observations', []):
@@ -169,14 +229,11 @@ def binding(root, state):
                     elif source_url.scheme or source_url.netloc:
                         raise ValueError('unsupported source URL: ' + source)
                     elif source:
-                        names.add(source)
+                        pending.add(source)
                         if not local_source:
                             local_source = source
                     if local_source and observation.get('source_sha256'):
                         local_bytes = read_file(root, local_source)[0]
                         if hashlib.sha256(local_bytes).hexdigest() != observation['source_sha256'].lower():
                             raise ValueError('source_sha256 does not match local evidence: ' + local_source)
-    research = {role: {key: record.get(key) for key in ('status', 'agent_id', 'artifacts', 'note')}
-                for role, record in state['roles'].items() if role != 'independent_review'}
-    return {'schema_version': 1, 'dependencies': [dict(path=k, sha256=v) for k, v in sorted(result.items())],
-            'research_state_sha256': fingerprint({'roles': research, 'context': {key: state.get(key) for key in ('schema_version', 'company', 'symbol', 'as_of')}})}
+    return result

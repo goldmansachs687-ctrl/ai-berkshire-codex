@@ -34,12 +34,19 @@ def numeric(value):
     return str(value)
 
 
+def zoned_time(value, field):
+    if not isinstance(value, str) or value.endswith('-00:00'):
+        raise ValueError(f'{field} requires an ISO timestamp with a known timezone')
+    timestamp = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    if timestamp.utcoffset() is None:
+        raise ValueError(f'{field} requires a timezone')
+    return timestamp
+
+
 def normalize(data, kind, symbol, retrieved_at, report_type='af'):
     if not re.fullmatch(r'[A-Z0-9][A-Z0-9.\-]*\.(US|HK|SH|SZ|SG)', symbol):
         raise ValueError('expected a canonical security symbol, e.g. AAPL.US')
-    timestamp = datetime.fromisoformat(retrieved_at.replace('Z', '+00:00'))
-    if timestamp.tzinfo is None:
-        raise ValueError('retrieved_at requires a timezone')
+    timestamp = zoned_time(retrieved_at, 'retrieved_at')
     payload = unwrap(data)
     out = dict(provider='Longbridge', symbol=symbol, retrieved_at=retrieved_at,
                status='FETCHED_UNVERIFIED', origin_group='longbridge',
@@ -48,14 +55,21 @@ def normalize(data, kind, symbol, retrieved_at, report_type='af'):
         if not isinstance(payload, list):
             raise ValueError('expected quote array')
         for index, entry in enumerate(payload):
+            if not isinstance(entry, dict):
+                raise ValueError('expected quote record objects')
             if entry.get('symbol') != symbol:
                 continue
-            out['rows'].append(dict(symbol=symbol, price=numeric(entry.get('last_done')),
+            price = numeric(entry.get('last_done'))
+            if price is not None and (Decimal(price) <= 0 or zoned_time(entry.get('timestamp'), 'quote timestamp') > timestamp):
+                raise ValueError('quote price must be positive and quote time must be on or before retrieval')
+            out['rows'].append(dict(symbol=symbol, price=price,
                                     timestamp=entry.get('timestamp'),
                                     locator=f'$[{index}]', raw=entry))
     elif kind == 'financial-report':
         if not isinstance(payload, dict) or not isinstance(payload.get('list'), dict):
             raise ValueError('expected financial_report indicator envelope; preserve alternate raw shape')
+        if payload.get('symbol') is not None and payload['symbol'] != symbol:
+            raise ValueError('returned financial report symbol differs from request')
         if payload.get('report') != report_type:
             raise ValueError('returned report type differs from request')
         out['report_type'] = report_type

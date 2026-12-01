@@ -14,8 +14,15 @@ from report_audit import extract_data_points
 from audit_core import evaluate
 from evidence_gate import audit
 from knowledge import register, search, review
-from research_run import initialize, checkpoint, inspect
+from research_run import initialize, checkpoint, inspect, resume_status, update_progress
 from financial_rigor import verify_market_cap, cross_validate
+
+
+def use_legacy_review(run):
+    path = run/'run.json'
+    state = json.loads(path.read_text())
+    state.pop('independent_review_protocol')
+    path.write_text(json.dumps(state))
 
 
 def fact(**extra):
@@ -45,6 +52,39 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(len(points), 1)
         self.assertIn('FY2024', points[0]['label'])
 
+    def test_report_audit_ignores_dates_clocks_and_filing_reference_numbers(self):
+        report = (
+            '证据截止 18:27:27 · 行情采用 2026-11-17 美东常规收盘。\n'
+            '| 指标 | 时点 | 合计 |\n'
+            '| --- | --- | --- |\n'
+            '| 资产负债表 | 2026-09-26 | 可出售证券合计 **1,369.35 亿美元** |\n'
+            '| 常规收盘 | 2026-11-17 美东 16:00:01 | 351.91 美元/股 |\n'
+            '| 待完成交易 | 10-Q 附注 8 | 9 月 26 日文件列示 1.5 亿美元现金 |\n'
+            '| 票据发行 | 0001193125-26-354029 | 10 亿美元 |\n'
+            'SEC 申报编号：0001193125-26-354029。\n'
+        )
+        points = extract_data_points(report)
+        self.assertEqual([(point['label'], point['reported_value'], point['line_number'])
+                          for point in points], [
+            ('资产负债表 · 合计', 1369.35, 4),
+            ('常规收盘 · 合计', 351.91, 5),
+            ('待完成交易 · 合计', 1.5, 6),
+            ('票据发行 · 合计', 10, 7),
+        ])
+
+    def test_extreme_decimals_are_structured_audit_failures(self):
+        for row, reason in (
+            (fact(reported_value='9E+999999', fetched_value='-9E+999999'), 'supported decimal range'),
+            (fact(tolerance_pct='1e10000000'), 'tolerance must be between 0 and 5 percent'),
+        ):
+            with self.subTest(reason=reason):
+                result = subprocess.run([sys.executable, '-B', str(SCRIPTS/'report_audit.py'), 'verdict',
+                                         '--results', json.dumps([row]), '--output-json'],
+                                        capture_output=True, text=True, check=False)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                failure = json.loads(result.stdout)['fail_items'][0]
+                self.assertIn(reason, failure['reason'])
+
     def test_source_missing_not_pass(self):
         self.assertEqual(evaluate([fact(fetched_source='')])['verdict'], 'INCOMPLETE')
 
@@ -52,6 +92,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(evaluate([fact(reported_value=-100, fetched_value=-100)])['verdict'], 'PASS')
         self.assertEqual(evaluate([fact(reported_value=0, fetched_value=0)])['verdict'], 'PASS')
         self.assertEqual(evaluate([fact(reported_value=0, fetched_value=1)])['verdict'], 'FAIL')
+        self.assertEqual(evaluate([fact(reported_value=0, fetched_value='1E-9999999')])['verdict'], 'FAIL')
 
     def test_nonfinite_and_boolean_fail(self):
         for value in ['NaN', 'Infinity', True, 'not a number']:
@@ -158,6 +199,7 @@ class WorkflowTests(unittest.TestCase):
             with self.assertRaises(ValueError): checkpoint(run, 'independent_review', 'complete', [], 'not done')
             with self.assertRaises(ValueError): checkpoint(run, 'independent_review', 'complete', ['report.md'], 'not done')
             (run/'review.md').write_text('review')
+            use_legacy_review(run)
             checkpoint(run, 'independent_review', 'complete', ['review.md'], 'done', 'reviewer-agent')
             self.assertTrue(inspect(run)['roles']['independent_review']['resumable_complete'])
             (run/'evidence.json').write_text('{}')
@@ -184,6 +226,7 @@ class WorkflowTests(unittest.TestCase):
             run = initialize(temporary, 'A', 'A', '2026-10-28')
             (run/'report.md').write_text('report')
             (run/'review.md').write_text('review')
+            use_legacy_review(run)
             checkpoint(run, 'independent_review', 'complete', ['review.md'], 'done', 'reviewer-agent')
             state = json.loads((run/'run.json').read_text())
             del state['roles']['independent_review']['agent_id']
@@ -196,13 +239,92 @@ class WorkflowTests(unittest.TestCase):
             (Path(temporary)/'outside.md').write_text('x')
             with self.assertRaises(ValueError): checkpoint(run, 'business_analyst', 'complete', ['../outside.md'], 'invalid')
 
+    def test_progress_synchronizes_top_level_phase_and_next_action(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            run = initialize(temporary, 'A', 'A', '2026-10-28')
+            update_progress(run, 'start', question='Question?', next_action='Start research')
+            state = json.loads((run / 'run.json').read_text(encoding='utf-8'))
+            self.assertEqual((state['phase'], state['next_action']), ('setup', 'Start research'))
+            update_progress(run, 'stage', stage='research', note='Entering research', next_action='Run four roles')
+            state = json.loads((run / 'run.json').read_text(encoding='utf-8'))
+            self.assertEqual((state['phase'], state['next_action']), ('research', 'Run four roles'))
+            update_progress(run, 'event', note='Role milestone', next_action='Prepare debate brief')
+            state = json.loads((run / 'run.json').read_text(encoding='utf-8'))
+            self.assertEqual((state['phase'], state['next_action']), ('research', 'Prepare debate brief'))
+
+    def test_delivered_stage_records_summary_and_resume_status(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            run = initialize(temporary, '拼多多', 'PDD', '2026-11-24')
+            update_progress(run, 'start', question='Low-price moat?', next_action='Research')
+            update_progress(run, 'stage', stage='research', note='Start research', next_action='Debate')
+            for index, role in enumerate(('business_analyst', 'financial_analyst', 'industry_researcher', 'risk_assessor')):
+                artifact = f'{role}.md'
+                (run / artifact).write_text(f'{role} notes', encoding='utf-8')
+                checkpoint(run, role, 'running', [], 'working', f'agent-{index}')
+                checkpoint(run, role, 'complete', [artifact], 'done', f'agent-{index}')
+            (run / 'debate-basis.md').write_text('neutral facts', encoding='utf-8')
+            update_progress(run, 'stage', stage='debate', note='Start debate', next_action='Exchange')
+            for side, role in (('bull', 'bull_case'), ('bear', 'bear_case')):
+                opening = f'{side}-opening.md'
+                case = f'{side}-case.md'
+                (run / opening).write_text(f'Independent {side} opening.', encoding='utf-8')
+                (run / case).write_text(f'{side} case', encoding='utf-8')
+                checkpoint(run, role, 'running', [], 'opening', f'debater-{side}')
+                checkpoint(run, role, 'waiting', [opening], 'sealed', f'debater-{side}')
+            for side, role in (('bull', 'bull_case'), ('bear', 'bear_case')):
+                opposite = 'bear' if side == 'bull' else 'bull'
+                opening = f'{side}-opening.md'
+                questions = f'{side}-questions.json'
+                (run / questions).write_text(json.dumps([
+                    dict(dispute_id=issue, target=f'Independent {opposite} opening.', question='What changes your view?')
+                    for issue in ('margin', 'cash')
+                ]), encoding='utf-8')
+                checkpoint(run, role, 'running', [], 'questioning', f'debater-{side}')
+                checkpoint(run, role, 'waiting', [opening, questions], 'questions filed', f'debater-{side}')
+            for side, role in (('bull', 'bull_case'), ('bear', 'bear_case')):
+                opening = f'{side}-opening.md'
+                questions = f'{side}-questions.json'
+                replies = f'{side}-replies.json'
+                case = f'{side}-case.md'
+                (run / replies).write_text(json.dumps([
+                    dict(dispute_id=issue, response='Observation', concession='Testable next quarter',
+                         position_before='Initial', position_after='Retained',
+                         change_trigger='Next Q4 release', source_locator='Q3 filing p.4')
+                    for issue in ('margin', 'cash')
+                ]), encoding='utf-8')
+                checkpoint(run, role, 'running', [], 'replying', f'debater-{side}')
+                checkpoint(run, role, 'complete', [case, opening, questions, replies], 'replied', f'debater-{side}')
+            update_progress(run, 'stage', stage='valuation', note='Debate passed', next_action='Write report')
+            self.assertEqual(resume_status(run)['status'], 'IN_PROGRESS')
+            (run / 'report.md').write_text('# Report\n', encoding='utf-8')
+            dims = dict(metric='revenue', unit='billion', currency='CNY', period='FY2025', basis='GAAP')
+            obs = dict(dims, value=100, source='filing.pdf', locator='p1', accessed_at='2026-11-24', origin_group='sec')
+            gap = dict(dims, id='temu_operating_profit', label='Temu 独立营业利润', reported_value=None, observations=[])
+            ledger = dict(required_claims=['revenue', 'temu_operating_profit'],
+                          claims=[dict(dims, id='revenue', reported_value=100, observations=[obs]), gap])
+            (run / 'evidence.json').write_text(json.dumps(ledger, ensure_ascii=False), encoding='utf-8')
+            (run / 'evidence-audit.json').write_text(json.dumps(audit(ledger), ensure_ascii=False), encoding='utf-8')
+            update_progress(run, 'stage', stage='delivered', note='正式报告与117项核对已交付',
+                            next_action='按下一季披露追踪营销费用与收费持续性')
+            state = json.loads((run / 'run.json').read_text(encoding='utf-8'))
+            self.assertEqual(state['phase'], 'delivered')
+            self.assertEqual(state['delivery_summary']['status'], 'DELIVERED')
+            self.assertEqual(state['delivery_summary']['disclosure_gaps'], ['temu_operating_profit: Temu 独立营业利润'])
+            resumed = resume_status(run)
+            self.assertEqual(resumed['status'], 'DELIVERED')
+            self.assertEqual(resumed['stage'], 'delivered')
+            self.assertEqual(resumed['report'], 'report.md')
+            self.assertEqual(resumed['evidence_audit']['pass_count'], 1)
+            self.assertEqual(resumed['limitations'], ['temu_operating_profit: Temu 独立营业利润'])
+
     def test_registry_and_changed_text(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); library = root/'library'
-            file = root/'notes.md'; file.write_text('第3页\n维护性资本开支影响所有者收益\n', encoding='utf-8')
+            file = root/'notes.md'; file.write_text('第3页\n维护性资本开支\n直接影响所有者收益\n', encoding='utf-8')
             row = register(library, file, 'My notes', 'note')
             self.assertEqual(row['reviewed_sections'], [])
             self.assertEqual(len(search(library, '资本开支')['matches']), 1)
+            self.assertEqual(len(search(library, '资本开支 所有者收益')['matches']), 1)
             review(library, row['id'], 'p3', 'read context')
             file.write_text('new content', encoding='utf-8')
             self.assertEqual(search(library, 'new')['matches'], [])

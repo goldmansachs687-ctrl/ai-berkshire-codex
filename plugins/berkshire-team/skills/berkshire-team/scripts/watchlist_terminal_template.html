@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>买方研究终端</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182b3c; --muted: #475a6c; --navy: #112739; --accent: #086959;
+      --edge: #dedfd5; --paper: #f3f1eb; --white: #fffdf8;
+      --sans: Aptos, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans);
+      font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1440px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.5rem); }
+    .head { background: var(--navy); color: var(--white); padding-block: 1.4rem 2rem; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; flex-wrap: wrap; }
+    .mode { font-size: .85rem; font-weight: 700; letter-spacing: .12em; color: #9bd7c8; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+    nav a { color: #daebf6; text-decoration-thickness: 1px; text-underline-offset: 3px; font-size: .88rem; }
+    nav a:hover { color: #fff; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: .55rem 0 .25rem; line-height: 1.18; }
+    .head p { color: #d1e3f0; margin: 0; font-variant-numeric: tabular-nums; }
+    .head .intro { max-width: 54rem; margin: .45rem 0 .75rem; }
+    main { display: grid; gap: 1.3rem; padding-block: 1.3rem 2rem; }
+    .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0;
+      border: 1px solid var(--edge); border-radius: .55rem; overflow: hidden; background: var(--edge); }
+    .summary div { padding: 1rem 1.2rem; background: var(--white); }
+    .summary dt { font-size: .84rem; font-weight: 650; color: var(--muted); }
+    .summary dd { font-size: clamp(1rem, 2vw, 1.55rem); font-weight: 750; font-variant-numeric: tabular-nums;
+      margin: .12rem 0 0; overflow-wrap: anywhere; }
+    .panel { background: var(--white); border: 1px solid var(--edge); border-radius: .55rem; padding: 1.15rem 1.2rem; }
+    h2 { margin: 0 0 .52rem; font-size: 1.2rem; letter-spacing: -.02em; }
+    h3 { font-size: .99rem; margin: 1rem 0 .42rem; }
+    .muted, .formula { color: var(--muted); font-size: .85rem; }
+    .formula { margin: .2rem 0 .95rem; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: .85rem 0; }
+    .filters label { display: inline-flex; align-items: center; gap: .42rem; font-weight: 650; font-size: .86rem; }
+    .filters output { color: var(--muted); margin-inline-start: auto; font-size: .82rem; }
+    select { font: inherit; color: inherit; background: var(--white); border: 1px solid #aab9c6;
+      border-radius: .28rem; min-height: 2rem; padding-inline: .4rem; }
+    :focus-visible { outline: 2px solid #137b98; outline-offset: 2px; }
+    .table-scroll, #risk-xray { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; border-bottom: 1px solid #e5e3db; padding: .66rem .62rem; vertical-align: top; }
+    thead th { background: #edece5; color: #344b5f; font-size: .81rem; font-weight: 700; white-space: nowrap; }
+    tbody th { font-weight: 400; }
+    tbody tr:hover { background: #f4f8fa; }
+    #watchlist table { min-width: 1060px; }
+    #watchlist .ticker-interactive, .ticker-toggle { cursor: pointer; }
+    #watchlist .number { text-align: right; white-space: nowrap; }
+    small { display: block; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+    .ticker-toggle { display: inline-flex; justify-content: space-between; align-items: center; gap: .45rem; border: 0;
+      padding: 0; background: transparent; color: var(--navy); font: inherit; font-weight: 750; text-align: left; }
+    .row-indicator { width: .42rem; height: .42rem; border-right: 1.5px solid; border-bottom: 1.5px solid;
+      transform: rotate(45deg); margin-bottom: .2rem; }
+    .ticker-toggle[aria-expanded="true"] .row-indicator { transform: rotate(225deg); margin-top: .35rem; }
+    .price-tier { white-space: nowrap; font-size: .82rem; }
+    .badge { display: inline-block; border-radius: .32rem; padding: .14rem .37rem; white-space: nowrap;
+      font-weight: 700; line-height: 1.37; font-size: .77rem; }
+    .tier-l0, .odds-neutral, .discount-neutral { color: #455463; background: #e8eced; }
+    .tier-l1 { color: #714600; background: #f8ebc9; }
+    .tier-l2 { color: #214977; background: #e0eaf6; }
+    .tier-l3, .odds-positive, .discount-positive { color: #086048; background: #def0e7; }
+    .discount-negative { color: #8f3c37; background: #f6e8df; }
+    .valuation-ruler { color: #526475; margin: -.3rem 0 -.06rem; min-width: 219px; }
+    .valuation-ruler svg { display: block; width: 100%; max-height: 42px; }
+    .ruler-track { stroke: #d8ddd8; stroke-width: 5; stroke-linecap: round; }
+    .ruler-valuation-range { stroke: #b1d4c9; stroke-width: 5; stroke-linecap: round; }
+    .valuation-ruler g line { stroke-width: 2; stroke-linecap: round; }
+    .tick-bear { --tick: #945337; }
+    .tick-first_tier { --tick: #9b6a1d; }
+    .tick-base { --tick: #315e8b; }
+    .tick-bull { --tick: #16806e; }
+    .valuation-ruler g line { stroke: var(--tick); }
+    .ruler-cursor { fill: #0f2940; stroke: var(--white); stroke-width: 2; }
+    .current-price:focus-visible .ruler-cursor { stroke: #167d79; stroke-width: 3; }
+    .ruler-key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem;
+      margin: -.08rem 0 0; text-align: center; font-size: .69rem; line-height: 1.28; }
+    .ruler-key dt { color: var(--tick); white-space: nowrap; }
+    .ruler-key dd { color: var(--ink); font-weight: 700; margin: 0; white-space: nowrap; }
+    .decision-row > td { background: #f4f5ee; padding: .7rem .9rem; }
+    .decision-drawer { border: none; padding: 0; }
+    .decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .decision-grid section { min-width: 0; }
+    .decision-grid h3 { margin: 0 0 .22rem; font-size: .84rem; color: var(--navy); }
+    .decision-grid p, .decision-source { margin: .22rem 0; font-size: .83rem; overflow-wrap: anywhere; }
+    .decision-source { color: var(--muted); }
+    .basket-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .72rem; }
+    .basket { border: 1px solid var(--edge); border-radius: .4rem; padding: .75rem .8rem; }
+    .basket h3 { margin: 0; }
+    .basket p { margin: .3rem 0; font-size: .87rem; }
+    .basket .budget-reading { display: flex; justify-content: space-between; gap: .4rem; color: var(--muted); }
+    .budget-reading strong, .basket-leader strong { color: var(--ink); }
+    .budget-track { height: 7px; margin: .4rem 0 .7rem; border-radius: 100px; background: #e5e8e0; overflow: hidden; }
+    .budget-track span { display: block; height: 100%; background: #237b69; }
+    .budget-track.budget-over span { background: #a94b42; }
+    .basket-leader { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+    .pair-rank { list-style: none; display: grid; gap: 0; margin: .45rem 0; padding: 0; }
+    .pair-rank li { display: flex; justify-content: space-between; gap: .8rem; min-width: 0;
+      padding-block: .33rem; border-top: 1px solid var(--edge); font-size: .85rem; }
+    .pair-rank span { text-align: right; font-variant-numeric: tabular-nums; }
+    #risk-xray > p { color: var(--muted); font-size: .87rem; margin: .15rem 0 .8rem; }
+    #risk-xray table { min-width: 500px; }
+    details { border-top: 1px solid var(--edge); padding: .55rem 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { padding-block: 0 1.2rem; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 650px) {
+      .basket-grid { grid-template-columns: 1fr; }
+      .summary div { padding: .65rem .55rem; }
+      .panel { padding: .85rem; }
+      #watchlist table { display: block; min-width: 0; }
+      #watchlist thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #watchlist [data-watchlist-row] { display: block; margin-bottom: .6rem; border: 1px solid var(--edge);
+        border-radius: .4rem; overflow: hidden; }
+      #watchlist .ticker-row { display: grid; grid-template-columns: 1fr 1fr; padding: .48rem; }
+      #watchlist .ticker-row > * { padding: .27rem .4rem; border: 0; text-align: left; min-width: 0; }
+      #watchlist .ticker-row > th small { white-space: normal; }
+      #watchlist .ticker-row td::before { content: attr(data-label); display: block; color: var(--muted);
+        font-size: .72rem; line-height: 1.3; }
+      #watchlist .ruler-cell { grid-column: 1 / -1; grid-row: 5; }
+      .valuation-ruler { margin-top: 0; min-width: 0; }
+      .decision-row, .decision-row > td { display: block; }
+      .decision-grid { grid-template-columns: 1fr; gap: .6rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="head">
+    <div class="wrap">
+      <div class="topline">
+        <span class="mode">$mode</span>
+        <nav aria-label="终端栏目"><a href="#watchlist">自选股</a><a href="#baskets">同赛道比较</a><a href="#risk-xray">Risk X-Ray</a></nav>
+      </div>
+      <h1>买方研究终端</h1>
+      <p class="intro">先比较同赛道的基准折价和赔率，再用 What-If 看拟议仓位会怎样改变组合回撤。季报后，回到事前写下的重估条件与证伪红线。</p>
+      <p>报价日期 $as_of</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <dl class="summary" aria-label="组合摘要">
+      <div><dt>组合净值</dt><dd>$nav</dd></div>
+      <div><dt>现金占比</dt><dd>$cash_pct</dd></div>
+      <div><dt>现有组合保守回撤</dt><dd>$bear_drawdown</dd></div>
+    </dl>
+    <section class="panel" id="watchlist">
+      <h2>自选股赔率与价格档位</h2>
+      <p class="formula">基准折价 = 1 − 报价 ÷ 基准值。距档线 = 报价 ÷ 档线 − 1。一档价格线要求低于基准值的 80%，二档为报价不高于保守值。L0–L3 为输入中的冻结阶梯。</p>
+      <div class="filters" id="filters" hidden>
+        <label>赛道 <select id="sector-filter"><option value="">全部赛道</option>$sector_options</select></label>
+        <label>排序 <select id="sort-by"><option value="odds">顺利／保守赔率</option><option value="discount">基准折价</option></select></label>
+        <output id="row-count" aria-live="polite">$row_count 只标的</output>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="自选股对照表">
+        <table id="watchlist-rows" role="table" aria-label="自选股">
+          <thead><tr><th scope="col">标的</th><th scope="col">报价</th><th scope="col" class="number">基准折价</th>
+            <th scope="col" class="number">距一档</th><th scope="col" class="number">距二档</th><th scope="col" class="number">赔率</th>
+            <th scope="col">价格档位与风格</th><th scope="col">估值标尺</th><th scope="col" class="number">组合权重</th></tr></thead>
+          $rows
+        </table>
+      </div>
+    </section>
+    <section class="panel" id="baskets">
+      <h2>同赛道相对价值</h2>
+      <div class="basket-grid">$sector_cards</div>
+    </section>
+    <div class="panel">$risk_panel</div>
+    $consensus_panel
+  </main>
+  <footer class="wrap">$disclaimer</footer>
+  <script>
+    const filters = document.getElementById('filters');
+    const sector = document.getElementById('sector-filter');
+    const sort = document.getElementById('sort-by');
+    const watchlist = document.getElementById('watchlist-rows');
+    const rows = Array.from(watchlist.querySelectorAll('[data-watchlist-row]'));
+    rows.forEach(group => {
+      const row = group.querySelector('.ticker-row');
+      const toggle = group.querySelector('.ticker-toggle');
+      const panel = group.querySelector('.decision-row');
+      const drawer = group.querySelector('.decision-drawer');
+      const sync = () => {
+        panel.hidden = !drawer.open;
+        toggle.setAttribute('aria-expanded', String(drawer.open));
+        row.setAttribute('data-expanded', String(drawer.open));
+      };
+      const expand = () => { drawer.open = !drawer.open; sync(); };
+      drawer.querySelector('summary').hidden = true;
+      group.querySelector('.static-name').hidden = true;
+      row.classList.add('ticker-interactive');
+      toggle.hidden = false;
+      drawer.addEventListener('toggle', sync);
+      toggle.addEventListener('click', expand);
+      row.addEventListener('click', event => {
+        if (!event.target.closest('button,a')) expand();
+      });
+      sync();
+    });
+    function refresh() {
+      const key = sort.value;
+      rows.sort((first, second) => Number(first.dataset[key]) - Number(second.dataset[key]));
+      rows.forEach(row => {
+        row.hidden = sector.value !== '' && row.dataset.sector !== sector.value;
+        watchlist.appendChild(row);
+      });
+      const visible = rows.filter(row => !row.hidden).length;
+      document.getElementById('row-count').textContent = visible + ' 只标的';
+    }
+    sector.addEventListener('change', refresh);
+    sort.addEventListener('change', refresh);
+    filters.hidden = false;
+  </script>
+</body>
+</html>

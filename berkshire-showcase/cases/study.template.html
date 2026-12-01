@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+  <title>{{TITLE}}</title>
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en">Skip to content</span></a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="brand" href="../../index.html" data-home-link><span class="zh">AI 伯克希尔</span><span class="en">AI Berkshire</span></a>
+      <div class="tools"><a href="../../index.html#cases" data-home-link><span class="zh">案例库</span><span class="en">Case library</span></a>
+        <div class="languages" aria-label="语言 / Language"><button data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button data-language="en" lang="en" aria-pressed="false">EN</button></div>
+      </div>
+    </div>
+  </header>
+  <div class="report-hero wrap" id="conclusion">
+    <div class="report-heading"><p class="ticker">{{SYMBOL}}</p><h1>{{CASE_NAME}}</h1><dl class="meta">{{META}}</dl></div>
+    <div class="verdict"><h2><span class="zh">核心结论</span><span class="en">Investment conclusion</span></h2><p>{{CONCLUSION}}</p><p>{{HERO_REVERSE}}</p></div>
+  </div>
+  <div class="chapter-bar">
+    <details class="pinned-verdict wrap" id="pinned-conclusion">
+      <summary><strong>{{PIN_NAME}}</strong> · <span class="zh">核心结论</span><span class="en">Investment conclusion</span> <span class="pin-preview">{{PIN_QUOTE}}</span></summary>
+      <div>{{PIN_TEXT}}</div>
+    </details>
+    <div class="wrap chapter-links">
+    <a class="pin" href="#conclusion"><span class="zh">核心结论 ↑</span><span class="en">Conclusion ↑</span></a>
+    <nav aria-label="研究章节 / Study chapters">
+      <a href="#business-model"><span class="zh">一、商业模式</span><span class="en">I. Business model</span></a>
+      <a href="#valuation-analysis"><span class="zh">二、估值分析</span><span class="en">II. Valuation analysis</span></a>
+      <a href="#margin-of-safety"><span class="zh">三、安全边际</span><span class="en">III. Margin of safety</span></a>
+    </nav>
+  </div></div>
+  <main id="main" class="wrap reading">
+    <section class="chapter" id="business-model">
+      <h2><span class="zh">一、商业模式</span><span class="en">I. Business model</span></h2>
+      {{BUSINESS_GRID}}
+      <div class="tradeoff">{{TRADEOFF}}</div>
+    </section>
+    <section class="chapter" id="valuation-analysis">
+      <h2><span class="zh">二、估值分析</span><span class="en">II. Valuation analysis</span></h2>
+      <h3><span class="zh">报价隐含怎样的经营条件？</span><span class="en">What does the price require?</span></h3>
+      <p class="context">{{FIXED_NOTE}}</p>
+      {{REVERSE}}
+      <div class="workbench">
+        <h3><span class="zh">换一个投资人的假设</span><span class="en">Test an investor’s assumptions</span></h3>
+        <div class="switches" id="views">{{VIEW_BUTTONS}}</div>
+        <div id="view-detail"></div>
+        <details class="perspective-table"><summary><span class="zh">对照所有视角的估值区间</span><span class="en">Compare all investor ranges</span></summary>{{VIEW_COMPARISON}}</details>
+        <div class="fields">{{CONTROLS}}</div>
+        <div class="action-row"><button id="reset-study"><span class="zh">恢复基准假设</span><span class="en">Reset to base</span></button><button id="clear-study"><span class="zh">清除个人试算</span><span class="en">Clear personal estimate</span></button></div>
+        <div id="personal-result" role="status" aria-live="polite"></div><div id="personal-reverse"></div>
+      </div>
+      <div class="debate"><h3><span class="zh">多空质询与每股价差</span><span class="en">Bull and bear cases and the value spread</span></h3>{{DEBATE}}</div>
+      <div class="method-block"><h3><span class="zh">五种方法交叉验证</span><span class="en">Five valuation cross-checks</span></h3>
+        <p>{{METHOD_UNIT}}</p>
+        <div id="method-tabs" class="switches" aria-label="估值方法 / Valuation method">{{METHOD_TABS}}</div>
+        <details class="method-comparison"><summary><span class="zh">并排比较每股价值</span><span class="en">Compare values side by side</span></summary><div id="all-methods"></div></details>
+        <div id="method-content">{{DEFAULT_METHOD}}</div>
+      </div>
+      <aside class="warnings"><h3><span class="zh">模型假设需要留意什么？</span><span class="en">Model Sanity Warnings</span></h3><div id="sanity-warnings">{{WARNINGS}}</div></aside>
+      {{EXTRA}}
+    </section>
+    <section class="chapter" id="margin-of-safety">
+      <h2><span class="zh">三、安全边际</span><span class="en">III. Margin of safety</span></h2>
+      {{SAFETY}}
+      <figure class="ruler"><figcaption><span class="zh">每股估值标尺</span><span class="en">Value per share</span></figcaption><div id="value-ruler">{{RULER}}</div></figure>
+      <div class="loss-risk"><h3><span class="zh">什么会造成本金永久损失？</span><span class="en">What could cause a permanent loss?</span></h3>{{RISK}}</div>
+      <h3><span class="zh">下一次财报看什么</span><span class="en">What to check next quarter</span></h3>{{MONITOR}}
+      <aside class="redline"><h3><span class="zh">何时重估或重新考虑持有</span><span class="en">When to revalue or reconsider holding</span></h3>{{REDLINE}}</aside>
+    </section>
+  </main>
+  <details class="wrap sources" id="sources"><summary><span class="zh">原始来源</span><span class="en">Primary Sources</span></summary><ol>{{SOURCES}}</ol></details>
+  <footer class="site-footer"><div class="wrap"><a href="../../index.html#cases" data-home-link><span class="zh">返回案例库</span><span class="en">Case library</span></a><p><span class="zh">AI 提供证据与估值范围，买卖与仓位由投资者决定。</span><span class="en">AI provides evidence and valuation ranges. Investors decide whether to trade and how much to hold.</span></p></div></footer>
+  <script id="study-data" type="application/json">{{DATA}}</script>
+  <script>{{ENGINE}}</script>
+  <script>{{SCRIPT}}</script>
+</body></html>

@@ -1,0 +1,867 @@
+{
+  "symbol": "1810.HK",
+  "name": {
+    "zh": "小米集团",
+    "en": "Xiaomi"
+  },
+  "headline": {
+    "zh": "手机主业的毛利，能否覆盖汽车与 AI 的投入？",
+    "en": "Can the core hardware business fund EV and AI investment?"
+  },
+  "summary": {
+    "zh": "小米靠硬件销售和设备上的互联网服务赚钱。汽车与 AI 的销量即使增长，只有毛利能覆盖研发、工厂和库存，扩张才能给股东留下现金。",
+    "en": "Xiaomi earns hardware margins and sells internet services on its devices. Higher EV and AI sales create cash for shareholders only when gross profit pays for development, factories and inventory."
+  },
+  "period": {
+    "zh": "2026 年第三季度",
+    "en": "Q3 2026"
+  },
+  "scope": {
+    "zh": "历史报价与条件估值",
+    "en": "Historical close and conditional valuation"
+  },
+  "research_date": "2026-11-28",
+  "business": [
+    {
+      "title": {
+        "zh": "手机与 AIoT 提供收入底座",
+        "en": "Smartphone and AIoT provide the revenue base"
+      },
+      "body": {
+        "zh": "手机和生活消费产品贡献硬件收入，互联网服务贡献广告、游戏等收入。第三季度互联网服务收入约占手机与 AIoT 分部的 11.3%，却贡献约 40.9% 的分部毛利。判断主业能否支撑投入，要同时看互联网服务毛利、硬件成本和分部经营开支。",
+        "en": "Phones and lifestyle products generate hardware sales; internet services add advertising, gaming and other revenue. In Q3 internet services made up about 11.3% of segment sales and 40.9% of segment gross profit. The capacity to fund investment depends on service gross profit, hardware costs and segment operating expenses."
+      },
+      "source": "xiaomi-q3"
+    },
+    {
+      "title": {
+        "zh": "汽车带来收入，AI 研发也要先投入",
+        "en": "Vehicle sales add revenue while AI research requires upfront spending"
+      },
+      "body": {
+        "zh": "创新业务分部涵盖新能源车、AI 和其他业务。第三季度新能源车收入约 227 亿元，其他相关业务约 12 亿元。交付量和售价决定收入，产品结构、元件成本、研发和营销决定毛利能否覆盖开支。",
+        "en": "The new initiatives segment combines new energy vehicles, AI and other activities. Q3 NEV revenue was about RMB22.7 billion and other related revenue about RMB1.2 billion. Deliveries and pricing determine sales, while mix, component costs, research and marketing determine whether gross profit covers expenses."
+      },
+      "source": "xiaomi-q3"
+    },
+    {
+      "title": {
+        "zh": "谁来决定把现金投到哪里",
+        "en": "Who decides how to reinvest cash?"
+      },
+      "body": {
+        "zh": "米家设备和同一套应用让用户换品牌时要重新配置设备，但芯片涨价时，用户也可以推迟换机。雷军兼任董事长及首席执行官，持有特殊投票权。股东承担新厂的投入，也承担配售和员工奖励带来的稀释，应跟踪每股经营现金。",
+        "en": "A common app and installed devices encourage repeat purchases, but buyers can delay a phone upgrade when components get dearer. Lei Jun chairs the board, serves as CEO and has enhanced voting rights. Shareholders fund capacity and bear dilution from placements and awards, making cash per share a relevant test."
+      },
+      "source": "xiaomi-h1"
+    }
+  ],
+  "evidence": [
+    {
+      "label": {
+        "zh": "集团收入与经营利润",
+        "en": "Group revenue and operating profit"
+      },
+      "value": {
+        "zh": "1,072.40 亿元 / 65.72 亿元",
+        "en": "RMB107.24bn / RMB6.57bn"
+      },
+      "note": {
+        "zh": "第三季度集团收入同比下降 5.2%，经营利润同比下降 56.5%。",
+        "en": "Q3 revenue fell 5.2% year over year and operating profit fell 56.5%."
+      },
+      "source": "xiaomi-q3"
+    },
+    {
+      "label": {
+        "zh": "手机 × AIoT 毛利率",
+        "en": "Smartphone × AIoT gross margin"
+      },
+      "value": {
+        "zh": "20.4% / 上年同期 22.1%",
+        "en": "20.4% / 22.1% a year earlier"
+      },
+      "note": {
+        "zh": "本季分部收入 833.56 亿元，毛利 170.29 亿元。手机毛利率从上年同期 11.1% 降至 9.2%。",
+        "en": "Segment revenue was RMB83.36 billion and gross profit RMB17.03 billion. Smartphone gross margin fell from 11.1% to 9.2% year over year."
+      },
+      "source": "xiaomi-q3"
+    },
+    {
+      "label": {
+        "zh": "创新业务经营亏损",
+        "en": "New initiatives loss from operations"
+      },
+      "value": {
+        "zh": "约 34 亿元",
+        "en": "About RMB3.4bn"
+      },
+      "note": {
+        "zh": "披露分部收入 238.84 亿元，毛利润 45.85 亿元，毛利率 19.2%，经营开支约 80 亿元。该项亏损按分部毛利减经营开支计算。",
+        "en": "The segment reported RMB23.88 billion of revenue, RMB4.59 billion of gross profit, a 19.2% gross margin, and about RMB8.0 billion of operating expenses. The company defines the loss as segment gross profit minus operating expenses."
+      },
+      "source": "xiaomi-q3"
+    },
+    {
+      "label": {
+        "zh": "创新业务资本开支",
+        "en": "New initiatives capital expenditure"
+      },
+      "value": {
+        "zh": "约 23 亿元",
+        "en": "About RMB2.3bn"
+      },
+      "note": {
+        "zh": "集团第三季度资本开支约 36 亿元。分部资本开支与当期经营开支各有口径，现金流重估还要跟踪营运资金与其他投入。",
+        "en": "Group Q3 capital expenditure totaled about RMB3.6 billion. Segment operating expenses and capital spending use different measures. A cash-flow model also needs working capital and other investment assumptions."
+      },
+      "source": "xiaomi-q3"
+    }
+  ],
+  "analysis": [
+    {
+      "title": {
+        "zh": "把主业利润和创新业务回报分开",
+        "en": "Separate core earnings from new business returns"
+      },
+      "body": {
+        "zh": "两块业务对产品结构和经营杠杆的反应不同。手机与 AIoT 的收入基数更大，硬件毛利率的小幅变动也会影响集团盈利。创新业务这一季每 100 元收入贡献约 19 元毛利，尚不足覆盖约 33 元经营开支。",
+        "en": "The two businesses have different sensitivities to mix and operating leverage. The larger Smartphone × AIoT revenue base makes even small changes in hardware margins relevant to group earnings. New initiatives earned roughly RMB19 of gross profit per RMB100 of sales against roughly RMB33 of operating expenses."
+      }
+    },
+    {
+      "title": {
+        "zh": "测算转正门槛",
+        "en": "Test what it takes to break even"
+      },
+      "body": {
+        "zh": "维持本季分部收入和约 80 亿元经营开支，毛利率约需达到 33.50% 才能覆盖开支。较高收入也能降低毛利率门槛，但扩产或研发提速可能推高费用。试算可独立调整收入、毛利率和开支来核对这个变化。",
+        "en": "At disclosed segment sales and about RMB8.0 billion of spending, gross margin would need to reach about 33.50% to cover expenses. Higher revenue can lower the hurdle, while production or research expansion can raise expenses. The model lets you change revenue, margin and cost separately."
+      }
+    },
+    {
+      "title": {
+        "zh": "拥有什么证据才重估",
+        "en": "What would justify a revaluation?"
+      },
+      "body": {
+        "zh": "更有说服力的证据是连续几个披露期内，创新业务毛利覆盖开支的程度提高，同时资本开支没有更快上升。主业也要继续跟踪手机、IoT 与互联网服务各自的毛利。把经营盈亏阈值接到集团折现模型时，需要另做现金流、资本桥和估值期限。",
+        "en": "Stronger evidence would be successive disclosures showing improving gross profit coverage without faster capital spending. Track phone, IoT and internet-service margins separately as well. Valuing the group from this operating hurdle still requires cash-flow, balance sheet and horizon assumptions."
+      }
+    }
+  ],
+  "monitor": [
+    {
+      "title": {
+        "zh": "第四季度手机毛利率",
+        "en": "Q4 phone gross margin"
+      },
+      "body": {
+        "zh": "研究预计为 9.5%–11.0%，第三季度为 9.2%。看提价和机型组合能否抵消材料涨价。",
+        "en": "The research range is 9.5–11.0%, against 9.2% in Q3. Watch whether pricing and product mix offset component inflation."
+      },
+      "source": "xiaomi-q3"
+    },
+    {
+      "title": {
+        "zh": "第四季度集团经营现金流",
+        "en": "Q4 group operating cash"
+      },
+      "body": {
+        "zh": "用全年减前三季计算单季净额，研究区间为 0–180 亿元人民币。对照应付账款及库存，检验扩产能否自筹资金。",
+        "en": "Subtract nine-month operating cash from the full year. The research range is CNY0–18bn. Compare payables and inventories to assess internal funding for expansion."
+      },
+      "source": "xiaomi-q3"
+    }
+  ],
+  "sources": [
+    {
+      "id": "xiaomi-q3",
+      "title": {
+        "zh": "小米集团 2026 年第三季度业绩公告",
+        "en": "Xiaomi Q3 2026 results announcement"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400538.pdf",
+      "note": {
+        "zh": "2026 年 11 月 24 日发布。见摘要、业务回顾、第三季度同比财务回顾及分部附注。",
+        "en": "Published November 24, 2026. See key highlights, business review, year-over-year financial review and the segment note."
+      }
+    },
+    {
+      "id": "xiaomi-call",
+      "title": {
+        "zh": "小米集团第三季度业绩说明会入口",
+        "en": "Xiaomi Q3 results event"
+      },
+      "url": "https://ir.mi.com/events/event-details/xiaomi-corporation-2026-third-quarter-results-announcement",
+      "note": {
+        "zh": "公司投资者关系页提供说明会和业绩简报。",
+        "en": "The company investor-relations page links to the webcast and presentation."
+      }
+    },
+    {
+      "id": "xiaomi-quote",
+      "url": "https://warrants.etnet.com.hk/www/sc/stocks/realtime/quote.php?code=1810",
+      "title": {
+        "zh": "港股收市报价（经济通）",
+        "en": "Hong Kong close (ET Net)"
+      },
+      "note": {
+        "zh": "与长桥于 11 月 26 日收市竞价后记录的价格核对。",
+        "en": "Cross-checked with the November 26 Longbridge closing-auction snapshot."
+      }
+    },
+    {
+      "id": "xiaomi-fx",
+      "url": "https://www.chinamoney.com.cn/chinese/bkccpr/index.html?tab=2",
+      "title": {
+        "zh": "中国外汇交易中心人民币中间价",
+        "en": "CFETS central parity"
+      },
+      "note": {
+        "zh": "按 11 月 26 日每港元人民币换算所有每股估值。",
+        "en": "All per-share results use November 26 CNY per HKD."
+      }
+    },
+    {
+      "id": "xiaomi-shares",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400743.pdf",
+      "title": {
+        "zh": "联交所股份变动披露",
+        "en": "HKEX share return"
+      },
+      "note": {
+        "zh": "按披露的已发行股份、已回购股份及注销进度核对分母。",
+        "en": "Reconciles the denominator to issued shares and pending buyback cancellations."
+      }
+    },
+    {
+      "id": "xiaomi-h1",
+      "url": "https://ir.mi.com/static-files/b903a881-8143-44a3-b759-703653bbb043",
+      "title": {
+        "zh": "小米 2026 年中报",
+        "en": "Xiaomi 2026 interim report"
+      },
+      "note": {
+        "zh": "第 48 页列示创始人的投票权。",
+        "en": "Page 48 describes founder voting rights."
+      }
+    }
+  ],
+  "labs": [
+    {
+      "kind": "segment",
+      "title": {
+        "zh": "创新业务分部盈亏平衡",
+        "en": "New initiatives segment break-even"
+      },
+      "intro": {
+        "zh": "毛利＝收入×毛利率，经营盈亏＝毛利减经营开支，盈亏平衡毛利率＝经营开支÷收入。默认使用第三季度收入和披露的约数。",
+        "en": "Gross profit equals revenue × gross margin. Subtract operating expenses to get the segment result. Break-even gross margin equals expenses ÷ revenue. Defaults use disclosed Q3 figures and rounded inputs."
+      },
+      "caveat": {
+        "zh": "毛利率和经营开支为四舍五入数，默认结果接近公告的约 34 亿元亏损。此处求经营门槛，资本开支不进入经营开支。",
+        "en": "Gross margin and operating expenses are rounded. The default approximates the disclosed RMB3.4 billion loss. The model isolates an operating hurdle, with capex separate."
+      },
+      "inputs": [
+        {
+          "key": "revenue",
+          "label": {
+            "zh": "分部季度收入",
+            "en": "Quarterly segment revenue"
+          },
+          "value": "23883.6",
+          "min": "1000",
+          "max": "60000",
+          "step": "0.1",
+          "unit": "RMBm"
+        },
+        {
+          "key": "gross_margin",
+          "label": {
+            "zh": "分部毛利率",
+            "en": "Segment gross margin"
+          },
+          "value": "19.2",
+          "min": "0",
+          "max": "60",
+          "step": "0.1",
+          "unit": "%"
+        },
+        {
+          "key": "expenses",
+          "label": {
+            "zh": "分部季度经营开支",
+            "en": "Quarterly segment operating expenses"
+          },
+          "value": "8000",
+          "min": "0",
+          "max": "18000",
+          "step": "1",
+          "unit": "RMBm"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "gross_profit",
+          "label": {
+            "zh": "分部毛利",
+            "en": "Segment gross profit"
+          },
+          "unit": "RMBm"
+        },
+        {
+          "key": "profit",
+          "label": {
+            "zh": "分部经营盈亏",
+            "en": "Segment result"
+          },
+          "unit": "RMBm"
+        },
+        {
+          "key": "breakeven_margin",
+          "label": {
+            "zh": "盈亏平衡毛利率",
+            "en": "Break-even gross margin"
+          },
+          "unit": "%"
+        }
+      ]
+    }
+  ],
+  "archetype": "capex",
+  "valuation": {
+    "methods": {
+      "epv": {
+        "normalized_nopat": "23.0450256",
+        "depreciation_amortization": "8",
+        "maintenance_capex": "11",
+        "maintenance_lease_cost": "0",
+        "maintenance_nwc_investment": "1",
+        "sbc_adjustment": "0",
+        "wacc": ".10",
+        "capital_bridge": "87.2999370",
+        "shares": "25.721186757",
+        "book_equity": "272.274215"
+      },
+      "sotp": {
+        "capital_bridge": "87.2999370",
+        "shares": "25.721186757",
+        "unallocated_cost_pv": "0",
+        "segments": [
+          {
+            "id": "phone_aiot",
+            "enterprise_value": "341.064986625347758805532539347140217315082",
+            "label": {
+              "zh": "手机与 AIoT",
+              "en": "Smartphone and AIoT"
+            }
+          },
+          {
+            "id": "auto_ai",
+            "enterprise_value": "-5.4057613168724279835390946502057613168724",
+            "label": {
+              "zh": "汽车、AI 等创新业务",
+              "en": "EV, AI and other initiatives"
+            }
+          }
+        ]
+      },
+      "pe": {
+        "net_income": "17.3003992",
+        "diluted_shares": "26.178124"
+      },
+      "forward": {
+        "ebit": "23",
+        "fcff": "5.4",
+        "capital_bridge": "87.2999370",
+        "shares": "25.721186757"
+      }
+    },
+    "model": {
+      "rows": [
+        {
+          "ebit": "23.0",
+          "net_reinvestment": "13",
+          "adjustableEbit": true,
+          "adjustableCapex": true
+        },
+        {
+          "ebit": "30.0",
+          "net_reinvestment": "12.5",
+          "adjustableEbit": true,
+          "adjustableCapex": false
+        },
+        {
+          "ebit": "37.5",
+          "net_reinvestment": "11.5",
+          "adjustableEbit": true,
+          "adjustableCapex": false
+        },
+        {
+          "ebit": "44.5",
+          "net_reinvestment": "10",
+          "adjustableEbit": true,
+          "adjustableCapex": false
+        },
+        {
+          "ebit": "52.0",
+          "net_reinvestment": "10",
+          "adjustableEbit": true,
+          "adjustableCapex": false
+        }
+      ],
+      "ebitMode": "parallel_shift",
+      "maintStartYear": 6,
+      "taxLossRefund": false,
+      "g": ".025",
+      "tax": ".2",
+      "roic": ".16",
+      "shares": "25.721186757",
+      "fx": ".85582",
+      "cashExposure": "87.299937",
+      "fixedBridge": "0",
+      "amountUnit": "十亿元人民币",
+      "balance_date": "2026-09-30",
+      "valuation_as_of": "2026-11-26"
+    },
+    "reference_controls": {
+      "core_ebit": "23.0",
+      "wacc": ".10",
+      "liquid_credit": "1.0",
+      "extra_capex": "0",
+      "maint_capex": "0"
+    },
+    "case_controls": {
+      "conservative": {
+        "core_ebit": "14.4",
+        "wacc": ".115",
+        "liquid_credit": ".75",
+        "extra_capex": "0",
+        "maint_capex": "5"
+      },
+      "base": {
+        "core_ebit": "23.0",
+        "wacc": ".10",
+        "liquid_credit": "1.0",
+        "extra_capex": "0",
+        "maint_capex": "0"
+      },
+      "upside": {
+        "core_ebit": "28.7",
+        "wacc": ".10",
+        "liquid_credit": "1.0",
+        "extra_capex": "0",
+        "maint_capex": "0"
+      }
+    },
+    "case_models": {
+      "conservative": {
+        "rows": [
+          {
+            "ebit": "14.4",
+            "net_reinvestment": "18",
+            "adjustableEbit": true,
+            "adjustableCapex": true
+          },
+          {
+            "ebit": "19.3",
+            "net_reinvestment": "14",
+            "adjustableEbit": true,
+            "adjustableCapex": false
+          },
+          {
+            "ebit": "24.1",
+            "net_reinvestment": "12",
+            "adjustableEbit": true,
+            "adjustableCapex": false
+          },
+          {
+            "ebit": "30.9",
+            "net_reinvestment": "10",
+            "adjustableEbit": true,
+            "adjustableCapex": false
+          },
+          {
+            "ebit": "37.8",
+            "net_reinvestment": "10",
+            "adjustableEbit": true,
+            "adjustableCapex": false
+          }
+        ],
+        "ebitMode": "parallel_shift",
+        "maintStartYear": 6,
+        "taxLossRefund": false,
+        "g": ".025",
+        "tax": ".2",
+        "roic": ".16",
+        "shares": "25.721186757",
+        "fx": ".85582",
+        "cashExposure": "87.299937",
+        "fixedBridge": "0",
+        "amountUnit": "十亿元人民币"
+      },
+      "upside": {
+        "rows": [
+          {
+            "ebit": "28.7",
+            "net_reinvestment": "18",
+            "adjustableEbit": true,
+            "adjustableCapex": true
+          },
+          {
+            "ebit": "38.8",
+            "net_reinvestment": "18",
+            "adjustableEbit": true,
+            "adjustableCapex": false
+          },
+          {
+            "ebit": "49.4",
+            "net_reinvestment": "17",
+            "adjustableEbit": true,
+            "adjustableCapex": false
+          },
+          {
+            "ebit": "60.9",
+            "net_reinvestment": "17",
+            "adjustableEbit": true,
+            "adjustableCapex": false
+          },
+          {
+            "ebit": "71.4",
+            "net_reinvestment": "17",
+            "adjustableEbit": true,
+            "adjustableCapex": false
+          }
+        ],
+        "ebitMode": "parallel_shift",
+        "maintStartYear": 6,
+        "taxLossRefund": false,
+        "g": ".025",
+        "tax": ".2",
+        "roic": ".16",
+        "shares": "25.721186757",
+        "fx": ".85582",
+        "cashExposure": "87.299937",
+        "fixedBridge": "0",
+        "amountUnit": "十亿元人民币"
+      }
+    },
+    "reverse_cases": [
+      {
+        "key": "core_ebit",
+        "low": "5",
+        "high": "75",
+        "controls": {}
+      },
+      {
+        "key": "core_ebit",
+        "low": "5",
+        "high": "75",
+        "controls": {
+          "liquid_credit": ".75"
+        }
+      }
+    ],
+    "controls": [
+      {
+        "key": "core_ebit",
+        "min": 5,
+        "max": 75,
+        "step": 1,
+        "label": {
+          "zh": "2027 年集团核心营业利润",
+          "en": "2027 group core EBIT"
+        },
+        "unit": "CNY bn",
+        "scale": 1
+      },
+      {
+        "key": "liquid_credit",
+        "min": 0.5,
+        "max": 1,
+        "step": 0.05,
+        "label": {
+          "zh": "计入股权价值的现金比例",
+          "en": "Share of surplus cash credited"
+        },
+        "unit": "%",
+        "scale": 100
+      },
+      {
+        "key": "maint_capex",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "label": {
+          "zh": "2032 年起每年额外维护开支",
+          "en": "Added annual maintenance from 2032"
+        },
+        "unit": "CNY bn",
+        "scale": 1
+      },
+      {
+        "key": "wacc",
+        "min": 0.08,
+        "max": 0.135,
+        "step": 0.0025,
+        "label": {
+          "zh": "企业现金流折现率",
+          "en": "Cost of capital"
+        },
+        "unit": "%",
+        "scale": 100
+      }
+    ],
+    "expected_cases": {
+      "conservative": "8.57968461218991959063973965435995974171802",
+      "base": "19.1195922623888392244481143105760308164810",
+      "upside": "23.0111348765780506566496623699930860777305"
+    },
+    "price": "26.60",
+    "quote_date": "2026-11-26T16:08:07+08:00",
+    "quote_unit": "HKD/share",
+    "amount_unit": "CNY bn",
+    "fixed_note": {
+      "zh": "反推将 2027–2031 年每年的集团核心 EBIT 等额移动（parallel_shift）。税率 20%，WACC 10%，长期增长 2.5%，增量资本回报率 16%。五年净再投资分别为人民币 130、125、115、100、100 亿元，基准资本桥为 873.00 亿元。2032 年起的额外维护费用与首年新增扩建分开计算。另按净资本桥只计 75% 重算。",
+      "en": "The reverse test shifts group core EBIT equally in 2027–31 (parallel_shift). Tax is 20%, WACC 10%, terminal growth 2.5% and incremental ROIC 16%. Net reinvestment is CNY13bn, 12.5bn, 11.5bn, 10bn and 10bn. The base equity bridge adds CNY87.30bn. Extra maintenance from 2032 is separate from the first-year expansion outlay. A second test credits only 75% of the equity bridge."
+    },
+    "views": [
+      {
+        "title": {
+          "zh": "主业利润逐步恢复",
+          "en": "Core earnings recover"
+        },
+        "body": {
+          "zh": "手机毛利企稳，汽车亏损逐渐缩小。下季若出货恢复但分部毛利继续下降，就下调五年的利润。",
+          "en": "Phone margins stabilize and EV losses narrow. Lower the five-year EBIT path if shipments recover while segment gross margin falls."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "core_ebit": "24",
+              "maint_capex": "0",
+              "extra_capex": "0",
+              "wacc": "0.1",
+              "liquid_credit": "1.0"
+            },
+            "label": {
+              "zh": "较低端",
+              "en": "Lower end"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {
+              "core_ebit": "30",
+              "maint_capex": "0",
+              "extra_capex": "0",
+              "wacc": "0.1",
+              "liquid_credit": "1.0"
+            },
+            "label": {
+              "zh": "较高端",
+              "en": "Upper end"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "销量增长，工厂也要继续花钱",
+          "en": "Volume grows alongside capital needs"
+        },
+        "body": {
+          "zh": "多卖车带来更高利润，首年扩建另花 80–120 亿元，第六年起每年额外维护 60–80 亿元。交付上升而经营现金流继续转弱，会支持这组假设。",
+          "en": "More deliveries lift profit but require another CNY8–12bn of expansion in year one and CNY6–8bn a year of maintenance from year six. Growing deliveries with weaker operating cash flow support this reading."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "core_ebit": "34",
+              "maint_capex": "8",
+              "extra_capex": "12",
+              "wacc": "0.105",
+              "liquid_credit": "1.0"
+            },
+            "label": {
+              "zh": "较低端",
+              "en": "Lower end"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {
+              "core_ebit": "38",
+              "maint_capex": "6",
+              "extra_capex": "8",
+              "wacc": "0.105",
+              "liquid_credit": "1.0"
+            },
+            "label": {
+              "zh": "较高端",
+              "en": "Upper end"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "利润回升较慢，扩建放缓",
+          "en": "Slow profit recovery with less expansion"
+        },
+        "body": {
+          "zh": "压住新增工厂投入能保护现金。若后续披露显示汽车产线开支继续加快，应重新提高资本需求。",
+          "en": "Slower factory expansion protects cash despite weaker earnings. Raise capital requirements if the next filing shows faster production-line spending."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "core_ebit": "17",
+              "maint_capex": "0",
+              "extra_capex": "0",
+              "wacc": "0.11",
+              "liquid_credit": "1.0"
+            },
+            "label": {
+              "zh": "较低端",
+              "en": "Lower end"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {
+              "core_ebit": "21",
+              "maint_capex": "0",
+              "extra_capex": "0",
+              "wacc": "0.11",
+              "liquid_credit": "1.0"
+            },
+            "label": {
+              "zh": "较高端",
+              "en": "Upper end"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "经营达标，仍要求更高回报",
+          "en": "Base operations, higher required return"
+        },
+        "body": {
+          "zh": "保留基准经营路径，用 11%–12% 折现企业现金流。若汽车毛利持续覆盖固定支出，投资者可降低对风险的补偿要求。",
+          "en": "Keep the base operating path and discount FCFF at 11–12%. If EV gross profit consistently pays for fixed costs, the investor may accept a lower risk premium."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "core_ebit": "23.0",
+              "maint_capex": "0",
+              "extra_capex": "0",
+              "wacc": "0.12",
+              "liquid_credit": "1.0"
+            },
+            "label": {
+              "zh": "较低端",
+              "en": "Lower end"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {
+              "core_ebit": "23.0",
+              "maint_capex": "0",
+              "extra_capex": "0",
+              "wacc": "0.11",
+              "liquid_credit": "1.0"
+            },
+            "label": {
+              "zh": "较高端",
+              "en": "Upper end"
+            }
+          }
+        ]
+      }
+    ],
+    "debate": [
+      {
+        "title": {
+          "zh": "汽车销量能否转成现金",
+          "en": "Will EV volume produce cash?"
+        },
+        "body": {
+          "zh": "多方预计 2027 年核心 EBIT 为 220–300 亿元；空方预计 170–230 亿元。统一从 2032 年起每年额外维护 50–80 亿元，按 10% 折现，两方分别得到每股 15.66–20.36 和 13.43–17.24 港元。下一季比较手机毛利和汽车分部经营亏损。",
+          "en": "Bulls see 2027 core EBIT of CNY22–30bn and bears CNY17–23bn. Applying CNY5–8bn of extra maintenance from 2032 and 10% WACC yields HK$15.66–20.36 versus HK$13.43–17.24. The next phone margin and EV segment loss test the two forecasts."
+        },
+        "source": "xiaomi-q3"
+      },
+      {
+        "title": {
+          "zh": "利润差怎样进入每股价值",
+          "en": "How the EBIT gap reaches shareholders"
+        },
+        "body": {
+          "zh": "固定维护支出为 65 亿元。把多空中点的首年 EBIT 从 200 亿升至 260 亿元，未来四年同步增加同一金额，解释全部每股 2.68 港元的价差。",
+          "en": "Hold maintenance at CNY6.5bn. Moving initial EBIT from the bear midpoint of CNY20bn to the bull midpoint of CNY26bn and shifting the four later years equally explains the HK$2.68 per-share gap."
+        },
+        "source": "xiaomi-q3"
+      }
+    ],
+    "method_notes": {
+      "dcf": {
+        "zh": "基准预测五年后，终值现值约占经营价值的 80%。末年仍需投入资金，终值现金受末年自由现金流约束。若设备使用周期缩短，应提高维持投入，再检验折现率。",
+        "en": "The terminal value supplies about 80% of base operating value after five forecast years. Reinvestment still absorbs cash in year five, limiting terminal cash to that run rate. Shorter equipment lives warrant higher upkeep and a discount-rate sensitivity check."
+      },
+      "epv": {
+        "zh": "以维护资本开支、折旧及正常营运资金还原零增长现金。9 月归母权益 2,722.74 亿元，折合模型每股 12.37 港元，可作账面参照；品牌、软件、产线的重建成本未独立披露。",
+        "en": "Deduct maintenance and normalized working capital to estimate zero-growth earnings power. September common equity of CNY272.27bn translates to HK$12.37 per modeled share. Separate replacement costs for brand, software and factories are unavailable."
+      },
+      "sotp": {
+        "zh": "手机与 AIoT 用 9.5% 折现，汽车与 AI 合并用 12.5%。后者价值为负 54.06 亿元，表示给定路径下的资金需求超过折现后的经营回报。集团净现金只加一次。",
+        "en": "Discount phones and AIoT at 9.5% and the combined EV and AI segment at 12.5%. The latter has negative CNY5.41bn of EV because funding needs exceed discounted operating returns. Group net cash enters once."
+      },
+      "forward": {
+        "zh": "使用 2027 年集团核心 EBIT 和扣全额投资后的 FCFF 反推报价倍数。手机与汽车公司的成本和现金口径不同，同期可比同行倍数不足。",
+        "en": "Implied multiples use 2027 group core EBIT and FCFF after all capital spending. Phone and auto peers have different cost and cash profiles, limiting comparable target multiples."
+      },
+      "pe": {
+        "zh": "2027 年核心 EBIT 为 230 亿元；前三季净财务费用、非控股损益和子公司奖励稀释按年化估计，税率 20%，剔除投资重估。股数用三季度 261.78 亿稀释股。列现价隐含 P/E，缺少同口径同行目标倍数。",
+        "en": "The estimate starts with CNY23bn of 2027 core EBIT. Annualize nine-month net finance costs, noncontrolling interests and subsidiary-award dilution, apply 20% tax and exclude investment marks. Use 26.178bn Q3 diluted shares. Peer estimates lack a matching basis, so the multiple is price-implied."
+      }
+    },
+    "sources": [
+      "xiaomi-q3",
+      "xiaomi-call",
+      "xiaomi-quote",
+      "xiaomi-fx",
+      "xiaomi-shares",
+      "xiaomi-h1"
+    ]
+  },
+  "quote": {
+    "value": "26.60",
+    "date": "2026-11-26T16:08:07+08:00",
+    "currency": "HKD",
+    "source": "xiaomi-quote",
+    "security": "01810.HK · B",
+    "symbol": "1810.HK"
+  },
+  "tradeoff": {
+    "zh": "手机和互联网服务每年留下的现金，能否负担汽车和 AI 的扩建，以及投产后反复发生的维护开支？集团用 capex，分部另做 SOTP。",
+    "en": "Can cash from phones and services pay for EV and AI expansion and the recurring upkeep afterward? The group uses capex, with a separate segment SOTP."
+  },
+  "risk": {
+    "zh": "手机提价后丢掉销量，汽车毛利又不足以负担已有工厂和售后，集团可能同时少赚服务利润、多花资本。",
+    "en": "Handset price hikes may cost volume while EV margins fail to cover existing factories and after-sales service, reducing service profits as cash needs rise."
+  },
+  "redline": {
+    "zh": "下一次年报若显示第四季经营现金净流出、手机毛利率又低于 9.5%，重算主业利润并延后汽车盈亏平衡；若持续依赖发股填补亏损，重新评估继续持有的理由。",
+    "en": "If the annual report shows both negative Q4 operating cash and a phone gross margin below 9.5%, lower core EBIT and push out EV break-even. Persistent equity issuance to fund losses would reopen the holding decision."
+  },
+  "hybrid": true
+}

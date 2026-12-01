@@ -16,14 +16,15 @@ TEAM = (*RESEARCHERS, *DEBATERS, REVIEWER)
 STAGES = {
     'setup': '立项', 'research': '独立研究', 'debate': '多空辩论',
     'valuation': '估值与报告', 'review': '独立复核', 'complete': '交付完成',
-    'limited': '有限交付', 'blocked': '流程受阻',
+    'limited': '有限交付', 'delivered': '已交付', 'blocked': '流程受阻',
 }
 NEXT = {
     'setup': {'research'}, 'research': {'debate'}, 'debate': {'valuation', 'research'},
-    'valuation': {'review', 'research', 'debate'},
-    'review': {'complete', 'limited', 'research', 'debate', 'valuation'},
+    'valuation': {'review', 'delivered', 'research', 'debate'},
+    'review': {'complete', 'limited', 'delivered', 'research', 'debate', 'valuation'},
     'complete': {'research', 'debate', 'valuation', 'review'},
     'limited': {'research', 'debate', 'valuation', 'review'},
+    'delivered': {'research', 'debate', 'valuation', 'review'},
 }
 ROLE_STAGE = {**dict.fromkeys(RESEARCHERS, 'research'),
               **dict.fromkeys(DEBATERS, 'debate'), REVIEWER: 'review'}
@@ -59,7 +60,8 @@ def start(state, question, next_action, display_timezone):
     for role in DEBATERS:
         state['roles'][role] = {'status': 'pending', 'attempts': 0, 'artifacts': [], 'note': ''}
     state['progress'] = {'stage': 'setup', 'question': question, 'next_action': next_action,
-                         'timezone': display_timezone, 'debate_protocol': 4, 'events': []}
+                         'timezone': display_timezone, 'debate_protocol': state.get('debate_protocol', 5), 'events': []}
+    state.update(phase='setup', next_action=next_action)
     event(state, '立项', question)
 
 
@@ -73,27 +75,30 @@ def set_stage(state, inspected, stage, note, next_action):
     current = progress['stage']
     previous = progress.get('blocked_from', current) if current == 'blocked' else current
     allowed = {previous, 'blocked'} | NEXT.get(previous, set())
-    if stage not in allowed or (stage == current and current in {'complete', 'limited'}):
+    if stage not in allowed or (stage == current and current in {'complete', 'limited', 'delivered'}):
         raise ValueError(f'invalid workflow transition: {current} → {stage}')
     if stage != current and any(record['status'] == 'running' for record in state['roles'].values()):
         raise ValueError('finish or stop running roles before changing stages')
     if not next_action.strip():
         raise ValueError('next action is required')
-    if stage in {'debate', 'valuation', 'review', 'complete', 'limited'}:
+    if stage in {'debate', 'valuation', 'review', 'complete', 'limited', 'delivered'}:
         if not has_current_roles(inspected, RESEARCHERS):
             raise ValueError('four valid research checkpoints are required')
-    if stage in {'valuation', 'review', 'complete', 'limited'}:
+    if stage in {'valuation', 'review', 'complete', 'limited', 'delivered'}:
         if not has_current_roles(inspected, DEBATERS):
             raise ValueError('two valid debate checkpoints are required')
     if stage in {'complete', 'limited'} and not has_current_roles(inspected, (REVIEWER,)):
         raise ValueError('a current independent review is required for delivery')
-    if previous in {'review', 'complete', 'limited'} and stage in {'research', 'debate', 'valuation'}:
-        reviewer = state['roles'][REVIEWER]
-        reviewer.update(status='pending', artifacts=[], note='等待复核修订后的研究。')
-        reviewer.pop('delivery_binding', None)
+    if previous in {'review', 'complete', 'limited', 'delivered'} and stage in {'research', 'debate', 'valuation'}:
+        state.pop('delivery_summary', None)
+        if previous in {'review', 'complete', 'limited'}:
+            reviewer = state['roles'][REVIEWER]
+            reviewer.update(status='pending', artifacts=[], note='等待复核修订后的研究。')
+            reviewer.pop('delivery_binding', None)
     if stage == 'blocked':
         progress['blocked_from'] = previous
     progress.update(stage=stage, next_action=next_action.strip())
+    state.update(phase=stage, next_action=next_action.strip())
     event(state, STAGES[stage], note)
 
 
@@ -144,8 +149,9 @@ def write_dashboard(directory, state, *, artifact_directory=None):
     active = {r['agent_id'] for r in records.values() if r['status'] == 'running' and r.get('agent_id')}
     queued = [role for role in TEAM if ROLE_STAGE[role] == stage and records[role]['status'] == 'pending']
     done = sum(records[role]['status'] == 'complete' for role in TEAM)
-    shown_stage = 'complete' if stage == 'limited' else stage
-    steps = ''.join(f'<li aria-current="step">{STAGES[key]}</li>' if key == shown_stage else f'<li>{STAGES[key]}</li>'
+    shown_stage = 'complete' if stage in {'limited', 'delivered'} else stage
+    step_labels = {**STAGES, 'complete': STAGES['delivered']} if stage == 'delivered' else STAGES
+    steps = ''.join(f'<li aria-current="step">{step_labels[key]}</li>' if key == shown_stage else f'<li>{step_labels[key]}</li>'
                     for key in ('setup', 'research', 'debate', 'valuation', 'review', 'complete'))
     cards = []
     for role in TEAM:
@@ -172,15 +178,27 @@ def write_dashboard(directory, state, *, artifact_directory=None):
                         f'<strong>{escape(item["kind"] + role)}</strong>'
                         f'<p>{escape(item["note"])}</p></li>')
     debate_link = ''
-    if stage in {'valuation', 'review', 'complete', 'limited'} or (stage == 'debate' and not replay):
+    if stage in {'valuation', 'review', 'complete', 'limited', 'delivered'} or (stage == 'debate' and not replay):
         debate_link = artifact_link('cross-examination.md', '查看多空交锋')
     deliverables = debate_link
     if stage in {'complete', 'limited'}:
         links = (('report.md', '正式报告'), ('leader-feedback.md', 'Leader 反馈'),
                  ('debate-ruling.md', '多空裁决'))
         deliverables = ' '.join((debate_link, *(artifact_link(path, label) for path, label in links)))
+    elif stage == 'delivered':
+        links = (('report.md', '正式报告'), ('attachments.md', '附件与模型'),
+                 ('evidence-audit.json', '数值核对'), ('leader-feedback.md', 'Leader 反馈'),
+                 ('debate-ruling.md', '多空裁决'))
+        deliverables = ' '.join(filter(None, (debate_link, *(artifact_link(path, label) for path, label in links))))
     if deliverables.strip():
         deliverables = f'<p class="files">{deliverables}</p>'
+    summary = state.get('delivery_summary')
+    if stage == 'delivered' and isinstance(summary, dict):
+        gaps = '、'.join(summary.get('disclosure_gaps') or ()) or '无'
+        deliverables += (f'<p class="next"><strong>已交付核对</strong>　'
+                         f'数值核对 {summary.get("pass_count", 0)} 项通过、'
+                         f'{summary.get("fail_count", 0)} 项冲突、'
+                         f'{summary.get("incomplete_count", 0)} 项待披露（{escape(gaps)}）。</p>')
     counts = (f'<span><b>{done}</b> / {len(TEAM)} 项角色产物已核对</span>' if replay else
               f'<span><b>{len(active)}</b> 个子智能体运行中</span>'
               f'<span><b>{len(queued)}</b> 项待派工</span><span><b>{done}</b> 项已完成</span>')
@@ -196,7 +214,7 @@ def write_dashboard(directory, state, *, artifact_directory=None):
     )
     content = page.split('<main>', 1)[1].split('</main>', 1)[0]
     revision = hashlib.sha256(content.encode('utf-8')).hexdigest() if replay else len(events)
-    payload = {'revision': revision, 'terminal': stage in {'complete', 'limited'}, 'content': content}
+    payload = {'revision': revision, 'terminal': stage in {'complete', 'limited', 'delivered'}, 'content': content}
     write_in_place(directory / 'progress-state.js', 'window.berkshireProgress(' + json.dumps(payload) + ');')
     write_in_place(directory / 'progress.html', page)
 

@@ -8,6 +8,8 @@ The website links eleven interactive company studies covering all seven Magnific
 
 [Buy-side research terminal / 买方研究终端](#buy-side-research-terminal--买方研究终端) · [Mastercard case / 万事达卡案例](#mastercard--万事达卡) · [Alphabet report / 谷歌研报](#alphabet--谷歌) · [English](#english) · [简体中文](#简体中文) · [Install / 安装](#install--安装)
 
+[Website source and build instructions · 网页源码与构建说明](berkshire-showcase/README.md)
+
 **From how a company makes money to what would change your valuation.**
 
 **从公司怎么赚钱，到哪些证据会改变估值。**
@@ -66,7 +68,7 @@ See how *The Intelligent Investor*, *Valuation* and *Financial Shenanigans* info
 
 ## English
 
-**Berkshire Team 2.2.13** runs fundamental company research in Codex. Four researchers independently cover business and moat, financials and valuation, industry and competition, and management and risk. Two debaters test the investment case. A separate reviewer checks the evidence, model, and strongest counterargument. **AI Value Investing Agents (AIVA) 1.2.2** adds analytical and writing guidance within the same team when enabled. Berkshire Library indexes investment materials in your workspace.
+**Berkshire Team 2.4.0** runs fundamental company research in Codex. Four researchers independently cover business and moat, financials and valuation, industry and competition, and management and risk. Two debaters test the investment case. The research lead reconciles the evidence and estimates. An independent review is available on request. **AI Value Investing Agents (AIVA) 1.2.3** adds analytical and writing guidance within the same team when enabled. Berkshire Library indexes investment materials in your workspace.
 
 > **Try a full study:** Use Berkshire Team to research Mastercard (MA). Explain how it earns money, test the most consequential valuation assumptions, and show what evidence would change your view.
 >
@@ -79,9 +81,9 @@ See how *The Intelligent Investor*, *Valuation* and *Financial Shenanigans* info
 | **Understand the company** | Its history, ownership, management and operations. Who pays, what they buy, why they return, and what it costs to grow. |
 | **Reconstruct the financial record** | A ten-year target with original filing links where available. Periods, currencies, units, accounting changes and missing figures are explicit. |
 | **Challenge the thesis** | Four independent research notes, verbatim bull/bear questions and answers, and the evidence that changed each position. The local dashboard updates as work is recorded. |
-| **Value and review** | A bridge from earnings to cash available to shareholders, suitable methods such as DCF and sum-of-the-parts, and controlled tests of disputed assumptions. Independent review supports a delivery status of complete, limited, or blocked. External analyst views come after the team's own valuation and are labeled as full reports, public summaries, or rating actions. |
+| **Value and review** | A bridge from earnings to cash available to shareholders, suitable methods such as DCF and sum-of-the-parts, and controlled tests of disputed assumptions. The market-implied assumptions and the investor’s assumptions can be checked against the same dated quote. External analyst views come after the team's own valuation and are labeled as full reports, public summaries, or rating actions. |
 
-English and Chinese requests use the same scope, evidence standards, six-part report structure, valuation and review. The requested language carries through to the debaters and reviewer. A company overview or earnings recap can run on its own.
+Full reports in both languages open with a conclusion and cover the business model, valuation and margin of safety. The research team works in the requested language. A company overview or earnings recap can run on its own.
 
 ### What's new
 
@@ -91,7 +93,7 @@ The local learning workflow records a baseline answer, source reading, teacher f
 
 ## 简体中文
 
-**伯克希尔团队 2.2.13** 在 Codex 中做公司基本面研究。四位研究员分别独立分析商业模式与护城河、财务与估值、行业与竞争、管理层与风险。两位辩手检验投资逻辑，再由独立复核员核查证据、模型和最强反证。启用 **AI Value Investing Agents（AIVA）1.2.2** 后，同一团队会采用它的分析与写作方法。伯克希尔资料库可为你工作区中的投资资料建立索引。
+**伯克希尔团队 2.4.0** 在 Codex 中做公司基本面研究。四位研究员分别独立分析商业模式与护城河、财务与估值、行业与竞争、管理层与风险。两位辩手检验投资逻辑，研究负责人核对证据与估值，需要时可另做独立复核。启用 **AI Value Investing Agents（AIVA）1.2.3** 后，同一团队会采用它的分析与写作方法。伯克希尔资料库可为你工作区中的投资资料建立索引。
 
 > **试做完整研究**　用伯克希尔团队研究万事达卡（MA）。说明它怎么赚钱，检验最影响估值的假设，写清什么证据会让你改判。
 >
@@ -104,9 +106,9 @@ The local learning workflow records a baseline answer, source reading, teacher f
 | **读懂公司** | 发展历史、股权、管理层和业务。谁付钱、买什么、为什么继续买，以及业务增长需要付出什么成本。 |
 | **还原长期财务** | 尽量整理十年数据，附可取得的原始财报链接，注明期间、币种、单位、口径变化和数据缺口。 |
 | **质疑投资逻辑** | 四份独立研究底稿、多空原始问答、哪些证据促使双方改判。本地面板随研究记录更新。 |
-| **估值并复核** | 从利润到股东可得现金的推导，适用的现金流折现或分部估值，以及对争议假设的单变量检验。独立复核后区分完整交付、附限制可用和受阻。团队先形成自己的估值，最后参考外部机构，并区分研报全文、公开摘要和评级行动。 |
+| **估值并复核** | 从利润到股东可得现金的推导，适用的现金流折现或分部估值，以及对争议假设的单变量检验。市价隐含的经营条件和投资人自己选择的假设，都用同一时点的报价检验。团队先形成自己的估值，最后参考外部机构，并区分研报全文、公开摘要和评级行动。 |
 
-中英文提问共用任务范围、取证标准、六部分报告结构、估值和复核。用户指定的语言会传给辩手和复核员。只问公司概况或财报复盘时，可以走对应专项流程。
+中英文完整研报先给出核心结论，再讲商业模式、估值分析和安全边际。研究团队使用你指定的语言。只问公司概况或财报复盘时，可以走对应专项流程。
 
 ### 这版增加了什么
 
@@ -137,9 +139,9 @@ python3 scripts/check_plugins.py
 python3 scripts/run_tests.py
 ```
 
-The offline suite verifies configurations, evidence and delivery rules, and workflow mechanics. See the Actions run for the published revision. [Delivery acceptance](docs/delivery-acceptance.md)
+The offline suite verifies plugin configuration, evidence, valuation and delivery. CI also builds the public website and checks the case pages in desktop and mobile Chromium against Python. See the Actions run for the published revision. [Delivery acceptance](docs/delivery-acceptance.md)
 
-离线测试覆盖配置、证据与交付规则、工作流机制。发布版本的结果可在 Actions 查看。[交付验收](docs/delivery-acceptance.md)
+离线测试覆盖插件配置、证据、估值和交付。CI 也会构建公开网站，用桌面和手机视口下的 Chromium 核对各案例页和 Python 的计算结果。发布版本的结果可在 Actions 查看。[交付验收](docs/delivery-acceptance.md)
 
 ## Data and licensing / 数据与许可
 

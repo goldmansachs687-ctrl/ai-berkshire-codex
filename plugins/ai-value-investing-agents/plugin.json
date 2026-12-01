@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-value-investing-agents",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Fernando maintained English-first AI Berkshire workflows, installed separately.",
   "license": "MIT",
   "repository": "https://github.com/FernandoAbishai/ai-value-investing-agents",

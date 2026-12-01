@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "design_reference": "https://github.com/patronus-ai/financebench",
+  "scope": "15 local frozen financial facts and derived answers; deterministic extraction and gate regression",
+  "documents": {
+    "apple_annual": {
+      "path": "apple-annual.xml",
+      "sha256": "bb178a6eff1fda3765e1c1423a477b6d99a12380fb8962e4b94733718e47f4ef",
+      "accession": "0000320193-26-000026",
+      "cik": "320193",
+      "form": "10-K",
+      "report_end": "2026-09-26",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "original_sha256": "edd39e7620e992bf51f3a8e82e383cc3d2faf931bdebf41b2d22dd50b872d380",
+      "table": "apple-annual-tables.htm",
+      "section": "Note 9 – Leases; Lease liability maturities; Consolidated Statements of Cash Flows"
+    },
+    "apple_nine_months": {
+      "path": "apple-9m.htm",
+      "sha256": "19bede026bca35aa6f8decc92d1542e91b4d2bdb0d9eb896aa62f810d8a1a7e8",
+      "accession": "0000320193-26-000020",
+      "cik": "320193",
+      "form": "10-Q",
+      "report_end": "2026-06-27",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+      "original_sha256": "9afca93bb6e1dd4a20410bb6e708cdf5e9d5cbed3827c55dcde7efb655edf0e4",
+      "table": null,
+      "section": "Condensed Consolidated Statements of Cash Flows"
+    },
+    "apple_debt": {
+      "path": "apple-debt.txt",
+      "sha256": "1f083f9c3a2118a622c7a9f857e7d4fadfd03609eff7023d8b075e6b3e90a791",
+      "accession": "0001140361-26-042798",
+      "cik": "320193",
+      "form": "8-K",
+      "report_end": "2026-11-05",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+      "original_sha256": "bf85aa3d286f5b80e6f8a8c02a9c50b9590f65c2b73df8749aca593a12ea7614",
+      "table": null,
+      "section": "Item 8.01 Other Events"
+    },
+    "alphabet_q3": {
+      "path": "alphabet-q3.xml",
+      "sha256": "950bc9a4dc7e5bfe36096f8adb29e9edab680a1fe817bc3bb4651b237dda1b6c",
+      "accession": "0001652044-26-000084",
+      "cik": "1652044",
+      "form": "10-Q",
+      "report_end": "2026-09-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "original_sha256": "b74e29c9e29e1287ddfb71da78577fcf7f1d26dd0aad599dbea9b778b465a6b1",
+      "table": "alphabet-q3-tables.htm",
+      "section": "Consolidated Statements of Income / Cash Flows; Note 15. Information about Segments and Geographic Areas"
+    },
+    "alphabet_q2": {
+      "path": "alphabet-q2.xml",
+      "sha256": "65c41cb1733402a2f23db1c3e871016139808f48fa7359754686e2a5b8af8109",
+      "accession": "0001652044-26-000071",
+      "cik": "1652044",
+      "form": "10-Q",
+      "report_end": "2026-06-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm",
+      "original_sha256": "2fb9daaea1fcae4a977e14e2aecc4f2eddbd7a582008b4ee65b45ff49b8978f2",
+      "table": "alphabet-q2-tables.htm",
+      "section": "Consolidated Statements of Income / Cash Flows; Note 15. Information about Segments and Geographic Areas"
+    },
+    "mastercard_note3": {
+      "path": "mastercard-note3.htm",
+      "sha256": "56f198a37f828d22230246883e4a9cc7045f0f5ac3863ab88e6e68043193bbb1",
+      "accession": "0001141391-26-000124",
+      "cik": "1141391",
+      "form": "10-Q",
+      "report_end": "2026-09-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+      "original_sha256": "2e69a0007cf85cafd326b16926c229eaa60883f7320a01f2045da0a1f60c8a3e",
+      "table": null,
+      "section": "Note 3. Revenue"
+    },
+    "mastercard_mdna": {
+      "path": "mastercard-mdna.htm",
+      "sha256": "606644e2084ce7a7f9a250cf3bdd607914ab8c0df2ca7db440d7209f2169e3d2",
+      "accession": "0001141391-26-000124",
+      "cik": "1141391",
+      "form": "10-Q",
+      "report_end": "2026-09-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+      "original_sha256": "2e69a0007cf85cafd326b16926c229eaa60883f7320a01f2045da0a1f60c8a3e",
+      "table": null,
+      "section": "MD&A, Financial Results, Net Revenue"
+    }
+  },
+  "cases": [
+    {
+      "id": "apple_operating_lease_liability",
+      "question": "苹果年报租赁到期附注中 Total lease liabilities 对应的 OperatingLeaseLiability 是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "12912000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": null,
+        "period_end": "2026-09-26",
+        "basis": "fiscal-end lease liability"
+      },
+      "operands": [
+        {
+          "document": "apple_annual",
+          "fact_id": "f-957",
+          "concept": "us-gaap:OperatingLeaseLiability",
+          "context_ref": "c-19",
+          "period_start": null,
+          "period_end": "2026-09-26",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Total lease liabilities",
+          "table_locator": "Lease liability maturities as of September 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "apple_finance_lease_liability",
+      "question": "苹果年报租赁到期附注中 Total lease liabilities 对应的 FinanceLeaseLiability 是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "1456000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": null,
+        "period_end": "2026-09-26",
+        "basis": "fiscal-end lease liability"
+      },
+      "operands": [
+        {
+          "document": "apple_annual",
+          "fact_id": "f-958",
+          "concept": "us-gaap:FinanceLeaseLiability",
+          "context_ref": "c-19",
+          "period_start": null,
+          "period_end": "2026-09-26",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Total lease liabilities",
+          "table_locator": "Lease liability maturities as of September 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "apple_next_year_operating_lease_payments",
+      "question": "苹果年报租赁到期附注中 2027 对应的 LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths 是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "1980000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": null,
+        "period_end": "2026-09-26",
+        "basis": "undiscounted FY2027 maturity bucket as of balance date"
+      },
+      "operands": [
+        {
+          "document": "apple_annual",
+          "fact_id": "f-933",
+          "concept": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths",
+          "context_ref": "c-19",
+          "period_start": null,
+          "period_end": "2026-09-26",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "2027",
+          "table_locator": "Lease liability maturities as of September 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "apple_q4_dividends_paid",
+      "question": "苹果FY2026第四季实际支付的股息及股息等价物是多少美元？",
+      "kind": "difference",
+      "expected": {
+        "value": "3943000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-06-28",
+        "period_end": "2026-09-26",
+        "basis": "cash payments magnitude, FY minus 9M"
+      },
+      "operands": [
+        {
+          "document": "apple_annual",
+          "fact_id": "f-331",
+          "concept": "us-gaap:PaymentsOfDividends",
+          "context_ref": "c-1",
+          "period_start": "2025-09-28",
+          "period_end": "2026-09-26",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Payments for dividends and dividend equivalents",
+          "table_locator": "Consolidated Statements of Cash Flows"
+        },
+        {
+          "document": "apple_nine_months",
+          "fact_id": "f-336",
+          "concept": "us-gaap:PaymentsOfDividends",
+          "context_ref": "c-1",
+          "period_start": "2025-09-28",
+          "period_end": "2026-06-27",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Payments for dividends and dividend equivalents",
+          "table_locator": "Condensed Consolidated Statements of Cash Flows"
+        }
+      ],
+      "formula": "annual - nine_months"
+    },
+    {
+      "id": "apple_subsequent_notes_face",
+      "question": "苹果11月9日期后美元债七档发行面额合计多少美元？",
+      "kind": "debt",
+      "expected": {
+        "value": "7500000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-11-09",
+        "period_end": "2026-11-09",
+        "basis": "issued principal at face, subsequent event"
+      },
+      "operands": [
+        {
+          "document": "apple_debt",
+          "original_label": "aggregate principal amount",
+          "table_locator": "Item 8.01 Other Events"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_q3_research_development",
+      "question": "Alphabet alphabet_q3_research_development 的披露金额是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "20640000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "basis": "reported positive expense or income"
+      },
+      "operands": [
+        {
+          "document": "alphabet_q3",
+          "fact_id": "f-222",
+          "concept": "us-gaap:ResearchAndDevelopmentExpense",
+          "context_ref": "c-41",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Research and development",
+          "table_locator": "Consolidated Statements of Income"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_9m_cash_capex",
+      "question": "Alphabet alphabet_9m_cash_capex 的披露金额是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "131953000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-01-01",
+        "period_end": "2026-09-30",
+        "basis": "cash paid magnitude positive"
+      },
+      "operands": [
+        {
+          "document": "alphabet_q3",
+          "fact_id": "f-490",
+          "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context_ref": "c-1",
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Purchases of property and equipment",
+          "table_locator": "Consolidated Statements of Cash Flows"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_q3_cash_capex",
+      "question": "Alphabet 2026Q3单季现金CapEx支付额是多少美元？",
+      "kind": "difference",
+      "expected": {
+        "value": "51355000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "basis": "cash purchases magnitude, 9M minus 6M"
+      },
+      "operands": [
+        {
+          "document": "alphabet_q3",
+          "fact_id": "f-490",
+          "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context_ref": "c-1",
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Purchases of property and equipment",
+          "table_locator": "Consolidated Statements of Cash Flows"
+        },
+        {
+          "document": "alphabet_q2",
+          "fact_id": "f-496",
+          "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context_ref": "c-1",
+          "period_start": "2026-01-01",
+          "period_end": "2026-06-30",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Purchases of property and equipment",
+          "table_locator": "Consolidated Statements of Cash Flows"
+        }
+      ],
+      "formula": "nine_months - six_months"
+    },
+    {
+      "id": "alphabet_9m_sbc",
+      "question": "Alphabet alphabet_9m_sbc 的披露金额是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "23338000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-01-01",
+        "period_end": "2026-09-30",
+        "basis": "reported positive expense or income"
+      },
+      "operands": [
+        {
+          "document": "alphabet_q3",
+          "fact_id": "f-466",
+          "concept": "us-gaap:ShareBasedCompensation",
+          "context_ref": "c-1",
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "dimensions": {},
+          "unit": "USD",
+          "original_label": "Stock-based compensation expense",
+          "table_locator": "Consolidated Statements of Cash Flows"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_q3_services_operating_income",
+      "question": "Alphabet alphabet_q3_services_operating_income 的披露金额是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "39157000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "basis": "reported positive expense or income"
+      },
+      "operands": [
+        {
+          "document": "alphabet_q3",
+          "fact_id": "f-1985",
+          "concept": "us-gaap:OperatingIncomeLoss",
+          "context_ref": "c-579",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "dimensions": {
+            "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+            "us-gaap:StatementBusinessSegmentsAxis": "goog:GoogleServicesMember"
+          },
+          "unit": "USD",
+          "original_label": "Google Services",
+          "table_locator": "Note 15. Information about Segments and Geographic Areas; Operating income (loss)"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_q3_cloud_operating_income",
+      "question": "Alphabet alphabet_q3_cloud_operating_income 的披露金额是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "11121000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "basis": "reported positive expense or income"
+      },
+      "operands": [
+        {
+          "document": "alphabet_q3",
+          "fact_id": "f-1989",
+          "concept": "us-gaap:OperatingIncomeLoss",
+          "context_ref": "c-583",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "dimensions": {
+            "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+            "us-gaap:StatementBusinessSegmentsAxis": "goog:GoogleCloudMember"
+          },
+          "unit": "USD",
+          "original_label": "Google Cloud",
+          "table_locator": "Note 15. Information about Segments and Geographic Areas; Operating income (loss)"
+        }
+      ]
+    },
+    {
+      "id": "mastercard_q3_value_added_services",
+      "question": "万事达卡 Q3 增值服务净收入是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "4058000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "basis": "net revenue by category"
+      },
+      "operands": [
+        {
+          "document": "mastercard_note3",
+          "fact_id": "f-534",
+          "concept": "us-gaap:Revenues",
+          "context_ref": "c-103",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "dimensions": {
+            "srt:ProductOrServiceAxis": "ma:ValueAddedServicesAndSolutionsMember"
+          },
+          "unit": "USD",
+          "original_label": "Value-added services and solutions",
+          "table_locator": "Note 3. Revenue"
+        }
+      ]
+    },
+    {
+      "id": "mastercard_9m_value_added_services",
+      "question": "万事达卡 9M 增值服务净收入是多少美元？",
+      "kind": "fact",
+      "expected": {
+        "value": "11334000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-01-01",
+        "period_end": "2026-09-30",
+        "basis": "net revenue by category"
+      },
+      "operands": [
+        {
+          "document": "mastercard_note3",
+          "fact_id": "f-536",
+          "concept": "us-gaap:Revenues",
+          "context_ref": "c-105",
+          "period_start": "2026-01-01",
+          "period_end": "2026-09-30",
+          "dimensions": {
+            "srt:ProductOrServiceAxis": "ma:ValueAddedServicesAndSolutionsMember"
+          },
+          "unit": "USD",
+          "original_label": "Value-added services and solutions",
+          "table_locator": "Note 3. Revenue"
+        }
+      ]
+    },
+    {
+      "id": "mastercard_q3_rebates",
+      "question": "万事达卡2026Q3计入网络净收入的返利与激励金额是多少美元？",
+      "kind": "rebates",
+      "expected": {
+        "value": "6369000000",
+        "unit": "USD",
+        "currency": "USD",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "basis": "contra revenue magnitude, not cash paid"
+      },
+      "operands": [
+        {
+          "document": "mastercard_mdna",
+          "original_label": "rebates and incentives",
+          "table_locator": "For the three months ended September 30, 2026:",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "unit": "USD"
+        }
+      ]
+    },
+    {
+      "id": "mastercard_q3_rebate_rate",
+      "question": "万事达卡2026Q3返利占加回返利后网络收入的百分比是多少？",
+      "kind": "rebate_rate",
+      "expected": {
+        "value": "52.558178",
+        "unit": "percent",
+        "currency": "N/A",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "basis": "rebates / (net payment network revenue + rebates), percent rounded to 6 decimals"
+      },
+      "operands": [
+        {
+          "document": "mastercard_mdna",
+          "original_label": "rebates and incentives",
+          "table_locator": "For the three months ended September 30, 2026:",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "unit": "USD"
+        },
+        {
+          "document": "mastercard_note3",
+          "fact_id": "f-530",
+          "concept": "us-gaap:Revenues",
+          "context_ref": "c-99",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "dimensions": {
+            "srt:ProductOrServiceAxis": "ma:PaymentNetworkMember"
+          },
+          "unit": "USD",
+          "original_label": "Payment network",
+          "table_locator": "Note 3. Revenue"
+        }
+      ],
+      "formula": "100 * rebates / (net_network + rebates)"
+    }
+  ],
+  "fixture_hashes": {
+    "alphabet-q2-tables.htm": "e7a65250d77e4d996f700a71fbac836d2fdce028b6be2289ae8af3f1fc3ffd2e",
+    "alphabet-q2.xml": "65c41cb1733402a2f23db1c3e871016139808f48fa7359754686e2a5b8af8109",
+    "alphabet-q3-tables.htm": "0e349133c4f2a4a629851128710eab690d477805ed2013f737a08e15b08cade6",
+    "alphabet-q3.xml": "950bc9a4dc7e5bfe36096f8adb29e9edab680a1fe817bc3bb4651b237dda1b6c",
+    "apple-9m.htm": "19bede026bca35aa6f8decc92d1542e91b4d2bdb0d9eb896aa62f810d8a1a7e8",
+    "apple-annual-tables.htm": "8703f65ea5eca187b89d82368413c13fcbc0cab7b6592b566f00d55f06d5c222",
+    "apple-annual.xml": "bb178a6eff1fda3765e1c1423a477b6d99a12380fb8962e4b94733718e47f4ef",
+    "apple-debt.txt": "1f083f9c3a2118a622c7a9f857e7d4fadfd03609eff7023d8b075e6b3e90a791",
+    "mastercard-mdna.htm": "606644e2084ce7a7f9a250cf3bdd607914ab8c0df2ca7db440d7209f2169e3d2",
+    "mastercard-note3.htm": "56f198a37f828d22230246883e4a9cc7045f0f5ac3863ab88e6e68043193bbb1",
+    "filing-provenance.json": "b8d368b484977646712c65afeb88caa90bb43d80a9292ec89bc5190f93293a0d",
+    "source-anchors.json": "4bf39e6599c1e1dd454effd6c9d8b6df9689e5745a9ca35c57962b67ecb0a932",
+    "source-headers.json": "4c54f55c441a4b504a335190a0065c5001f21c8b3bb3cc2f8781e3d4df8654af"
+  }
+}

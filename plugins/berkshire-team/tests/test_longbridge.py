@@ -50,6 +50,11 @@ class LongbridgeTests(unittest.TestCase):
         f = fixture(); f['report'] = 'qf'
         with self.assertRaises(ValueError): self.run_report(f)
 
+    def test_financial_report_envelope_may_not_name_another_security(self):
+        with self.assertRaisesRegex(ValueError, 'symbol differs from request'):
+            self.run_report(dict(fixture(), symbol='MSFT.US'))
+        self.assertEqual(self.run_report(dict(fixture(), symbol='AAPL.US'))['status'], 'FETCHED_UNVERIFIED')
+
     def test_empty_is_not_success(self):
         self.assertEqual(self.run_report({'report': 'af', 'list': {}})['status'], 'EMPTY')
         with self.assertRaises(ValueError): self.run_report({'income_statement': {}})
@@ -70,6 +75,16 @@ class LongbridgeTests(unittest.TestCase):
         self.assertEqual(len(out['rows']), 1)
         self.assertEqual(out['rows'][0]['price'], '100')
         self.assertEqual(out['rows'][0]['raw']['post_market']['last_done'], '102')
+
+    def test_quote_requires_positive_price_and_valid_time_by_retrieval(self):
+        base = {'symbol': 'AAPL.US', 'last_done': '100', 'timestamp': '2026-11-06T16:00:00-05:00'}
+        for changed in ({'timestamp': None}, {'timestamp': '2026-11-06T16:00:00'},
+                        {'timestamp': '2026-11-06T16:00:00-00:00'},
+                        {'timestamp': '2026-11-07T04:00:01+00:00'}, {'last_done': '0'}, {'last_done': '-1'}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                normalize([dict(base, **changed)], 'quote', 'AAPL.US', TIME)
+        missing = normalize([dict(base, last_done=None)], 'quote', 'AAPL.US', TIME)
+        self.assertEqual(missing['status'], 'EMPTY')
 
     def test_cli_preserves_existing_files(self):
         with tempfile.TemporaryDirectory() as d:

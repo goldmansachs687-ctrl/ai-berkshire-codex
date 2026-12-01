@@ -1,0 +1,953 @@
+{
+  "base_value": "468.28",
+  "business": [
+    {
+      "title": {
+        "zh": "支付网络靠交易收费",
+        "en": "The network earns transaction fees"
+      },
+      "body": {
+        "zh": "持卡人通过商家付款，万事达卡的网络连接发卡行和收单机构，处理授权、清算和结算。公司向参与机构收取网络服务费，收入随交易笔数、金额和跨境活动变化，并受客户返利影响。",
+        "en": "Mastercard connects card issuers and acquirers when people pay merchants, handling authorization, clearing and settlement. Network fees vary with transaction counts, spending and cross-border activity. Customer incentives reduce net revenue."
+      },
+      "source": "ma_10k"
+    },
+    {
+      "title": {
+        "zh": "增值服务将同一张网络用于更多用途",
+        "en": "Services put the same network to more uses"
+      },
+      "body": {
+        "zh": "银行和商家还可以购买安全、身份验证、客户运营和数据洞察服务。这些服务带来新增收入。研究要继续追问，增长来自交易量、定价还是客户使用增加，以及它能留下多少现金。",
+        "en": "Banks and merchants can also buy security, authentication, customer engagement and data insights. These services add revenue. The research asks how much comes from payment activity, pricing or higher adoption, and how much cash that growth can generate."
+      },
+      "source": "ma_10k"
+    },
+    {
+      "title": {
+        "zh": "利润证据只能落到集团",
+        "en": "Profit evidence is available at group level"
+      },
+      "body": {
+        "zh": "万事达卡的财报拆列支付网络和增值服务两类净收入，可报告经营分部只有支付解决方案。公开文件支持对服务收入的跟踪，独立服务利润率仍缺披露。",
+        "en": "Mastercard breaks out net revenue for the payment network and services, and reports one operating segment called Payment Solutions. The filings support tracking services revenue. A standalone services operating margin remains unavailable."
+      },
+      "source": "ma_10q"
+    },
+    {
+      "title": {
+        "zh": "谁承担扩张和回购的成本",
+        "en": "Who pays for growth and buybacks"
+      },
+      "body": {
+        "zh": "公司用现金签订和续签合同，投资服务产品并回购股票。管理层若以新增收入衡量表现，股东还要核对奖励股份的稀释、激励付款与实际回购价格。",
+        "en": "The company spends cash to sign and renew contracts, build its services offering and repurchase shares. Investors evaluating growth incentives must also consider dilution from awards, incentive payments and the price paid for repurchases."
+      },
+      "source": "ma_10q"
+    }
+  ],
+  "evidence": [
+    {
+      "title": {
+        "zh": "集团净收入",
+        "en": "Group net revenue"
+      },
+      "value": {
+        "zh": "98.07 亿美元 · 同比 +14%",
+        "en": "$9.807bn · +14% YoY"
+      },
+      "body": {
+        "zh": "2026 年第三季度，支付网络净收入 57.49 亿美元，同比增 11%。同季度跨境交易金额按本币计同比增 11%，经网络处理的交易笔数同比增 9%。",
+        "en": "In Q3 2026, payment network net revenue was $5.749bn, up 11% year over year. Cross-border volume rose 11% in local currency, and switched transactions rose 9%."
+      },
+      "source": "ma_earnings"
+    },
+    {
+      "title": {
+        "zh": "增值服务及解决方案净收入",
+        "en": "Value-added services and solutions net revenue"
+      },
+      "value": {
+        "zh": "40.58 亿美元 · 同比 +19%",
+        "en": "$4.058bn · +19% YoY"
+      },
+      "body": {
+        "zh": "2026 年第三季度，增长来自基础业务量、多类服务需求和定价。该季增长为讨论首年增速提供观察起点。未来一年增速与服务的利润和现金兑现仍待验证。",
+        "en": "Q3 2026 growth reflected core volume drivers, demand across several services and pricing. It anchors the first-year growth discussion. The next year's growth, services margins and cash conversion remain open questions."
+      },
+      "source": "ma_10q"
+    },
+    {
+      "title": {
+        "zh": "支付网络客户返利及激励",
+        "en": "Payment network rebates and incentives"
+      },
+      "value": {
+        "zh": "63.69 亿美元 · 同比 +18%",
+        "en": "$6.369bn · +18% YoY"
+      },
+      "body": {
+        "zh": "2026 年第三季度，万事达卡将返利增加主要归因于业务量增长及新签、续签协议。18% 是当季返利金额的同比变化，估值试算用的是第五年全球返利率假设。",
+        "en": "Mastercard primarily attributed the Q3 2026 increase to growth in its activity drivers and to new and renewed deals. The 18% figure is year-over-year growth in quarterly rebates. The valuation test changes an assumed global rebate rate in year five."
+      },
+      "source": "ma_10q"
+    },
+    {
+      "title": {
+        "zh": "Capital One 借记卡换发",
+        "en": "Capital One debit-card reissuance"
+      },
+      "value": {
+        "zh": "部分借记卡转入自有网络",
+        "en": "Legacy debit cards moved to its own network"
+      },
+      "body": {
+        "zh": "Capital One 在 2026 年第三季度报告中，将部分非利息收入增长归因于原 Capital One 客户借记卡换发至其 Global Payment Network。该披露确认了这部分业务的迁移，万事达卡全球的返利幅度仍待证实。",
+        "en": "Capital One attributed part of its Q3 2026 non-interest income growth to reissuing legacy Capital One customer debit cards onto its Global Payment Network. This identifies the affected activity. The effect on Mastercard's global rebates remains unquantified."
+      },
+      "source": "cof_10q"
+    },
+    {
+      "title": {
+        "zh": "集团经营现金流",
+        "en": "Group operating cash flow"
+      },
+      "value": {
+        "zh": "118.59 亿美元 · 前九个月",
+        "en": "$11.859bn · first nine months"
+      },
+      "body": {
+        "zh": "截至 2026 年 9 月末前九个月，集团经营现金流由上年同期的 126.46 亿美元降至 118.59 亿美元，集团净利润由 109.08 亿美元升至 128.98 亿美元。公司指出，客户激励付款、诉讼和解支出及客户结算时点都影响了当期现金流。服务自身的现金兑现仍缺独立数据。",
+        "en": "For the first nine months of 2026, operating cash flow fell from $12.646bn to $11.859bn, while net income rose from $10.908bn to $12.898bn. Mastercard pointed to customer incentives, litigation settlements and customer settlement timing as cash-flow factors. Services cash conversion remains undisclosed separately."
+      },
+      "source": "ma_10q"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "services",
+      "title": {
+        "zh": "增值服务增速下降",
+        "en": "Slower services growth"
+      },
+      "metric": {
+        "zh": "首年增值服务净收入增速",
+        "en": "Year-one services net revenue growth"
+      },
+      "base_assumption": "15%",
+      "stress_assumption": "11%",
+      "value": "460.46",
+      "bull": {
+        "zh": "哪些产品或客户披露支持把首年增值服务净收入增速下调到 11%？",
+        "en": "What product or customer disclosures support lowering first-year services net revenue growth to 11%?"
+      },
+      "bear": {
+        "zh": "缺少直接证据支持 11%。如果用 15% 作收入基准，还需要解释新增收入会留下多少现金。",
+        "en": "There is no direct evidence for 11%. A 15% revenue assumption still needs an explanation of how much cash the additional revenue will generate."
+      },
+      "resolution": {
+        "zh": "保留 15% 作为有条件的首年基准，把 11% 留在独立压力测试里，并跟踪服务增长转成现金的证据。",
+        "en": "Keep 15% as a conditional first-year base and use 11% as a standalone stress test. Track evidence of cash generation from services growth separately."
+      },
+      "sources": [
+        "berkshire_replay",
+        "ma_10q"
+      ]
+    },
+    {
+      "id": "rebates",
+      "title": {
+        "zh": "支付网络返利率上升",
+        "en": "Higher network rebates"
+      },
+      "metric": {
+        "zh": "第五年全球网络返利率",
+        "en": "Year-five global network rebate rate"
+      },
+      "base_assumption": "54.5%",
+      "stress_assumption": "57%",
+      "value": "465.67",
+      "bull": {
+        "zh": "Capital One 迁移的是部分借记卡业务。这件事能支撑把第五年的全球网络返利率上调到 57% 吗？",
+        "en": "Capital One moved part of its debit-card activity. Is that enough to put the year-five global network rebate rate at 57%?"
+      },
+      "bear": {
+        "zh": "局部迁移支持继续观察发卡行议价，仍缺把影响外推至全球所需的合同和交易量证据。",
+        "en": "The migration warrants monitoring issuer bargaining power. The contract and volume evidence needed to extrapolate globally is still missing."
+      },
+      "resolution": {
+        "zh": "保留 54.5% 为基准。分别核查后续续约和实际交易量，在 57% 的单变量试算中固定交易量。",
+        "en": "Retain 54.5% as the base and monitor contract renewals and actual transaction volumes. Hold volume fixed in the standalone 57% test."
+      },
+      "sources": [
+        "berkshire_replay",
+        "cof_10q",
+        "ma_10q"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "time": "20:02",
+      "title": {
+        "zh": "独立取证",
+        "en": "Independent research"
+      },
+      "body": {
+        "zh": "团队核对业务、财务、行业与风险所需的证据。",
+        "en": "The team checks evidence for the business, financial, industry and risk analyses."
+      }
+    },
+    {
+      "time": "20:14",
+      "title": {
+        "zh": "多空交锋",
+        "en": "Bull and bear debate"
+      },
+      "body": {
+        "zh": "双方提交开篇，再互相质询哪些事实足以推翻估值假设。",
+        "en": "The sides submit opening cases and then challenge which facts would overturn valuation assumptions."
+      }
+    },
+    {
+      "time": "20:17:33",
+      "title": {
+        "zh": "质询截图",
+        "en": "Cross-examination snapshot"
+      },
+      "body": {
+        "zh": "公开截图记录双方开篇交齐后的质询阶段。",
+        "en": "The published dashboard captures cross-examination after both sides filed their opening cases."
+      }
+    },
+    {
+      "time": "20:21",
+      "title": {
+        "zh": "独立复核",
+        "en": "Independent review"
+      },
+      "body": {
+        "zh": "复核员抽查 13 组事实，并独立复算 438 项。",
+        "en": "The reviewer checks 13 groups of facts and independently recomputes 438 calculations."
+      }
+    },
+    {
+      "time": "20:26",
+      "title": {
+        "zh": "附限制交付",
+        "en": "Limited delivery"
+      },
+      "body": {
+        "zh": "由于增值服务独立利润率未披露，交付范围限于集团层面的条件估值。",
+        "en": "Delivery is limited to conditional group-level valuation because a standalone services margin was unavailable."
+      }
+    }
+  ],
+  "audit": {
+    "facts": 13,
+    "recomputations": 438,
+    "events": 27,
+    "version": "2.2.8",
+    "decision": {
+      "zh": "LIMITED（附限制可用）。438 项独立复算全部通过，公开结果适用于集团层面的条件估值。增值服务独立营业利润率仍缺证据。",
+      "en": "LIMITED. All 438 independent recomputations passed. The public results support a conditional group-level valuation. Standalone services operating margin remains unavailable."
+    }
+  },
+  "monitor": [
+    {
+      "title": {
+        "zh": "服务增长来自哪一层",
+        "en": "Identify the source of services growth"
+      },
+      "body": {
+        "zh": "下一份财报发布后，按同口径比对服务净收入增速。把交易量、服务需求和定价分开看，有连续且可归因的减速证据时再下修 15% 首年假设。",
+        "en": "Compare the next reported services growth rate on the same basis. Separate payment activity, service demand and pricing. Revisit the 15% first-year assumption if the slowdown persists and its drivers are identifiable."
+      },
+      "source": "ma_10q"
+    },
+    {
+      "title": {
+        "zh": "返利和集团现金流",
+        "en": "Rebates and group cash"
+      },
+      "body": {
+        "zh": "对照下一季返利与处理笔数的同比增速，以及经营现金与净利润的差额。剔除和解和结算时点后仍持续恶化，就下调现金转化。",
+        "en": "Compare next quarter’s growth in rebates and switched transactions, then reconcile operating cash to net income. Reduce cash conversion if the gap persists after timing and settlements."
+      },
+      "source": "ma_10q"
+    }
+  ],
+  "sources": {
+    "ma_10k": {
+      "title": {
+        "zh": "万事达卡 2025 年 Form 10-K",
+        "en": "Mastercard 2025 Form 10-K"
+      },
+      "body": {
+        "zh": "业务章节解释四方支付网络，财务附注 3 解释网络与增值服务如何确认收入。",
+        "en": "The business section describes the four-party network. Note 3 covers network and services revenue recognition."
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+    },
+    "ma_10q": {
+      "title": {
+        "zh": "万事达卡 2026 年第三季度 Form 10-Q",
+        "en": "Mastercard Q3 2026 Form 10-Q"
+      },
+      "body": {
+        "zh": "2026 年 10 月 29 日提交。看管理层讨论中的净收入及现金流，以及附注 17 的分部报告。",
+        "en": "Filed October 29, 2026. See Net Revenue and Cash Flows in management's discussion, and Note 17 for segment reporting."
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm"
+    },
+    "ma_earnings": {
+      "title": {
+        "zh": "万事达卡 2026 年第三季度业绩公告",
+        "en": "Mastercard Q3 2026 earnings release"
+      },
+      "body": {
+        "zh": "2026 年 10 月 29 日公布。第三季度关键经营指标与网络及增值服务的收入驱动。",
+        "en": "Published October 29, 2026. See the third-quarter key business drivers and the discussion of network and services revenue."
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000122/ma09302026-exx991xearnings.htm"
+    },
+    "cof_10q": {
+      "title": {
+        "zh": "Capital One 2026 年第三季度 Form 10-Q",
+        "en": "Capital One Q3 2026 Form 10-Q"
+      },
+      "body": {
+        "zh": "集团经营表现章节记录原 Capital One 客户借记卡转入 Global Payment Network 后的收入影响。",
+        "en": "The Total Company Performance section describes the revenue effect of reissuing legacy Capital One debit cards onto the Global Payment Network."
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/927628/000092762826000152/cof-20260930.htm"
+    },
+    "berkshire_replay": {
+      "title": {
+        "zh": "AI 伯克希尔万事达卡公开复盘",
+        "en": "AI Berkshire's public Mastercard replay"
+      },
+      "body": {
+        "zh": "2026 年 11 月 10 日香港时间的取证、两项单变量试算、质询截图和独立复核结果。",
+        "en": "Public evidence from the November 10, 2026 Hong Kong time run, including both standalone sensitivities, the cross-examination screenshot and the review result."
+      },
+      "url": "https://github.com/goldmansachs687-ctrl/ai-berkshire-codex#mastercard--万事达卡"
+    },
+    "ma_quote": {
+      "url": "https://chartexchange.com/symbol/nyse-ma/historical/",
+      "title": {
+        "zh": "ChartExchange 2026-11-09 收盘行情",
+        "en": "ChartExchange November 9, 2026 close"
+      },
+      "body": {
+        "zh": "纽约 11 月 9 日常规收盘，A 类股未复权历史价格。",
+        "en": "November 9 regular close, unadjusted Class A price."
+      }
+    },
+    "ma_quote_check": {
+      "url": "https://www.schwab.wallst.com/ser/perfMonitor/public/dmFetch.asp?doctag=SERP_C_1261_20261111&feed=7276&pageID=C#page=4",
+      "title": {
+        "zh": "嘉信理财 11 月 9 日行情交叉核对",
+        "en": "Schwab November 9 close cross-check"
+      },
+      "body": {
+        "zh": "纽约 11 月 9 日常规收盘，A 类股未复权历史价格。",
+        "en": "November 9 regular close, unadjusted Class A price."
+      }
+    },
+    "visa_10k": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+      "title": {
+        "zh": "Visa 2026 年报",
+        "en": "Visa FY2026 filing"
+      },
+      "body": {
+        "zh": "同业年度财务和股数。",
+        "en": "Annual financials and shares for the peer."
+      }
+    },
+    "visa_close": {
+      "url": "https://chartexchange.com/symbol/nyse-v/historical/",
+      "title": {
+        "zh": "Visa 历史报价",
+        "en": "Visa historical close"
+      },
+      "body": {
+        "zh": "与 MA 同日的常规收盘。",
+        "en": "Regular close on the same date as MA."
+      }
+    },
+    "visa_guidance": {
+      "url": "https://s1.q4cdn.com/050606653/files/content_files/4Q26-Earnings-Deck_vFINAL.pdf#page=22",
+      "title": {
+        "zh": "Visa 业绩演示",
+        "en": "Visa earnings presentation"
+      },
+      "body": {
+        "zh": "第 22 页，管理层业绩展望。",
+        "en": "Page 22, management outlook."
+      }
+    },
+    "replay_image": {
+      "url": "https://github.com/goldmansachs687-ctrl/ai-berkshire-codex/blob/main/docs/examples/mastercard-progress.png",
+      "title": {
+        "zh": "原研究公开截图",
+        "en": "Published research screenshot"
+      },
+      "body": {
+        "zh": "11 月 10 日质询时间线。",
+        "en": "November 10 cross-examination timeline."
+      }
+    }
+  },
+  "symbol": "NYSE:MA",
+  "name": {
+    "zh": "万事达卡",
+    "en": "Mastercard"
+  },
+  "quote": {
+    "value": "655.81",
+    "currency": "USD",
+    "symbol": "NYSE:MA",
+    "timestamp": "2026-11-09T16:00:00-05:00",
+    "source": "ma_quote",
+    "cross_check": "ma_quote_check",
+    "date": "2026-11-09T16:00:00-05:00"
+  },
+  "research_date": "2026-11-10",
+  "period": {
+    "zh": "截至 2026 年 9 月的滚动十二个月",
+    "en": "Twelve months to September 2026"
+  },
+  "archetype": "fcff",
+  "headline": {
+    "zh": "银行续约后，每一笔支付还能留下多少现金？",
+    "en": "How much cash survives the next round of bank renewals?"
+  },
+  "summary": {
+    "zh": "银行和收单机构每次处理交易都要付费，客户采用反欺诈等服务又带来收入。估值取决于新增收入能否覆盖续约返利和持续投入。",
+    "en": "Banks and acquirers pay for each transaction, while fraud prevention and other services generate additional fees. Value depends on how much of that growth survives renewal incentives and continuing investment."
+  },
+  "scope": {
+    "zh": "公开财报及情景估值",
+    "en": "Public filings and conditional valuations"
+  },
+  "labs": [],
+  "tradeoff": {
+    "zh": "支付网络的覆盖面带来复购，但发卡行能在续约时要求更多返利。估值先看集团利润率能守住多少。",
+    "en": "Network reach brings repeat usage, but issuers can demand larger rebates at renewal. The valuation starts with the margin Mastercard can sustain."
+  },
+  "risk": {
+    "zh": "如果大型发卡行持续转移路由，余下合同又需要更高返利，收入增长可能长期不能转化为股东现金。",
+    "en": "Large issuers could shift routing away while remaining contracts require higher incentives, persistently shrinking cash available to shareholders."
+  },
+  "redline": {
+    "zh": "若接连披露大客户迁走交易、续约返利增加且集团经营现金持续落后净利润，重估网络利润率，并重新考虑继续持有的依据。",
+    "en": "If successive filings show large customers shifting transactions, richer renewal incentives and cash generation persistently trailing income, cut the network margin assumption and revisit the case for ownership."
+  },
+  "analysis": [
+    {
+      "title": {
+        "zh": "收单机构愿意多付多少",
+        "en": "The price of retaining bank clients"
+      },
+      "body": {
+        "zh": "处理笔数增加支持网络的吸引力，部分借记卡迁移则说明大型发卡行有其他选择。Visa 是可比网络，同日市价与前瞻利润的对照见本章计算明细。",
+        "en": "Rising switched transactions support network demand, while debit migrations show large issuers have alternatives. The worksheet compares Visa using a matched close and prospective earnings."
+      },
+      "source": "cof_10q"
+    }
+  ],
+  "valuation": {
+    "case_models": {
+      "conservative": {
+        "archetype": "fcff",
+        "balance_date": "2026-09-30",
+        "valuation_as_of": "2026-11-09",
+        "equityUnits": "871.176114",
+        "cashExposure": "9738.24",
+        "fixedBridge": "-23938",
+        "fx": 1,
+        "taxLossRefund": false,
+        "marginMode": "parallel_shift",
+        "scaleReinvestmentWithRev": true,
+        "margin": "0.53",
+        "roic": "0.18",
+        "tax": "0.20",
+        "forecast": [
+          {
+            "revenue": "38828.16",
+            "margin": "0.55",
+            "netReinvestment": "578.534400"
+          },
+          {
+            "revenue": "41351.99040",
+            "margin": "0.547777777777777777777777777777777777777778",
+            "netReinvestment": "615.4263360000000000000000000000000000000"
+          },
+          {
+            "revenue": "43833.1098240",
+            "margin": "0.545555555555555555555555555555555555555556",
+            "netReinvestment": "636.8206521600000000000000000000000000000"
+          },
+          {
+            "revenue": "46243.9308643200",
+            "margin": "0.543333333333333333333333333333333333333333",
+            "netReinvestment": "655.3049918688000000000000000000000000000"
+          },
+          {
+            "revenue": "48556.127407536000",
+            "margin": "0.541111111111111111111111111111111111111111",
+            "netReinvestment": "670.5369975326400000000000000000000000000"
+          },
+          {
+            "revenue": "50789.709268282656000",
+            "margin": "0.538888888888888888888888888888888888888889",
+            "netReinvestment": "686.5836415425590400000000000000000000000"
+          },
+          {
+            "revenue": "52922.877057550527552000",
+            "margin": "0.536666666666666666666666666666666666666667",
+            "netReinvestment": "699.8821937169349996800000000000000000000"
+          },
+          {
+            "revenue": "54933.946385737447598976000",
+            "margin": "0.534444444444444444444444444444444444444444",
+            "netReinvestment": "710.2250101123280797478400000000000000000"
+          },
+          {
+            "revenue": "56801.700562852520817341184000",
+            "margin": "0.532222222222222222222222222222222222222222",
+            "netReinvestment": "717.4373397977310656426265600000000000000"
+          },
+          {
+            "revenue": "58505.75157973809644186141952000",
+            "margin": "0.53",
+            "netReinvestment": "721.381597148227014380233036800000"
+          }
+        ]
+      },
+      "upside": {
+        "archetype": "fcff",
+        "balance_date": "2026-09-30",
+        "valuation_as_of": "2026-11-09",
+        "equityUnits": "871.176114",
+        "cashExposure": "9738.24",
+        "fixedBridge": "-23938",
+        "fx": 1,
+        "taxLossRefund": false,
+        "marginMode": "parallel_shift",
+        "scaleReinvestmentWithRev": true,
+        "margin": "0.62",
+        "roic": "0.35",
+        "tax": "0.20",
+        "forecast": [
+          {
+            "revenue": "41368.32",
+            "margin": "0.60",
+            "netReinvestment": "724.412160"
+          },
+          {
+            "revenue": "46746.2016",
+            "margin": "0.602222222222222222222222222222222222222222",
+            "netReinvestment": "804.2001408000000000000000000000000000000"
+          },
+          {
+            "revenue": "52355.745792",
+            "margin": "0.604444444444444444444444444444444444444444",
+            "netReinvestment": "867.6095016960000000000000000000000000000"
+          },
+          {
+            "revenue": "58114.87782912",
+            "margin": "0.606666666666666666666666666666666666666667",
+            "netReinvestment": "925.6495856025600000000000000000000000000"
+          },
+          {
+            "revenue": "63926.3656120320",
+            "margin": "0.608888888888888888888888888888888888888889",
+            "netReinvestment": "976.3299475292160000000000000000000000000"
+          },
+          {
+            "revenue": "69615.8121515028480",
+            "margin": "0.611111111111111111111111111111111111111111",
+            "netReinvestment": "1012.0822203696906240000000000000000000000"
+          },
+          {
+            "revenue": "75045.8454993200701440",
+            "margin": "0.613333333333333333333333333333333333333333",
+            "netReinvestment": "1034.7694318199383326720000000000000000000"
+          },
+          {
+            "revenue": "80073.9171477745148436480",
+            "margin": "0.615555555555555555555555555555555555555556",
+            "netReinvestment": "1042.8370690585516947210240000000000000000"
+          },
+          {
+            "revenue": "84558.0565080498876748922880",
+            "margin": "0.617777777777777777777777777777777777777778",
+            "netReinvestment": "1035.1956008864289278986813440000000000000"
+          },
+          {
+            "revenue": "88363.1690509121326202624409600",
+            "margin": "0.62",
+            "netReinvestment": "1011.31435583627665659171176448000"
+          }
+        ]
+      }
+    },
+    "case_controls": {
+      "conservative": {
+        "margin": "0.53",
+        "rev_scale": 1,
+        "liquid_credit": 1,
+        "wacc": "0.10",
+        "g": "0.025"
+      },
+      "base": {
+        "margin": "0.585",
+        "rev_scale": 1,
+        "liquid_credit": 1,
+        "wacc": "0.09",
+        "g": "0.03"
+      },
+      "upside": {
+        "margin": "0.62",
+        "rev_scale": 1,
+        "liquid_credit": 1,
+        "wacc": "0.085",
+        "g": "0.0325"
+      }
+    },
+    "reverse_cases": [
+      {
+        "key": "margin",
+        "low": 0.4,
+        "high": 0.62
+      },
+      {
+        "key": "rev_scale",
+        "low": 0.5,
+        "high": 3,
+        "controls": {
+          "margin": 0.62
+        }
+      }
+    ],
+    "model": {
+      "archetype": "fcff",
+      "balance_date": "2026-09-30",
+      "valuation_as_of": "2026-11-09",
+      "equityUnits": "871.176114",
+      "cashExposure": "9738.24",
+      "fixedBridge": "-23938",
+      "fx": 1,
+      "taxLossRefund": false,
+      "marginMode": "parallel_shift",
+      "scaleReinvestmentWithRev": true,
+      "margin": "0.585",
+      "roic": "0.25",
+      "tax": "0.20",
+      "forecast": [
+        {
+          "revenue": "40279.68",
+          "margin": "0.585",
+          "netReinvestment": "548.0524800"
+        },
+        {
+          "revenue": "44307.6480",
+          "margin": "0.585",
+          "netReinvestment": "588.083328000"
+        },
+        {
+          "revenue": "48295.336320",
+          "margin": "0.585",
+          "netReinvestment": "608.78708352000"
+        },
+        {
+          "revenue": "52158.96322560",
+          "margin": "0.585",
+          "netReinvestment": "622.0439318016000"
+        },
+        {
+          "revenue": "55810.0906513920",
+          "margin": "0.585",
+          "netReinvestment": "626.950737971712000"
+        },
+        {
+          "revenue": "59381.9364530810880",
+          "margin": "0.585",
+          "netReinvestment": "642.039282853613568000"
+        },
+        {
+          "revenue": "62826.0887673597911040",
+          "margin": "0.585",
+          "netReinvestment": "652.488717746454994944000"
+        },
+        {
+          "revenue": "66093.0453832625002414080",
+          "margin": "0.585",
+          "netReinvestment": "657.914801571791732441088000"
+        },
+        {
+          "revenue": "69133.3254708925752525127680",
+          "margin": "0.585",
+          "netReinvestment": "658.022359835761452403458048000"
+        },
+        {
+          "revenue": "71898.658489728278262613278720",
+          "margin": "0.585",
+          "netReinvestment": "652.61859244522591038372052992000"
+        }
+      ]
+    },
+    "reference_controls": {
+      "margin": "0.585",
+      "rev_scale": 1,
+      "liquid_credit": 1,
+      "wacc": "0.09",
+      "g": "0.03"
+    },
+    "controls": [
+      {
+        "key": "margin",
+        "min": 0.4,
+        "max": 0.85,
+        "step": 0.001,
+        "label": {
+          "zh": "第十年营业利润率",
+          "en": "Year 10 operating margin"
+        },
+        "unit": "%"
+      },
+      {
+        "key": "rev_scale",
+        "min": 0.5,
+        "max": 3,
+        "step": 0.01,
+        "label": {
+          "zh": "逐年净收入及净再投资倍数",
+          "en": "Revenue and net reinvestment scale"
+        },
+        "unit": "×"
+      },
+      {
+        "key": "wacc",
+        "min": 0.07,
+        "max": 0.14,
+        "step": 0.001,
+        "label": {
+          "zh": "要求的企业回报率",
+          "en": "Required operating return"
+        },
+        "unit": "%"
+      },
+      {
+        "key": "liquid_credit",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "label": {
+          "zh": "剩余现金计入比例",
+          "en": "Surplus cash credited"
+        },
+        "unit": "%"
+      }
+    ],
+    "views": [
+      {
+        "title": {
+          "zh": "续约更昂贵",
+          "en": "Costlier renewals"
+        },
+        "body": {
+          "zh": "保守模型里增长放缓，返利压低利润率。如果下季网络净收入与处理笔数的差距收窄，这一担忧会减轻。两端只改变所需回报。",
+          "en": "The conservative path assumes slower growth and rebate pressure. An improving spread between network revenue and switched transactions would weaken the case. The endpoints vary only the return hurdle."
+        },
+        "endpoints": [
+          {
+            "scenario": "conservative",
+            "controls": {
+              "wacc": 0.105
+            },
+            "label": {
+              "zh": "要求 10.5%",
+              "en": "10.5% hurdle"
+            }
+          },
+          {
+            "scenario": "conservative",
+            "controls": {},
+            "label": {
+              "zh": "要求 10%",
+              "en": "10% hurdle"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "服务增长，现金仍要核实",
+          "en": "Services grow, cash remains uncertain"
+        },
+        "body": {
+          "zh": "采用基准收入和利润率，比较把剩余现金一半或全部留给股东。下一季激励预付若上升，现金归属应再核实。",
+          "en": "Use base revenue and margins and credit half or all surplus cash. More incentive prepayments next quarter would warrant checking the cash available to shareholders."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "liquid_credit": 0.5
+            },
+            "label": {
+              "zh": "计入一半现金",
+              "en": "Half of surplus cash"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {},
+            "label": {
+              "zh": "计入全部现金",
+              "en": "Full surplus cash"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "交易量和服务一起增长",
+          "en": "Both networks and services grow"
+        },
+        "body": {
+          "zh": "沿用顺利情景的收入与利润率，比较对该增长要求的回报。若下两季服务采用放缓或集团现金持续落后，应下调这条路径。",
+          "en": "Use the upside revenue and margin path at two return hurdles. Slower adoption or weak cash conversion in the next two quarters would call for a cut."
+        },
+        "endpoints": [
+          {
+            "scenario": "upside",
+            "controls": {
+              "wacc": 0.095
+            },
+            "label": {
+              "zh": "要求 9.5%",
+              "en": "9.5% hurdle"
+            }
+          },
+          {
+            "scenario": "upside",
+            "controls": {},
+            "label": {
+              "zh": "要求 8.5%",
+              "en": "8.5% hurdle"
+            }
+          }
+        ]
+      }
+    ],
+    "fixed_note": {
+      "zh": "集团收入按十年预测，营业利润率整条曲线同步调整。以 20% 正常税率、3% 永续增长、25% 终期 ROIC、9% WACC 和 8.7118 亿股反推。先以顺利情景的 62% 为利润率上界；超出后固定在 62%，同比例改变逐年收入和净再投资。金额为百万美元。",
+      "en": "The margin shift applies to the ten-year group path. Hold tax at 20%, perpetual growth at 3%, terminal ROIC at 25%, WACC at 9% and shares at 871.18m. At the upside margin ceiling of 62%, scale revenue and net reinvestment together to recover the quote. Amounts are USD millions."
+    },
+    "methods": {
+      "epv": {
+        "normalized_nopat": "17012.80",
+        "depreciation_amortization": "1231",
+        "maintenance_capex": "1431",
+        "maintenance_nwc_investment": 0,
+        "wacc": "0.09",
+        "capital_bridge": "-14199.76",
+        "shares": "871.176114"
+      },
+      "sotp": {
+        "segments": [
+          {
+            "id": "network",
+            "enterprise_value": "302330.256000000000000000000000000000"
+          },
+          {
+            "id": "services",
+            "enterprise_value": "202730.400000000000000000000000000000"
+          }
+        ],
+        "unallocated_cost_pv": 0,
+        "capital_bridge": "-14199.76",
+        "shares": "871.176114"
+      },
+      "forward": {
+        "ebit": "23563.61280",
+        "fcff": "18302.8377600",
+        "ev_ebit_multiple": 23,
+        "ev_fcff_multiple": 30,
+        "capital_bridge": "-14199.76",
+        "shares": "871.176114"
+      },
+      "pe": {
+        "net_income": "18475.6902400",
+        "diluted_shares": "871.176114",
+        "pe_multiple": 28
+      }
+    },
+    "method_notes": {
+      "dcf": {
+        "zh": "终值现金流取第十年自由现金流按永续增速延伸值，与第十一年税后经营利润扣除永续再投资后的较低值。永续再投资率＝永续增速÷稳态投入资本回报率。",
+        "en": "Terminal cash flow is the lower of year-ten FCFF grown at the perpetual rate and year-eleven NOPAT after sustainable reinvestment. The reinvestment rate is perpetual growth divided by terminal ROIC."
+      },
+      "epv": {
+        "zh": "以过去十二个月设备和软件全部现金开支代理必要维护。受理网络、规则和银行关系没有独立重置报价，账面设备无法代表复制成本。",
+        "en": "Trailing equipment and software purchases proxy upkeep. There is no observable standalone cost to replicate the acceptance network, rules and bank relationships."
+      },
+      "sotp": {
+        "zh": "两类收入沿用滚动十二个月占比，首年收入与营业利润来自同一集团 DCF。给定服务利润率后，以集团营业利润减去服务利润求网络利润。两项倍数为可调假设，股权桥只加一次。万事达卡披露一个经营分部，服务与支付网络均缺可独立校验的利润率。",
+        "en": "Scale both revenue categories in line with their trailing mix and reconcile to the year-one DCF. Allocate services EBIT using the chosen margin, assigning the remainder to network EBIT. Each multiple is a model input and the equity bridge is applied once. Mastercard reports one operating segment, with no standalone margins for either revenue category."
+      },
+      "forward": {
+        "zh": "首年集团 EBIT、FCFF 分别乘假设的 23 倍、30 倍。可在明细中查看 Visa 同日报价怎样支持这一量级。",
+        "en": "Apply assumed multiples of 23× and 30× to year-one EBIT and FCFF. The worksheet shows the comparison with Visa’s same-date price."
+      },
+      "pe": {
+        "zh": "取首年 EBIT 减滚动净利息、扣税，以当前普通股数代理前瞻稀释股数，再乘 28 倍。未来授股或回购会改变该分母。",
+        "en": "Deduct trailing net interest and tax from year-one EBIT, proxy future diluted shares with current common shares, and apply 28×. Awards or buybacks would change that denominator."
+      }
+    },
+    "debate": [
+      {
+        "title": {
+          "zh": "收单机构愿意多付多少",
+          "en": "The price of retaining bank clients"
+        },
+        "body": {
+          "zh": "处理笔数增加支持网络的吸引力，部分借记卡迁移则说明大型发卡行有其他选择。Visa 是可比网络，同日市价与前瞻利润的对照见本章计算明细。",
+          "en": "Rising switched transactions support network demand, while debit migrations show large issuers have alternatives. The worksheet compares Visa using a matched close and prospective earnings."
+        },
+        "source": "cof_10q"
+      },
+      {
+        "title": {
+          "zh": "良好的利润能否变成现金",
+          "en": "Can margins convert into cash?"
+        },
+        "body": {
+          "zh": "空方关注续约预付款，多方期待用户采用更多增值服务。若新增营收主要伴随更高返利或持续预付，应先调降现金转化，随后重新估计稳态利润率。",
+          "en": "The bear case focuses on upfront incentives and the bull case on wider services adoption. If added revenue requires richer rebates or repeated prepayments, lower cash conversion and revisit sustainable margins."
+        },
+        "source": "ma_10q"
+      }
+    ],
+    "amount_unit": "USD million",
+    "sources": [
+      "ma_10q",
+      "ma_10k",
+      "ma_quote",
+      "ma_quote_check",
+      "visa_10k",
+      "visa_close",
+      "visa_guidance"
+    ],
+    "expected_cases": {
+      "conservative": "253.421658947614204985329527765221336462833",
+      "base": "413.593141415441721312129910725825602347182",
+      "upside": "603.250664786217613601275815701082152938307"
+    }
+  }
+}

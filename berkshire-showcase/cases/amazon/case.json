@@ -1,0 +1,495 @@
+{
+  "symbol": "AMZN",
+  "name": {
+    "zh": "亚马逊",
+    "en": "Amazon"
+  },
+  "headline": {
+    "zh": "AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？",
+    "en": "Can AWS profits and fulfillment efficiency keep pace with spending on servers, warehouses and equipment?"
+  },
+  "summary": {
+    "zh": "消费者和商家为商品、配送和平台服务付费，AWS 则按企业使用的云资源收费。AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？",
+    "en": "Consumers and merchants pay for goods, fulfillment and marketplace services. AWS charges businesses for cloud usage. Can AWS profits and fulfillment efficiency keep pace with spending on servers, warehouses and equipment?"
+  },
+  "period": {
+    "zh": "2025 财年（截至 2025-12-31）",
+    "en": "FY2025 ended 2025-12-31"
+  },
+  "scope": {
+    "zh": "已披露业务的历史估值试算",
+    "en": "Historical valuation of disclosed operations"
+  },
+  "research_date": "2026-12-01",
+  "archetype": "capex",
+  "quote": {
+    "value": 208.72,
+    "currency": "USD",
+    "date": "2026-02-09T16:00:00-05:00",
+    "source": "price",
+    "symbol": "AMZN"
+  },
+  "sources": [
+    {
+      "id": "annual",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "title": {
+        "zh": "2025 财年年报",
+        "en": "FY2025 annual report"
+      },
+      "note": {
+        "zh": "合并报表、业务分部、租赁和股数附注。模型假设另列。",
+        "en": "Consolidated financials, operating segments, leases and share counts. Forecasts are case assumptions."
+      }
+    },
+    {
+      "id": "price",
+      "url": "https://chartexchange.com/symbol/nasdaq-amzn/historical",
+      "title": {
+        "zh": "该证券的历史行情",
+        "en": "Daily trading history"
+      },
+      "note": {
+        "zh": "2026-02-09 常规交易时段未复权收盘。",
+        "en": "2026-02-09 unadjusted regular-session close."
+      }
+    }
+  ],
+  "labs": [],
+  "tradeoff": {
+    "zh": "AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？",
+    "en": "Can AWS profits and fulfillment efficiency keep pace with spending on servers, warehouses and equipment?"
+  },
+  "risk": {
+    "zh": "云客户用量或定价低于扩建时的计划，零售配送又无法腾出足够的现金填补缺口。",
+    "en": "Cloud usage or pricing undershoots capacity plans and fulfillment cannot release enough cash to offset the shortfall."
+  },
+  "business": [
+    {
+      "title": {
+        "zh": "客户为什么留下",
+        "en": "What keeps customers"
+      },
+      "body": {
+        "zh": "Prime 配送和较多的商品选择吸引买家复购，商家为触达这些买家购买配送和广告。若商家把交易带回自营网站，平台的收费空间就会缩小。",
+        "en": "Prime delivery and assortment bring shoppers back. Merchants buy fulfillment and ads to reach them. A shift to direct channels would weaken those fees."
+      },
+      "source": "annual"
+    },
+    {
+      "title": {
+        "zh": "谁决定下一笔投入",
+        "en": "Who allocates capital"
+      },
+      "body": {
+        "zh": "零售先收款再向供应商结算可支持增长。管理层也可把资金投进多年才回本的云设施，付款时点和折旧年限都会拉开利润与现金的差距。",
+        "en": "Collections ahead of supplier payments can fund retail growth. Management also commits capital to long-lived cloud facilities, separating cash spending from reported expense."
+      },
+      "source": "annual"
+    },
+    {
+      "title": {
+        "zh": "投入和每股现金的关系",
+        "en": "From investment to cash per share"
+      },
+      "body": {
+        "zh": "设备净投入包括净购置 1,283.20 亿美元及新取得的融资租赁设备 29.11 亿美元，扣除设备折旧摊销 419 亿美元。资本桥扣除长期及当期到期债务 683.96 亿、短期融资 4.55 亿、融资租赁 122.86 亿，以及设施融资义务约 81.58 亿美元。经营租赁费用已在营业利润中扣除。 股数沿用财年加权平均稀释股数。",
+        "en": "Net investment includes USD 128.320bn of net purchases and USD 2.911bn in new finance-leased assets less USD 41.9bn of equipment D&A. The equity bridge deducts USD 68.396bn of notes including current maturities, USD 0.455bn of short-term borrowing, USD 12.286bn of finance leases and about USD 8.158bn of facility financing. Operating rent remains in EBIT. Shares use the annual diluted weighted-average count."
+      },
+      "source": "annual"
+    }
+  ],
+  "evidence": [
+    {
+      "label": {
+        "zh": "AWS 营业利润",
+        "en": "AWS operating income"
+      },
+      "value": {
+        "zh": "USD 45.606 bn",
+        "en": "USD 45.606 bn"
+      },
+      "note": {
+        "zh": "对照北美和国际零售分部，再看全集团设备购建现金，云收入增长只解释了投资回报的一部分。",
+        "en": "Compare North America and International profits with group investment. AWS revenue growth explains only part of the return."
+      },
+      "source": "annual"
+    },
+    {
+      "label": {
+        "zh": "全年收入和营业利润",
+        "en": "Annual revenue and operating income"
+      },
+      "value": {
+        "zh": "716.924 / 79.975 十亿美元",
+        "en": "USD 716.924bn / 79.975bn"
+      },
+      "note": {
+        "zh": "模型从披露的营业利润起算，股权薪酬保留在费用中。",
+        "en": "The model starts from reported operating profit after stock compensation."
+      },
+      "source": "annual"
+    }
+  ],
+  "monitor": [
+    {
+      "title": {
+        "zh": "AWS 的收入与利润",
+        "en": "AWS revenue and profit"
+      },
+      "body": {
+        "zh": "下一季把 AWS 收入同比与分部营业利润率对照；增收却降利时下调集团核心利润路径。",
+        "en": "Compare next-quarter AWS sales growth and operating margin. Cut the group profit path if earnings fall despite higher sales."
+      },
+      "source": "annual"
+    },
+    {
+      "title": {
+        "zh": "设备购置与经营现金",
+        "en": "Equipment purchases and operating cash"
+      },
+      "body": {
+        "zh": "用连续十二个月的同口径现金流核对新增设备。若现金支出长时间快于经营现金，提高设备更新投入。",
+        "en": "Compare equipment purchases with trailing operating cash flow. Raise the replacement allowance if spending persistently outgrows cash generation."
+      },
+      "source": "annual"
+    }
+  ],
+  "analysis": [
+    {
+      "title": {
+        "zh": "这组假设的时点",
+        "en": "Basis of this historical reconstruction"
+      },
+      "body": {
+        "zh": "以报价当时已公开的年报重建。本页的增长、维护投入、回报要求和估值倍数均为分析者的条件假设，未引入后续业绩；下一次季报指估值日之后的首次可比披露。",
+        "en": "Reconstructed from the annual filing available at the quoted close. Growth, upkeep, required returns and multiples are illustrative assumptions. Later results are excluded; the next quarter refers to the first comparable release after the valuation date."
+      },
+      "source": "annual"
+    }
+  ],
+  "redline": {
+    "zh": "下一季把 AWS 收入同比与分部营业利润率对照；增收却降利时下调集团核心利润路径。 若前述永久损失风险持续两个可比季度、且后续披露不能解释恢复路径，重新评估继续持有的依据。",
+    "en": "Compare next-quarter AWS sales growth and operating margin. Cut the group profit path if earnings fall despite higher sales. Reconsider holding if the permanent-loss risk persists for two comparable quarters without evidence of recovery."
+  },
+  "valuation": {
+    "model": {
+      "equityUnits": 10.827,
+      "fx": 1,
+      "tax": 0.21,
+      "taxLossRefund": false,
+      "cashExposure": 123.029,
+      "fixedBridge": -89.295,
+      "balance_date": "2025-12-31",
+      "valuation_as_of": "2026-02-09",
+      "rows": [
+        {
+          "ebit": 94.3705,
+          "netReinvestment": 84.86445
+        },
+        {
+          "ebit": 111.35719,
+          "netReinvestment": 71.4648
+        },
+        {
+          "ebit": 131.4014842,
+          "netReinvestment": 58.06515
+        },
+        {
+          "ebit": 155.05375136,
+          "netReinvestment": 49.13205
+        },
+        {
+          "ebit": 182.9634266,
+          "netReinvestment": 40.19895
+        }
+      ],
+      "ebitMode": "parallel_shift",
+      "maintStartYear": 1,
+      "expansionLag": 1,
+      "expansionRoic": 0,
+      "roic": 0.18,
+      "g": 0.025
+    },
+    "reference_controls": {
+      "wacc": 0.085,
+      "core_ebit": 94.3705,
+      "maint_capex": 7,
+      "extra_capex": 0,
+      "liquid_credit": 1
+    },
+    "case_controls": {
+      "base": {
+        "wacc": 0.085,
+        "core_ebit": 94.3705,
+        "maint_capex": 7,
+        "extra_capex": 0,
+        "liquid_credit": 1
+      },
+      "conservative": {
+        "wacc": 0.105,
+        "core_ebit": 75.4964,
+        "maint_capex": 10.5,
+        "extra_capex": 0,
+        "liquid_credit": 1
+      },
+      "upside": {
+        "wacc": 0.075,
+        "core_ebit": 113.2446,
+        "maint_capex": 3.5,
+        "extra_capex": 0,
+        "liquid_credit": 1
+      }
+    },
+    "reverse_cases": [
+      {
+        "key": "maint_capex",
+        "low": 0,
+        "high": 21
+      },
+      {
+        "key": "core_ebit",
+        "low": 47.18525,
+        "high": 283.1115
+      }
+    ],
+    "controls": [
+      {
+        "key": "core_ebit",
+        "label": {
+          "zh": "首年营业利润（整条路径同步调整）",
+          "en": "Year-one EBIT, parallel shift"
+        },
+        "min": 47.18525,
+        "max": 283.1115,
+        "step": 0.1,
+        "unit": "USD bn"
+      },
+      {
+        "key": "maint_capex",
+        "label": {
+          "zh": "每年额外设备更新支出",
+          "en": "Additional annual replacement spending"
+        },
+        "min": 0,
+        "max": 21,
+        "step": 0.1,
+        "unit": "USD bn"
+      },
+      {
+        "key": "extra_capex",
+        "label": {
+          "zh": "首年一次性扩建",
+          "en": "One-off year-one expansion"
+        },
+        "min": 0,
+        "max": 131.231,
+        "step": 0.1,
+        "unit": "USD bn"
+      },
+      {
+        "key": "wacc",
+        "label": {
+          "zh": "企业资本成本",
+          "en": "Operating discount rate"
+        },
+        "min": 0.055,
+        "max": 0.15,
+        "step": 0.001,
+        "unit": "%"
+      }
+    ],
+    "amount_unit": "USD billion",
+    "fixed_note": {
+      "zh": "五年营业利润从年报基数每年增长 18%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 89.331 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 7 十亿美元更新费用。首年额外扩建没有预设回报。 股权桥按十亿美元计，现金及证券 123.029，扣除债务、融资租赁等已计入索偿 89.295，分摊到 10.827 十亿股。",
+      "en": "Five years of EBIT grow 18% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 89.331bn starting proxy, plus USD 7bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. Equity bridge in USD billions: cash and securities 123.029 less included claims 89.295, across 10.827 billion shares."
+    },
+    "sources": [
+      "annual",
+      "price"
+    ],
+    "views": [
+      {
+        "title": {
+          "zh": "云定价承压",
+          "en": "Cloud pricing weakens"
+        },
+        "body": {
+          "zh": "云客户用量或定价低于扩建时的计划，零售配送又无法腾出足够的现金填补缺口。",
+          "en": "Cloud usage or pricing undershoots capacity plans and fulfillment cannot release enough cash to offset the shortfall."
+        },
+        "endpoints": [
+          {
+            "scenario": "conservative",
+            "controls": {
+              "wacc": 0.11
+            },
+            "label": {
+              "zh": "要求回报提高半个百分点",
+              "en": "Return hurdle +0.5 points"
+            }
+          },
+          {
+            "scenario": "conservative",
+            "controls": {},
+            "label": {
+              "zh": "原情景假设",
+              "en": "Scenario assumptions"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "云利润增长，设备继续更新",
+          "en": "Cloud grows, equipment needs renewal"
+        },
+        "body": {
+          "zh": "AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？",
+          "en": "Can AWS profits and fulfillment efficiency keep pace with spending on servers, warehouses and equipment?"
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "maint_capex": 7.7
+            },
+            "label": {
+              "zh": "设备更新贵一成",
+              "en": "10% costlier upkeep"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {},
+            "label": {
+              "zh": "原情景假设",
+              "en": "Scenario assumptions"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "云和配送一起增效",
+          "en": "Cloud and fulfillment scale"
+        },
+        "body": {
+          "zh": "下一季把 AWS 收入同比与分部营业利润率对照；增收却降利时下调集团核心利润路径。",
+          "en": "Compare next-quarter AWS sales growth and operating margin. Cut the group profit path if earnings fall despite higher sales."
+        },
+        "endpoints": [
+          {
+            "scenario": "upside",
+            "controls": {
+              "wacc": 0.08
+            },
+            "label": {
+              "zh": "要求回报提高半个百分点",
+              "en": "Return hurdle +0.5 points"
+            }
+          },
+          {
+            "scenario": "upside",
+            "controls": {},
+            "label": {
+              "zh": "原情景假设",
+              "en": "Scenario assumptions"
+            }
+          }
+        ]
+      }
+    ],
+    "debate": [
+      {
+        "title": {
+          "zh": "支持利润改善的证据",
+          "en": "What supports an earnings recovery"
+        },
+        "body": {
+          "zh": "Prime 配送和较多的商品选择吸引买家复购，商家为触达这些买家购买配送和广告。若商家把交易带回自营网站，平台的收费空间就会缩小。",
+          "en": "Prime delivery and assortment bring shoppers back. Merchants buy fulfillment and ads to reach them. A shift to direct channels would weaken those fees."
+        },
+        "source": "annual"
+      },
+      {
+        "title": {
+          "zh": "什么会推翻顺利情景",
+          "en": "What would invalidate the upside"
+        },
+        "body": {
+          "zh": "用连续十二个月的同口径现金流核对新增设备。若现金支出长时间快于经营现金，提高设备更新投入。",
+          "en": "Compare equipment purchases with trailing operating cash flow. Raise the replacement allowance if spending persistently outgrows cash generation."
+        },
+        "source": "annual"
+      }
+    ],
+    "methods": {
+      "epv": {
+        "capital_bridge": 33.734,
+        "shares": 10.827,
+        "normalized_nopat": 63.18025,
+        "depreciation_amortization": 41.9,
+        "maintenance_capex": 48.9,
+        "maintenance_nwc_investment": 0,
+        "wacc": 0.085,
+        "book_equity": 411.065
+      },
+      "forward": {
+        "capital_bridge": 33.734,
+        "shares": 10.827,
+        "ebit": 94.3705,
+        "fcff": -17.311755,
+        "ev_ebit_multiple": 18,
+        "ev_fcff_multiple": 25
+      },
+      "pe": {
+        "net_income": 74.552695,
+        "diluted_shares": 10.827,
+        "pe_multiple": 22
+      },
+      "sotp": {
+        "capital_bridge": 33.734,
+        "shares": 10.827,
+        "unallocated_cost_pv": 0,
+        "segments": [
+          {
+            "id": "North America",
+            "enterprise_value": 473.904
+          },
+          {
+            "id": "International",
+            "enterprise_value": 71.25
+          },
+          {
+            "id": "AWS",
+            "enterprise_value": 1185.756
+          }
+        ]
+      }
+    },
+    "method_notes": {
+      "dcf": {
+        "zh": "五年营业利润从年报基数每年增长 18%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 89.331 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 7 十亿美元更新费用。首年额外扩建没有预设回报。 股权桥按十亿美元计，现金及证券 123.029，扣除债务、融资租赁等已计入索偿 80.682，分摊到 10.827 十亿股。",
+        "en": "Five years of EBIT grow 18% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 89.331bn starting proxy, plus USD 7bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. Equity bridge in USD billions: cash and securities 123.029 less included claims 80.682, across 10.827 billion shares."
+      },
+      "epv": {
+        "zh": "按常态税后利润加回折旧代理，再扣除设备更新与必要营运资金。账面权益每股 37.97 美元仅供参照，年报未披露复制无形资产的市场成本。",
+        "en": "Add back depreciation and deduct replacement spending and maintenance working capital. Book equity of USD 37.97 per share is a reference; the cost of reproducing intangible assets is unobserved."
+      },
+      "sotp": {
+        "zh": "以年报各分部营业利润乘本案例的条件倍数（按表列顺序）：29.619 × 16 + 4.75 × 15 + 45.606 × 26。分部利润合计等于集团营业利润，集团资本桥只计一次。",
+        "en": "Annual reported segment EBIT times illustrative multiples, in table order: 29.619 × 16 + 4.75 × 15 + 45.606 × 26. Segment EBIT sums to group EBIT; apply the equity bridge once."
+      },
+      "forward": {
+        "zh": "首年 EBIT、FCFF 分别以 18 倍和 25 倍作条件比较。这些倍数是假设；首年现金为负时 EV/FCFF 无经济意义。",
+        "en": "Apply illustrative 18× EBIT and 25× FCFF to year one. A negative first-year cash flow makes EV/FCFF inapplicable."
+      },
+      "pe": {
+        "zh": "以首年营业利润按 21% 正常税率估算普通股盈利，净利息、投资损益和少数权益利润在本试算中取零。每股盈利直接乘投资人假设的倍数。",
+        "en": "Use Y1 EBIT after an assumed 21% tax and neutral net interest, investment gains and noncontrolling earnings. Multiply this normalized common EPS directly by the assumed multiple."
+      }
+    }
+  },
+  "mixed": true
+}

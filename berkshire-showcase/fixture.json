@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "hero_symbol": "DEMO-FW",
+  "quote_as_of": "2026-09-14T16:00:00-04:00",
+  "market": {
+    "base_currency": "USD",
+    "nav": "1000000",
+    "cash": "850000",
+    "single_name_cap_pct": "18",
+    "sector_caps_pct": {"network_services": "25"},
+    "sector_labels": {"network_services": "仓配网络软件"},
+    "positions": {
+      "DEMO-FW": {"price": "25", "currency": "USD", "fx_rate": "1", "quantity": "1200", "market_value": "30000", "sector_group": "network_services"},
+      "DEMO-QG": {"price": "30", "currency": "USD", "fx_rate": "1", "quantity": "4000", "market_value": "120000", "sector_group": "network_services"}
+    },
+    "candidates": {
+      "DEMO-FW": {"company": "霜纬联仓", "company_en": "Frostweave Logistics", "sector_group": "network_services", "price": "25", "currency": "USD", "fx_rate": "1", "bear": "18.545377", "first_tier": "26.287704", "base": "32.859630", "bull": "43.731378"},
+      "DEMO-QG": {"company": "港序系统", "company_en": "Quayglyph Systems", "sector_group": "network_services", "price": "30", "currency": "USD", "fx_rate": "1", "bear": "23", "first_tier": "27.20", "base": "34", "bull": "39"},
+      "DEMO-CR": {"company": "杉桥路由", "company_en": "Cedarspan Routeware", "sector_group": "network_services", "price": "42", "currency": "USD", "fx_rate": "1", "bear": "29", "first_tier": "36", "base": "45", "bull": "55"}
+    },
+    "selected_symbol": "DEMO-FW",
+    "target_pct": "3"
+  },
+  "sector_labels_en": {"network_services": "Warehouse network software"},
+  "pitch": {
+    "zh": "霜纬联仓靠仓库订阅和订单量收费。25 美元的报价隐含未来五年收入年增约 6.8%。基准情景仍需证明，新增仓库能留住客户、用原有系统多接单，并按原付款条件收到现金。",
+    "en": "Frostweave earns warehouse subscriptions and per-order fees. At $25, the price implies about 6.8% annual revenue growth over five years. The base case still depends on new sites retaining customers, processing more orders on the existing platform, and collecting cash on original terms."
+  },
+  "roles": [
+    {
+      "id": "business",
+      "title": {"zh": "商业分析", "en": "Business"},
+      "finding": {
+        "zh": "续约的 100 个样本客户里，94 个仍使用同一套排程和对账流程。更换系统要重做接口、培训和仓内异常处理，迁移成本来自实际工作量。",
+        "en": "Of 100 customers up for renewal, 94 kept the same scheduling and reconciliation workflows. Switching requires new integrations, training, and exception handling in the warehouse."
+      },
+      "source_id": "F01"
+    },
+    {
+      "id": "financial",
+      "title": {"zh": "财务分析", "en": "Financial"},
+      "finding": {
+        "zh": "近十二个月收入为 1.20 亿美元。前季现金转化率为 88%，后续 90% 的基准假设需要现有客户续约并按期回款。现金转化按企业自由现金流除以税后经营利润计算。",
+        "en": "Trailing revenue was $120 million. Last quarter converted 88% of after-tax operating profit to free cash flow. The 90% base assumption depends on renewals and on-time collections."
+      },
+      "source_id": "F02"
+    },
+    {
+      "id": "industry",
+      "title": {"zh": "行业研究", "en": "Industry"},
+      "finding": {
+        "zh": "两份仓储运营样本都显示处理量增长，但冷链客户的扩仓排期变长。订单量向上可以支持需求判断，确认收入仍要看部署时点。",
+        "en": "Both warehouse samples show higher throughput, while cold-chain expansions take longer to schedule. Volumes support the demand case. Deployment dates still drive revenue recognition."
+      },
+      "source_id": "F03"
+    },
+    {
+      "id": "risk",
+      "title": {"zh": "风险评估", "en": "Risk"},
+      "finding": {
+        "zh": "部分扩仓合同把账期从 30 天改到 60 天。收入能如期确认，现金可能推迟，下一季应把回款与收入分开跟踪。",
+        "en": "Some expansion contracts moved from 30- to 60-day terms. Revenue can stay on schedule while collections slip, so the next review needs a separate payment check."
+      },
+      "source_id": "F04"
+    }
+  ],
+  "debate": [
+    {
+      "title": {"zh": "迁移成本能撑住 14% 增长吗？", "en": "Do switching costs support 14% growth?"},
+      "bull": {"zh": "94% 的样本续约率和两份扩仓样本支持既有客户继续增购。", "en": "A 94% sample renewal rate and two expansion samples support further sales to existing customers."},
+      "bear": {"zh": "续约只能保住存量，跨仓上线变慢可能拖累增量。保守情景把五年收入增速降到 5%。", "en": "Renewals defend the installed base. Slower site rollouts can still reduce incremental sales. The bear case uses 5% five-year revenue growth."},
+      "resolution": {"zh": "保留有条件的 14% 基准增长。下季按上线仓数与已确认收入复核。", "en": "Keep 14% growth as a conditional base. Recheck live sites against recognized revenue next quarter."},
+      "source_id": "F03"
+    },
+    {
+      "title": {"zh": "增量利润能按期变成现金吗？", "en": "How much incremental profit arrives as cash?"},
+      "bull": {"zh": "前季现金转化为 88%，订阅收费和预收能支撑 90% 的基准假设。", "en": "Prior-quarter conversion was 88%. Recurring fees and prepayments support a 90% base assumption."},
+      "bear": {"zh": "扩仓合同给出 60 天账期。收入即使兑现，增量资金也可能长期占在应收账款。", "en": "Expansion contracts carry 60-day payment terms. Incremental cash can remain tied up in receivables even when revenue comes through."},
+      "resolution": {"zh": "保留回款核验。单季低于预测先重估，连续两季现金转化低于 80% 才触发既定证伪红线。", "en": "Check collections separately. A miss prompts a valuation review. The thesis fails after two consecutive quarters below 80% cash conversion."},
+      "source_id": "F04"
+    }
+  ],
+  "reverse_dcf": {
+    "fixed": {
+      "zh": "用 2026-09-14 收盘 25.00 美元反解，固定折现率 10%、永续增速 2.5%、净现金按 80% 计入、基准现金转化率 90%。",
+      "en": "Solve against the $25.00 close on 2026-09-14, holding the discount rate at 10%, terminal growth at 2.5%, recognized net cash at 80%, and base cash conversion at 90%."
+    },
+    "rows": [
+      {"label": {"zh": "Y1 收入", "en": "Y1 revenue"}, "unit": "USDm", "implied": "128.152064", "consensus": "132.600000", "our_base": "136.800000"},
+      {"label": {"zh": "Y5 收入", "en": "Y5 revenue"}, "unit": "USDm", "implied": "166.687504", "consensus": "197.693612", "our_base": "231.049750"},
+      {"label": {"zh": "未来五年收入年复合增速", "en": "Five-year revenue CAGR"}, "unit": "%", "implied": "6.793387", "consensus": "10.5", "our_base": "14"}
+    ],
+    "interpretation": {
+      "zh": "固定现金转化后，现价隐含增速低于合成卖方中位情景。分歧集中在新增仓能否按期上线，以及增量收入能否及时回款。",
+      "en": "At fixed cash conversion, the quote implies slower growth than the synthetic median estimate. The dispute is whether new sites go live on time and whether the extra revenue converts to cash."
+    }
+  },
+  "report": [
+    {
+      "title": {"zh": "第一章｜生意与护城河", "en": "1. Business and moat"},
+      "text": {"zh": "仓库把排程、异常处理和对账接到同一系统，续约靠日常工作流。继续跟踪客户在续约后是否把新仓也接进来。", "en": "Scheduling, exception handling, and reconciliation share one system. The renewal test is whether customers also deploy the platform in their new warehouses."}
+    },
+    {
+      "title": {"zh": "第二章｜现价与价值", "en": "2. Price and value"},
+      "text": {"zh": "按五年现金流折现加谨慎计入的净现金，用不同的扩仓增速与回款效率求保守、基准和顺利价值。用同一模型反解 25 美元需要的收入增速。", "en": "Discount five years of cash flow and credit only part of net cash. Vary rollout growth and collection efficiency across three cases, then solve the same model for the revenue growth implied by $25."}
+    },
+    {
+      "title": {"zh": "第三章｜跟踪与证伪", "en": "3. Monitoring and thesis failure"},
+      "text": {"zh": "每季把仓库上线、同口径收入与现金转化放在一起复查。单季转化不及预期调整估值，连续两季低于 80% 则撤回原持有逻辑。", "en": "Review live sites, comparable revenue, and cash conversion together each quarter. A single miss changes the valuation review. Two consecutive quarters below 80% invalidate the holding thesis."}
+    }
+  ],
+  "earnings": {
+    "period": "2026 Q3",
+    "freeze_as_of": "2026-09-14T16:00:00-04:00",
+    "release_as_of": "2026-11-06T08:00:00-05:00",
+    "source_id": "F06",
+    "metrics": [
+      {"label": {"zh": "单季收入", "en": "Quarterly revenue"}, "unit": "USDm", "forecast": "35", "baseline": "32", "actual": "35"},
+      {"label": {"zh": "单季现金转化率", "en": "Quarterly cash conversion"}, "unit": "%", "forecast": "90", "baseline": "88", "actual": "84"}
+    ],
+    "updated_valuation": {"bear": "18.545377", "first_tier": "24.631191", "base": "30.788988", "bull": "43.731378"},
+    "parameter": {"label": {"zh": "基准现金转化率", "en": "Base cash conversion"}, "before": "90", "after": "84", "unit": "%"},
+    "decision": {
+      "zh": "触发重估。收入兑现，回款弱于预期。把基准现金转化率下调至 84%，作为回款改善前的重估情景，增长假设和两端情景不动。一档线从 26.29 降至 24.63 美元，冻结报价 25.00 美元失去一档价格余量，保留观察。",
+      "en": "Re-underwrite. Revenue met the forecast, but collections lagged. Use 84% cash conversion in the revised base pending collection evidence. Growth and the bear and bull cases stay fixed. The first price threshold falls from $26.29 to $24.63, leaving the frozen $25.00 quote above it."
+    },
+    "redline": {
+      "zh": "证伪线为同口径现金转化连续两季低于 80%。Q2 为 88%，Q3 为 84%，本次未触发。",
+      "en": "Thesis failure requires two consecutive quarters below 80% cash conversion on the same basis. Q2 was 88% and Q3 was 84%. The threshold was not triggered."
+    }
+  },
+  "sources": {
+    "F01": {"title": {"zh": "虚构续约样本", "en": "Synthetic renewal sample"}, "note": {"zh": "本例固定的 100 个到期客户中，94 个续约，按客户数计算。", "en": "Of 100 accounts in the fictional cohort, 94 renewed. The rate is measured by customer count."}},
+    "F02": {"title": {"zh": "虚构经营底稿", "en": "Synthetic operating worksheet"}, "note": {"zh": "近十二个月收入 120 百万美元。Q2 收入 32 百万美元，企业自由现金流 5.28 百万美元，税后经营利润 6 百万美元。", "en": "Trailing revenue was $120 million. Q2 revenue was $32 million, free cash flow to the firm was $5.28 million, and after-tax operating profit was $6 million."}},
+    "F03": {"title": {"zh": "虚构行业交叉核对", "en": "Synthetic sector cross-check"}, "note": {"zh": "两份虚构的仓储运营样本记录订单量增长。冷链扩仓安装周期由四周延到六周。", "en": "Two fictional warehouse samples show order growth. Installation lead time for cold-chain expansions increased from four to six weeks."}},
+    "F04": {"title": {"zh": "虚构合同摘录", "en": "Synthetic contract extracts"}, "note": {"zh": "标准付款期为 30 天。审阅的四份扩仓合同中两份约定 60 天。", "en": "Standard payment terms are 30 days. Two out of four fictional expansion contracts specify 60 days."}},
+    "F05": {"title": {"zh": "事前合成预测快照", "en": "Synthetic pre-release snapshot"}, "note": {"zh": "9 月 14 日冻结本方 Q3 预测。简单基准取 Q2 原值，情景对照使用三份合成卖方路径的中位值。", "en": "The Q3 forecast is frozen on 14 September. The simple benchmark carries forward Q2, and the consensus column uses the median of three synthetic sell-side paths."}},
+    "F06": {"title": {"zh": "虚构第三季披露", "en": "Synthetic Q3 release"}, "note": {"zh": "Q3 收入 35 百万美元，企业自由现金流 5.88 百万美元，税后经营利润 7 百万美元，现金转化 84%。", "en": "Q3 revenue was $35 million, free cash flow to the firm was $5.88 million, and after-tax operating profit was $7 million, giving 84% conversion."}}
+  },
+  "model": {
+    "years": 5,
+    "wacc": "0.10",
+    "terminal_growth": "0.025",
+    "terminal_incremental_roic": "0.30",
+    "revenue_usdm": "120",
+    "nopat_margin": "0.21",
+    "net_cash_usdm": "36",
+    "net_cash_credit": "0.80",
+    "shares_m": "16",
+    "consensus_growth_inputs": ["0.095", "0.105", "0.115"],
+    "cash_conversion_floor_pct": "80",
+    "quarters_to_invalidate": 2,
+    "scenarios": {
+      "bear": {"revenue_growth": "0.05", "cash_conversion": "0.70"},
+      "base": {"revenue_growth": "0.14", "cash_conversion": "0.90"},
+      "bull": {"revenue_growth": "0.21", "cash_conversion": "0.96"}
+    }
+  }
+}

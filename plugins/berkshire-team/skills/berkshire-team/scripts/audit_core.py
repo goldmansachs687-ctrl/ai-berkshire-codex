@@ -1,5 +1,5 @@
 """Fail-closed numeric checks. This verifies supplied evidence, not its authenticity."""
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, DecimalException, InvalidOperation
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
@@ -74,9 +74,10 @@ def evaluate(results, required_ids=None):
             continue
         try:
             reported = number(row.get('reported_value'))
-            tolerance = number(row.get('tolerance_pct', 1)) / 100
-            if tolerance < 0 or tolerance > Decimal('.05'):
+            tolerance_pct = number(row.get('tolerance_pct', 1))
+            if not 0 <= tolerance_pct <= 5:
                 raise ValueError('tolerance must be between 0 and 5 percent; larger differences need reconciliation')
+            tolerance = tolerance_pct / 100
         except ValueError as exc:
             failed.append(dict(item, reason=str(exc)))
             continue
@@ -96,9 +97,14 @@ def evaluate(results, required_ids=None):
                 missing.append(dict(item, reason='numeric evidence has no source'))
                 invalid = 'incomplete'
                 break
-            difference = abs(reported - fetched)
-            # Zero is a real observation. No relative-error division by zero.
-            matches = difference == 0 if reported == 0 else difference / abs(reported) <= tolerance
+            try:
+                if reported == 0 or tolerance == 0:
+                    matches = fetched == reported
+                else:
+                    matches = abs(reported - fetched) / abs(reported) <= tolerance
+            except DecimalException:
+                invalid = 'source discrepancy exceeds supported decimal range'
+                break
             evidence.append({'source': source, 'value': str(fetched), 'matches': matches})
         if invalid:
             if invalid != 'incomplete':

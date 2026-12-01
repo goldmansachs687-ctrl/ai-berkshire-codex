@@ -21,3 +21,9 @@ jobs:
         run: python scripts/check_plugins.py
       - name: Run all offline tests (skips fail)
         run: python scripts/run_tests.py
+      - name: Build the public case library
+        working-directory: berkshire-showcase
+        run: python3 -B build.py
+      - name: Compare offline Chrome pages with Python
+        working-directory: berkshire-showcase
+        run: python check_browser.py --executable "$(command -v google-chrome)"

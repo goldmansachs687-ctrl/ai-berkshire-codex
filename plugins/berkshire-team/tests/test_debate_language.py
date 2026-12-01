@@ -9,9 +9,17 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1] / 'skills/berkshire-team/scripts'
 sys.path.insert(0, str(SCRIPTS))
 
-from research_live_debate import Debate, FIELDS
+try:
+    from research_live_debate import Debate, FIELDS
+except ModuleNotFoundError as exc:
+    if exc.name not in ('langgraph', 'langgraph.checkpoint', 'langgraph.checkpoint.sqlite', 'langsmith'):
+        raise
+    MISSING_DEBATE_DEPENDENCY = exc.name
+else:
+    MISSING_DEBATE_DEPENDENCY = None
 
 
+@unittest.skipIf(MISSING_DEBATE_DEPENDENCY, f'Requires optional debate dependency: {MISSING_DEBATE_DEPENDENCY}')
 class DebateLanguageTest(unittest.TestCase):
     def test_each_worker_turn_receives_the_selected_language(self):
         for requested, expected in [('English', 'English'), ('简体中文', '简体中文'),
@@ -32,12 +40,16 @@ class DebateLanguageTest(unittest.TestCase):
                     self.assertIn('Keep verbatim quotes', instruction)
                     row = dict.fromkeys(fields, 'exact quote')
                     row.update(dispute_id='cash')
-                    if 'decision' in fields:
+                    if 'strongest_evidence' in fields:
                         row.update(decision='accept', target='none', instruction='')
+                    if 'period' in fields:
+                        row.update(decision='retain')
                     return {'rows': [row], 'agent_id': 'test-worker'}
 
                 debate = Debate(root, worker)
                 for step in FIELDS:
                     role = 'independent_review' if step == 'review' else 'bull_case'
-                    _, rows = debate.turn(step, role, {'opposing_opening': 'An exact quote.'}, ['cash'])
+                    _, rows = debate.turn(step, role, {
+                        'opposing_opening': 'An exact quote.', 'prior_predictions': {'cash': 'exact quote'},
+                    }, ['cash'])
                     self.assertIn('cash', rows)

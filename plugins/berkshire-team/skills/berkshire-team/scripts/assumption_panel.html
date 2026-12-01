@@ -1,0 +1,219 @@
+<section class="block assumption-panel" id="personal-valuation" aria-labelledby="assumption-title">
+<style>
+.assumption-panel { --ink:#163c31; --soft:#496159; --border:#c5cec5; color:var(--ink); }
+.assumption-panel [hidden]{display:none!important}
+.assumption-panel .ap-controls,.assumption-panel .ap-result{display:grid;gap:16px 28px;grid-template-columns:1fr 1fr}
+.assumption-panel .ap-form{margin:16px 0}
+.assumption-panel .ap-views,.assumption-panel .ap-options,.assumption-panel .ap-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.assumption-panel button{color:var(--ink);background:#fffefa;border:1px solid var(--border);border-radius:5px;padding:8px 12px;font:inherit;font-size:14px;max-width:100%;cursor:pointer}
+.assumption-panel .ap-views button{font-weight:600;padding:10px 15px}
+.assumption-panel button:hover{border-color:#538375}
+.assumption-panel button[aria-pressed="true"]{color:#fff;background:#285d4e;border-color:#285d4e}
+.assumption-panel input:focus-visible,.assumption-panel button:focus-visible{outline:2px solid #1d6b59;outline-offset:3px}
+.assumption-panel .ap-refs:not(:empty){margin-top:8px}
+.assumption-panel .ap-refs button,.assumption-panel .ap-actions button{font-size:13px;background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.assumption-panel .ap-refs button[aria-pressed="true"]{color:#285d4e;background:#e1ebe5}
+.assumption-panel .ap-options:not(:empty){margin-top:15px}
+.assumption-panel .ap-actions{margin-top:8px}.assumption-panel .ap-actions span{color:var(--soft);font-size:13px}
+.assumption-panel .ap-control{min-width:0}
+.assumption-panel .ap-control label{display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-weight:600}
+.assumption-panel output{font-variant-numeric:tabular-nums;white-space:nowrap;color:#306651}
+.assumption-panel input[type=range]{display:block;width:100%;margin:8px 0;accent-color:#306651}
+.assumption-panel .ap-detail,.assumption-panel .ap-boundary,.assumption-panel .ap-control small{font-size:13px;line-height:1.6;color:var(--soft)}
+.assumption-panel .ap-controls,.assumption-panel .ap-result{margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.assumption-panel .ap-result{grid-template-columns:1fr 1fr;gap:10px}
+.assumption-panel .ap-result strong{display:block;font-size:25px;font-weight:600}
+.assumption-panel .ap-lines{font-size:14px;margin:10px 0 4px}.assumption-panel .ap-error{color:#873c24}
+.assumption-panel details td{padding:5px 2px;text-align:right}.assumption-panel details th{font-weight:500}
+@media(max-width:580px){.assumption-panel .ap-controls{grid-template-columns:1fr}.assumption-panel .ap-result strong{font-size:21px}}
+</style>
+<h2 id="assumption-title">个人假设试算</h2>
+<noscript>请在浏览器中启用 JavaScript 使用试算面板。正文第二章列有各视角的估值结果。</noscript>
+<p data-ap="intro"></p>
+<div class="ap-form" data-ap="form" hidden>
+<div id="ap-preset" class="ap-views" data-ap="views" role="group" aria-label="选择投资视角"></div>
+<div class="ap-refs" data-ap="references" role="group" aria-label="原报告假设"></div>
+<div data-ap="body" id="ap-simulation" hidden>
+<div class="ap-options" data-ap="variants" role="group" aria-label="当前视角的参数组合"></div>
+<div class="ap-actions"><span data-ap="custom" role="status" hidden>已调整假设</span>
+<button type="button" data-ap="reset">重置当前假设</button><button type="button" data-ap="clear">清空选择</button></div>
+<div class="ap-controls" data-ap="controls"></div>
+<div data-ap="outcomes" aria-live="polite" aria-atomic="true">
+<div class="ap-result"><div>个人假设下的价值<strong data-ap="value"></strong></div><div>收盘价相对该价值的折价<strong data-ap="discount"></strong></div></div>
+<p class="ap-lines" data-ap="first"></p><p class="ap-lines" data-ap="second"></p>
+</div>
+<p class="ap-boundary" data-ap="evidence"></p>
+<details><summary>查看模型口径和计算明细</summary><p class="ap-detail" data-ap="model-note"></p><table><tbody data-ap="details"></tbody></table></details>
+</div></div><p class="ap-error" data-ap="error" role="alert" hidden></p>
+<script type="application/json" data-ap="config"><!-- PANEL_JSON --></script>
+<script>
+(() => {
+  "use strict";
+  /* EVALUATOR */
+  const panel = document.currentScript.closest(".assumption-panel");
+  const el = name => panel.querySelector('[data-ap="' + name + '"]');
+  const config = JSON.parse(el("config").textContent);
+  const inputs = new Map();
+  const groupButtons = new Map();
+  let activeGroup = null;
+  let activePreset = null;
+  function notifyValue(value) {
+    document.dispatchEvent(new CustomEvent("berkshire:personal-valuation", {
+      detail: {panelId: panel.id, value}
+    }));
+  }
+  function error(message) {
+    el("error").textContent = message;
+    el("error").hidden = false;
+    el("outcomes").hidden = true;
+    el("details").replaceChildren();
+    notifyValue(null);
+  }
+  const money = n => n.toFixed(2) + " " + config.priceUnit;
+  const signed = n => (n < 0 ? "−" : "+") + Math.abs(n).toFixed(2);
+  const evalControls = (preset, controls) => ({
+    ...(preset && preset.fixedControls ? preset.fixedControls : {}),
+    ...controls,
+    ...(preset && preset.fixedExtraCapex != null ? { extra_capex: Number(preset.fixedExtraCapex) } : {}),
+  });
+  function update() {
+    const controls = {};
+    for (const spec of config.controls) {
+      const { input, output } = inputs.get(spec.key);
+      const visible = Number(input.value);
+      controls[spec.key] = visible / spec.scale;
+      const digits = input.step === "any"
+        ? Math.max(spec.digits, 4 - Math.floor(Math.log10(spec.scale))) : spec.digits;
+      output.textContent = visible.toFixed(digits) + spec.unit;
+    }
+    const isCustomized = config.controls.some(spec => {
+      const original = Number(activePreset.controls[spec.key]);
+      const tolerance = activePreset.exact || activePreset.reference
+        ? Number.EPSILON * Math.max(1, Math.abs(original)) : spec.step / 2;
+      return Math.abs(controls[spec.key] - original) > tolerance;
+    });
+    el("custom").hidden = !isCustomized;
+    for (const button of el("variants").children) {
+      const matches = !isCustomized && config.presets[Number(button.dataset.index)] === activePreset;
+      button.setAttribute("aria-pressed", String(matches));
+    }
+    try {
+      const { value, detail } = evaluate(config.model, evalControls(activePreset, controls));
+      if (activePreset && activePreset.fixedExtraCapex != null) {
+        const unitLabel = config.model && config.model.amountUnit ? " " + config.model.amountUnit : "";
+        detail.unshift(["首年一次性扩建", Number(activePreset.fixedExtraCapex).toFixed(2) + unitLabel]);
+      }
+      if (!Number.isFinite(value)) throw Error("模型未返回可比较的每股价值。");
+      const price = config.price, floor = config.floor;
+      el("value").textContent = money(value);
+      if (value > 0) {
+        const first = value * 0.8;
+        el("discount").textContent = signed(100 * (1 - price / value)) + "%" + (price / value > 2 ? "（现价约为该估值的 " + (price / value).toFixed(1) + " 倍）" : "");
+        el("first").textContent = "个人一档线 " + money(first) + "（个人价值八折）。收盘价减价格线 " + signed(price - first) + "，" + (price < first ? "已过价格线。" : "尚未严格低于价格线。");
+      } else {
+        el("discount").textContent = "价值非正，折价不适用";
+        el("first").textContent = "个人价值非正，个人一档线不适用。收盘价减个人价值 " + signed(price - value) + " " + config.priceUnit + "。";
+      }
+      if (floor > 0) {
+        el("second").textContent = "原报告二档线 " + money(floor) + "（冻结保守情景）。收盘价减价格线 " + signed(price - floor) + "，" + (price <= floor ? "已达到价格条件。" : "仍高于二档线。");
+      } else {
+        el("second").textContent = "原报告保守权益价值为 " + money(floor) + "，二档线不适用。收盘价减保守价值 " + signed(price - floor) + " " + config.priceUnit + "。";
+      }
+      const rows = detail.map(([label, amount]) => {
+        const row = document.createElement("tr"), th = document.createElement("th"), td = document.createElement("td");
+        th.scope = "row"; th.textContent = label; td.textContent = amount;
+        row.append(th, td);
+        return row;
+      });
+      el("details").replaceChildren(...rows);
+      el("error").hidden = true;
+      el("outcomes").hidden = false;
+      notifyValue(value);
+    } catch (problem) { error(problem.message); }
+  }
+  function choice(label, activate) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-controls", "ap-simulation");
+    button.addEventListener("click", activate);
+    return button;
+  }
+  function loadPreset(preset) {
+    activePreset = preset;
+    for (const spec of config.controls) {
+      const input = inputs.get(spec.key).input;
+      const value = Number(preset.controls[spec.key]);
+      const stepsFromMin = (value - spec.min) / spec.step;
+      const betweenTicks = Math.abs(stepsFromMin - Math.round(stepsFromMin)) > 1e-7;
+      input.step = betweenTicks && (preset.exact || preset.reference) ? "any" : spec.step * spec.scale;
+      input.value = value * spec.scale;
+    }
+    update();
+  }
+  function chooseGroup(group) {
+    activeGroup = group;
+    for (const [item, button] of groupButtons) {
+      button.setAttribute("aria-pressed", String(item === group));
+    }
+    const variants = el("variants");
+    variants.replaceChildren();
+    if (group.variants.length > 1) {
+      for (const option of group.variants) {
+        const button = choice(option.label, () => loadPreset(config.presets[option.index]));
+        button.dataset.index = String(option.index);
+        variants.append(button);
+      }
+    }
+    variants.hidden = group.variants.length === 1;
+    el("body").hidden = false;
+    loadPreset(config.presets[group.variants[0].index]);
+  }
+  function clearSelection() {
+    const button = groupButtons.get(activeGroup);
+    activeGroup = activePreset = null;
+    el("body").hidden = el("error").hidden = true;
+    el("variants").replaceChildren();
+    if (button) {
+      button.setAttribute("aria-pressed", "false");
+      button.focus();
+    }
+    notifyValue(null);
+  }
+  try {
+    el("intro").textContent = config.introduction;
+    el("evidence").textContent = config.evidenceNote;
+    el("model-note").textContent = config.modelNote;
+    for (const preset of config.presets) {
+      const controls = Object.fromEntries(Object.entries(preset.controls).map(([k,v]) => [k, Number(v)]));
+      const { value } = evaluate(config.model, evalControls(preset, controls));
+      if (!Number.isFinite(value) || Math.abs(value - Number(preset.expectedValue)) > 0.000001) {
+        throw Error("“" + preset.label + "”与原模型的未舍入结果不符，需重新生成并核对输入。");
+      }
+    }
+    for (const group of config.presetGroups) {
+      const button = choice(group.label, () => chooseGroup(group));
+      groupButtons.set(group, button);
+      el(group.reference ? "references" : "views").append(button);
+    }
+    for (const [index, spec] of config.controls.entries()) {
+      const wrapper = document.createElement("div"), label = document.createElement("label");
+      const input = document.createElement("input"), output = document.createElement("output"), note = document.createElement("small");
+      wrapper.className = "ap-control"; input.id = "ap-slider-" + index; input.type = "range";
+      input.min = spec.min * spec.scale; input.max = spec.max * spec.scale; input.step = spec.step * spec.scale;
+      output.setAttribute("for",input.id); label.htmlFor = input.id; label.textContent = spec.label;
+      note.id = "ap-help-" + index; note.textContent = spec.note; input.setAttribute("aria-describedby", note.id);
+      label.append(output); wrapper.append(label,input,note); el("controls").append(wrapper);
+      input.addEventListener("input", () => {
+        if (input.step === "any") input.step = spec.step * spec.scale;
+        update();
+      });
+      inputs.set(spec.key,{input,output});
+    }
+    el("reset").addEventListener("click", () => loadPreset(activePreset));
+    el("clear").addEventListener("click", clearSelection);
+    el("form").hidden = false;
+  } catch (problem) { error(problem.message); }
+})();
+</script></section>

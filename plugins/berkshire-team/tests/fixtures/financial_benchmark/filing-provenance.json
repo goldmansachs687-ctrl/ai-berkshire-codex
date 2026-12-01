@@ -1,0 +1,61 @@
+{
+  "description": "Public filing sources and accession identifiers for the frozen benchmark excerpts. The derived arithmetic uses the operands specified in cases.json.",
+  "documents": {
+    "apple_annual": {
+      "accession": "0000320193-26-000026",
+      "form": "10-K",
+      "report_end": "2026-09-26",
+      "section": "Note 9 – Leases; Lease liability maturities; Consolidated Statements of Cash Flows",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "original_sha256": "edd39e7620e992bf51f3a8e82e383cc3d2faf931bdebf41b2d22dd50b872d380"
+    },
+    "apple_nine_months": {
+      "accession": "0000320193-26-000020",
+      "form": "10-Q",
+      "report_end": "2026-06-27",
+      "section": "Condensed Consolidated Statements of Cash Flows",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+      "original_sha256": "9afca93bb6e1dd4a20410bb6e708cdf5e9d5cbed3827c55dcde7efb655edf0e4"
+    },
+    "apple_debt": {
+      "accession": "0001140361-26-042798",
+      "form": "8-K",
+      "report_end": "2026-11-05",
+      "section": "Item 8.01 Other Events",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+      "original_sha256": "bf85aa3d286f5b80e6f8a8c02a9c50b9590f65c2b73df8749aca593a12ea7614"
+    },
+    "alphabet_q3": {
+      "accession": "0001652044-26-000084",
+      "form": "10-Q",
+      "report_end": "2026-09-30",
+      "section": "Consolidated Statements of Income / Cash Flows; Note 15. Information about Segments and Geographic Areas",
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "original_sha256": "b74e29c9e29e1287ddfb71da78577fcf7f1d26dd0aad599dbea9b778b465a6b1"
+    },
+    "alphabet_q2": {
+      "accession": "0001652044-26-000071",
+      "form": "10-Q",
+      "report_end": "2026-06-30",
+      "section": "Consolidated Statements of Income / Cash Flows; Note 15. Information about Segments and Geographic Areas",
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm",
+      "original_sha256": "2fb9daaea1fcae4a977e14e2aecc4f2eddbd7a582008b4ee65b45ff49b8978f2"
+    },
+    "mastercard_note3": {
+      "accession": "0001141391-26-000124",
+      "form": "10-Q",
+      "report_end": "2026-09-30",
+      "section": "Note 3. Revenue",
+      "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+      "original_sha256": "2e69a0007cf85cafd326b16926c229eaa60883f7320a01f2045da0a1f60c8a3e"
+    },
+    "mastercard_mdna": {
+      "accession": "0001141391-26-000124",
+      "form": "10-Q",
+      "report_end": "2026-09-30",
+      "section": "MD&A, Financial Results, Net Revenue",
+      "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+      "original_sha256": "2e69a0007cf85cafd326b16926c229eaa60883f7320a01f2045da0a1f60c8a3e"
+    }
+  }
+}

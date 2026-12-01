@@ -1,0 +1,785 @@
+{
+  "symbol": "GOOGL",
+  "name": {
+    "zh": "Alphabet（谷歌）",
+    "en": "Alphabet"
+  },
+  "quote": {
+    "value": "282.44",
+    "date": "2026-11-18T16:00:00-05:00",
+    "currency": "USD",
+    "source": "close",
+    "symbol": "GOOGL"
+  },
+  "research_date": "2026-11-19",
+  "period": {
+    "zh": "截至 2026 年 9 月的滚动十二个月",
+    "en": "Twelve months to September 2026"
+  },
+  "archetype": "capex",
+  "headline": {
+    "zh": "搜索赚到的钱，能否覆盖云和 AI 的设备投入？",
+    "en": "Can search earnings pay for the cloud build-out?"
+  },
+  "summary": {
+    "zh": "广告主为搜索和视频带来的客户付费，企业为云用量和设备付费。机房要先建设，股东回报取决于算力投用后的收费能否覆盖建设和下一轮更新。",
+    "en": "Advertisers pay for customers reached through search and video, and enterprises buy cloud usage and equipment. Facilities are built ahead of demand, so returns depend on receipts covering construction and the next round of replacement."
+  },
+  "scope": {
+    "zh": "公开财报及情景估值",
+    "en": "Public filings and conditional valuations"
+  },
+  "labs": [],
+  "tradeoff": {
+    "zh": "集团按重投入模型估值，分部加总另算搜索、云与其他业务。云合同要等到交付和回款，设备付款却可能先发生。",
+    "en": "A capital-intensive group model is cross-checked against a SOTP for Services, Cloud and Other Bets. Cloud contracts generate cash on delivery and collection, while equipment may be paid for much earlier."
+  },
+  "business": [
+    {
+      "title": {
+        "zh": "广告主为什么继续竞价",
+        "en": "Why advertisers return"
+      },
+      "body": {
+        "zh": "当地商家在搜索广告上争取已有购买意向的顾客。它能用订单和获客成本决定下一轮投入。更好的结果和广泛覆盖支持复投，AI 推理成本上升或用户分流会压低每次查询留下的现金。",
+        "en": "Local businesses bid to reach users already looking for a product. They measure orders and acquisition costs before renewing. Useful results and reach sustain repeat spend, while expensive AI answers or lost traffic can erode cash per query."
+      },
+      "source": "q3"
+    },
+    {
+      "title": {
+        "zh": "云客户怎样付款",
+        "en": "How cloud customers pay"
+      },
+      "body": {
+        "zh": "企业运行数据库和应用时按使用量付费，也可能一次性采购 TPU 系统。客户迁移成本支持长期使用，系统验收、库存和付款期限则影响现金何时到账。",
+        "en": "Enterprises pay for workloads and may buy TPU systems outright. Migration costs support recurring usage. Acceptance of systems, inventory and payment terms affect when cash arrives."
+      },
+      "source": "q3"
+    },
+    {
+      "title": {
+        "zh": "谁承担设备闲置风险",
+        "en": "Who bears idle capacity risk"
+      },
+      "body": {
+        "zh": "控制股东及管理层可支持多年的投资。普通股东在新机房投用前先承担现金支出，还要承担设备换代和客户按量付费不足的风险。",
+        "en": "Controlling shareholders and management can commit to multiyear investments. Common shareholders fund construction ahead of use and bear the cost of replacement or insufficient paying demand."
+      },
+      "source": "q3"
+    }
+  ],
+  "evidence": [
+    {
+      "label": {
+        "zh": "服务和云的季度营业利润",
+        "en": "Quarterly operating profit"
+      },
+      "value": {
+        "zh": "391.57 亿和 111.21 亿美元",
+        "en": "USD 39.157bn and 11.121bn"
+      },
+      "note": {
+        "zh": "2026 年第三季度，Google Services 的利润规模最大，Cloud 的同比增加额更大。集团还承担共同研发和 Other Bets 亏损。",
+        "en": "In Q3 2026 Services had the largest earnings base, while Cloud contributed the larger year-over-year increase. Central research and Other Bets also consumed profit."
+      },
+      "source": "q3"
+    },
+    {
+      "label": {
+        "zh": "经营现金能否付清设备款",
+        "en": "Operating cash after equipment"
+      },
+      "value": {
+        "zh": "负 90.65 亿美元",
+        "en": "−USD 9.065bn"
+      },
+      "note": {
+        "zh": "用前九个月减半年，第三季度经营现金 422.90 亿美元、设备付现 513.55 亿。剔除 52 亿美元历史罚款后差额仍为负。",
+        "en": "Subtract half-year from nine-month figures. Q3 operating cash was USD 42.290bn and equipment payments USD 51.355bn. The gap remained negative after adjusting for the USD 5.2bn historic fine."
+      },
+      "source": "q3"
+    },
+    {
+      "label": {
+        "zh": "订单与在建资产",
+        "en": "Contracts and unfinished capacity"
+      },
+      "value": {
+        "zh": "5,608 亿美元云剩余履约义务",
+        "en": "USD 560.8bn of Cloud RPO"
+      },
+      "note": {
+        "zh": "期末另有 1,452.70 亿美元设备、厂房等尚未投用。合同覆盖不同的交付期限，不能以余额直接测算近期现金收入。",
+        "en": "USD 145.270bn of property and equipment was not yet in service. Contracts span different delivery dates, so the RPO balance alone cannot establish near-term receipts."
+      },
+      "source": "q3"
+    }
+  ],
+  "analysis": [
+    {
+      "title": {
+        "zh": "投入与收款要对上同一批设备",
+        "en": "Match receipts with equipment cohorts"
+      },
+      "body": {
+        "zh": "按滚动十二个月预测搜索与云的利润、营运资金和设备支出。已签约的收入只有在同一批投产设备开始贡献现金后，才能说明再投资回报。",
+        "en": "Forecast rolling annual profits, working capital and equipment payments. Recurring paid usage and cash collection on the same commissioned capacity establish what fresh capital earns."
+      },
+      "source": "call"
+    }
+  ],
+  "risk": {
+    "zh": "若搜索获客或推理成本长期上升，而云客户实付又不足以覆盖设备更新，成熟广告业务的现金会持续被新设施消耗。",
+    "en": "Persistently higher search costs combined with cloud receipts below equipment replacement needs could divert advertising cash into facilities that never pay back."
+  },
+  "monitor": [
+    {
+      "title": {
+        "zh": "设备付款后的现金差",
+        "en": "Cash remaining after equipment payments"
+      },
+      "body": {
+        "zh": "连续两个可比季度核对经营现金减购置设备，剔除一次性付款。差额仍未改善，先下修收款速度。",
+        "en": "Compare operating cash less equipment purchases for the next two comparable quarters after isolating one-offs. If the deficit does not improve, slow collections in the model."
+      },
+      "source": "q3"
+    },
+    {
+      "title": {
+        "zh": "云增长是否带来重复收费",
+        "en": "Recurring cloud usage"
+      },
+      "body": {
+        "zh": "对照下一季云收入与客户付款，区分持续用量与一次性交付 TPU 系统。能看到成熟设备按量收费后，再提高所用资本回报率。",
+        "en": "Reconcile the next cloud report with collections, separating usage from one-off TPU deliveries. Raise return assumptions only when mature capacity earns recurring usage fees."
+      },
+      "source": "call"
+    }
+  ],
+  "redline": {
+    "zh": "若连续两季云利润增长、设备付现后现金缺口却未改善，且成熟设施缺少可持续实收，重算建设与回款；长期现金仍覆盖不了设备更新时重审持有依据。",
+    "en": "Rebuild investment and collection assumptions if cloud profit grows for two quarters but the cash deficit persists without recurring receipts from mature facilities. Revisit ownership if cash still cannot cover replacement."
+  },
+  "sources": [
+    {
+      "id": "q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "title": {
+        "zh": "Alphabet 第三季度 10-Q",
+        "en": "Alphabet Q3 10-Q"
+      },
+      "note": {
+        "zh": "现金流量表、设备附注及分部附注 15。",
+        "en": "Cash-flow statement, equipment note and segment note 15."
+      }
+    },
+    {
+      "id": "q2",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm",
+      "title": {
+        "zh": "Alphabet 第二季度 10-Q",
+        "en": "Alphabet Q2 10-Q"
+      },
+      "note": {
+        "zh": "前六个月现金流，用于还原第三季度。",
+        "en": "First-half cash flows for deriving Q3."
+      }
+    },
+    {
+      "id": "call",
+      "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/",
+      "title": {
+        "zh": "Alphabet 第三季业绩会",
+        "en": "Alphabet Q3 earnings call"
+      },
+      "note": {
+        "zh": "设备支出指引、TPU 备货和一次性罚款。",
+        "en": "Capex guidance, TPU inventory and cash paid on the historic fine."
+      }
+    },
+    {
+      "id": "close",
+      "url": "https://stockanalysis.com/stocks/googl/history/",
+      "title": {
+        "zh": "GOOGL 历史收盘",
+        "en": "GOOGL historical close"
+      },
+      "note": {
+        "zh": "11 月 18 日未复权 A 类收盘。",
+        "en": "November 18 unadjusted Class A close."
+      }
+    },
+    {
+      "id": "meta_filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "title": {
+        "zh": "Meta 三季报",
+        "en": "Meta Q3 filing"
+      },
+      "note": {
+        "zh": "用于同日可比经营利润或集团资本桥。",
+        "en": "Input for same-date comparable earnings or the group equity bridge."
+      }
+    },
+    {
+      "id": "meta_stock",
+      "url": "https://stockanalysis.com/stocks/meta/history/",
+      "title": {
+        "zh": "Meta 同日报价",
+        "en": "Meta same-date quote"
+      },
+      "note": {
+        "zh": "用于同日可比经营利润或集团资本桥。",
+        "en": "Input for same-date comparable earnings or the group equity bridge."
+      }
+    },
+    {
+      "id": "meta_consensus",
+      "url": "https://stockanalysis.com/stocks/meta/forecast/",
+      "title": {
+        "zh": "Meta 前瞻收入调查",
+        "en": "Meta revenue estimates"
+      },
+      "note": {
+        "zh": "用于同日可比经营利润或集团资本桥。",
+        "en": "Input for same-date comparable earnings or the group equity bridge."
+      }
+    },
+    {
+      "id": "google_euro_debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526447343/d125079d424b2.htm",
+      "title": {
+        "zh": "Alphabet 欧元发债条款",
+        "en": "Alphabet euro borrowing terms"
+      },
+      "note": {
+        "zh": "用于同日可比经营利润或集团资本桥。",
+        "en": "Input for same-date comparable earnings or the group equity bridge."
+      }
+    }
+  ],
+  "valuation": {
+    "case_models": {
+      "conservative": {
+        "archetype": "capex",
+        "balance_date": "2026-09-30",
+        "valuation_as_of": "2026-11-18",
+        "equityUnits": "12.294",
+        "cashExposure": "144.714",
+        "fixedBridge": "-47.53593725",
+        "fx": 1,
+        "taxLossRefund": false,
+        "forecast": [
+          {
+            "ebit": "146.5331466500000375",
+            "netReinvestment": "242.64849766666666"
+          },
+          {
+            "ebit": "152.9321100828000375",
+            "netReinvestment": "250.57428019333332"
+          },
+          {
+            "ebit": "157.63531564993",
+            "netReinvestment": "214.16149055966667"
+          },
+          {
+            "ebit": "161.646060368367975",
+            "netReinvestment": "174.3460346106293"
+          },
+          {
+            "ebit": "166.4771253562456",
+            "netReinvestment": "136.13911496098152"
+          },
+          {
+            "ebit": "171.017994201419125",
+            "netReinvestment": "102.60782386882441"
+          },
+          {
+            "ebit": "179.54903594172095",
+            "netReinvestment": "67.52403842991009"
+          },
+          {
+            "ebit": "187.390945096455575",
+            "netReinvestment": "35.713170713593556"
+          },
+          {
+            "ebit": "193.566054318095125",
+            "netReinvestment": "35.556851173570145"
+          },
+          {
+            "ebit": "198.691301834215325",
+            "netReinvestment": "34.84816246604992"
+          },
+          {
+            "ebit": "203.477385025813875",
+            "netReinvestment": "33.542670295444616"
+          },
+          {
+            "ebit": "207.546932726330125",
+            "netReinvestment": "37.509978836517426"
+          },
+          {
+            "ebit": "211.697871380856775",
+            "netReinvestment": "42.33957427617136"
+          },
+          {
+            "ebit": "215.9318288084738375",
+            "netReinvestment": "43.18636576169524"
+          },
+          {
+            "ebit": "220.250465384643375",
+            "netReinvestment": "44.050093076928306"
+          }
+        ],
+        "ebitMode": "parallel_shift",
+        "maintStartYear": 1,
+        "roic": 0.08,
+        "tax": "0.20"
+      },
+      "upside": {
+        "archetype": "capex",
+        "balance_date": "2026-09-30",
+        "valuation_as_of": "2026-11-18",
+        "equityUnits": "12.294",
+        "cashExposure": "144.714",
+        "fixedBridge": "-47.53593725",
+        "fx": 1,
+        "taxLossRefund": false,
+        "forecast": [
+          {
+            "ebit": "199.760895200000025",
+            "netReinvestment": "265.898095"
+          },
+          {
+            "ebit": "245.1517344270000375",
+            "netReinvestment": "291.4976911"
+          },
+          {
+            "ebit": "292.7233810445200375",
+            "netReinvestment": "275.918744212"
+          },
+          {
+            "ebit": "343.8146113704",
+            "netReinvestment": "237.3775674175893"
+          },
+          {
+            "ebit": "391.84552338719325",
+            "netReinvestment": "201.51669647141523"
+          },
+          {
+            "ebit": "443.2056175922915",
+            "netReinvestment": "169.54554797953182"
+          },
+          {
+            "ebit": "487.97675218733825",
+            "netReinvestment": "144.0009199355463"
+          },
+          {
+            "ebit": "538.2255863407942125",
+            "netReinvestment": "113.97865031385436"
+          },
+          {
+            "ebit": "586.434064538953875",
+            "netReinvestment": "120.06397093400864"
+          },
+          {
+            "ebit": "627.291380634422075",
+            "netReinvestment": "122.60708775114823"
+          },
+          {
+            "ebit": "660.365482552065625",
+            "netReinvestment": "119.98565646962528"
+          },
+          {
+            "ebit": "687.74859557115875",
+            "netReinvestment": "117.03454292550792"
+          },
+          {
+            "ebit": "711.8197964161495",
+            "netReinvestment": "124.56846437282573"
+          },
+          {
+            "ebit": "736.733489290714625",
+            "netReinvestment": "128.92836062587543"
+          },
+          {
+            "ebit": "762.5191614158895",
+            "netReinvestment": "133.44085324778112"
+          }
+        ],
+        "ebitMode": "parallel_shift",
+        "maintStartYear": 1,
+        "roic": 0.16,
+        "tax": "0.20"
+      }
+    },
+    "case_controls": {
+      "base": {
+        "core_ebit": "176.24823634",
+        "wacc": "0.1025854229471491204742808313",
+        "g": 0.03,
+        "maint_capex": 0,
+        "bridge_credit": 1
+      },
+      "conservative": {
+        "core_ebit": "146.5331466500000375",
+        "wacc": "0.1025854229471491204742808313",
+        "g": 0.02,
+        "maint_capex": 0,
+        "bridge_credit": 1
+      },
+      "upside": {
+        "core_ebit": "199.760895200000025",
+        "wacc": "0.1025854229471491204742808313",
+        "g": 0.035,
+        "maint_capex": 0,
+        "bridge_credit": 1
+      }
+    },
+    "model": {
+      "archetype": "capex",
+      "balance_date": "2026-09-30",
+      "valuation_as_of": "2026-11-18",
+      "equityUnits": "12.294",
+      "cashExposure": "144.714",
+      "fixedBridge": "-47.53593725",
+      "fx": 1,
+      "taxLossRefund": false,
+      "forecast": [
+        {
+          "ebit": "176.24823634",
+          "netReinvestment": "246.66209466666666"
+        },
+        {
+          "ebit": "199.268521538",
+          "netReinvestment": "248.8711774666667"
+        },
+        {
+          "ebit": "228.95407034344",
+          "netReinvestment": "206.53156359533335"
+        },
+        {
+          "ebit": "254.4402573428688125",
+          "netReinvestment": "176.60205284805693"
+        },
+        {
+          "ebit": "277.8914529394686625",
+          "netReinvestment": "150.08594326540702"
+        },
+        {
+          "ebit": "301.5669860988396125",
+          "netReinvestment": "126.1397909615437"
+        },
+        {
+          "ebit": "319.1873713375682125",
+          "netReinvestment": "98.50884227105198"
+        },
+        {
+          "ebit": "339.053717050954625",
+          "netReinvestment": "75.17433497004605"
+        },
+        {
+          "ebit": "352.544837926281",
+          "netReinvestment": "74.6846764624402"
+        },
+        {
+          "ebit": "371.5056608699622125",
+          "netReinvestment": "71.11695961095093"
+        },
+        {
+          "ebit": "381.3940283428476625",
+          "netReinvestment": "71.06032511195576"
+        },
+        {
+          "ebit": "394.128221345416625",
+          "netReinvestment": "75.8893012754786"
+        },
+        {
+          "ebit": "405.952067985779125",
+          "netReinvestment": "81.19041359715553"
+        },
+        {
+          "ebit": "418.13063002535245",
+          "netReinvestment": "83.6261260050708"
+        },
+        {
+          "ebit": "430.67454892611295",
+          "netReinvestment": "86.13490978522282"
+        }
+      ],
+      "ebitMode": "parallel_shift",
+      "maintStartYear": 1,
+      "roic": 0.12,
+      "tax": "0.20"
+    },
+    "reference_controls": {
+      "core_ebit": "176.24823634",
+      "wacc": "0.1025854229471491204742808313",
+      "g": 0.03,
+      "maint_capex": 0,
+      "bridge_credit": 1
+    },
+    "reverse_cases": [
+      {
+        "key": "maint_capex",
+        "low": 0,
+        "high": 35
+      },
+      {
+        "key": "core_ebit",
+        "low": 100,
+        "high": 750
+      }
+    ],
+    "controls": [
+      {
+        "key": "core_ebit",
+        "min": 100,
+        "max": 750,
+        "step": 0.1,
+        "label": {
+          "zh": "首年集团营业利润",
+          "en": "Y1 group operating profit"
+        },
+        "unit": "USD bn"
+      },
+      {
+        "key": "maint_capex",
+        "min": 0,
+        "max": 35,
+        "step": 0.1,
+        "label": {
+          "zh": "每年额外设备更新支出",
+          "en": "Extra annual replacement spending"
+        },
+        "unit": "USD bn"
+      },
+      {
+        "key": "bridge_credit",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "label": {
+          "zh": "剩余现金计入比例",
+          "en": "Surplus cash credited"
+        },
+        "unit": "%"
+      },
+      {
+        "key": "wacc",
+        "min": 0.075,
+        "max": 0.15,
+        "step": 0.001,
+        "label": {
+          "zh": "企业回报要求",
+          "en": "Required operating return"
+        },
+        "unit": "%"
+      }
+    ],
+    "views": [
+      {
+        "title": {
+          "zh": "建设先行、客户晚付款",
+          "en": "Construction outpaces receipts"
+        },
+        "body": {
+          "zh": "保守模型的前三年设备付款为 2,500、2,900、2,900 亿美元。附加的长期设备更新支出从首年连续扣除；若实收开始覆盖投资，就重新核对。",
+          "en": "The conservative path spends USD 250bn, 290bn and 290bn on equipment in the first three years. Additional annual upkeep starts in Y1. Revisit as receipts cover investment."
+        },
+        "endpoints": [
+          {
+            "scenario": "conservative",
+            "controls": {
+              "maint_capex": 5
+            },
+            "label": {
+              "zh": "每年再花 50 亿美元",
+              "en": "USD 5bn extra per year"
+            }
+          },
+          {
+            "scenario": "conservative",
+            "controls": {},
+            "label": {
+              "zh": "按已有更新支出",
+              "en": "Scheduled upkeep"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "搜索守住利润，资金留给建设",
+          "en": "Search profit holds, cash funds the build"
+        },
+        "body": {
+          "zh": "基准假设搜索和云的经营路径持续，同时给可用现金不同折扣。观测设备付款后的集团现金和下一季云收费。",
+          "en": "Use the base search and cloud earnings path with two levels of access to cash. Track group cash after equipment purchases and recurring cloud receipts."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "bridge_credit": 0.5
+            },
+            "label": {
+              "zh": "计入一半剩余现金",
+              "en": "Credit half of surplus cash"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {},
+            "label": {
+              "zh": "计入全部剩余现金",
+              "en": "Credit all surplus cash"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "成熟算力持续收费",
+          "en": "Capacity earns recurring revenue"
+        },
+        "body": {
+          "zh": "顺利模型的首年云收入增长 60%，稳态新增资本回报率 16%。连续的按量实收和更新成本才能支持这一估计。",
+          "en": "The upside path assumes 60% first-year Cloud growth and 16% terminal incremental ROIC. Repeated payments for usage and observed replacement costs must support it."
+        },
+        "endpoints": [
+          {
+            "scenario": "upside",
+            "controls": {
+              "wacc": 0.11
+            },
+            "label": {
+              "zh": "回报要求 11%",
+              "en": "11% hurdle"
+            }
+          },
+          {
+            "scenario": "upside",
+            "controls": {},
+            "label": {
+              "zh": "原回报要求",
+              "en": "Original hurdle"
+            }
+          }
+        ]
+      }
+    ],
+    "fixed_note": {
+      "zh": "使用十五年逐年集团预测，金额为十亿美元，基准前三年设备付款为 250、280、270。额外维护费由 Y1 起每年扣除，零代表预测已含的支出。维护费降到零仍不足以解释收盘，再反解首年 EBIT，并把 EBIT 差额平移到每个预测年（parallel_shift）。固定税率 20%、稳态增长 3%、终期 ROIC 12%、WACC 约 10.26%。",
+      "en": "15-year group forecast in USD billions. Base equipment outlays are 250, 280 and 270 in the first three years. Extra annual upkeep begins in Y1, with zero representing the original forecast. When zero extra upkeep still falls short of the close, solve for Y1 EBIT and shift every year by that difference (parallel_shift). Hold tax at 20%, terminal growth at 3%, ROIC at 12% and WACC near 10.26%."
+    },
+    "methods": {
+      "epv": {
+        "normalized_nopat": "125.58080",
+        "depreciation_amortization": "27.995",
+        "maintenance_capex": "34.95124775",
+        "maintenance_lease_cost": "1.0004216867469879518072289156626506024096386",
+        "maintenance_nwc_investment": "0",
+        "sbc_adjustment": "0",
+        "wacc": "0.1025854229471491204742808313",
+        "capital_bridge": "97.17806275",
+        "shares": "12.294"
+      },
+      "sotp": {
+        "segments": [
+          {
+            "id": "Services",
+            "enterprise_value": "1941.0387027717219313587850182760597703520066"
+          },
+          {
+            "id": "Cloud",
+            "enterprise_value": "84.16645636337723007543614765103858020563792"
+          },
+          {
+            "id": "Other Bets",
+            "enterprise_value": "-74.163492601080950282418106924029421808990909"
+          }
+        ],
+        "unallocated_cost_pv": "410.63449424559279935687538268096065329925560",
+        "capital_bridge": "97.17806275",
+        "shares": "12.294"
+      },
+      "forward": {
+        "ebit": "179.21249224220820175342465753424657534246575",
+        "fcff": "-103.57655811016038863013698630136986301369863",
+        "ev_ebit_multiple": "14.866483115296753568572211701347512949453152",
+        "capital_bridge": "97.17806275",
+        "shares": "12.294"
+      },
+      "pe": {
+        "net_income": "144.50399199056656140273972602739726027397260",
+        "diluted_shares": "12.406",
+        "pe_multiple": "18.220535518996176094136913305549258265978407"
+      }
+    },
+    "method_notes": {
+      "dcf": {
+        "zh": "前三年从设备付款、租赁增加和营运资金逐项推现金，其后逐步过渡到常态再投资。资本桥扣除债务、租赁、优先股及集团索偿。",
+        "en": "Early years build cash from equipment payments, new leases and working capital, then converge to steady reinvestment. Debt, leases, preferred stock and other group claims are deducted."
+      },
+      "epv": {
+        "zh": "零增长维护情景用服务器五年、长期设施二十年及其他设备寿命估算替换现金。设备以外的搜索网络没有可核实的整体重置价格。",
+        "en": "The no-growth maintenance case uses five years for servers, twenty for long-lived assets and separate lives elsewhere. A verifiable replacement price for the search network is unavailable."
+      },
+      "sotp": {
+        "zh": "集团缺少独立分部设备付款。用各业务收入与资本强度分摊设备和营运资金，把集团共同成本另扣一次。Other Bets 的负经营价值表示亏损持续消耗现金。",
+        "en": "Segment equipment payments are unavailable. Allocate assets and working capital by sales and capital intensity, then deduct shared costs once. A negative Other Bets EV reflects continuing cash losses."
+      },
+      "forward": {
+        "zh": "匹配 Meta 在同日的报价与 2027 日历年 EBIT。两家公司该年前瞻 FCFF 均为负，EV/FCFF 无法提供有经济意义的正倍数。",
+        "en": "Match Meta’s close with calendar-2027 EBIT. Projected FCFF is negative for both companies, so a positive EV/FCFF comparison is unavailable."
+      },
+      "pe": {
+        "zh": "用剔除投资重估的 2027 年普通股收益除以稀释股数，乘以 Meta 同期限 P/E，保留经营利息口径。",
+        "en": "Apply Meta’s same-period P/E to modeled 2027 diluted common EPS, excluding investment revaluations and allowing for recurring interest."
+      }
+    },
+    "debate": [
+      {
+        "title": {
+          "zh": "建设支出什么时候见顶",
+          "en": "When does construction spending peak?"
+        },
+        "body": {
+          "zh": "多方预计 2027–29 三年设备付款合计 7,150–8,150 亿美元。空方的 2,650、2,750、2,600 亿路径也在区间内。需要同一批设施的投用和客户支付记录，才能区分投建放缓与短期付款挪动。",
+          "en": "The bull case expects USD 715–815bn in combined equipment payments over 2027–29. The bear path of USD 265bn, 275bn and 260bn also fits. Commissioning and customer receipts on the same facilities distinguish lower build intensity from a payment deferral."
+        },
+        "source": "call"
+      },
+      {
+        "title": {
+          "zh": "客户回款会不会覆盖设备更新",
+          "en": "Will customers fund the replacement cycle?"
+        },
+        "body": {
+          "zh": "多方把成熟资本回报放在 12%–15%，空方用 7%–10%。若 2029–30 同口径代理达到 12%，且成熟设备四个可比季度的收费、收现与维护支出相符，空方才有依据上调。",
+          "en": "The bull case places mature incremental returns at 12–15% and the bear at 7–10%. A 12% comparable return in 2029–30 together with four quarters of receipts and maintenance for mature equipment would justify lifting the bear assumption."
+        },
+        "source": "q3"
+      }
+    ],
+    "amount_unit": "USD billion",
+    "sources": [
+      "q3",
+      "q2",
+      "call",
+      "close",
+      "meta_filing",
+      "meta_stock",
+      "meta_consensus",
+      "google_euro_debt"
+    ],
+    "expected_cases": {
+      "conservative": "44.44439329127670554409382076343365450857",
+      "base": "127.7662630865055965201329076832216078179",
+      "upside": "240.6399957578840626691808239196185350998"
+    }
+  },
+  "hybrid": "SOTP"
+}

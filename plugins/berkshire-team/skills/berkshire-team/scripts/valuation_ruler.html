@@ -1,0 +1,63 @@
+<style>
+.vr-chart{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr) minmax(0,max-content);align-items:center;gap:0 clamp(8px,2vw,20px);padding:12px 6px 4px;font-variant-numeric:tabular-nums;break-inside:avoid}
+.vr-row{display:contents;--vr-color:#477d70}.vr-row[hidden]{display:none}.vr-row[data-vr-quote]{--vr-color:#98451b}
+.vr-label,.vr-amount{padding:8px 0;font-size:14px;overflow-wrap:anywhere}.vr-amount{text-align:right;font-weight:650}
+.vr-track{position:relative;height:100%;min-height:28px;background:repeating-linear-gradient(90deg,#d9e0d9 0 1px,transparent 1px var(--vr-gap))}
+.vr-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#d4ddd4}
+.vr-bar{position:absolute;top:calc(50% - 2px);height:4px;left:min(var(--vr-zero),var(--vr-pos));width:calc(max(var(--vr-zero),var(--vr-pos)) - min(var(--vr-zero),var(--vr-pos)));background:var(--vr-color)}
+.vr-row [data-vr-marker]{position:absolute;left:var(--vr-pos);top:50%;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:100%;background:var(--vr-color)}
+.vr-row[data-vr-personal]{--vr-color:#6d4c86}.vr-row[data-vr-personal] .vr-label,.vr-row[data-vr-personal] .vr-amount{font-weight:700;color:var(--vr-color)}
+.vr-row[data-vr-personal] [data-vr-marker]{border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
+.vr-axis{grid-column:2;position:relative;min-height:1.5em;border-top:1px solid #a8b7a9;color:#53665f;font-size:12px;line-height:1.5}
+.vr-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}.vr-axis span:first-child{transform:none}.vr-axis span:last-child{transform:translateX(-100%)}
+@media(max-width:480px){.vr-chart{padding-inline:3px;column-gap:8px}.vr-label,.vr-amount{font-size:13px}.vr-axis{font-size:10px}.vr-axis span:nth-child(even):not(:last-child){display:none}}
+</style>
+<script>
+(() => {
+  const chart = document.currentScript.parentElement;
+  const rows = Array.from(chart.querySelectorAll("[data-vr-row]"));
+  const personal = chart.querySelector("[data-vr-personal]");
+  const axis = chart.querySelector("[data-vr-axis]");
+  const initialLow = Number(chart.dataset.min);
+  const initialHigh = Number(chart.dataset.max);
+  const initialStep = Number(chart.dataset.step);
+  function setValue(value) {
+    const active = Number.isFinite(value);
+    personal.hidden = !active;
+    personal.dataset.value = active ? String(value) : "";
+    personal.querySelector("[data-vr-amount]").textContent = active
+      ? value.toFixed(2) : "";
+    const lowValue = active ? Math.min(initialLow, value) : initialLow;
+    const highValue = active ? Math.max(initialHigh, value) : initialHigh;
+    let step = initialStep;
+    let first = Math.round(initialLow / step), last = Math.round(initialHigh / step);
+    if (lowValue < initialLow || highValue > initialHigh) {
+      first = Math.floor(lowValue / step); last = Math.ceil(highValue / step);
+      while (last - first > 5) {
+        step *= 2;
+        first = Math.floor(lowValue / step); last = Math.ceil(highValue / step);
+      }
+    }
+    const low = first * step, high = last * step;
+    const percent = amount => (100 * ((amount - low) / (high - low))) + "%";
+    if (low !== Number(chart.dataset.min) || high !== Number(chart.dataset.max)) {
+      chart.dataset.min = String(low); chart.dataset.max = String(high);
+      chart.style.setProperty("--vr-zero", percent(0));
+      chart.style.setProperty("--vr-gap", (100 / (last - first)) + "%");
+      axis.replaceChildren();
+      for (let i = first; i <= last; i++) {
+        const tick = document.createElement("span");
+        tick.style.left = percent(i * step);
+        tick.textContent = String(Number((i * step).toPrecision(6)));
+        axis.append(tick);
+      }
+    }
+    for (const row of rows) {
+      if (!row.hidden) row.style.setProperty("--vr-pos", percent(Number(row.dataset.value)));
+    }
+  }
+  document.addEventListener("berkshire:personal-valuation", event => {
+    if (event.detail && event.detail.panelId === chart.dataset.panelId) setValue(event.detail.value);
+  });
+})();
+</script>

@@ -1,0 +1,696 @@
+{
+  "symbol": "AAPL",
+  "name": {
+    "zh": "苹果",
+    "en": "Apple"
+  },
+  "quote": {
+    "value": "351.91",
+    "date": "2026-11-17T16:00:01-05:00",
+    "currency": "USD",
+    "source": "price",
+    "symbol": "AAPL"
+  },
+  "research_date": "2026-11-18",
+  "period": {
+    "zh": "截至 2026 年 9 月 26 日的财年",
+    "en": "Fiscal year ended September 26, 2026"
+  },
+  "archetype": "fcff",
+  "headline": {
+    "zh": "iPhone 带来的增长，扣掉研发和更新投入后还剩多少？",
+    "en": "How much iPhone-led growth reaches shareholders?"
+  },
+  "summary": {
+    "zh": "苹果靠硬件销售和装机用户持续购买的服务赚钱，第四财季的收入增长主要来自 iPhone。决定估值的是换机和服务消费能否覆盖研发、供应链和资本投入，并维持集团利润率。",
+    "en": "Apple earns from hardware and recurring services sold to its installed base. The iPhone drove most of fourth-quarter revenue growth. Value depends on replacements and services funding research, supply-chain commitments and investment while sustaining group margins."
+  },
+  "scope": {
+    "zh": "公开财报及情景估值",
+    "en": "Public filings and conditional valuations"
+  },
+  "labs": [],
+  "tradeoff": {
+    "zh": "服务收入带来较高毛利，硬件决定装机规模。先从合并利润率与净再投资推现金，再看不同业务承担公司费用后还能留下多少。",
+    "en": "Services carry higher gross margins, while hardware builds the installed base. Start with group margins and reinvestment, then examine how much the businesses keep after shared costs."
+  },
+  "business": [
+    {
+      "title": {
+        "zh": "消费者为什么再买一台",
+        "en": "Why someone buys another device"
+      },
+      "body": {
+        "zh": "消费者为设备本身付款，数据迁移、已购应用和其他设备的配合影响下一次换机。安卓手机、延长使用年限或只更换电池都可能替代购买新机。",
+        "en": "Consumers buy devices. Data migration, purchased apps and compatibility with other devices influence replacement decisions. Android handsets, a longer replacement cycle or a new battery can divert the next purchase."
+      },
+      "source": "annual"
+    },
+    {
+      "title": {
+        "zh": "装机用户如何产生持续收入",
+        "en": "How the installed base generates recurring revenue"
+      },
+      "body": {
+        "zh": "云存储、订阅和应用分发让设备售出后仍能收费。订阅和交易要有持续使用，研发、内容及监管要求都可能改变可留存的毛利。",
+        "en": "Storage, subscriptions and app distribution can earn revenue after the hardware sale. Those fees need continuing use, and development, content costs or regulation can alter the margin retained."
+      },
+      "source": "annual"
+    },
+    {
+      "title": {
+        "zh": "研发、奖励股份与回购",
+        "en": "R&D, share awards and repurchases"
+      },
+      "body": {
+        "zh": "研发和股份支付已计入营业费用。2026 财年回购耗资 863.90 亿美元。衡量管理层的资本配置要同时看回购价格、稀释股数和随后产生的每股现金。",
+        "en": "R&D and stock compensation are charged in operating expenses. Apple spent USD 86.390bn on buybacks in FY2026. Capital allocation depends on price paid, diluted shares and subsequent cash per share."
+      },
+      "source": "annual"
+    }
+  ],
+  "evidence": [
+    {
+      "label": {
+        "zh": "iPhone 的季度收入贡献",
+        "en": "Quarterly iPhone contribution"
+      },
+      "value": {
+        "zh": "占合并收入同比增量的 71.25%",
+        "en": "71.25% of incremental sales"
+      },
+      "note": {
+        "zh": "iPhone 同比增加 85.58 亿美元，合并净销售额增加 120.11 亿。iPad 和可穿戴设备等销售下降，收入增长集中于少数品类。",
+        "en": "iPhone added USD 8.558bn of the USD 12.011bn increase. Declines in iPad and wearables concentrated growth in fewer categories."
+      },
+      "source": "q4"
+    },
+    {
+      "label": {
+        "zh": "服务毛利和研发费用",
+        "en": "Services gross profit and R&D"
+      },
+      "value": {
+        "zh": "第四财季服务毛利 239.80 亿美元",
+        "en": "USD 23.980bn quarterly services gross profit"
+      },
+      "note": {
+        "zh": "服务毛利同比增加 23.36 亿美元，研发费用则增加 28.64 亿。集团营业利润增长 9.88%，慢于收入的 11.72%。",
+        "en": "Services gross profit rose USD 2.336bn, while R&D rose USD 2.864bn. Operating income grew 9.88%, below the 11.72% rise in revenue."
+      },
+      "source": "q4"
+    },
+    {
+      "label": {
+        "zh": "经营收现扣设备支出",
+        "en": "Operating cash after PP&E"
+      },
+      "value": {
+        "zh": "第四财季 258.59 亿美元",
+        "en": "USD 25.859bn in fiscal Q4"
+      },
+      "note": {
+        "zh": "全年现金流减前九个月后，再减现金购置设备，同比约降 2.37%。税收退款对当季毛利率贡献约一个百分点。",
+        "en": "Subtract the nine-month cash-flow figures from annual totals, then deduct PP&E purchases. The result fell about 2.37% year over year. A tariff refund contributed about one percentage point to the quarterly gross margin."
+      },
+      "source": "q4"
+    }
+  ],
+  "analysis": [
+    {
+      "title": {
+        "zh": "这项估值如何使用已披露财务数字",
+        "en": "How the valuation uses reported figures"
+      },
+      "body": {
+        "zh": "原财报专项提供收入和利润增量，公开页面另建五年集团情景。以下营收路径、资本回报要求及估值倍数都是试算假设，投资者可以将结果与下一份财报比较。",
+        "en": "The original earnings study explains sales and profit changes. The public page adds a five-year group model. Its sales paths, required returns and multiples are analytical assumptions that can be tested against the next release."
+      },
+      "source": "annual"
+    }
+  ],
+  "risk": {
+    "zh": "若换机持续推迟、服务收费能力减弱，而研发和供应链成本难以收缩，股东可能在利润率已经见顶时为增长付出过高价格。",
+    "en": "A slower replacement cycle and weaker services monetization could meet inflexible research and supply costs, leaving shareholders paying a growth price at peak margins."
+  },
+  "monitor": [
+    {
+      "title": {
+        "zh": "剔除退款后，利润率能否守住",
+        "en": "Margins after removing refunds"
+      },
+      "body": {
+        "zh": "对照下一季与上年同季产品和服务毛利，区分关税退款和产品组合。若销量与服务毛利同时下滑，下调集团利润率及收入。",
+        "en": "Compare next quarter’s product and service gross margins with the prior-year quarter after isolating tariff refunds and mix. Cut revenue and margins if both unit demand and service profitability weaken."
+      },
+      "source": "q4"
+    },
+    {
+      "title": {
+        "zh": "经营现金能否跟上利润",
+        "en": "Cash generation versus profit"
+      },
+      "body": {
+        "zh": "对照下一季经营现金、设备付款和存货的同比变化。若持续增加的库存占用解释了现金落后，应提高单位新增营收所需的再投资。",
+        "en": "Check next-quarter operating cash, equipment payments and inventory against a year earlier. Raise reinvestment per dollar of incremental revenue if sustained inventory absorption explains the cash shortfall."
+      },
+      "source": "annual"
+    }
+  ],
+  "redline": {
+    "zh": "若后续披露显示换机与服务使用持续走弱，且扣除一次性收益后利润和现金同步下滑，重新审视生态黏性；恢复稳定回款前，重算能承担的买价。",
+    "en": "Revisit ecosystem retention if later filings show persistently weaker replacements and service usage alongside falling adjusted profit and cash. Revalue until recurring collections recover."
+  },
+  "sources": [
+    {
+      "id": "annual",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "title": {
+        "zh": "苹果 FY2026 Form 10-K",
+        "en": "Apple FY2026 Form 10-K"
+      },
+      "note": {
+        "zh": "资产负债表、封面普通股数、现金流量表、附注 14 地区分部及集团费用。",
+        "en": "Balance sheet, cover shares, cash flow statement and Note 14 geography and central costs."
+      }
+    },
+    {
+      "id": "q4",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+      "title": {
+        "zh": "苹果第四财季业绩附表",
+        "en": "Apple fiscal Q4 earnings tables"
+      },
+      "note": {
+        "zh": "全年和季度损益、分类净销售额、稀释股数与现金流。",
+        "en": "Annual and quarterly earnings, product sales, diluted shares and cash flow."
+      }
+    },
+    {
+      "id": "q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+      "title": {
+        "zh": "苹果第三财季 10-Q",
+        "en": "Apple fiscal Q3 10-Q"
+      },
+      "note": {
+        "zh": "用前九个月现金流还原单季现金。",
+        "en": "First-nine-month cash flows for deriving fiscal Q4."
+      }
+    },
+    {
+      "id": "refund",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+      "title": {
+        "zh": "苹果四季报公告",
+        "en": "Apple fiscal Q4 release"
+      },
+      "note": {
+        "zh": "关税退款对季度毛利率和每股收益的贡献。",
+        "en": "Tariff refund contribution to quarterly margin and EPS."
+      }
+    },
+    {
+      "id": "price",
+      "url": "https://stockanalysis.com/stocks/aapl/history/",
+      "title": {
+        "zh": "AAPL 历史收盘价",
+        "en": "AAPL historical close"
+      },
+      "note": {
+        "zh": "2026 年 11 月 17 日常规交易时段未复权收盘。",
+        "en": "November 17 regular-session unadjusted close."
+      }
+    },
+    {
+      "id": "debt",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+      "title": {
+        "zh": "11 月美元发债完成公告",
+        "en": "November debt issuance"
+      },
+      "note": {
+        "zh": "面额与所得款成对计入，避免把融资当作新增企业价值。",
+        "en": "Match cash proceeds with the debt incurred."
+      }
+    },
+    {
+      "id": "proceeds",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042505/ny20084621x2_424b2.htm",
+      "title": {
+        "zh": "美元票据发行条款",
+        "en": "US dollar note pricing"
+      },
+      "note": {
+        "zh": "估计净发债所得。",
+        "en": "Estimated net proceeds."
+      }
+    },
+    {
+      "id": "dividend",
+      "url": "https://investor.apple.com/dividend-history/",
+      "title": {
+        "zh": "苹果股息历史",
+        "en": "Apple dividend history"
+      },
+      "note": {
+        "zh": "11 月每股应付股息。",
+        "en": "November dividend payable per share."
+      }
+    }
+  ],
+  "valuation": {
+    "case_models": {
+      "conservative": {
+        "archetype": "fcff",
+        "balance_date": "2026-09-26",
+        "valuation_as_of": "2026-11-17",
+        "equityUnits": "14532.182",
+        "cashExposure": "127358.32",
+        "fixedBridge": "-85520.68914",
+        "fx": 1,
+        "taxLossRefund": false,
+        "tax": "0.169947939235227993493974390374096472553489",
+        "roic": ".15",
+        "forecast": [
+          {
+            "revenue": "497987.36",
+            "margin": ".30",
+            "adjustableMargin": true,
+            "netReinvestment": "9576.68"
+          },
+          {
+            "revenue": "512926.9808",
+            "margin": ".30",
+            "adjustableMargin": true,
+            "netReinvestment": "7469.8104"
+          },
+          {
+            "revenue": "528314.790224",
+            "margin": ".30",
+            "adjustableMargin": true,
+            "netReinvestment": "7693.904712"
+          },
+          {
+            "revenue": "538881.08602848",
+            "margin": ".30",
+            "adjustableMargin": true,
+            "netReinvestment": "5283.14790224"
+          },
+          {
+            "revenue": "549658.7077490496",
+            "margin": ".30",
+            "adjustableMargin": true,
+            "netReinvestment": "5388.8108602848"
+          }
+        ],
+        "scaleReinvestmentWithRev": true
+      },
+      "upside": {
+        "archetype": "fcff",
+        "balance_date": "2026-09-26",
+        "valuation_as_of": "2026-11-17",
+        "equityUnits": "14532.182",
+        "cashExposure": "127358.32",
+        "fixedBridge": "-85520.68914",
+        "fx": 1,
+        "taxLossRefund": false,
+        "tax": "0.169947939235227993493974390374096472553489",
+        "roic": ".35",
+        "forecast": [
+          {
+            "revenue": "531505.74",
+            "margin": ".35",
+            "adjustableMargin": true,
+            "netReinvestment": "13167.935"
+          },
+          {
+            "revenue": "584656.314",
+            "margin": ".35",
+            "adjustableMargin": true,
+            "netReinvestment": "13287.6435"
+          },
+          {
+            "revenue": "631428.81912",
+            "margin": ".35",
+            "adjustableMargin": true,
+            "netReinvestment": "11693.12628"
+          },
+          {
+            "revenue": "675628.8364584",
+            "margin": ".35",
+            "adjustableMargin": true,
+            "netReinvestment": "11050.0043346"
+          },
+          {
+            "revenue": "709410.278281320",
+            "margin": ".35",
+            "adjustableMargin": true,
+            "netReinvestment": "8445.360455730"
+          }
+        ],
+        "scaleReinvestmentWithRev": true
+      }
+    },
+    "case_controls": {
+      "conservative": {
+        "margin": ".30",
+        "g": ".02",
+        "wacc": ".105",
+        "rev_scale": 1,
+        "liquid_credit": 1
+      },
+      "base": {
+        "margin": ".327",
+        "g": ".03",
+        "wacc": ".09",
+        "rev_scale": 1,
+        "liquid_credit": 1
+      },
+      "upside": {
+        "margin": ".35",
+        "g": ".035",
+        "wacc": ".08",
+        "rev_scale": 1,
+        "liquid_credit": 1
+      }
+    },
+    "reverse_cases": [
+      {
+        "key": "margin",
+        "low": 0.27,
+        "high": 0.36
+      },
+      {
+        "key": "rev_scale",
+        "low": 0.5,
+        "high": 4,
+        "controls": {
+          "margin": 0.36
+        }
+      }
+    ],
+    "model": {
+      "archetype": "fcff",
+      "balance_date": "2026-09-26",
+      "valuation_as_of": "2026-11-17",
+      "equityUnits": "14532.182",
+      "cashExposure": "127358.32",
+      "fixedBridge": "-85520.68914",
+      "fx": 1,
+      "taxLossRefund": false,
+      "tax": "0.169947939235227993493974390374096472553489",
+      "roic": ".25",
+      "forecast": [
+        {
+          "revenue": "517140.72",
+          "margin": ".327",
+          "adjustableMargin": true,
+          "netReinvestment": "12768.9066666666666666666666666666666666667"
+        },
+        {
+          "revenue": "553340.5704",
+          "margin": ".327",
+          "adjustableMargin": true,
+          "netReinvestment": "12066.6168"
+        },
+        {
+          "revenue": "586541.004624",
+          "margin": ".327",
+          "adjustableMargin": true,
+          "netReinvestment": "11066.811408"
+        },
+        {
+          "revenue": "615868.05485520",
+          "margin": ".327",
+          "adjustableMargin": true,
+          "netReinvestment": "9775.68341040"
+        },
+        {
+          "revenue": "640502.7770494080",
+          "margin": ".327",
+          "adjustableMargin": true,
+          "netReinvestment": "8211.5740647360"
+        }
+      ],
+      "scaleReinvestmentWithRev": true
+    },
+    "reference_controls": {
+      "margin": ".327",
+      "g": ".03",
+      "wacc": ".09",
+      "rev_scale": 1,
+      "liquid_credit": 1
+    },
+    "controls": [
+      {
+        "key": "margin",
+        "min": 0.22,
+        "max": 0.75,
+        "step": 0.001,
+        "label": {
+          "zh": "集团营业利润率",
+          "en": "Group operating margin"
+        },
+        "unit": "%"
+      },
+      {
+        "key": "rev_scale",
+        "min": 0.5,
+        "max": 4,
+        "step": 0.01,
+        "label": {
+          "zh": "收入及净再投资倍数",
+          "en": "Revenue and reinvestment scale"
+        },
+        "unit": "×"
+      },
+      {
+        "key": "wacc",
+        "min": 0.06,
+        "max": 0.15,
+        "step": 0.001,
+        "label": {
+          "zh": "企业回报要求",
+          "en": "Required operating return"
+        },
+        "unit": "%"
+      },
+      {
+        "key": "liquid_credit",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "label": {
+          "zh": "剩余现金计入比例",
+          "en": "Surplus cash credited"
+        },
+        "unit": "%"
+      }
+    ],
+    "views": [
+      {
+        "title": {
+          "zh": "换机变慢",
+          "en": "Slower upgrades"
+        },
+        "body": {
+          "zh": "五年收入增速从 4% 降至 2%，营业利润率 30%，每增加 2 美元销售额需要 1 美元净再投资。若下一季设备和服务收入重回同步增长，重新评估。",
+          "en": "Growth fades from 4% to 2%, with a 30% margin and one dollar of reinvestment per two of incremental sales. Revisit if both devices and services show renewed growth next quarter."
+        },
+        "endpoints": [
+          {
+            "scenario": "conservative",
+            "controls": {
+              "wacc": 0.11
+            },
+            "label": {
+              "zh": "要求 11% 回报",
+              "en": "11% hurdle"
+            }
+          },
+          {
+            "scenario": "conservative",
+            "controls": {},
+            "label": {
+              "zh": "要求 10.5% 回报",
+              "en": "10.5% hurdle"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "服务增长，保留部分现金",
+          "en": "Service growth with a cash reserve"
+        },
+        "body": {
+          "zh": "采用基准经营路径，再考虑供应链和监管需要留存的额外资金。下季经营现金与营运资金的变化决定还能计入多少现金。",
+          "en": "Use the base operating path and reserve extra liquidity for supply and regulatory needs. Next quarter’s collections and working capital test the cash available to owners."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "liquid_credit": 0.5
+            },
+            "label": {
+              "zh": "只计一半剩余现金",
+              "en": "Half the surplus cash"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {},
+            "label": {
+              "zh": "计入全部剩余现金",
+              "en": "All surplus cash"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "高毛利服务扩大",
+          "en": "Higher-margin services scale"
+        },
+        "body": {
+          "zh": "五年增速从 11% 降到 5%，集团营业利润率为 35%，每 4 美元新增收入需 1 美元净再投资。若服务收入放缓、研发占比上升，这一路径需要下调。",
+          "en": "Growth fades from 11% to 5%, with a 35% operating margin and one dollar reinvested per four of added sales. Slowing services and rising research intensity would weaken it."
+        },
+        "endpoints": [
+          {
+            "scenario": "upside",
+            "controls": {
+              "wacc": 0.09
+            },
+            "label": {
+              "zh": "要求 9% 回报",
+              "en": "9% hurdle"
+            }
+          },
+          {
+            "scenario": "upside",
+            "controls": {},
+            "label": {
+              "zh": "要求 8% 回报",
+              "en": "8% hurdle"
+            }
+          }
+        ]
+      }
+    ],
+    "fixed_note": {
+      "zh": "披露财年收入为 4,788.34 亿美元。五年基准营收增速假设为 8%、7%、6%、5%、4%，利润率 32.7%，每增加 3 美元收入需 1 美元净再投资。采用财年实际税率约 17%、9% WACC、3% 永续增长、25% 终期 ROIC。36% 是测试上界；在该利润率下另求收入规模。金额为百万美元。",
+      "en": "Reported FY sales were USD 478.834bn. The five annual base growth assumptions are 8%, 7%, 6%, 5% and 4%, at a 32.7% margin and one dollar reinvested per three of new revenue. Hold the FY tax rate near 17%, WACC at 9%, perpetual growth at 3% and terminal ROIC at 25%. The 36% stress ceiling anchors a separate revenue-scale solve. Amounts are USD millions."
+    },
+    "methods": {
+      "epv": {
+        "normalized_nopat": "130250.300183060469614474022997167743677663",
+        "depreciation_amortization": 13423,
+        "maintenance_capex": 13423,
+        "maintenance_nwc_investment": 0,
+        "wacc": 0.09,
+        "capital_bridge": "41837.63086",
+        "shares": "14532.182"
+      },
+      "sotp": {
+        "segments": [
+          {
+            "id": "Americas",
+            "enterprise_value": "1720160"
+          },
+          {
+            "id": "Europe",
+            "enterprise_value": "1161960"
+          },
+          {
+            "id": "Greater China",
+            "enterprise_value": "706520"
+          },
+          {
+            "id": "Japan",
+            "enterprise_value": "293000"
+          },
+          {
+            "id": "Rest of Asia Pacific",
+            "enterprise_value": "367720"
+          }
+        ],
+        "unallocated_cost_pv": "1110995.40",
+        "capital_bridge": "41837.63086",
+        "shares": "14532.182"
+      },
+      "forward": {
+        "ebit": "169105.015440000000000000000000000000000000",
+        "fcff": "127597.059884963921701614574502157161966126",
+        "ev_ebit_multiple": 20,
+        "ev_fcff_multiple": 24,
+        "capital_bridge": "41837.63086",
+        "shares": "14532.182"
+      },
+      "pe": {
+        "net_income": "140365.966551630588368281241168823828632793",
+        "diluted_shares": "14720.306",
+        "pe_multiple": 25
+      }
+    },
+    "method_notes": {
+      "dcf": {
+        "zh": "以财年末余额减相当于年销售额 2% 的运营现金，并扣融资租赁；已披露美元发债的净所得与面值配对，现金股息按披露股数估计。期后其他现金流水未知。",
+        "en": "Reserve 2% of FY sales as operating cash and deduct finance leases. Match the November issuance proceeds to face value and estimate the dividend using cover shares. Other post-period cash movements remain unverified."
+      },
+      "epv": {
+        "zh": "剔除第四财季关税退款对毛利的约 1 个百分点影响。以全年折旧摊销 134.23 亿美元代理零增长维护支出；当年设备购置为 90.41 亿。期末设备账面净额每股约 3.58 美元，只覆盖有形设备，品牌与生态没有整体重置报价。",
+        "en": "Remove the roughly one percentage point Q4 tariff benefit. Use full-year D&A of USD 13.423bn as a maintenance proxy versus USD 9.041bn spent. Net PP&E of roughly USD 3.58 per share covers tangible equipment only. Brand and ecosystem replacement costs are unavailable."
+      },
+      "sotp": {
+        "zh": "年报披露地区营业利润，未分开 iPhone 和服务的营业费用。以同一假设 20 倍给各地区的 FY2026 EBIT 估价，另扣总部费用，并在总部只调整一次关税退款。这一分拆检验费用完整性，无法独立定价生态系统。",
+        "en": "The filing provides geographic EBIT but no separate iPhone and services operating expenses. Capitalize FY2026 regional EBIT at an assumed 20×, deduct corporate costs and reverse the tariff refund once centrally. This checks allocation and does not isolate the ecosystem."
+      },
+      "forward": {
+        "zh": "以首年 EBIT 的 20 倍及首年 FCFF 的 24 倍作条件估值，均为分析假设。分母来自同一集团预测，未取得同日、同口径可比公司前瞻快照。",
+        "en": "Apply illustrative 20× EBIT and 24× FCFF to the first group forecast year. Matched forward peer estimates were unavailable for this snapshot."
+      },
+      "pe": {
+        "zh": "以正常化首年营业利润税后额代理归母盈利，假设净非经营收益为零，以 FY2026 稀释加权平均股数换算 EPS，再乘假设的 25 倍。未来回购的增厚尚待验证。",
+        "en": "Assume zero recurring net nonoperating income and use after-tax year-one EBIT as a common earnings proxy. Divide by FY2026 weighted diluted shares and apply an assumed 25×. Future buyback accretion remains to be verified."
+      }
+    },
+    "debate": [
+      {
+        "title": {
+          "zh": "设备换代还是需求提前",
+          "en": "Replacement demand or purchases brought forward?"
+        },
+        "body": {
+          "zh": "多方将 iPhone 本季的大额增量视为换机需求，空方则注意到其他品类下滑和一次性退款。若未来两个季度的增长伴随库存累积，要下修营收而非上调利润率。",
+          "en": "Bulls see the iPhone increase as renewed replacement demand. Bears point to weaker categories and the one-off refund. Growth accompanied by inventory accumulation in the next two quarters would warrant cutting the sales path."
+        },
+        "source": "q4"
+      },
+      {
+        "title": {
+          "zh": "服务高毛利能留下多少",
+          "en": "How much of services gross profit is retained?"
+        },
+        "body": {
+          "zh": "一个观点押注服务增长能摊薄成本，另一观点认为研发费用增长和装机投入会吸收增量。本页保留这两组条件假设；原财报专项未给出多空估值。",
+          "en": "One view expects service growth to absorb fixed costs. Another sees development and installed-base spending absorbing incremental profit. These are new conditional scenarios, since the earnings study did not assign bull or bear valuations."
+        },
+        "source": "annual"
+      }
+    ],
+    "amount_unit": "USD million",
+    "sources": [
+      "annual",
+      "q4",
+      "q3",
+      "refund",
+      "price",
+      "debt",
+      "proceeds",
+      "dividend"
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+"""Test the public navigation and independent case calculators."""
+
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import posixpath
+import subprocess
+from unittest import TestCase
+from urllib.parse import urlsplit
+
+import build
+from study_pages import load_study
+
+
+class Links(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.ids = []
+        self.links = []
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        item = dict(attrs)
+        if "id" in item:
+            self.ids.append(item["id"])
+        if tag == "a" and item.get("href"):
+            self.links.append(urlsplit(item["href"]))
+
+
+class StudyPageTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.studies = build.build_studies()
+        cls.pages = {Path("index.html"): build.build(), build.CASE_OUTPUT: build.build_case(), **cls.studies}
+
+    def test_homepage_introduces_the_system_before_real_cases_and_sandbox(self):
+        home = Links(self.pages[Path("index.html")])
+        order = [home.ids.index(key) for key in ("home", "cases", "demo")]
+        self.assertEqual(order, sorted(order))
+        visited = {route.path for route in home.links}
+        self.assertTrue({path.as_posix() for path in self.studies}.issubset(visited))
+
+    def test_all_public_relative_links_and_fragments_resolve(self):
+        graphs = {path: Links(page) for path, page in self.pages.items()}
+        for path, page in graphs.items():
+            for route in page.links:
+                if route.scheme or route.netloc:
+                    continue
+                target = Path(posixpath.normpath((path.parent / route.path).as_posix())) if route.path else path
+                self.assertIn(target, graphs)
+                if route.fragment:
+                    self.assertIn(route.fragment, graphs[target].ids)
+
+    def test_all_study_calculators_reproduce_the_defaults_and_recompute(self):
+        cases = {path.parent.name: load_study(build.SOURCE / path.parent) for path in self.studies}
+        script = r"""
+const api = require(process.argv[1]);
+const output = {};
+for (const [slug, data] of Object.entries(JSON.parse(require("node:fs").readFileSync(0, "utf8")))) {
+  for (const lab of data.labs) {
+    const inputs = Object.fromEntries(lab.inputs.map(row => [row.key, row.value]));
+    const edit = {
+      segment: { gross_margin: "35" },
+      cash_capitalization: { discount: "20" },
+      inventory_cash: { scenario_days: inputs.starting_days },
+      reverse_fcff: { margin: "22" },
+      dso: { scenario_dso: inputs.starting_dso },
+    };
+    const format = (data) => Object.fromEntries(Object.entries(data).map(([key, value]) => [key, api.format(value)]));
+    output[slug + ":" + lab.kind] = [
+      format(api.calculate(lab.kind, inputs)),
+      format(api.calculate(lab.kind, {...inputs, ...edit[lab.kind]})),
+    ];
+  }
+}
+console.log(JSON.stringify(output));
+"""
+        run = subprocess.run(["node", "-e", script, str(build.SOURCE / "cases" / "study.js")],
+                             input=json.dumps(cases), text=True, capture_output=True, check=True)
+        values = json.loads(run.stdout)
+        self.assertEqual(len(values), 5)
+        self.assertEqual(values["xiaomi:segment"][0]["breakeven_margin"], "33.50")
+        self.assertEqual(values["xiaomi:segment"][1]["profit"], "359.26")
+        self.assertEqual(values["pop-mart:cash_capitalization"][0]["capitalized_cash"], "46,351.60")
+        self.assertEqual(values["pop-mart:cash_capitalization"][1]["capitalized_cash"], "23,175.80")
+        self.assertEqual(values["pop-mart:inventory_cash"][0]["cash_release"], "1,455.16")
+        self.assertEqual(values["pop-mart:inventory_cash"][1]["cash_release"], "0.00")
+        self.assertEqual(values["pdd:reverse_fcff"][0]["implied_margin"], "19.58")
+        self.assertNotEqual(values["pdd:reverse_fcff"][0]["per_ads"], values["pdd:reverse_fcff"][1]["per_ads"])
+        self.assertEqual(values["nvidia:dso"][0]["cash_tied"], "5.09")
+        self.assertEqual(values["nvidia:dso"][1]["cash_tied"], "0.00")
+
+
+class ChapterStructure(HTMLParser):
+    """Inspect the report's ordinary entry points, independently of embedded JSON."""
+    def __init__(self, page):
+        super().__init__()
+        self.in_main = False
+        self.section_depth = 0
+        self.in_nav = False
+        self.chapters, self.navigation, self.views, self.methods = [], [], [], []
+        self.sliders, self.numbers, self.disclosures = set(), set(), set()
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "main":
+            self.in_main = True
+        if tag == "nav":
+            self.in_nav = True
+        if tag == "section" and self.in_main:
+            if self.section_depth == 0:
+                self.chapters.append(attrs.get("id"))
+            self.section_depth += 1
+        if self.in_nav and tag == "a":
+            self.navigation.append(attrs["href"])
+        if "data-view" in attrs:
+            self.views.append(attrs["data-view"])
+        if "data-method" in attrs:
+            self.methods.append(attrs["data-method"])
+        if "data-slider" in attrs:
+            self.sliders.add(attrs["data-slider"])
+        if "data-control" in attrs:
+            self.numbers.add(attrs["data-control"])
+        if tag == "details":
+            self.disclosures.add(attrs.get("id"))
+
+    def handle_endtag(self, tag):
+        if tag == "section" and self.in_main:
+            self.section_depth -= 1
+        if tag == "main":
+            self.in_main = False
+        if tag == "nav":
+            self.in_nav = False
+
+
+class ReportContractTests(TestCase):
+    def test_all_eleven_offline_pages_share_three_chapters_and_five_methods(self):
+        pages = {build.CASE_OUTPUT: build.build_case(), **build.build_studies()}
+        required = {"apple", "microsoft", "amazon", "alphabet", "meta", "nvidia", "tesla",
+                    "xiaomi", "pop-mart", "pdd", "mastercard"}
+        self.assertEqual({path.parent.name for path in pages}, required)
+        expected = ["business-model", "valuation-analysis", "margin-of-safety"]
+        for path, page in pages.items():
+            with self.subTest(company=path.parent.name):
+                structure = ChapterStructure(page)
+                self.assertEqual(structure.chapters, expected)
+                self.assertEqual(structure.navigation, ["#" + key for key in expected])
+                self.assertEqual(structure.methods, ["dcf", "epv", "sotp", "forward", "pe"])
+                self.assertIn(len(structure.views), (3, 4))
+                self.assertIn(len(structure.sliders), (3, 4))
+                self.assertEqual(structure.numbers, structure.sliders)
+                self.assertTrue({"sources", "pinned-conclusion"} <= structure.disclosures)
+                self.assertIn("AI 提供证据与估值范围，买卖与仓位由投资者决定", page)

@@ -1,9 +1,13 @@
-# AI Value Investing Agents · Fernando分支
+# AI Value Investing Agents · Fernando edition / Fernando 分支
 
-独立本地插件，来自 https://github.com/FernandoAbishai/ai-value-investing-agents ，上游1.2.0，本地插件1.2.1。
+AIVA 1.2.3 packages 22 workflows from the [Fernando edition](https://github.com/FernandoAbishai/ai-value-investing-agents) at upstream version 1.2.0 and adds a [Codex entrypoint](skills/aiva/SKILL.md). Request a company or a focused question in English or Chinese. The answer follows the requested language and scope.
 
-选择本插件后使用 aiva 入口，默认中文、服从当前工作区用户报告顺序。完整公司研究默认转交原伯克希尔2.2.4或后续兼容版本的联合模式；共享一支团队和一套底稿，把本包投资报告标准用于分析及表达。说“只用AIVA”可使用独立工作流，专项任务保持原范围。主插件不可用时明确未联合，不自动安装。保留22个上游工作流和本地 aiva 入口，公开版的调整见 [UPSTREAM.json](UPSTREAM.json)。
+Full studies use the enabled Berkshire Team for evidence, debate and valuation and apply AIVA's investor writing guidance. When AIVA runs independently, its full report covers Business Model, Valuation Analysis and Margin of Safety. It identifies the next observable disclosure and which assumptions would change under each outcome. A focused request keeps its own scope.
 
-本插件显式选择后使用，不替换原AI伯克希尔定制版、全局skills或用户偏好。原始英文分支的局限仍然存在：例如部分步骤使用Claude专用权限检查，运行时应按aiva入口映射；部分模块可能需要其声明的可选依赖，不能因安装成功而认定全部在线抓取可用。
+The community package includes the upstream license and records its public-source adaptations and excluded optional tools in [UPSTREAM.json](UPSTREAM.json). Some workflows refer to optional software or host-specific capabilities. The entrypoint explains how to use the tools available on the current host.
 
-来源提交与本地适配范围见UPSTREAM.json；原始源码可从上游仓库取得。安装阶段不启动公司研究。
+AIVA 1.2.3 基于 [Fernando 分支](https://github.com/FernandoAbishai/ai-value-investing-agents)的上游版本 1.2.0，提供 22 个研究工作流和 [Codex 入口](skills/aiva/SKILL.md)。用中文或英文指定研究公司或专项问题，交付遵循用户要求的语言和范围。
+
+完整研究默认由已启用的伯克希尔团队取证、质询和估值，并结合 AIVA 的投资人写作方法。AIVA 独立完成的完整研报依次写商业模式、估值分析与安全边际，说明下一次公开披露中什么变化会改变判断，以及届时要重算的假设。财报复盘等专项沿用原问题的范围。
+
+社区版保留上游许可证。[UPSTREAM.json](UPSTREAM.json) 记录公开来源的适配以及未分发的可选工具。部分工作流依赖可选软件或宿主能力，使用方法见插件入口。

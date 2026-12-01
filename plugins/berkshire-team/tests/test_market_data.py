@@ -82,6 +82,35 @@ class DataTests(unittest.TestCase):
         self.assertEqual(filter_filings(frame,'2024-03-01',form='10-K/A')['accession_number'].tolist(),['amended'])
         self.assertTrue(filter_filings(frame,'2024-03-01',accession='amended',form='10-K').empty)
 
+    def test_explicit_amendment_query_reaches_provider_and_filters_exact_form(self):
+        original = '0000000001-24-000001'
+        amended = '0000000001-24-000002'
+        rows = pd.DataFrame([
+            dict(filing_date=date(2024, 1, 1), form='10-K', accession_number=original),
+            dict(filing_date=date(2024, 2, 1), form='10-K/A', accession_number=amended),
+        ])
+        def get_filings(form, amendments):
+            self.assertEqual(form, '10-K')
+            return SimpleNamespace(to_pandas=lambda: rows if amendments else rows.iloc[:1])
+        company = SimpleNamespace(cik=1, name='Synthetic', get_filings=get_filings)
+        module = SimpleNamespace(set_identity=lambda value: None, Company=lambda identifier: company)
+        with patch.dict(sys.modules, {'edgar': module}):
+            for form, target in (('10-K', original), ('10-K/A', amended)):
+                args = parser().parse_args(['edgar-filings', '--symbol', '1', '--form', form,
+                                            '--as-of', '2024-02-01', '--output', 'out'])
+                result = edgar_result(args, 'Tester tester@example.org')
+                self.assertEqual([row['accession_number'] for row in result['datasets'][0]['rows']], [target])
+            args.as_of = '2024-01-31'
+            self.assertEqual(edgar_result(args, 'Tester tester@example.org')['datasets'][0]['rows'], [])
+
+    def test_exact_financials_accession_is_validated(self):
+        options = ['edgar-financials', '--symbol', '1', '--as-of', '2024-03-01', '--output', 'out']
+        args = parser().parse_args([*options, '--accession', '0000000001-24-000001'])
+        validate_query(args)
+        args.accession = 'not-an-accession'
+        with self.assertRaisesRegex(ValueError, 'invalid SEC accession'):
+            validate_query(args)
+
     def test_unknown_date_does_not_silently_pass_cutoff(self):
         with self.assertRaises(ValueError):filter_filings(pd.DataFrame({'filing_date':[None]}),'2024-01-01')
 
@@ -106,6 +135,7 @@ class DataTests(unittest.TestCase):
         rows=pd.DataFrame({'filing_date':[date(2024,1,1)],'form':['10-K'],'accession_number':['0000000001-24-000001']})
         statement=SimpleNamespace(to_dataframe=lambda **kw:pd.DataFrame({'amount':[1]}))
         filing=SimpleNamespace(url='https://www.sec.gov/test',form='10-K',filing_date=date(2024,1,1),
+                               cik=1, accession_number='0000000001-24-000001',
                                period_of_report='2023-12-31',
                                xbrl=lambda:SimpleNamespace(statements=SimpleNamespace(income_statement=lambda:statement,
                                    balance_sheet=lambda:None,cashflow_statement=lambda:statement)))
@@ -116,6 +146,26 @@ class DataTests(unittest.TestCase):
         with patch.dict(sys.modules,{'edgar':module}):result=edgar_result(args,'Tester tester@example.org')
         self.assertEqual(result['status'],'INCOMPLETE')
         self.assertEqual(result['missing_statements'],['balance_sheet'])
+
+    def test_resolved_filing_must_match_the_selected_filing_before_text_extraction(self):
+        accession = '0000000001-24-000001'
+        filing_date = date(2024, 1, 1)
+        rows = pd.DataFrame([dict(filing_date=filing_date, form='10-K', accession_number=accession)])
+        filings = SimpleNamespace(to_pandas=lambda: rows)
+        company = SimpleNamespace(cik=1, name='Synthetic', get_filings=lambda **_: filings)
+        module = SimpleNamespace(set_identity=lambda _: None, Company=lambda _: company)
+        args = parser().parse_args(['edgar-text', '--symbol', '1', '--as-of', '2024-01-01',
+                                    '--accession', accession, '--output', 'out'])
+        expected = dict(cik=1, form='10-K', filing_date=filing_date, accession_number=accession)
+        for fields in ({'cik': 2}, {'form': '10-Q'}, {'filing_date': date(2024, 1, 2)},
+                       {'accession_number': '0000000001-24-000002'}):
+            filing = SimpleNamespace(**(expected | fields))
+            filings.get = lambda _: filing
+            with self.subTest(fields=fields), patch.dict(sys.modules, {'edgar': module}):
+                result = edgar_result(args, 'Tester tester@example.org')
+                self.assertEqual(result['error_code'], 'SEC_FILING_IDENTITY_MISMATCH')
+                self.assertEqual(result['status'], 'INCOMPLETE')
+                self.assertFalse(result['sources'])
 
     def test_duplicate_columns_rejected(self):
         with self.assertRaises(ValueError):frame_dataset('sample',pd.DataFrame([[1,2]],columns=['FY','FY']),10)

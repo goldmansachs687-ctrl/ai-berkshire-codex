@@ -1,0 +1,990 @@
+{
+  "symbol": "PDD",
+  "name": {
+    "zh": "拼多多",
+    "en": "PDD Holdings"
+  },
+  "headline": {
+    "zh": "报价背后，需要多高的集团利润率？",
+    "en": "What group margin does the quote require?"
+  },
+  "summary": {
+    "zh": "拼多多靠商家购买推广和交易服务赚钱。投资分歧在于，平台减少补贴后能否留住买家，以及扣除商家结算和运营储备后的现金能有多少归股东。",
+    "en": "PDD earns fees from merchant advertising and transaction services. Value depends on whether buyers return when incentives fall and how much cash remains available to shareholders after merchant settlement and operating reserves."
+  },
+  "period": {
+    "zh": "2026 年第三季度 · 截至 9 月 30 日",
+    "en": "Q3 2026 · Quarter ended September 30"
+  },
+  "scope": {
+    "zh": "历史报价与条件估值",
+    "en": "Historical close and conditional valuation"
+  },
+  "research_date": "2026-11-24",
+  "business": [
+    {
+      "title": {
+        "zh": "商家为获客和交易服务付费",
+        "en": "Merchants pay for reach and transaction services"
+      },
+      "body": {
+        "zh": "商家为商品曝光购买在线营销服务，平台也从交易服务收取费用。营销收入增长可支持商家仍愿为流量付费的判断。交易服务下滑时，应另查订单、费率和业务组合。",
+        "en": "Merchants pay for product visibility, and the platform also charges for transaction services. Marketing revenue growth supports continued demand for traffic. Weak transaction revenue calls for separate checks on orders, fees and business mix."
+      },
+      "source": "pdd-annual"
+    },
+    {
+      "title": {
+        "zh": "合并数据能解释到哪里",
+        "en": "What the consolidated data can explain"
+      },
+      "body": {
+        "zh": "公告给出线上营销及其他、交易服务两类合并收入。它们都不是对拼多多国内主站或 Temu 的完整拆分。缺少可独立核对的 Temu 营业利润，就以集团现金流估值。",
+        "en": "The release breaks consolidated revenue into online marketing and other services, and transaction services. Neither category maps cleanly to the domestic marketplace or Temu. The model uses group cash flows because it lacks a verifiable standalone Temu operating profit."
+      },
+      "source": "pdd-q3"
+    },
+    {
+      "title": {
+        "zh": "利润能否归到每份 ADS",
+        "en": "From platform earnings to each ADS"
+      },
+      "body": {
+        "zh": "平台可以把现金留给商家结算、Temu 履约或下一轮促销。管理层对资金使用的选择影响普通股股东的收益；员工奖励也会增加稀释股数。观察同一批商家能否在推广费用下降后继续付费，以及现金是否能分配给股东。",
+        "en": "Management can hold cash for merchant payments, Temu fulfillment or another round of promotions. Allocation decisions and employee awards affect each ADS. Watch whether the same merchants keep paying when marketing falls and whether shareholders can access surplus cash."
+      },
+      "source": "pdd-annual"
+    }
+  ],
+  "evidence": [
+    {
+      "label": {
+        "zh": "集团营业收入",
+        "en": "Group revenue"
+      },
+      "value": {
+        "zh": "1,083.41 亿元人民币",
+        "en": "RMB 108.341bn"
+      },
+      "note": {
+        "zh": "上年同期为 1,082.77 亿元，按披露精度计算约增 0.06%。",
+        "en": "Revenue was RMB 108.277bn a year earlier, approximately 0.06% growth using reported amounts."
+      },
+      "source": "pdd-q3"
+    },
+    {
+      "label": {
+        "zh": "两类收入方向相反",
+        "en": "Revenue categories moved in opposite directions"
+      },
+      "value": {
+        "zh": "营销 +12% · 交易服务 −12%",
+        "en": "Marketing +12% · Transaction services −12%"
+      },
+      "note": {
+        "zh": "线上营销及其他 598.19 亿元，交易服务 485.22 亿元。增长率取自发行人公告。",
+        "en": "Online marketing and other services reached RMB 59.819bn, while transaction services reached RMB 48.522bn. Growth rates are as reported."
+      },
+      "source": "pdd-q3"
+    },
+    {
+      "label": {
+        "zh": "营业利润率和投放",
+        "en": "Operating margin and marketing"
+      },
+      "value": {
+        "zh": "28.76% · 三季度 GAAP",
+        "en": "28.76% · Q3 GAAP"
+      },
+      "note": {
+        "zh": "营业利润 311.64 ÷ 收入 1,083.41 亿元。销售与营销费用由 303.23 亿元降至 252.96 亿元。",
+        "en": "Operating profit of RMB 31.164bn divided by RMB 108.341bn of revenue. Selling and marketing expense fell from RMB 30.323bn to RMB 25.296bn."
+      },
+      "source": "pdd-q3"
+    },
+    {
+      "label": {
+        "zh": "经营现金流",
+        "en": "Operating cash flow"
+      },
+      "value": {
+        "zh": "430.19 亿元人民币",
+        "en": "RMB 43.019bn"
+      },
+      "note": {
+        "zh": "低于上年同期的 456.60 亿元。单季经营现金流含结算时点变化，不能直接替代长期 FCFF。",
+        "en": "Down from RMB 45.660bn a year earlier. Quarterly operating cash flow includes settlement timing and does not measure long-run FCFF."
+      },
+      "source": "pdd-q3"
+    },
+    {
+      "label": {
+        "zh": "反向估值的历史报价",
+        "en": "Historical quote for reverse valuation"
+      },
+      "value": {
+        "zh": "87.14 美元／ADS",
+        "en": "US$87.14 per ADS"
+      },
+      "note": {
+        "zh": "2026 年 11 月 23 日纳斯达克收盘，使用未复权 Close 栏。",
+        "en": "Nasdaq regular-session close on November 23, 2026, using the unadjusted Close column."
+      },
+      "source": "pdd-quote"
+    }
+  ],
+  "analysis": [
+    {
+      "title": {
+        "zh": "利润改善的两种解释",
+        "en": "Two explanations for higher profit"
+      },
+      "body": {
+        "zh": "销售与营销费用少了 50.27 亿元，约占当季营业利润同比增加额 61.38 亿元的 82%。一种解释是流量效率改善。反证是交易服务收入下滑且现金流走弱，降费可能也有开支时点、业务组合或让利方式变化。公开数据尚不能判定改善将持续。",
+        "en": "Selling and marketing expense fell RMB 5.027bn, about 82% of the RMB 6.138bn operating-profit increase. More efficient traffic is one explanation. Falling transaction revenue and weaker cash flow also leave room for changes in spending timing, mix or incentives. The public figures do not establish persistence."
+      }
+    },
+    {
+      "title": {
+        "zh": "用集团现金流问价格要什么",
+        "en": "Ask what the quote requires from group cash flow"
+      },
+      "body": {
+        "zh": "把过去十二个月集团收入 4,508.39713 亿元作为起点，当作该期已披露规模。给出增长、税率、税后经营利润到自由现金流的转换率及折现率后，五年现值对营业利润率是线性的。把估值接回同一 ADS 价格，可看维持利润率的要求，不把它当作唯一的市场共识。",
+        "en": "Start from RMB 450.839713bn in trailing consolidated revenue. Once growth, tax, after-tax-operating-profit conversion and the discount rate are fixed, five-year present value is linear in margin. Repricing the same ADS exposes the sustained margin requirement, conditional on those inputs."
+      }
+    }
+  ],
+  "monitor": [
+    {
+      "title": {
+        "zh": "下一季销售及营销费用",
+        "en": "Next-quarter sales and marketing expense"
+      },
+      "body": {
+        "zh": "与去年同季比，检验费用能否至少降低 5%。只有订单和商家推广表现也稳定，这才支持履约效率改善。",
+        "en": "Check for a decline of at least 5% against the same quarter last year. Stable order activity and merchant advertising would reinforce the efficiency explanation."
+      },
+      "source": "pdd-q3"
+    },
+    {
+      "title": {
+        "zh": "下一季交易服务收入",
+        "en": "Next-quarter transaction-services revenue"
+      },
+      "body": {
+        "zh": "核对同比降幅能否收窄至持平，同时查看履约方式变化。集团数字无法单独识别国内站和 Temu。",
+        "en": "Check whether year-over-year declines narrow to flat, alongside any disclosures on fulfillment changes. Group totals combine domestic platforms and Temu."
+      },
+      "source": "pdd-q3"
+    }
+  ],
+  "sources": [
+    {
+      "id": "pdd-q3",
+      "title": {
+        "zh": "PDD Holdings 2026 年第三季度业绩（6-K 附件 99.1）",
+        "en": "PDD Holdings Q3 2026 results (6-K Exhibit 99.1)"
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm",
+      "note": {
+        "zh": "2026 年 11 月 19 日发布。营收拆分、营业利润、现金流、资产负债、ADS 换算和报告换汇脚注。",
+        "en": "Released November 19, 2026. Revenue breakdown, operating profit, cash flows, balance sheet, ADS ratio and FX translation footnote."
+      }
+    },
+    {
+      "id": "pdd-annual",
+      "title": {
+        "zh": "PDD Holdings 2025 年 20-F",
+        "en": "PDD Holdings 2025 Form 20-F"
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm",
+      "note": {
+        "zh": "财务报表和经营回顾，全年营收为 4,318.45713 亿元。加 2026 年前九个月 3,269.28 亿元，减 2025 年前九个月 3,079.34 亿元，得到试算的滚动收入。",
+        "en": "Consolidated income statement and operating review. Rolling revenue is FY 2025 RMB 431.845713bn plus 9M 2026 RMB 326.928bn, minus 9M 2025 RMB 307.934bn."
+      }
+    },
+    {
+      "id": "pdd-quote",
+      "title": {
+        "zh": "ChartExchange PDD 历史交易（11 月 23 日）",
+        "en": "ChartExchange PDD historical trading (November 23)"
+      },
+      "url": "https://chartexchange.com/symbol/nasdaq-pdd/historical",
+      "note": {
+        "zh": "核对 11 月 23 日正常交易收盘，单位美元／ADS。",
+        "en": "November 23 regular-session close in USD per ADS."
+      }
+    },
+    {
+      "id": "pdd-fx",
+      "url": "https://www.chinamoney.com.cn/english/bmkcpr/index.html?tab=2",
+      "title": {
+        "zh": "外汇交易中心人民币中间价",
+        "en": "CFETS central parity"
+      },
+      "note": {
+        "zh": "11 月 23 日中央平价为每美元 6.7120 元人民币。",
+        "en": "November 23 central parity was 6.7120 CNY per USD."
+      }
+    },
+    {
+      "id": "baba-results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm",
+      "title": {
+        "zh": "阿里巴巴 2026 年 9 月季业绩",
+        "en": "Alibaba September 2026 quarter results"
+      },
+      "note": {
+        "zh": "同为 2027 日历年的核心盈利和现金流由研究估算。",
+        "en": "Used to project core earnings and cash flow for calendar 2027."
+      }
+    },
+    {
+      "id": "baba-quote",
+      "url": "https://stockanalysis.com/stocks/baba/history/",
+      "title": {
+        "zh": "阿里巴巴 ADS 历史收盘价",
+        "en": "Alibaba ADS closing prices"
+      },
+      "note": {
+        "zh": "11 月 23 日同交易日估值比较。",
+        "en": "Closing-price comparison on November 23."
+      }
+    },
+    {
+      "id": "pdd-share-return",
+      "url": "https://investor.pddholdings.com/static-files/75222202-ed03-4eab-8700-6cacb3b11bd1",
+      "title": {
+        "zh": "拼多多 Form 144 股数披露",
+        "en": "PDD Form 144 share disclosure"
+      },
+      "note": {
+        "zh": "核对估值股数与每 ADS 对应的普通股。",
+        "en": "Cross-checks common shares outstanding and the ADS conversion."
+      }
+    }
+  ],
+  "labs": [
+    {
+      "kind": "reverse_fcff",
+      "title": {
+        "zh": "五年现金流与报价隐含利润率",
+        "en": "Five-year cash flow and price-implied margin"
+      },
+      "intro": {
+        "zh": "逐年收入按所设增长率递增。每年 FCFF 取收入 × 营业利润率 ×（1 − 税率）× 现金转换率。以 WACC 年末折现，将第五年现金按永续增长率延展，接入现金调整后除以稀释 ADS 和汇率。反解时固定其余参数，由报价求隐含利润率。",
+        "en": "Grow revenue annually. FCFF equals revenue times operating margin, one minus tax, and the cash conversion rate. Discount at WACC, extend year-five cash flow at terminal growth, apply the cash adjustment, then divide by diluted ADS and FX. Reverse valuation holds other inputs constant to solve for margin."
+      },
+      "caveat": {
+        "zh": "营收用已披露滚动十二个月；ADS 用 5,897 百万稀释加权普通股 ÷ 4。现金调整初值 1,366.14 亿元为现金及等价物加短投 4,553.80 亿元的 30% 情景假设，未加受限现金及长投，不表示可分配现金。FX 用 2026-09-30 财报换算 6.7045 人民币／美元。增长、利润率、税率、现金转换、折现与永续均为试算假设，未映射 Temu 独立经营数据。",
+        "en": "Revenue uses disclosed trailing amounts. ADS uses 5,897m weighted diluted ordinary shares divided by four. The default cash adjustment is RMB 136.614bn, an assumed 30% of RMB 455.380bn in cash, equivalents and short-term investments. It excludes restricted cash and long-term investments and is not distributable cash. FX uses the September 30, 2026 filing translation, 6.7045 RMB/USD. Growth, margin, tax, conversion, WACC and terminal growth are scenario inputs. No standalone Temu figures are imputed."
+      },
+      "inputs": [
+        {
+          "key": "revenue",
+          "label": {
+            "zh": "滚动十二个月营收",
+            "en": "Trailing revenue"
+          },
+          "value": "450839.713",
+          "min": "100000",
+          "max": "1000000",
+          "step": "0.001",
+          "unit": "RMB m"
+        },
+        {
+          "key": "margin",
+          "label": {
+            "zh": "五年及永续营业利润率",
+            "en": "Operating margin, forecast and terminal"
+          },
+          "value": "20",
+          "min": "0",
+          "max": "60",
+          "step": "0.1",
+          "unit": "%"
+        },
+        {
+          "key": "growth",
+          "label": {
+            "zh": "五年营收年增长率",
+            "en": "Five-year annual revenue growth"
+          },
+          "value": "5",
+          "min": "-20",
+          "max": "35",
+          "step": "0.1",
+          "unit": "%"
+        },
+        {
+          "key": "tax",
+          "label": {
+            "zh": "正常化税率",
+            "en": "Normalized tax rate"
+          },
+          "value": "20",
+          "min": "0",
+          "max": "50",
+          "step": "0.1",
+          "unit": "%"
+        },
+        {
+          "key": "conversion",
+          "label": {
+            "zh": "税后经营利润转 FCFF 比例",
+            "en": "After-tax operating profit converted to FCFF"
+          },
+          "value": "80",
+          "min": "10",
+          "max": "100",
+          "step": "0.1",
+          "unit": "%"
+        },
+        {
+          "key": "wacc",
+          "label": {
+            "zh": "折现率 WACC",
+            "en": "Discount rate (WACC)"
+          },
+          "value": "11",
+          "min": "2",
+          "max": "25",
+          "step": "0.1",
+          "unit": "%"
+        },
+        {
+          "key": "terminal_growth",
+          "label": {
+            "zh": "永续增长率",
+            "en": "Terminal growth"
+          },
+          "value": "2",
+          "min": "0",
+          "max": "9",
+          "step": "0.1",
+          "unit": "%"
+        },
+        {
+          "key": "net_cash",
+          "label": {
+            "zh": "计入权益的现金调整",
+            "en": "Cash adjustment included in equity"
+          },
+          "value": "136614",
+          "min": "0",
+          "max": "455380",
+          "step": "1",
+          "unit": "RMB m"
+        },
+        {
+          "key": "ads",
+          "label": {
+            "zh": "稀释加权 ADS",
+            "en": "Weighted diluted ADS"
+          },
+          "value": "1474.25",
+          "min": "1000",
+          "max": "2500",
+          "step": "0.01",
+          "unit": "ADS m"
+        },
+        {
+          "key": "fx",
+          "label": {
+            "zh": "每美元人民币",
+            "en": "RMB per US dollar"
+          },
+          "value": "6.7045",
+          "min": "4",
+          "max": "11",
+          "step": "0.0001",
+          "unit": "RMB/USD"
+        },
+        {
+          "key": "price",
+          "label": {
+            "zh": "待反解的参考报价",
+            "en": "Price to reverse-solve"
+          },
+          "value": "87.14",
+          "min": "1",
+          "max": "500",
+          "step": "0.01",
+          "unit": "USD/ADS"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "per_ads",
+          "label": {
+            "zh": "模型条件价值",
+            "en": "Conditional model value"
+          },
+          "unit": "USD/ADS"
+        },
+        {
+          "key": "implied_margin",
+          "label": {
+            "zh": "参考报价隐含营业利润率",
+            "en": "Operating margin implied by reference price"
+          },
+          "unit": "%"
+        },
+        {
+          "key": "y1_revenue",
+          "label": {
+            "zh": "首年收入",
+            "en": "Year 1 revenue"
+          },
+          "unit": "RMB m"
+        },
+        {
+          "key": "y5_revenue",
+          "label": {
+            "zh": "第五年收入",
+            "en": "Year 5 revenue"
+          },
+          "unit": "RMB m"
+        },
+        {
+          "key": "y1_fcff",
+          "label": {
+            "zh": "首年集团 FCFF",
+            "en": "Year 1 group FCFF"
+          },
+          "unit": "RMB m"
+        },
+        {
+          "key": "y5_fcff",
+          "label": {
+            "zh": "第五年集团 FCFF",
+            "en": "Year 5 group FCFF"
+          },
+          "unit": "RMB m"
+        },
+        {
+          "key": "terminal_share",
+          "label": {
+            "zh": "终值占企业价值比例",
+            "en": "Terminal share of enterprise value"
+          },
+          "unit": "%"
+        }
+      ]
+    }
+  ],
+  "archetype": "fcff",
+  "valuation": {
+    "methods": {
+      "epv": {
+        "normalized_nopat": "79.1173048",
+        "depreciation_amortization": "1",
+        "maintenance_capex": "2",
+        "maintenance_lease_cost": "0",
+        "maintenance_nwc_investment": "1",
+        "sbc_adjustment": "0",
+        "wacc": ".105",
+        "capital_bridge": "342.82100",
+        "shares": "1.423396462",
+        "book_equity": "475.661"
+      },
+      "sotp": {
+        "capital_bridge": "342.82100",
+        "shares": "1.423396462",
+        "unallocated_cost_pv": "0",
+        "segments": [
+          {
+            "id": "marketing_service",
+            "enterprise_value": "488.94963300",
+            "label": {
+              "zh": "营销服务",
+              "en": "Marketing services"
+            }
+          },
+          {
+            "id": "transaction_service",
+            "enterprise_value": "302.18036400",
+            "label": {
+              "zh": "交易服务",
+              "en": "Transaction services"
+            }
+          }
+        ]
+      },
+      "forward": {
+        "ebit": "102.5857135521781260273972602739726027397",
+        "fcff": "74.12062563626304876712328767123287671233",
+        "ev_ebit_multiple": "9.428856543798760691823899371069182389934",
+        "capital_bridge": "342.82100",
+        "shares": "1.423396462"
+      },
+      "pe": {
+        "net_income": "82.06857084174250082191780821917808219176",
+        "diluted_shares": "1.47425",
+        "pe_multiple": "18.73044634528802354951825503157746661024"
+      }
+    },
+    "case_models": {
+      "conservative": {
+        "forecast": [
+          {
+            "revenue": "437.31452161",
+            "margin": ".17",
+            "adjustableMargin": false,
+            "netReinvestment": "10"
+          },
+          {
+            "revenue": "432.9413763939",
+            "margin": ".16",
+            "adjustableMargin": false,
+            "netReinvestment": "8.5"
+          },
+          {
+            "revenue": "432.9413763939",
+            "margin": ".16",
+            "adjustableMargin": true,
+            "netReinvestment": "7"
+          },
+          {
+            "revenue": "437.270790157839",
+            "margin": ".16",
+            "adjustableMargin": true,
+            "netReinvestment": "4.5"
+          },
+          {
+            "revenue": "441.64349805941739",
+            "margin": ".16",
+            "adjustableMargin": true,
+            "netReinvestment": "4"
+          }
+        ],
+        "tax": ".22",
+        "margin": ".16",
+        "wacc": ".12",
+        "g": ".01",
+        "roic": ".10",
+        "cashExposure": "316.716",
+        "fixedBridge": "40.51145",
+        "equityUnits": "1.423396462",
+        "fx": "6.7120",
+        "balance_date": "2026-09-30",
+        "valuation_as_of": "2026-11-23",
+        "amountUnit": "CNY bn"
+      },
+      "upside": {
+        "forecast": [
+          {
+            "revenue": "477.89009578",
+            "margin": ".24",
+            "adjustableMargin": false,
+            "netReinvestment": "5.5"
+          },
+          {
+            "revenue": "511.3424024846",
+            "margin": ".245",
+            "adjustableMargin": false,
+            "netReinvestment": "5"
+          },
+          {
+            "revenue": "542.022946633676",
+            "margin": ".25",
+            "adjustableMargin": true,
+            "netReinvestment": "4.5"
+          },
+          {
+            "revenue": "569.12409396535980",
+            "margin": ".25",
+            "adjustableMargin": true,
+            "netReinvestment": "4"
+          },
+          {
+            "revenue": "591.8890577239741920",
+            "margin": ".25",
+            "adjustableMargin": true,
+            "netReinvestment": "3.5"
+          }
+        ],
+        "tax": ".19",
+        "margin": ".25",
+        "wacc": ".095",
+        "g": ".03",
+        "roic": ".20",
+        "cashExposure": "366.716",
+        "fixedBridge": "92.59760",
+        "equityUnits": "1.423396462",
+        "fx": "6.7120",
+        "balance_date": "2026-09-30",
+        "valuation_as_of": "2026-11-23",
+        "amountUnit": "CNY bn"
+      }
+    },
+    "case_controls": {
+      "conservative": {
+        "margin": ".16",
+        "wacc": ".12",
+        "g": ".01",
+        "liquid_credit": ".60"
+      },
+      "base": {
+        "margin": ".215",
+        "wacc": ".105",
+        "g": ".02",
+        "liquid_credit": ".80"
+      },
+      "upside": {
+        "margin": ".25",
+        "wacc": ".095",
+        "g": ".03",
+        "liquid_credit": ".95"
+      }
+    },
+    "reference_controls": {
+      "margin": ".215",
+      "wacc": ".105",
+      "g": ".02",
+      "liquid_credit": ".80"
+    },
+    "model": {
+      "forecast": [
+        {
+          "revenue": "464.36490439",
+          "margin": ".22",
+          "adjustableMargin": false,
+          "netReinvestment": "8"
+        },
+        {
+          "revenue": "482.9395005656",
+          "margin": ".22",
+          "adjustableMargin": false,
+          "netReinvestment": "7.5"
+        },
+        {
+          "revenue": "502.257080588224",
+          "margin": ".215",
+          "adjustableMargin": true,
+          "netReinvestment": "7"
+        },
+        {
+          "revenue": "517.32479300587072",
+          "margin": ".215",
+          "adjustableMargin": true,
+          "netReinvestment": "5.5"
+        },
+        {
+          "revenue": "532.8445367960468416",
+          "margin": ".215",
+          "adjustableMargin": true,
+          "netReinvestment": "5"
+        }
+      ],
+      "tax": ".20",
+      "margin": ".215",
+      "wacc": ".105",
+      "g": ".02",
+      "roic": ".15",
+      "cashExposure": "341.716",
+      "fixedBridge": "69.44820",
+      "equityUnits": "1.423396462",
+      "fx": "6.7120",
+      "balance_date": "2026-09-30",
+      "valuation_as_of": "2026-11-23",
+      "amountUnit": "CNY bn"
+    },
+    "controls": [
+      {
+        "key": "margin",
+        "min": 0,
+        "max": 0.35,
+        "step": 0.001,
+        "label": {
+          "zh": "长期营业利润率",
+          "en": "Long-run operating margin"
+        },
+        "unit": "%",
+        "scale": 100
+      },
+      {
+        "key": "liquid_credit",
+        "min": 0,
+        "max": 1,
+        "step": 0.001,
+        "label": {
+          "zh": "计入股权价值的现金比例",
+          "en": "Share of surplus cash credited"
+        },
+        "unit": "%",
+        "scale": 100
+      },
+      {
+        "key": "wacc",
+        "min": 0.06,
+        "max": 0.2,
+        "step": 0.001,
+        "label": {
+          "zh": "企业现金流折现率",
+          "en": "Cost of capital"
+        },
+        "unit": "%",
+        "scale": 100
+      },
+      {
+        "key": "g",
+        "min": 0,
+        "max": 0.05,
+        "step": 0.001,
+        "label": {
+          "zh": "永续增长率",
+          "en": "Perpetual growth"
+        },
+        "unit": "%",
+        "scale": 100
+      }
+    ],
+    "reverse_cases": [
+      {
+        "key": "margin",
+        "low": ".01",
+        "high": ".35",
+        "controls": {}
+      },
+      {
+        "key": "margin",
+        "low": ".01",
+        "high": ".35",
+        "controls": {
+          "liquid_credit": "0"
+        }
+      }
+    ],
+    "expected_cases": {
+      "conservative": "69.33668786356321219023798986593131991482",
+      "base": "127.5931634284748349609831714115702147724",
+      "upside": "194.5008195734678470683988341422385403299"
+    },
+    "price": "87.14",
+    "quote_date": "2026-11-23T16:00:00-05:00",
+    "quote_unit": "USD/ADS",
+    "amount_unit": "CNY bn",
+    "fixed_note": {
+      "zh": "从 11 月 23 日收盘起按五个滚动年度折现。前两年营业利润率为 22%，第三年起至永续期使用所求利润率。税率 20%，WACC 10.5%，永续增长 2%，增量 ROIC 15%。扣结算与经营储备后现金为 3,417.16 亿元，基准计入 80%，加其他非经营权益后净资本桥为 3,428.21 亿元；另按不计剩余现金重算。",
+      "en": "Discount five rolling years from the November 23 close. Operating margin is 22% for the first two years. The solved margin applies from year three through perpetuity. Tax is 20%, WACC 10.5%, terminal growth 2% and incremental ROIC 15%. The base credits 80% of CNY341.716bn after settlement and operating reserves. Including other non-operating assets gives a CNY342.821bn bridge. A second test excludes surplus cash."
+    },
+    "views": [
+      {
+        "title": {
+          "zh": "低价来自履约效率",
+          "en": "Efficient fulfillment sustains low prices"
+        },
+        "body": {
+          "zh": "按基准现金计入八成，第三年起营业利润率为 22%–24%。若营销费用回升而交易服务仍下滑，下调利润率。",
+          "en": "Credit 80% of surplus cash and use a 22–24% margin from year three. Renewed marketing spending with falling transaction-service revenue would challenge that margin."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "margin": "0.22",
+              "liquid_credit": "0.80",
+              "wacc": "0.105",
+              "g": "0.02"
+            },
+            "label": {
+              "zh": "较低端",
+              "en": "Lower end"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {
+              "margin": "0.24",
+              "liquid_credit": "0.80",
+              "wacc": "0.105",
+              "g": "0.02"
+            },
+            "label": {
+              "zh": "较高端",
+              "en": "Upper end"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "经营可持续，现金未必能分",
+          "en": "Durable earnings with limited cash access"
+        },
+        "body": {
+          "zh": "第三年起利润率保持 21.5%，扣完储备后的现金只计零至三成。明确的分配政策和实际返还会改变这一折扣。",
+          "en": "Keep a 21.5% margin from year three but recognize only 0–30% of cash after reserves. A clear distribution policy and actual returns to shareholders would change the haircut."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "margin": "0.215",
+              "liquid_credit": "0",
+              "wacc": "0.105",
+              "g": "0.02"
+            },
+            "label": {
+              "zh": "较低端",
+              "en": "Lower end"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {
+              "margin": "0.215",
+              "liquid_credit": "0.30",
+              "wacc": "0.105",
+              "g": "0.02"
+            },
+            "label": {
+              "zh": "较高端",
+              "en": "Upper end"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "补贴竞争持续",
+          "en": "Subsidy competition persists"
+        },
+        "body": {
+          "zh": "同行促销让平台难以撤掉补贴。第三年起营业利润率为 16%–18%，剩余现金计六成。若降费后订单和商家收入都能稳定，可上调这条路径。",
+          "en": "Rival promotions keep subsidies in place. Model 16–18% margins from year three and 60% cash credit. Resilient orders and merchant revenue after spending cuts would support a higher path."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "margin": "0.16",
+              "liquid_credit": "0.60",
+              "wacc": "0.105",
+              "g": "0.02"
+            },
+            "label": {
+              "zh": "较低端",
+              "en": "Lower end"
+            }
+          },
+          {
+            "scenario": "base",
+            "controls": {
+              "margin": "0.18",
+              "liquid_credit": "0.60",
+              "wacc": "0.105",
+              "g": "0.02"
+            },
+            "label": {
+              "zh": "较高端",
+              "en": "Upper end"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "经营达标，仍要求 15% 回报",
+          "en": "Base operations at a 15% hurdle"
+        },
+        "body": {
+          "zh": "保留基准收入、利润率和现金归属，以投资者自己的 15% 要求回报替代企业现金流折现率。回报要求由投资者选择，下一期财报检验经营条件。",
+          "en": "Preserve the base sales, margin and cash assumptions and discount FCFF at a personal 15% hurdle. The investor sets that hurdle and the next filing tests the operations."
+        },
+        "endpoints": [
+          {
+            "scenario": "base",
+            "controls": {
+              "margin": "0.215",
+              "liquid_credit": "0.80",
+              "wacc": "0.15",
+              "g": "0.02"
+            },
+            "label": {
+              "zh": "按此假设",
+              "en": "Apply"
+            }
+          }
+        ]
+      }
+    ],
+    "debate": [
+      {
+        "title": {
+          "zh": "少做促销后，买家会不会再来？",
+          "en": "Will buyers return with fewer promotions?"
+        },
+        "body": {
+          "zh": "多方把未来两至三年的营业利润率放在 22%–25%，以三个滚动年近似；空方给出三至五年 19%–23%，以五年近似。终期均回到 21.5%，剩余现金计八成。两方估值分别为 127.75–130.73 和 123.36–129.59 美元／ADS。",
+          "en": "Bulls put margins at 22–25% for two to three years, represented by three rolling years. Bears put margins at 19–23% for three to five years, represented by five. Both return to a 21.5% terminal margin with 80% cash credit. Their ranges are $127.75–130.73 and $123.36–129.59 per ADS."
+        },
+        "source": "pdd-q3"
+      },
+      {
+        "title": {
+          "zh": "分歧集中在头三年的利润",
+          "en": "The first three years explain most of the gap"
+        },
+        "body": {
+          "zh": "以各自中点比较，每份 ADS 相差 2.77 美元。其中 2.49 美元来自前三年的利润率，另有 0.28 美元来自第四、五年。营销费用、推广收入与交易服务要放在一起看，才能区分效率和收缩。",
+          "en": "The midpoints differ by $2.77 per ADS. Margins in the first three years account for $2.49 and the last two for $0.28. Marketing spending, advertising sales and transaction fees together distinguish efficiency from contraction."
+        },
+        "source": "pdd-q3"
+      }
+    ],
+    "method_notes": {
+      "dcf": {
+        "zh": "显式期使用滚动年度，长期净再投资由增长与 ROIC 决定。DCF 用相当于 14.234 亿份 ADS 的在外股数；受限现金未加入资本桥，已经扣除商家结算缺口和经营储备。",
+        "en": "The explicit forecast uses rolling years. Growth and ROIC determine terminal reinvestment. DCF uses 1.4234bn outstanding ADS equivalents. The equity bridge excludes restricted cash and makes provision for settlement and operations."
+      },
+      "epv": {
+        "zh": "以正常化税后营业利润扣维护投入及常态营运资金，并把结算款留在平台。9 月底股东权益人民币 4,756.61 亿元，按模型股数及同期汇率折合 49.79 美元／ADS；商家网络的重建成本缺少独立报价。",
+        "en": "Capitalize normalized operating earnings after maintenance and working capital while reserving settlement funds. September equity of CNY475.661bn is $49.79 per modeled ADS at the valuation FX. The merchant network lacks an independent replacement-cost estimate."
+      },
+      "sotp": {
+        "zh": "按营销和交易两类收入流近似拆分，把集团成本各分一半，再分别按 9 倍和 6 倍资本化。这是分析者对成本分担的估计；公司未披露主站和 Temu 各自的利润。",
+        "en": "Approximate advertising and transaction earnings streams, allocate half of group costs to each and apply conditional multiples of 9× and 6×. PDD discloses neither platform-level costs nor separate Temu profit."
+      },
+      "forward": {
+        "zh": "对 2027 日历年 EBIT 和全额投入后的 FCFF 使用相同企业价值。阿里巴巴同期 EBIT 为正，可作单一同行；其 FCFF 为负，因此仅列拼多多自身的 EV/FCFF。",
+        "en": "Use the same enterprise value for calendar 2027 EBIT and FCFF. Alibaba has positive comparable EBIT but negative FCFF, so the latter is shown only as PDD’s own implied multiple."
+      },
+      "pe": {
+        "zh": "2027 日历年核心归母净利保留股权薪酬、剔除投资重估，除以季度加权稀释 ADS。阿里巴巴取 11 月 23 日同期报价和同口径盈利，所得每份 ADS 价值直接归普通股。",
+        "en": "Calendar 2027 core common earnings include share compensation and exclude investment marks. Divide by quarterly weighted diluted ADS and apply Alibaba’s multiple from the same November 23 close. This gives common equity value directly."
+      }
+    },
+    "sources": [
+      "pdd-q3",
+      "pdd-annual",
+      "pdd-quote",
+      "pdd-fx",
+      "baba-results",
+      "baba-quote",
+      "pdd-share-return"
+    ]
+  },
+  "quote": {
+    "value": "87.14",
+    "currency": "USD",
+    "date": "2026-11-23T16:00:00-05:00",
+    "security": "PDD · ADS",
+    "source": "pdd-quote",
+    "symbol": "PDD"
+  },
+  "tradeoff": {
+    "zh": "如果低价来自履约效率，减少促销也能留下利润；如果依赖优惠券，就要同时下调利润率和可分配现金。",
+    "en": "If fulfillment efficiency funds low prices, PDD can preserve margins while trimming promotions. If coupons drive loyalty, both margins and the surplus available to owners may shrink."
+  },
+  "risk": {
+    "zh": "买家随补贴迁移、商家改用其他平台，Temu 的履约扩张同时消耗现金。若结算资金和跨境投入长期不能分配，账面的流动资产也难以保护每份 ADS。",
+    "en": "Buyers may follow subsidies elsewhere while merchants switch platforms and Temu fulfillment absorbs cash. Funds locked in settlement or overseas expansion offer limited protection per ADS."
+  },
+  "redline": {
+    "zh": "若恢复促销后交易服务收入仍同比下降、营业利润率随之回落，用 16% 或更低利润率重算保守值。若商家离开同时持续消耗原计入的剩余现金，重新评估持有理由。",
+    "en": "If transaction revenue keeps falling year over year after promotions resume and operating margin also drops, rerun the conservative case at 16% or less. Persistent merchant losses coupled with depletion of credited cash would reopen the holding decision."
+  }
+}
