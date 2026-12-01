@@ -202,7 +202,7 @@ def prose_amount(case, value, lang):
     return fmt(value) + " " + amount_unit(case,lang)
 
 
-def anchor_text(case, pair, lang):
+def anchor_text(case, pair, lang, variable=None):
     lines = []
     for year in ("y1", "y5"):
         row = pair[year]
@@ -213,6 +213,8 @@ def anchor_text(case, pair, lang):
             values.append(("营收 " if lang=="zh" else "revenue ")+prose_amount(case,row["revenue"],lang))
         if case["archetype"]=="capex":
             values.append(("营业利润 " if lang=="zh" else "EBIT ")+prose_amount(case,row["ebit"],lang))
+        if variable == "maint_capex":
+            values.append(("企业自由现金流 " if lang == "zh" else "FCFF ") + prose_amount(case, row["fcff"], lang))
         if "roe" in row:
             values.append("ROE "+fmt(row["roe"]*100,1)+"%")
         if not values:
@@ -224,32 +226,58 @@ def anchor_text(case, pair, lang):
 def reverse_display(case, snap):
     quote=case["quote"]
     rows=snap["reverse"]
-    chosen=next((r for r in rows if r["status"]=="solved"),rows[0])
-    text={}
-    for lang in ("zh","en"):
-        when = quoted_at(case,lang)+" · "+quote["currency"]+" "+fmt(quote["value"])
-        phrase=anchor_text(case, chosen["anchors"],lang) if chosen.get("anchors") else ""
-        key=chosen["key"]
-        name=VARIABLES[key][0 if lang=="zh" else 1]
-        if chosen["status"]=="solved":
-            target = assumption(key, chosen["solved_value"])
-            if key == "core_ebit":
-                text[lang] = (f'{when} 的收盘价要求整条预测路径的营业利润同步提高，对应 {phrase}。' if lang == "zh"
-                              else f'The close of {when} implies the following EBIT path: {phrase}.')
-                if chosen["solved_value"] < float(case["valuation"]["reference_controls"]["core_ebit"]):
-                    text[lang] = (f'{when} 的收盘价对应以下营业利润路径：{phrase}。' if lang == "zh"
-                                  else f'The close of {when} implies the following EBIT path: {phrase}.')
-                continue
-            text[lang]=(f'按 {when} 的历史收盘价反推，{name}须为 {target}，对应 {phrase}。' if lang=="zh" else
-                        f'The historical close ({when}) implies {name.lower()} of {target}, with {phrase}.')
+    spec = case["valuation"]
+    solved = [i for i, row in enumerate(rows) if row["status"] == "solved"]
+    outside = [i for i, row in enumerate(rows) if row["status"] == "outside"]
+    if solved:
+        selected = solved[0]
+    elif outside:
+        selected = min(outside, key=lambda i: abs(rows[i]["boundary_gap"]))
+    else:
+        selected = 0
+    chosen, request = rows[selected], spec["reverse_cases"][selected]
+    text = {}
+    for lang in ("zh", "en"):
+        zh = lang == "zh"
+        when = quoted_at(case, lang) + " · " + quote["currency"] + " " + fmt(quote["value"])
+        if chosen["status"] == "infeasible":
+            text[lang] = (f"{when} 的历史报价在现有假设下没有可用于反推的现金流路径。" if zh
+                          else f"No feasible cash-flow path in the tested ranges can be used to solve the historical quote ({when}).")
+            continue
+        anchors = anchor_text(case, chosen["anchors"], lang, chosen["key"])
+        fixed = []
+        for key, value in request.get("controls", {}).items():
+            if key == "cycle_years" and float(value) == 0 and case["archetype"] == "epv":
+                fixed.append("从首年起就达到跨周期水平" if zh else "operations normalize in year one")
+            else:
+                title = VARIABLES.get(key, (key, key))[0 if zh else 1]
+                fixed.append(f"{title} = {assumption(key, float(value))}")
+        condition = ("（" + "，".join(fixed) + "）" if zh else " (" + ", ".join(fixed) + ")") if fixed else ""
+        if chosen["status"] == "outside":
+            price = quote["currency"] + " " + fmt(chosen["nearest_price"])
+            text[lang] = (f"{when} 的历史报价超出所有已测试区间，最接近报价的情形{condition}为每股 {price}，对应 {anchors}。" if zh
+                          else f"The historical close ({when}) lies outside all tested ranges, with {price} per share at the closest boundary{condition} and {anchors}.")
+            continue
+        key = chosen["key"]
+        if key == "core_ebit":
+            mode = {**spec["model"], **request.get("model", {})}.get("ebitMode", "y1_only")
+            duration = ("只调整首年营业利润" if zh else "adjusting year-one EBIT only") if mode == "y1_only" else (
+                "各年营业利润按相同金额调整" if zh else "shifting all forecast years' EBIT by the same amount")
+            text[lang] = (f"以 {when} 的历史收盘价反推{condition}，{duration}时，{anchors}。" if zh
+                          else f"The historical close ({when}) implies {anchors} when {duration}{condition}.")
         else:
-            text[lang]=(f'按 {when} 的历史收盘价反推，设定范围内无解；最接近报价的边界为 {phrase}。' if lang=="zh" else
-                        f'The historical close ({when}) is outside the modeled range. The closest boundary has {phrase}.')
+            target = (prose_amount(case, chosen["solved_value"], lang) if key == "maint_capex"
+                      else assumption(key, chosen["solved_value"]))
+            name = VARIABLES[key][0 if zh else 1]
+            text[lang] = (f"按 {when} 的历史收盘价反推{condition}，{name}须为 {target}，对应 {anchors}。" if zh
+                          else f"The historical close ({when}) implies {name.lower()} of {target}{condition}, with {anchors}.")
     cards=[]
     for idx,row in enumerate(rows):
         key=row["key"]
         label=words(*VARIABLES[key])
         bounds=f'{assumption(key,row["low"])} – {assumption(key,row["high"])}'
+        if key in ("core_ebit", "maint_capex"):
+            bounds += " " + words(amount_unit(case, "zh"), amount_unit(case, "en"))
         if row["status"]=="solved":
             value=assumption(key,row["solved_value"])
             if key in ("core_ebit", "maint_capex"):
@@ -258,23 +286,27 @@ def reverse_display(case, snap):
         elif row["status"]=="outside":
             value=words("报价在区间之外","Quote outside the range")
             detail=words("两端对应的每股价值","Prices at the two bounds")+f' {fmt(row["low_price"])} / {fmt(row["high_price"])}'
-            price = float(quote["value"])
-            nearest = min((row["low_price"],row["high_price"]), key=lambda value: abs(value-price))
-            detail += " · "+words("最近边界减报价","Closest boundary less quote")+" "+fmt(nearest-price,2,True)
+            detail += " · "+words("最近边界减报价","Closest boundary less quote")+" "+fmt(row["boundary_gap"],2,True)
         else:
             value=words("范围内没有可用的现金流","No feasible cash flows in range");detail=""
         if row.get("anchors"):
-            detail+="<br>"+words(anchor_text(case,row["anchors"],"zh"),anchor_text(case,row["anchors"],"en"))
+            detail+="<br>"+words(anchor_text(case,row["anchors"],"zh",key),anchor_text(case,row["anchors"],"en",key))
         reference = snap["reference"]["anchors"]
         if row.get("anchors"):
             measure = {"capex":"ebit","fcff":"margin","epv":"margin","roe":"roe"}[case["archetype"]]
-            values = [row["anchors"][y][measure]-reference[y][measure] for y in ("y1","y5")]
             if key == "rev_scale":
-                values = [row["anchors"][y]["revenue"]-reference[y]["revenue"] for y in ("y1","y5")]
-            is_rate = measure in ("margin","roe") and key != "rev_scale"
+                measure = "revenue"
+            elif key == "maint_capex":
+                measure = "fcff"
+            values = [row["anchors"][y][measure]-reference[y][measure] for y in ("y1","y5")]
+            is_rate = measure in ("margin","roe")
             unit = words(" 个百分点"," percentage points") if is_rate else " "+words(amount_unit(case,"zh"),amount_unit(case,"en"))
             deltas = " / ".join(fmt(v*(100 if is_rate else 1),2,True) for v in values)
-            detail += "<br>"+words("相对基准的 Y1／Y5 变化","Change from base at Y1 / Y5")+f" {deltas}{unit}"
+            measure_name = {"revenue": ("营收", "revenue"), "ebit": ("营业利润", "EBIT"),
+                            "fcff": ("企业自由现金流", "FCFF"), "margin": ("营业利润率", "operating margin"),
+                            "roe": ("净资产收益率", "ROE")}[measure]
+            detail += "<br>" + words(f'Y1／Y5 {measure_name[0]}相对基准的变化',
+                                     f'Y1 / Y5 change in {measure_name[1]} from base') + f" {deltas}{unit}"
         req=case["valuation"]["reverse_cases"][idx]
         overrides=" · ".join(words(*VARIABLES.get(k,(k,k)))+" "+assumption(k,float(v)) for k,v in req.get("controls",{}).items() if isinstance(v,(int,float,str)))
         cards.append(f'<article class="reverse-card"><small>{label} · {bounds}</small><strong>{value}</strong><p>{detail}</p>{overrides}</article>')
@@ -305,7 +337,7 @@ def reference_panel(case, snap):
             '<details><summary>'+words("这条价格线要求什么","Operating assumptions")+'</summary><p>'+premise+'</p></details></article>'
         )
     outcome=(("达到第二档价格条件","Meets the tier-two price condition") if bear>0 and q<=bear else
-             ("低于第一档，仍须核对护城河","Below tier one; verify moat evidence") if base>0 and q<a else ("报价尚未达到两档价格条件","The quote is above both price thresholds"))
+             ("达到第一档价格条件，仍须核对护城河","Meets the tier-one price condition; verify the moat") if base>0 and q<=a else ("报价尚未达到两档价格条件","The quote is above both price thresholds"))
     returns=f'{fmt((bull/q-1)*100,1,True)}% / {fmt((bear/q-1)*100,1,True)}%'
     odds=(fmt((bull-q)/(q-bear))+"×" if bear<q<bull else words("两端在报价同侧，不计算盈亏比","Both outcomes are on one side of the quote"))
     return ('<div class="reference-cards">'+''.join(cards)+'</div><p class="details-body">'+words(*outcome)+' · '+words("基准折价","Discount to base")+' '+discount(base,q)+'</p><p>'+words("顺利／保守情景相对报价的回报","Upside / conservative return from the quote")+' '+returns+' · '+words("潜在收益／潜在损失","Potential gain / potential loss")+' '+odds+'</p>')

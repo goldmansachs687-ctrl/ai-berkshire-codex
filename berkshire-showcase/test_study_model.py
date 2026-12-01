@@ -76,6 +76,28 @@ def reference_vectors(test, companies):
                     test.assertLess(abs(expected["roundtrip_error"]), model.number("1e-16"))
                     test.assertEqual(expected["anchors"]["y5"]["year"], 5)
                 record("reverse", [i], expected)
+                for view in spec.get("views", []):
+                    for end in view["endpoints"]:
+                        edits, scenario = end.get("controls", {}), end.get("scenario", "base")
+                        result = model.reverse_case(company, i, overrides=edits, scenario=scenario)
+                        record("reverse", [i, edits, scenario], result)
+                        selected_model, selected_controls = model.inputs(company, edits, scenario)
+                        fixed = {**selected_controls, **request.get("controls", {})}
+                        fixed.pop(request["key"], None)
+                        test.assertEqual(result["fixed_controls"], {k: model.number(v) for k,v in fixed.items()})
+                        if result["status"] != "infeasible":
+                            probe = result["solved_value"] if result["status"] == "solved" else result["nearest_bound"]
+                            forward = model.calculate(company, {**selected_model, **request.get("model", {})},
+                                                      {**fixed, request["key"]: probe}, diagnostics=False)
+                            test.assertEqual(result["anchors"], forward["anchors"])
+                            price = model.number(company["quote"]["value"])
+                            if result["status"] == "solved":
+                                test.assertLess(abs(forward["value"]-price), model.number("1e-16"))
+                            else:
+                                test.assertEqual(result["nearest_price"], forward["value"])
+                                test.assertEqual(result["boundary_gap"], result["nearest_price"]-price)
+                                test.assertEqual(abs(result["boundary_gap"]), min(abs(result[k]-price)
+                                                                                 for k in ("low_price","high_price")))
                 rate_key = "ke" if company["archetype"] == "roe" else "wacc"
                 if request["key"] != rate_key:
                     original_rate = request.get("controls", {}).get(rate_key, spec["reference_controls"][rate_key])
@@ -127,6 +149,32 @@ class StudyModelTests(TestCase):
         from build import CASE_OUTPUT, STUDY_OUTPUTS
         self.assertEqual(set(self.companies), {path.parent.name for path in (CASE_OUTPUT,*STUDY_OUTPUTS)})
         reconcile(self,self.companies.values())
+
+    def test_registered_reverse_assumptions_survive_edits_and_reselection(self):
+        for slug, field, edited, restored in (
+            ("pdd", "liquid_credit", ".79", ".80"),
+            ("apple", "margin", ".35", ".327"),
+            ("mastercard", "margin", ".5", ".585"),
+        ):
+            company = self.companies[slug]
+            queries = []
+            results = []
+            for row in (0, 1):
+                for edits in ({}, {field: edited}, {field: restored}, {}):
+                    queries.append({"operation": "reverse", "args": [row, edits, "base"]})
+                    results.append(model.public(model.reverse_case(company, row, overrides=edits, scenario="base")))
+            browser = check_js([{"company": company, "queries": queries}])[0]
+            with self.subTest(company=slug):
+                compare(self, browser, results)
+                for result in results[5:]:
+                    self.assertEqual(result["solved_value"], results[4]["solved_value"])
+                    self.assertEqual(result["fixed_controls"], results[4]["fixed_controls"])
+                    self.assertEqual(result["anchors"], results[4]["anchors"])
+                if slug == "pdd":
+                    self.assertNotEqual(results[0]["solved_value"], results[1]["solved_value"])
+                    for i in (2, 3):
+                        self.assertEqual(results[0]["solved_value"], results[i]["solved_value"])
+                        self.assertEqual(results[0]["anchors"], results[i]["anchors"])
 
     def test_cash_flow_totals_shares_and_solved_or_bounded_quotes(self):
         for slug, company in self.companies.items():

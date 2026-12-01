@@ -7,8 +7,8 @@
   const controls = Array.from(document.querySelectorAll("[data-control]"));
   const currency = company.quote.currency;
   let language = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "zh";
-  let scenario = "base", view = null, endpoint = null, overrides = {}, changed = {}, personal = false;
-  let method = "dcf", methodChanges = {}, methodInvalid = false;
+  let scenario = "base", view = null, endpoint = null, overrides = {}, personal = false;
+  let method = "dcf", methodChanges = {}, invalidInputs = {};
   const say = (zh,en) => language === "zh" ? zh : en;
   const local = item => typeof item === "object" && item !== null ? item[language] : item;
   const node = (tag, content, cls) => {
@@ -52,18 +52,27 @@
   const fieldName={
     margin:["稳态营业利润率","Sustainable margin"], mid_margin:["跨周期营业利润率","Through-cycle margin"], rev_scale:["收入倍数","Revenue scale"],
     core_ebit:["首年核心营业利润","Year-one core EBIT"], maint_capex:["年度维护支出","Annual maintenance"], roe:["可持续净资产收益率","Sustainable ROE"],
-    bv_haircut:["期初净资产折价","Opening book haircut"], cycle_years:["周期持续年数","Years in cycle"], wacc:["资本成本","WACC"],
+    bv_haircut:["期初净资产折价","Opening book haircut"], cycle_years:["周期持续年数","Years in cycle"], wacc:["资本成本","WACC"], ke:["股权成本","Cost of equity"],
     g:["永续增长","Terminal growth"],liquid_credit:["剩余现金计入比例","Surplus cash credited"],bridge_credit:["资本桥计入比例","Capital bridge credit"],
     expansion_roic:["扩建回报率","Expansion ROIC"],extra_capex:["一次性扩建","One-time expansion"]
   };
-  const nameOf=k=>say(...(fieldName[k]||[k,k]));
+  const nameOf=key=>{
+    const control=spec.controls.find(item=>item.key===key);
+    return control ? local(control.label) : say(...(fieldName[key]||[key,key]));
+  };
   const rateKeys=["margin","mid_margin","roe","bv_haircut","wacc","ke","g","liquid_credit","bridge_credit","expansion_roic"];
-  const showInput=(key,n)=>rateKeys.includes(key)?pct(n):number(n)+(key==="rev_scale"?"×":"");
-  function anchor(row) {
+  function showInput(key, value) {
+    if (rateKeys.includes(key)) return number(value*100,2)+"%";
+    if (key==="rev_scale") return number(value)+"×";
+    if (key==="cycle_years") return number(value)+say(" 年"," years");
+    return number(value)+" "+amount();
+  }
+  function anchor(row, variable) {
     const parts=[];
     if (row.margin!=null) parts.push(say("利润率 ","margin ")+pct(row.margin));
     if (company.archetype==="fcff") parts.push(say("收入 ","revenue ")+number(row.revenue)+" "+amount());
     if (company.archetype==="capex") parts.push("EBIT "+number(row.ebit)+" "+amount());
+    if (variable==="maint_capex") parts.push("FCFF "+number(row.fcff)+" "+amount());
     if (row.roe!=null) parts.push("ROE "+pct(row.roe));
     if (!parts.length) parts.push("FCFF "+number(row.fcff)+" "+amount());
     return parts.join(" · ");
@@ -72,20 +81,27 @@
     const region=get("personal-reverse");
     region.replaceChildren();
     if (!personal) return;
-    const chosenModel=spec.case_models?.[scenario]||spec.model;
-    const requests=spec.reverse_cases.map(req=>({...req,controls:Object.fromEntries(
-      Object.entries(req.controls||{}).filter(([k,v])=>Number(v)!==Number(spec.reference_controls[k]))
-    )}));
-    const selected={...company,valuation:{...spec,reverse_cases:requests,model:chosenModel,reference_controls:{...spec.reference_controls,...spec.case_controls[scenario],...overrides}}};
-    const lines=[];
-    spec.reverse_cases.forEach((req,i)=>{
-      const res=model.reverse(selected,i,changed);
-      let result=res.status==="solved" ? showInput(req.key,res.solved_value)+" · "+say("回代 ","Recovered ")+money(res.recovered_price)+" · Δ "+number(res.roundtrip_error,6,true)
-        : res.status==="outside" ? say("报价超出边界 ","Outside boundaries ")+money(res.low_price)+" / "+money(res.high_price) : say("区间内无有效解","No feasible point");
-      if(res.anchors) result+=" · Y1 "+anchor(res.anchors.y1)+" / Y5 "+anchor(res.anchors.y5);
-      lines.push([nameOf(req.key),result]);
+    const lines=spec.reverse_cases.map((request,index)=>{
+      const result=model.reverse(company,index,overrides,scenario);
+      const fixed=Object.entries(result.fixed_controls).map(([key,value])=>nameOf(key)+" "+showInput(key,value));
+      const conditions=say("固定其他假设","Other assumptions held fixed")+" · "+fixed.join(" · ");
+      let value;
+      if (result.status==="solved") {
+        value=showInput(request.key,result.solved_value)+" · "+say("回代每股价值 ","Recovered price ")+money(result.recovered_price)
+          +" · "+say("与报价相差 ","Residual ")+currency+" "+number(result.roundtrip_error,6,true);
+      } else if (result.status==="outside") {
+        value=say("报价在区间之外。两端每股价值 ","Quote outside the range. Prices at the bounds ")
+          +money(result.low_price)+" / "+money(result.high_price)
+          +" · "+say("最近边界 ","Closest bound ")+showInput(request.key,result.nearest_bound)
+          +" · "+say("边界每股价值减报价 ","Boundary price less quote ")+currency+" "+number(result.boundary_gap,2,true);
+      } else {
+        value=say("范围内没有可用的现金流","No feasible cash flows in range");
+      }
+      if (result.anchors) value+=" · Y1 "+anchor(result.anchors.y1,request.key)+" / Y5 "+anchor(result.anchors.y5,request.key);
+      return [nameOf(request.key),conditions,value];
     });
-    region.append(table([],lines,say("按所选假设再反推","Reverse valuation with the selected assumptions")));
+    region.append(table([say("反推变量","Solved variable"),say("计算条件","Assumptions"),say("反推结果","Result")],
+      lines,say("按所选假设再反推","Reverse valuation with the selected assumptions")));
   }
   function renderView() {
     document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.view)===view)));
@@ -113,7 +129,7 @@
   }
   function selectEndpoint(i) {
     endpoint=i;const ep=spec.views[view].endpoints[i];
-    scenario=ep.scenario||"base";overrides={...ep.controls};changed={};personal=true;
+    scenario=ep.scenario||"base";overrides={...ep.controls};personal=true;
     syncFields();renderView();render();
   }
   function renderRuler(v) {
@@ -173,8 +189,13 @@
   }
   function parameter(key,title,value,unit,type) {
     const wrapper=node("label",null,"method-input");wrapper.append(node("span",title+" · "+unit));
-    const el=node("input");el.type="number";el.step="any";el.required=true;el.dataset.methodKey=key;if(type) el.dataset.segment="true";el.value=value??"";
+    const el=node("input");el.type="number";el.step="any";el.required=Boolean(type) || spec.methods[method][key]!=null;el.dataset.methodKey=key;if(type) el.dataset.segment="true";el.value=value??"";
     if (!type && ["maintenance_capex","unallocated_cost_pv","ev_ebit_multiple","ev_fcff_multiple","pe_multiple"].includes(key)) el.min="0";
+    if (Object.hasOwn(invalidInputs[method]||{},key)) {
+      el.value=invalidInputs[method][key];
+      el.setCustomValidity(say("请检查此项输入。","Check this input."));
+      el.setAttribute("aria-invalid","true");
+    }
     wrapper.append(el);return wrapper;
   }
   function drawMethodControls(frame) {
@@ -187,6 +208,11 @@
   }
   function methodDetails(results) {
     const current=results[method], parts=[node("p",local(spec.method_notes[method]),"muted")];
+    if(current.inputError && method!=="forward") {
+      parts.push(node("p",current.inputError));
+      return parts;
+    }
+    if(current.inputError) parts.push(node("p",current.inputError));
     if(current.unavailable) {
       if(current.owner_earnings!=null) parts.push(node("p",label("owner_earnings")+" "+number(current.owner_earnings)+" "+amount()));
       parts.push(node("p",say("当前假设或公开披露无法支持独立每股估值。","The assumptions or disclosures do not support a standalone per-share estimate.")));
@@ -217,7 +243,13 @@
     const labels = {dcf:"DCF",epv:"EPV",sotp:"SOTP",forward:"EV/EBIT",pe:"P/E"};
     const comparison = Object.entries(labels).flatMap(([key,title])=>{
       const result = results[key];
-      const line = (name,v)=>[name,Number.isFinite(v)?money(v):say("未单独定价","No independent value"),Number.isFinite(v)?discount(v):"—"];
+      const line = (name,v)=>{
+        const error = !Number.isFinite(v) && (key==="forward"
+          ? Object.hasOwn(invalidInputs.forward||{},name==="EV/FCFF"?"ev_fcff_multiple":"ev_ebit_multiple")
+          : result.inputError);
+        return [name,error?say("请检查输入","Check inputs"):Number.isFinite(v)?money(v):say("未单独定价","No independent value"),
+          Number.isFinite(v)?discount(v):"—"];
+      };
       return key === "forward" ? [line(title,result.value),line("EV/FCFF",result.fcff_value)] : [line(title,result.value)];
     });
     compare.replaceChildren(table([say("方法","Method"),say("每股价值","Per share"),say("报价相对估值的折价","Discount to value")],comparison),
@@ -229,29 +261,41 @@
       region.replaceChildren(frame,output);drawMethodControls(frame);
     }
     get("method-results").replaceChildren(...methodDetails(results));
-    document.querySelectorAll("[data-method]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.method===method)));
+    get("method-tabs").querySelectorAll("[data-method]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.method===method)));
   }
   function render(rebuild=true) {
     const out=get("personal-result"), r=get("personal-reverse");
+    let computed;
     try {
       if(controls.some(el=>!el.validity.valid)) throw Error("inputs");
-      const computed=model.evaluate(company,overrides,scenario);
+      computed=model.evaluate(company,overrides,scenario);
       const val=computed.value;
       if (!Number.isFinite(val)) throw Error("value");
       out.textContent=personal ? say("个人估值 ","Personal value ")+money(val)+" · "+say("相对报价折价 ","Discount to value ")+discount(val)+" · "+say("个人第一档 ","Personal tier 1 ")+(val>0?money(val*.8):"—")+" · "+say("原保守线 ","Frozen tier 2 ")+(snapshot.cases.conservative.value>0?money(snapshot.cases.conservative.value):"—")
         : say("当前显示原基准 ","Showing the original base ")+money(val)+say("。选取视角或修改参数，即可在下方标尺上比较个人估值。",". Select a view or edit an assumption to add a personal marker below.");
       renderRuler(personal?val:null);
       dynamicReverse();
-      const methods=model.methods(company,overrides,scenario,methodChanges);
-      if(methodInvalid){
-        get("method-results").replaceChildren(node("p",say("请填写有效的估值参数。","Enter valid method assumptions.")));get("all-methods").replaceChildren();
-      }else renderMethod(methods,rebuild);
-      const warnings=computed.warnings.filter(w=>w.code!=="negative_segment").concat(methods.sotp?.warnings||computed.warnings.filter(w=>w.code==="negative_segment"));
-      renderWarnings(warnings);
     }catch(error){
+      computed=null;
       out.textContent=say("当前假设无法得到有效估值。请检查范围、终值现金流及折现率。","These assumptions produce no valid valuation. Check bounds, terminal cash flow and the discount rate.");
-      r.replaceChildren();renderRuler(null);get("all-methods").replaceChildren();get("method-content").replaceChildren();get("sanity-warnings").replaceChildren(node("p",out.textContent));
+      r.replaceChildren();renderRuler(null);
     }
+
+    const results=model.methods(company,computed?overrides:{},scenario,methodChanges);
+    if(!computed) results.dcf={value:null,inputError:out.textContent};
+    for(const [key,fields] of Object.entries(invalidInputs)){
+      const inputError=say("请修正标出的估值参数。","Correct the highlighted method inputs.");
+      if(key==="forward"){
+        results.forward.inputError=inputError;
+        if(Object.hasOwn(fields,"ev_ebit_multiple")) results.forward.value=null;
+        if(Object.hasOwn(fields,"ev_fcff_multiple")) results.forward.fcff_value=null;
+      }else results[key]={value:null,inputError};
+    }
+    renderMethod(results,rebuild);
+    if(computed){
+      const warnings=computed.warnings.filter(w=>w.code!=="negative_segment");
+      renderWarnings(warnings.concat(results.sotp.warnings||[]));
+    }else get("sanity-warnings").replaceChildren(node("p",out.textContent));
   }
   function setLanguage(lang) {
     language=lang;document.documentElement.lang=lang==="en"?"en":"zh-CN";
@@ -261,7 +305,7 @@
     renderView();render();
   }
   function reset(active) {
-    view=null;endpoint=null;scenario="base";overrides={};changed={};personal=active;methodChanges={};methodInvalid=false;
+    view=null;endpoint=null;scenario="base";overrides={};personal=active;methodChanges={};invalidInputs={};
     syncFields();renderView();render();
   }
   document.querySelectorAll("[data-slider]").forEach(slider=>slider.addEventListener("input",()=>{
@@ -272,22 +316,27 @@
     const key=el.dataset.control;personal=true;endpoint=null;
     if(el.validity.valid) document.querySelector('[data-slider="'+key+'"]').value=el.value;
     el.setAttribute("aria-invalid",String(!el.validity.valid));
-    if(el.validity.valid){overrides[key]=el.valueAsNumber/Number(el.dataset.scale);changed[key]=overrides[key];}
+    if(el.validity.valid) overrides[key]=el.valueAsNumber/Number(el.dataset.scale);
     renderView();render();
   }));
   document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=Number(b.dataset.view);selectEndpoint(0);}));
   get("reset-study").addEventListener("click",()=>reset(true));get("clear-study").addEventListener("click",()=>reset(false));
-  document.querySelectorAll("[data-method]").forEach(b=>b.addEventListener("click",()=>{method=b.dataset.method;methodInvalid=false;render();}));
+  get("method-tabs").querySelectorAll("[data-method]").forEach(b=>b.addEventListener("click",()=>{method=b.dataset.method;render();}));
   get("method-content").addEventListener("input",event=>{
     const el=event.target;if(!el.dataset.methodKey) return;
     el.setCustomValidity(el.dataset.methodKey.endsWith("_multiple") && el.value!=="" && el.valueAsNumber<=0
       ? say("倍数须大于零。","The multiple must be positive.") : "");
     el.setAttribute("aria-invalid",String(!el.validity.valid));
-    methodInvalid=[...get("method-fields").querySelectorAll("input")].some(input=>!input.validity.valid && (input.value!==""||spec.methods[method][input.dataset.methodKey]!=null||input.dataset.segment));
+    const key=el.dataset.methodKey;
     const row=methodChanges[method]??={};
     const target=el.dataset.segment?(row.segment_values??={}):row;
-    if(el.validity.valid) target[el.dataset.methodKey]=el.valueAsNumber;
-    else if(!methodInvalid) delete target[el.dataset.methodKey];
+    if(el.validity.valid && el.value!=="") target[key]=el.valueAsNumber;
+    else delete target[key];
+    if(!el.validity.valid) (invalidInputs[method]??={})[key]=el.value;
+    else if(invalidInputs[method]){
+      delete invalidInputs[method][key];
+      if(!Object.keys(invalidInputs[method]).length) delete invalidInputs[method];
+    }
     render(false);
   });
   document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.language)));

@@ -9,7 +9,8 @@ from unittest import TestCase
 from urllib.parse import urlsplit
 
 import build
-from study_pages import load_study
+from study_model import snapshot
+from study_pages import load_study, reference_panel, reverse_display
 
 
 class Links(HTMLParser):
@@ -135,6 +136,37 @@ class ChapterStructure(HTMLParser):
 
 
 class ReportContractTests(TestCase):
+    def test_hero_uses_nearest_price_across_all_unsolved_paths(self):
+        company = load_study(build.SOURCE / "cases" / "tesla")
+        data = snapshot(company)
+        hero, _ = reverse_display(company, data)
+        price = float(company["quote"]["value"])
+        closest = min((v for row in data["reverse"] for v in (row["low_price"], row["high_price"])),
+                      key=lambda value: abs(value - price))
+        self.assertIn(f"USD {closest:.2f}", hero)
+        self.assertIn("operations normalize in year one", hero)
+        self.assertIn("Y1 margin 20.0%", hero)
+        self.assertIn("Y5 margin 20.0%", hero)
+        data["reverse"].reverse()
+        company["valuation"]["reverse_cases"].reverse()
+        self.assertEqual(reverse_display(company, data)[0], hero)
+
+    def test_maintenance_reverse_compares_cash_flow_at_both_anchors(self):
+        company = load_study(build.SOURCE / "cases" / "amazon")
+        data = snapshot(company)
+        _, cards = reverse_display(company, data)
+        row = data["reverse"][0]
+        expected = [row["anchors"][year]["fcff"] - data["reference"]["anchors"][year]["fcff"]
+                    for year in ("y1", "y5")]
+        self.assertIn("Y1 / Y5 change in FCFF from base", cards)
+        self.assertIn(" / ".join(f"{value:+,.2f}" for value in expected), cards)
+
+    def test_quote_equal_to_tier_one_meets_threshold(self):
+        company = load_study(build.SOURCE / "cases" / "apple")
+        data = snapshot(company)
+        company["quote"]["value"] = data["cases"]["base"]["value"] * .8
+        self.assertIn("Meets the tier-one price condition", reference_panel(company, data))
+
     def test_all_eleven_offline_pages_share_three_chapters_and_five_methods(self):
         pages = {build.CASE_OUTPUT: build.build_case(), **build.build_studies()}
         required = {"apple", "microsoft", "amazon", "alphabet", "meta", "nvidia", "tesla",

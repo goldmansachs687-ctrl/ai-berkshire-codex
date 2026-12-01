@@ -41,6 +41,17 @@
     return start + (end - start) * BigInt(index) / BigInt(distance);
   }
 
+  function operatingYear(priorRevenue, priorNwc, growth, opm, a) {
+    const revenue = multiply(priorRevenue, ONE + growth);
+    const ebit = multiply(revenue, opm);
+    const nopat = multiply(ebit, ONE - a.tax);
+    const da = multiply(revenue, a.da_rate);
+    const capex = multiply(revenue, a.capex_rate);
+    const deltaNwc = multiply(revenue, a.nwc_rate) - priorNwc;
+    return {revenue_growth: growth, revenue, opm, ebit, nopat, da, capex, delta_nwc: deltaNwc,
+      fcff: nopat + da - capex - deltaNwc};
+  }
+
   function calculateDcf(baseline, assumptions) {
     const a = readRates(assumptions);
     const shareCount = fixed(baseline.shares);
@@ -66,20 +77,13 @@
         ? interpolate(a.y1_growth, a.y5_growth, year - 1, 4)
         : interpolate(a.y5_growth, a.y10_growth, year - 5, 5);
       const opm = interpolate(a.y1_opm, a.y10_opm, year - 1, 9);
-      revenue = multiply(revenue, ONE + revenueGrowth);
-      const nwc = multiply(revenue, a.nwc_rate);
-      const ebit = multiply(revenue, opm);
-      const nopat = multiply(ebit, ONE - a.tax);
-      const da = multiply(revenue, a.da_rate);
-      const capex = multiply(revenue, a.capex_rate);
-      const deltaNwc = nwc - priorNwc;
-      const fcff = nopat + da - capex - deltaNwc;
+      const row = operatingYear(revenue, priorNwc, revenueGrowth, opm, a);
       discount = multiply(discount, ONE + a.wacc);
-      const pvFcf = divide(fcff, discount);
+      const pvFcf = divide(row.fcff, discount);
       pvCash += pvFcf;
-      years.push({year, revenue_growth: revenueGrowth, revenue, opm, ebit, nopat, da, capex,
-        delta_nwc: deltaNwc, fcff, pv_fcff: pvFcf});
-      priorNwc = nwc;
+      years.push({year, ...row, pv_fcff: pvFcf});
+      revenue = row.revenue;
+      priorNwc += row.delta_nwc;
     }
     const terminalNopat = multiply(years[9].nopat, ONE + g);
     const impliedTerminalCash = multiply(terminalNopat, ONE - divide(g, a.terminal_roic));
@@ -153,8 +157,6 @@
     const shares = fixed(baseline.shares);
     const tax = fixed(assumptions.tax);
     const quote = inputs.reference_price;
-    const year = currentDcf.years[0];
-    const groupEbit = fixed(year.ebit);
     if (shares <= ZERO || tax < ZERO || tax >= ONE) throw new RangeError("invalid_operating_rates");
 
     if (method === "epv") {
@@ -171,6 +173,12 @@
         discount_rate: rate, maintenance_capex: maintenance, enterprise_value: enterpriseValue,
         per_share: divide(enterpriseValue + bridge, shares)});
     }
+    let year = currentDcf?.years[0];
+    if (!year) {
+      const rates = readRates(assumptions);
+      year = serialize(operatingYear(fixed(baseline.revenue), fixed(baseline.nwc), rates.y1_growth, rates.y1_opm, rates));
+    }
+    const groupEbit = fixed(year.ebit);
     if (method === "sotp") {
       const share = inputs.services_revenue_share;
       const margin = inputs.service_margin;
@@ -200,8 +208,8 @@
     const income = multiply(groupEbit - interest, ONE - tax);
     const eps = divide(income, shares);
     const fcff = fixed(year.fcff);
-    if (groupEbit <= ZERO || fcff <= ZERO || eps <= ZERO ||
-        inputs.ev_ebit_multiple <= ZERO || inputs.ev_fcff_multiple <= ZERO || inputs.pe_multiple <= ZERO) {
+    if (method === "pe" ? eps <= ZERO || inputs.pe_multiple <= ZERO :
+        groupEbit <= ZERO || fcff <= ZERO || inputs.ev_ebit_multiple <= ZERO || inputs.ev_fcff_multiple <= ZERO) {
       throw new RangeError("invalid_forward_inputs");
     }
     const marketCap = quote === undefined ? null : multiply(quote, shares);
@@ -221,8 +229,8 @@
     }
     return serialize({
       y1_ebit: groupEbit, y1_fcff: fcff, y1_net_interest: interest, y1_net_income: income, y1_eps: eps,
-      market_ev: marketEv, market_cap: marketCap, ev_ebit: marketEv === null ? null : divide(marketEv, groupEbit),
-      ev_fcff: marketEv === null ? null : divide(marketEv, fcff), pe: quote === undefined ? null : divide(quote, eps),
+      market_ev: marketEv, market_cap: marketCap, ev_ebit: marketEv === null || groupEbit <= ZERO ? null : divide(marketEv, groupEbit),
+      ev_fcff: marketEv === null || fcff <= ZERO ? null : divide(marketEv, fcff), pe: quote === undefined || eps <= ZERO ? null : divide(quote, eps),
       chosen_values_per_share: chosen, per_share: chosen.pe,
       implied_values_per_share: Object.keys(ranges).length ? ranges : null
     });

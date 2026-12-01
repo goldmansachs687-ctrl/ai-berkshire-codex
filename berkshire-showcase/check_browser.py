@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest import TestCase
 
 from playwright.sync_api import expect, sync_playwright
+from test_mastercard_valuation import check_worksheet_interactions
 from test_study_model import compare, reference_vectors
 
 ROOT = Path(__file__).resolve().parent
@@ -43,11 +44,17 @@ def check_controls(page, test):
     reference = marker.inner_text()
     dot = marker.locator(".ruler-dot")
     start = dot.evaluate("el => el.style.left")
+    reverse = page.locator("#personal-reverse")
+    original_reverse = reverse.inner_text()
     moved = False
     for field in page.locator(".workbench .fields input[type=number]").all():
+        original = field.input_value()
         field.fill(field.get_attribute("max"))
         if marker.is_visible() and marker.inner_text() != reference:
             moved |= dot.evaluate("el => el.style.left") != start
+        field.fill(original)
+        test.assertEqual(reverse.inner_text(), original_reverse, field.get_attribute("data-control"))
+        test.assertEqual(marker.inner_text(), reference)
         reset.click()
     test.assertTrue(moved, "editing the model should move the personal estimate")
     for view in page.locator("#views button").all():
@@ -64,6 +71,31 @@ def check_controls(page, test):
     expect(marker).to_be_hidden()
     reset.click()
     expect(marker).to_be_visible()
+    page.locator('[data-method="epv"]').click()
+    upkeep = page.locator('[data-method-key="maintenance_capex"]')
+    old_upkeep = upkeep.input_value()
+    compare_rows = page.locator("#all-methods tbody tr")
+    dcf_value = compare_rows.first.locator("td").first.text_content()
+    old_epv = compare_rows.nth(1).locator("td").first.text_content()
+    upkeep.fill("-1")
+    expect(upkeep).to_have_attribute("aria-invalid", "true")
+    test.assertEqual(compare_rows.first.locator("td").first.text_content(), dcf_value)
+    expect(marker).to_be_visible()
+    valid_input = field.input_value()
+    field.fill("")
+    expect(marker).to_be_hidden()
+    field.fill(valid_input)
+    expect(marker).to_be_visible()
+    test.assertEqual(marker.inner_text(), reference)
+    page.locator('[data-language="en"]').click()
+    expect(upkeep).to_have_value("-1")
+    expect(upkeep.locator("..")).to_contain_text("Maintenance capex")
+    page.locator('[data-method="pe"]').click()
+    expect(page.locator("#method-results")).to_contain_text("EPS")
+    page.locator('[data-method="epv"]').click()
+    expect(upkeep).to_have_value("-1")
+    upkeep.fill(old_upkeep)
+    test.assertEqual(compare_rows.nth(1).locator("td").first.text_content(), old_epv)
     tabs = page.locator("#method-tabs button")
     expect(tabs).to_have_count(5)
     for language in ("zh", "en"):
@@ -103,6 +135,8 @@ def check(executable):
                             }""", case["queries"])
                             compare(test, result, expected, slug)
                             check_controls(page, test)
+                            if slug == "mastercard":
+                                check_worksheet_interactions(page)
                         except Exception as exc:
                             raise AssertionError(f"{slug} at {width}px: {exc}") from exc
                 print(f"{width}px: {len(files)} case pages, {totals} valuations matched", flush=True)

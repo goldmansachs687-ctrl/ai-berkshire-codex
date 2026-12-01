@@ -8,6 +8,10 @@ The homepage links eleven company studies covering Xiaomi, POP MART, PDD, NVIDIA
 
 The valuation chapter solves for dated market expectations using the economics of each business. It shows the year-one and year-five implications and the price recovered by the model. Readers can switch perspectives, edit assumptions and inspect five valuation methods. The safety chapter places the edited estimate and the report's fixed reference values on one scale. Mastercard adds detailed annual worksheets, peer calculations and the historical debate.
 
+每条反推结果会列出计算时固定的条件。例如，拼多多的零现金对照始终按零现金求解，另一行跟随读者输入的现金比例。报价超出所有区间时，页首给出最接近报价的边界及其经营条件。
+
+Each reverse valuation lists the assumptions it holds fixed. In the PDD study, the zero-cash comparison always assigns no value to surplus cash, while the other row follows the reader’s chosen percentage. When the quote falls outside all tested ranges, the introduction shows the closest boundary and its operating assumptions.
+
 首页的虚构案例演示晨会筛选、取证与估值、事前风控和财报后重估。证券、财报、估值和仓位来自本目录的合成示例。
 
 The homepage also includes a fictional company walkthrough covering peer screening, research, portfolio risk and post-earnings review. All of its securities, financials, valuations and positions come from the synthetic fixture.

@@ -179,13 +179,27 @@ def calculate(case, model, controls, *, diagnostics=True):
     return result
 
 
-def reverse_case(case, index, controls=None):
+def reverse_case(case, index=0, controls=None, scenario=None, *, overrides=None):
+    """Solve one registered row on the historical or selected scenario path.
+
+    The row's fixed assumptions take precedence over the investor's inputs.
+    The older controls argument and the overrides keyword describe the same edits.
+    """
+    if controls is not None and overrides is not None:
+        raise ValueError("Pass edits as either controls or overrides")
+    edits = overrides if overrides is not None else (controls or {})
     spec = case["valuation"]
     request = spec["reverse_cases"][index]
-    model = {**spec["model"], **request.get("model", {})}
-    check_controls(spec, controls or {})
-    fixed = {**spec["reference_controls"], **request.get("controls", {}), **(controls or {})}
+    if scenario is None:
+        check_controls(spec, edits)
+        selected_model = spec["model"]
+        selected_controls = {**spec["reference_controls"], **edits}
+    else:
+        selected_model, selected_controls = inputs(case, edits, scenario)
+    model = {**selected_model, **request.get("model", {})}
     key = request["key"]
+    fixed = {k: v for k, v in {**selected_controls, **request.get("controls", {})}.items() if k != key}
+    fixed_controls = {k: number(v) for k, v in fixed.items()}
     price = number(case["quote"]["value"])
     low, high = (number(request[k]) for k in ("low", "high"))
     if low >= high:
@@ -205,7 +219,7 @@ def reverse_case(case, index, controls=None):
         samples = (low + (high - low) * i / 64 for i in range(65))
         inside = next((x for x in samples if try_at(x) is not None), None)
         if inside is None:
-            return {"key": key, "status": "infeasible", "low": low, "high": high}
+            return {"key": key, "status": "infeasible", "low": low, "high": high, "fixed_controls": fixed_controls}
         def edge(invalid, valid):
             for _ in range(55):
                 mid = (valid + invalid) / 2
@@ -217,12 +231,13 @@ def reverse_case(case, index, controls=None):
         a = edge(a, inside) if left is None else a
         b = edge(b, inside) if right is None else b
         left, right = try_at(a), try_at(b)
-    result = {"key": key, "low": a, "high": b, "low_price": left["value"], "high_price": right["value"],
+    result = {"key": key, "fixed_controls": fixed_controls, "low": a, "high": b, "low_price": left["value"], "high_price": right["value"],
               "low_anchors": left["anchors"], "high_anchors": right["anchors"]}
     lv, rv = left["value"], right["value"]
     if price < min(lv, rv) or price > max(lv, rv) or lv == rv:
-        nearest = left if abs(lv - price) <= abs(rv - price) else right
-        return {**result, "status": "outside", "anchors": nearest["anchors"]}
+        nearest_bound, nearest = (a, left) if abs(lv - price) <= abs(rv - price) else (b, right)
+        return {**result, "status": "outside", "anchors": nearest["anchors"], "nearest_bound": nearest_bound,
+                "nearest_price": nearest["value"], "boundary_gap": nearest["value"] - price}
     for _ in range(100):
         mid = (a + b) / 2
         if (calculate(case, model, {**fixed, key: mid}, diagnostics=False)["value"] < price) == (rv > lv):

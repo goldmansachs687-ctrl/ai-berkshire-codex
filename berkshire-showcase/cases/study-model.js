@@ -189,11 +189,19 @@
   function evaluate(company, overrides={}, scenario="base") {
     return calculate(company, ...inputs(company,overrides,scenario));
   }
-  function reverse(company, index=0, changes={}) {
-    const spec = company.valuation;
-    const request = spec.reverse_cases[index], key = request.key, model = {...spec.model, ...request.model};
-    checkControls(spec,changes);
-    const fixed = {...spec.reference_controls,...request.controls,...changes};
+  function reverse(company, index=0, overrides={}, scenario=null) {
+    const spec = company.valuation, request = spec.reverse_cases[index], key = request.key;
+    let selected;
+    if (scenario === null) {
+      checkControls(spec, overrides);
+      selected = [spec.model, {...spec.reference_controls, ...overrides}];
+    } else {
+      selected = inputs(company, overrides, scenario);
+    }
+    const model = {...selected[0], ...request.model};
+    const fixed = {...selected[1], ...request.controls};
+    delete fixed[key];
+    const fixed_controls = Object.fromEntries(Object.entries(fixed).map(([k,v]) => [k,num(v)]));
     const target = num(company.quote.value);
     const at = x => calculate(company,model,{...fixed,[key]:x},false);
     const probe = x => { try { return at(x); } catch { return null; } };
@@ -206,7 +214,7 @@
         const x = a+(b-a)*i/64;
         if (probe(x)) { inside=x; break; }
       }
-      if (inside==null) return {key,status:"infeasible",low:a,high:b};
+      if (inside==null) return {key,status:"infeasible",low:a,high:b,fixed_controls};
       function edge(invalid,valid) {
         for (let i=0;i<55;i++) {
           const mid=(valid+invalid)/2;
@@ -218,10 +226,11 @@
       if (!left) { a=edge(a,inside); left=at(a); }
       if (!right) { b=edge(b,inside); right=at(b); }
     }
-    const result={key,low:a,high:b,low_price:left.value,high_price:right.value,low_anchors:left.anchors,high_anchors:right.anchors};
+    const result={key,fixed_controls,low:a,high:b,low_price:left.value,high_price:right.value,low_anchors:left.anchors,high_anchors:right.anchors};
     if (target < Math.min(left.value,right.value) || target > Math.max(left.value,right.value) || left.value===right.value) {
-      const nearest=Math.abs(left.value-target)<=Math.abs(right.value-target) ? left : right;
-      return {...result,status:"outside",anchors:nearest.anchors};
+      const [bound, nearest] = Math.abs(left.value-target)<=Math.abs(right.value-target) ? [a,left] : [b,right];
+      return {...result,status:"outside",anchors:nearest.anchors,nearest_bound:bound,
+        nearest_price:nearest.value,boundary_gap:nearest.value-target};
     }
     for (let i=0;i<90;i++) {
       const mid=(a+b)/2;

@@ -10,7 +10,7 @@
   },
   "summary": {
     "zh": "消费者和商家为商品、配送和平台服务付费，AWS 则按企业使用的云资源收费。AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？",
-    "en": "Consumers and merchants pay for goods, fulfillment and marketplace services. AWS charges businesses for cloud usage. Can AWS profits and fulfillment efficiency keep pace with spending on servers, warehouses and equipment?"
+    "en": "Consumers and merchants pay for goods, fulfillment and marketplace services, while businesses pay AWS for the cloud resources they use. Can AWS profits and more efficient deliveries keep pace with spending on servers, warehouses and equipment?"
   },
   "period": {
     "zh": "2025 财年（截至 2025-12-31）",
@@ -38,8 +38,8 @@
         "en": "FY2025 annual report"
       },
       "note": {
-        "zh": "合并报表、业务分部、租赁和股数附注。模型假设另列。",
-        "en": "Consolidated financials, operating segments, leases and share counts. Forecasts are case assumptions."
+        "zh": "现金见附注 2，融资租赁现值见附注 4，长短期借款见附注 6，设施融资义务见附注 7 承诺表脚注（1）。摊薄股数取合并利润表。",
+        "en": "See Note 2 for cash and securities, Note 4 for finance lease liabilities, Note 6 for debt, and Note 7, commitments table footnote (1), for facility financing obligations. Diluted shares come from the consolidated income statement."
       }
     },
     {
@@ -94,7 +94,7 @@
       },
       "body": {
         "zh": "设备净投入包括净购置 1,283.20 亿美元及新取得的融资租赁设备 29.11 亿美元，扣除设备折旧摊销 419 亿美元。资本桥扣除长期及当期到期债务 683.96 亿、短期融资 4.55 亿、融资租赁 122.86 亿，以及设施融资义务约 81.58 亿美元。经营租赁费用已在营业利润中扣除。 股数沿用财年加权平均稀释股数。",
-        "en": "Net investment includes USD 128.320bn of net purchases and USD 2.911bn in new finance-leased assets less USD 41.9bn of equipment D&A. The equity bridge deducts USD 68.396bn of notes including current maturities, USD 0.455bn of short-term borrowing, USD 12.286bn of finance leases and about USD 8.158bn of facility financing. Operating rent remains in EBIT. Shares use the annual diluted weighted-average count."
+        "en": "Net investment includes USD 128.320bn of net purchases and USD 2.911bn in new finance-leased assets less USD 41.9bn of equipment D&A. The equity bridge deducts USD 68.396bn of long-term debt including current maturities, USD 0.455bn of short-term borrowing, USD 12.286bn of finance leases and about USD 8.158bn of facility financing. Operating rent remains in EBIT. Shares use the annual diluted weighted-average count."
       },
       "source": "annual"
     }
@@ -301,8 +301,8 @@
     ],
     "amount_unit": "USD billion",
     "fixed_note": {
-      "zh": "五年营业利润从年报基数每年增长 18%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 89.331 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 7 十亿美元更新费用。首年额外扩建没有预设回报。 股权桥按十亿美元计，现金及证券 123.029，扣除债务、融资租赁等已计入索偿 89.295，分摊到 10.827 十亿股。",
-      "en": "Five years of EBIT grow 18% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 89.331bn starting proxy, plus USD 7bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. Equity bridge in USD billions: cash and securities 123.029 less included claims 89.295, across 10.827 billion shares."
+      "zh": "五年营业利润从年报基数每年增长 18%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 89.331 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 7 十亿美元更新费用。首年额外扩建没有预设回报。 2025 年末现金及有价证券为 1,230.29 亿美元，扣除债务、融资租赁和设施融资义务共约 892.95 亿美元后，计入普通股价值的净额约为 337.34 亿美元。每股按 108.27 亿股摊薄股数计算。",
+      "en": "Five years of EBIT grow 18% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 89.331bn starting proxy, plus USD 7bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. At FY2025 year-end, USD 123.029bn of cash and securities less about USD 89.295bn of debt, finance leases and facility financing obligations leaves about USD 33.734bn for common equity. Per-share values use 10.827bn diluted shares."
     },
     "sources": [
       "annual",
@@ -470,8 +470,8 @@
     },
     "method_notes": {
       "dcf": {
-        "zh": "五年营业利润从年报基数每年增长 18%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 89.331 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 7 十亿美元更新费用。首年额外扩建没有预设回报。 股权桥按十亿美元计，现金及证券 123.029，扣除债务、融资租赁等已计入索偿 80.682，分摊到 10.827 十亿股。",
-        "en": "Five years of EBIT grow 18% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 89.331bn starting proxy, plus USD 7bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. Equity bridge in USD billions: cash and securities 123.029 less included claims 80.682, across 10.827 billion shares."
+        "zh": "五年营业利润从年报基数每年增长 18%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 89.331 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 7 十亿美元更新费用。首年额外扩建没有预设回报。 2025 年末现金及有价证券为 1,230.29 亿美元，扣除债务、融资租赁和设施融资义务共约 892.95 亿美元后，计入普通股价值的净额约为 337.34 亿美元。每股按 108.27 亿股摊薄股数计算。",
+        "en": "Five years of EBIT grow 18% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 89.331bn starting proxy, plus USD 7bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. At FY2025 year-end, USD 123.029bn of cash and securities less about USD 89.295bn of debt, finance leases and facility financing obligations leaves about USD 33.734bn for common equity. Per-share values use 10.827bn diluted shares."
       },
       "epv": {
         "zh": "按常态税后利润加回折旧代理，再扣除设备更新与必要营运资金。账面权益每股 37.97 美元仅供参照，年报未披露复制无形资产的市场成本。",

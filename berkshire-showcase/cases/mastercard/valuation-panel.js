@@ -386,15 +386,15 @@
   const settingsKey = (id) => id === "pe" ? "forward" : id;
 
   function defaultOther(key) {
-    const values = {...initialOther[key].controls};
+    const values = {...initialOther[settingsKey(key)].controls};
     if (key === "sotp") values.services_revenue_share = initialOther.sotp.services_revenue_share;
     return values;
   }
-  for (const key of ["epv", "sotp", "forward"]) otherDrafts[key] = defaultOther(key);
+  for (const key of ["epv", "sotp", "forward", "pe"]) otherDrafts[key] = defaultOther(key);
 
   function personalOutputs(result) {
-    const settings = otherDrafts[settingsKey(selected)];
-    const computed = engine.other(selected, data.baseline, {...settings, reference_price: quoteInfo().price}, currentDcf, dcfDraft);
+    const settings = otherDrafts[selected];
+    const computed = engine.other(selected, data.baseline, {...settings, reference_price: quoteInfo().price}, null, dcfDraft);
     if (!computed || computed.status === "invalid") throw new Error("invalid method");
     const items = [];
     if (selected === "epv") {
@@ -454,7 +454,7 @@
         ], keys.map((key) => {
           const range = computed.implied_values_per_share?.[key] ?? rangeInputs[key].map((bound) => engine.other(selected, data.baseline, {
             ...settings, reference_price: quoteInfo().price, [key + "_multiple"]: bound,
-          }, currentDcf, dcfDraft).chosen_values_per_share[key]);
+          }, null, dcfDraft).chosen_values_per_share[key]);
           return [metricNames[key], rangeInputs[key].map(multiple).join(" – "), range.map(usd).join(" – ")];
         })));
       }
@@ -478,18 +478,27 @@
   }
 
   const invalidFields = {};
+  const sharedInputs = {
+    epv: ["tax"],
+    sotp: ["y1_growth", "y1_opm"],
+    forward: ["y1_growth", "y1_opm", "tax", "da_rate", "capex_rate", "nwc_rate"],
+    pe: ["y1_growth", "y1_opm", "tax"],
+  };
   let controlsMount, resultMount;
 
   function recompute() {
-    if (invalidFields.dcf?.size || invalidFields[settingsKey(selected)]?.size) {
+    if (invalidFields[selected]?.size) {
       invalid(resultMount);
       return;
     }
     try {
       if (selected === "dcf") showDcf(resultMount);
       else {
-        currentDcf = engine.dcf(data.baseline, dcfDraft);
-        personalOutputs(resultMount);
+        const missing = sharedInputs[selected].filter(id => invalidFields.dcf?.has(id));
+        if (missing.length) {
+          resultMount.replaceChildren(el("p", tr(L("请在 DCF 工作表修正以下共用假设：", "Correct these shared inputs in the DCF worksheet: ")) +
+            missing.map(id => tr(dcfFields[id][0])).join(tr(L("、", ", "))), "val-guard"));
+        } else personalOutputs(resultMount);
       }
     } catch (error) {
       invalid(resultMount, true);
@@ -499,16 +508,16 @@
   function replacePreset(key) {
     dcfDraft = {...data.scenarios[key].assumptions};
     activePreset = key;
-    invalidFields.dcf = new Set();
+    invalidFields.dcf = new Map();
     renderMethod();
   }
 
   function methodFields() {
-    const key = settingsKey(selected);
+    const key = selected;
     const values = selected === "dcf" ? dcfDraft : otherDrafts[key];
     const definitions = selected === "dcf" ? dcfFields : auxiliaryFields[selected];
     const wrapper = el("div", undefined, "val-form-grid");
-    if (!invalidFields[key]) invalidFields[key] = new Set();
+    if (!invalidFields[key]) invalidFields[key] = new Map();
     for (const [id, def] of Object.entries(definitions)) {
       const value = values[id];
       if (!finite(value)) continue;
@@ -525,12 +534,12 @@
             activePreset = null;
             controlsMount.querySelectorAll("[data-valuation-preset]").forEach((item) => item.setAttribute("aria-pressed", "false"));
           }
-        } else invalidFields[key].add(id);
+        } else invalidFields[key].set(id, newValue);
         schedule(recompute);
       });
       if (invalidFields[key].has(id)) {
         const input = control.querySelector("input");
-        input.value = "";
+        input.value = invalidFields[key].get(id);
         input.setAttribute("aria-invalid", "true");
       }
       wrapper.append(control);
@@ -554,9 +563,8 @@
     actions.append(button(L("恢复默认参数", "Reset inputs"), () => {
       if (selected === "dcf") replacePreset("base");
       else {
-        const key = settingsKey(selected);
-        otherDrafts[key] = defaultOther(key);
-        invalidFields[key] = new Set();
+        otherDrafts[selected] = defaultOther(selected);
+        invalidFields[selected] = new Map();
         renderMethod();
       }
     }));
