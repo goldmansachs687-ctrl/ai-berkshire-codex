@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Buy-Side Research Terminal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2d3f; --muted: #4d6172; --navy: #14283b; --accent: #086959;
+      --edge: #d5dee5; --paper: #f3f6f8; --white: #fff;
+      --sans: Aptos, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
+    .wrap { max-width: 1320px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+    .head { background: var(--navy); color: var(--white); padding-block: 1.4rem 2rem; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; flex-wrap: wrap; }
+    .mode { font-size: .85rem; font-weight: 700; letter-spacing: .12em; color: #9bd7c8; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+    nav a { color: #daebf6; text-decoration-thickness: 1px; text-underline-offset: 3px; font-size: .88rem; }
+    nav a:hover { color: #fff; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: .55rem 0 .25rem; line-height: 1.18; }
+    .head p { color: #d1e3f0; margin: 0; font-variant-numeric: tabular-nums; }
+    .head .intro { max-width: 54rem; margin: .45rem 0 .75rem; }
+    main { display: grid; gap: 1.3rem; padding-block: 1.3rem 2rem; }
+    .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0;
+      border: 1px solid var(--edge); border-radius: .55rem; overflow: hidden; background: var(--edge); }
+    .summary div { padding: 1rem 1.2rem; background: var(--white); }
+    .summary dt { font-size: .84rem; font-weight: 650; color: var(--muted); }
+    .summary dd { font-size: clamp(1rem, 2vw, 1.55rem); font-weight: 750; font-variant-numeric: tabular-nums;
+      margin: .12rem 0 0; overflow-wrap: anywhere; }
+    .panel { background: var(--white); border: 1px solid var(--edge); border-radius: .55rem; padding: 1.15rem 1.2rem; }
+    h2 { margin: 0 0 .52rem; font-size: 1.2rem; letter-spacing: -.02em; }
+    h3 { font-size: .99rem; margin: 1rem 0 .42rem; }
+    .muted, .formula { color: var(--muted); font-size: .85rem; }
+    .formula { margin: .2rem 0 .95rem; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: .85rem 0; }
+    .filters label { display: inline-flex; align-items: center; gap: .42rem; font-weight: 650; font-size: .86rem; }
+    .filters output { color: var(--muted); margin-inline-start: auto; font-size: .82rem; }
+    select { font: inherit; color: inherit; background: var(--white); border: 1px solid #aab9c6;
+      border-radius: .28rem; min-height: 2rem; padding-inline: .4rem; }
+    :focus-visible { outline: 2px solid #137b98; outline-offset: 2px; }
+    .table-scroll, #risk-xray { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; border-bottom: 1px solid #e0e7ec; padding: .62rem .65rem; vertical-align: top; }
+    thead th { background: #eaf0f4; color: #344b5f; font-size: .81rem; font-weight: 700; white-space: nowrap; }
+    tbody th { font-weight: 400; }
+    tbody tr:hover { background: #f4f8fa; }
+    tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
+    #watchlist table { min-width: 850px; }
+    #watchlist .number { text-align: right; white-space: nowrap; }
+    .odds { font-weight: 700; color: var(--accent); }
+    small { display: block; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+    .basket-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .72rem; }
+    .basket { border: 1px solid var(--edge); border-radius: .4rem; padding: .75rem .8rem; }
+    .basket h3 { margin: 0; }
+    .basket p { margin: .3rem 0; font-size: .87rem; }
+    .pair-rank { list-style: none; display: grid; gap: 0; margin: .45rem 0; padding: 0; }
+    .pair-rank li { display: flex; justify-content: space-between; gap: .8rem; min-width: 0;
+      padding-block: .33rem; border-top: 1px solid var(--edge); font-size: .85rem; }
+    .pair-rank span { text-align: right; font-variant-numeric: tabular-nums; }
+    #risk-xray > p { color: var(--muted); font-size: .87rem; margin: .15rem 0 .8rem; }
+    #risk-xray table { min-width: 500px; }
+    details { border-top: 1px solid var(--edge); padding: .55rem 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { padding-block: 0 1.2rem; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 650px) {
+      .basket-grid { grid-template-columns: 1fr; }
+      .summary div { padding: .65rem .55rem; }
+      .panel { padding: .85rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="head">
+    <div class="wrap">
+      <div class="topline">
+        <span class="mode">Public Demo · Synthetic Data</span>
+        <nav aria-label="Terminal sections"><a href="#watchlist">Watchlist</a><a href="#baskets">Sector comparison</a><a href="#risk-xray">Risk X-Ray</a></nav>
+      </div>
+      <h1>Buy-Side Research Terminal</h1>
+      <p class="intro">Compare discounts to base case and upside/downside ratios across peers. Use What-If to see how a proposed position changes portfolio drawdown. After earnings, revisit the valuation triggers and thesis breakpoints set in advance.</p>
+      <p>Every security, quote, valuation, consensus estimate and position in this demonstration is synthetic.</p>
+      <p>Illustrative quote date 2025-01-15</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <dl class="summary" aria-label="Portfolio summary">
+      <div><dt>Portfolio NAV</dt><dd>100,000.00 USD</dd></div>
+      <div><dt>Cash weight</dt><dd>87.00%</dd></div>
+      <div><dt>Bear-case drawdown</dt><dd>3.10%</dd></div>
+    </dl>
+    <section class="panel" id="watchlist">
+      <h2>Watchlist: Valuation and Price Tiers</h2>
+      <p class="formula">Discount to base = 1 − quote ÷ base-case value. Distance to tier = quote ÷ threshold − 1. Tier 1 is below 80% of base case. Tier 2 is at or below bear case. L0–L3 are the pre-set demo conviction levels.</p>
+      <div class="filters" id="filters" hidden>
+        <label>Sector <select id="sector-filter"><option value="">All sectors</option><option value="china_online_consumer">China online consumer and merchants</option><option value="ai_infrastructure">AI infrastructure</option><option value="china_brand_consumer">China branded consumer</option><option value="consumer_frequency">Consumer transaction frequency</option></select></label>
+        <label>Sort by <select id="sort-by"><option value="odds">Upside/downside ratio</option><option value="discount">Discount to base</option></select></label>
+        <output id="row-count" aria-live="polite">9 securities</output>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Watchlist comparison table">
+        <table>
+          <thead><tr><th scope="col">Security</th><th scope="col">Quote</th><th scope="col" class="number">Discount to base</th>
+            <th scope="col" class="number">To Tier 1</th><th scope="col" class="number">To Tier 2</th><th scope="col" class="number">Ratio</th>
+            <th scope="col">Price tier and style</th><th scope="col" class="number">Portfolio weight</th></tr></thead>
+          <tbody id="watchlist-rows"><tr data-sector="china_online_consumer" data-odds="1" data-discount="2"><th scope="row"><strong>Demo Commerce A</strong><small>DEMO-A · China online consumer and merchants</small></th><td title="Synthetic quote">100.00 USD<small>2025-01-15</small></td><td class="number">+28.57%</td><td class="number">-10.71%</td><td class="number">+25.00%</td><td class="number odds">4.00×</td><td>Meets Tier 1 · L1<small>Growth expectations gap</small></td><td class="number">3.00%</td></tr><tr data-sector="consumer_frequency" data-odds="2" data-discount="3"><th scope="row"><strong>Demo Payments H</strong><small>DEMO-H · Consumer transaction frequency</small></th><td title="Synthetic quote">75.00 USD<small>2025-01-15</small></td><td class="number">+25.00%</td><td class="number">-6.25%</td><td class="number">+25.00%</td><td class="number odds">3.33×</td><td>Meets Tier 1 · L0<small>Quality compounders</small></td><td class="number">0.00%</td></tr><tr data-sector="ai_infrastructure" data-odds="3" data-discount="0"><th scope="row"><strong>Demo Compute D</strong><small>DEMO-D · AI infrastructure</small></th><td title="Synthetic quote">110.00 USD<small>2025-01-15</small></td><td class="number">+33.33%</td><td class="number">-16.67%</td><td class="number">+57.14%</td><td class="number odds">2.75×</td><td>Meets Tier 1 · L0<small>Growth expectations gap</small></td><td class="number">0.00%</td></tr><tr data-sector="china_online_consumer" data-odds="4" data-discount="4"><th scope="row"><strong>Demo Retail B</strong><small>DEMO-B · China online consumer and merchants</small></th><td title="Synthetic quote">200.00 HKD<small>2025-01-15</small></td><td class="number">+18.37%</td><td class="number">+2.04%</td><td class="number">+33.33%</td><td class="number odds">2.20×</td><td>Above both tiers · L2<small>Quality compounders</small></td><td class="number">10.00%</td></tr><tr data-sector="ai_infrastructure" data-odds="5" data-discount="6"><th scope="row"><strong>Demo Networks E</strong><small>DEMO-E · AI infrastructure</small></th><td title="Synthetic quote">130.00 USD<small>2025-01-15</small></td><td class="number">+7.14%</td><td class="number">+16.07%</td><td class="number">+36.84%</td><td class="number odds">1.43×</td><td>Above both tiers · L0<small>Berkshire core</small></td><td class="number">0.00%</td></tr><tr data-sector="china_online_consumer" data-odds="6" data-discount="5"><th scope="row"><strong>Demo Marketplace C</strong><small>DEMO-C · China online consumer and merchants</small></th><td title="Synthetic quote">100.00 USD<small>2025-01-15</small></td><td class="number">+13.04%</td><td class="number">+8.70%</td><td class="number">+66.67%</td><td class="number odds">1.00×</td><td>Above both tiers · L0<small>Berkshire core</small></td><td class="number">0.00%</td></tr><tr data-sector="china_brand_consumer" data-odds="7" data-discount="7"><th scope="row"><strong>Demo Consumer G</strong><small>DEMO-G · China branded consumer</small></th><td title="Synthetic quote">90.00 HKD<small>2025-01-15</small></td><td class="number">-9.76%</td><td class="number">+37.20%</td><td class="number">+63.64%</td><td class="number odds">No upside to bull case</td><td>Above both tiers · L0<small>Cyclical and turnaround</small></td><td class="number">0.00%</td></tr><tr data-sector="consumer_frequency" data-odds="8" data-discount="8"><th scope="row"><strong>Demo Warehouse I</strong><small>DEMO-I · Consumer transaction frequency</small></th><td title="Synthetic quote">155.00 USD<small>2025-01-15</small></td><td class="number">-19.23%</td><td class="number">+49.04%</td><td class="number">+55.00%</td><td class="number odds">No upside to bull case</td><td>Above both tiers · L0<small>Quality compounders</small></td><td class="number">0.00%</td></tr><tr data-sector="china_brand_consumer" data-odds="9" data-discount="1"><th scope="row"><strong>Demo Home F</strong><small>DEMO-F · China branded consumer</small></th><td title="Synthetic quote">45.00 HKD<small>2025-01-15</small></td><td class="number">+30.77%</td><td class="number">-13.46%</td><td class="number">-10.00%</td><td class="number odds">At or below bear case</td><td>Meets Tier 2 · L0<small>Cyclical and turnaround</small></td><td class="number">0.00%</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel" id="baskets">
+      <h2>Sector Relative Value</h2>
+      <div class="basket-grid"><article class="basket"><h3>China online consumer and merchants</h3><p>Current exposure <strong>13.00%</strong> / Limit 25.00%</p><p>Highest finite ratio <strong>DEMO-A · 4.00×</strong></p><ul class="pair-rank"><li><strong>DEMO-A</strong><span>4.00×</span></li><li><strong>DEMO-B</strong><span>2.20×</span></li><li><strong>DEMO-C</strong><span>1.00×</span></li></ul><p class="muted">Rank by discount to base DEMO-A → DEMO-B → DEMO-C</p></article><article class="basket"><h3>AI infrastructure</h3><p>Current exposure <strong>0.00%</strong> / Limit 25.00%</p><p>Highest finite ratio <strong>DEMO-D · 2.75×</strong></p><ul class="pair-rank"><li><strong>DEMO-D</strong><span>2.75×</span></li><li><strong>DEMO-E</strong><span>1.43×</span></li></ul><p class="muted">Rank by discount to base DEMO-D → DEMO-E</p></article><article class="basket"><h3>China branded consumer</h3><p>Current exposure <strong>0.00%</strong> / Limit 20.00%</p><p>No finite upside/downside ratio in this sector.</p><ul class="pair-rank"><li><strong>DEMO-G</strong><span>No upside to bull case</span></li><li><strong>DEMO-F</strong><span>At or below bear case</span></li></ul><p class="muted">Rank by discount to base DEMO-F → DEMO-G</p></article><article class="basket"><h3>Consumer transaction frequency</h3><p>Current exposure <strong>0.00%</strong> / Limit 25.00%</p><p>Highest finite ratio <strong>DEMO-H · 3.33×</strong></p><ul class="pair-rank"><li><strong>DEMO-H</strong><span>3.33×</span></li><li><strong>DEMO-I</strong><span>No upside to bull case</span></li></ul><p class="muted">Rank by discount to base DEMO-H → DEMO-I</p></article></div>
+    </section>
+    <div class="panel"><section id="risk-xray"><h2>Risk X-Ray: Portfolio Stress Tests</h2><p>All holdings are repriced together. Cash and FX use the quote snapshot. Investors are responsible for actual trades and position sizes. </p><h3>Portfolio scenarios</h3><table><thead><tr><th>Scenario</th><th>NAV (USD)</th><th>NAV change (USD)</th><th>Change</th><th>Drawdown</th></tr></thead><tbody><tr><td>Bear case</td><td>96900.00</td><td>-3100.00</td><td>-3.10%</td><td>3.10%</td></tr><tr><td>Base case</td><td>103450.00</td><td>+3450.00</td><td>+3.45%</td><td>0.00%</td></tr><tr><td>Bull case</td><td>107900.00</td><td>+7900.00</td><td>+7.90%</td><td>0.00%</td></tr><tr><td>Tier 1 threshold</td><td>100160.00</td><td>+160.00</td><td>+0.16%</td><td>0.00%</td></tr></tbody></table><h3>Risk contribution</h3><table><thead><tr><th>Scenario</th><th>Level</th><th>Security or sector</th><th>NAV contribution (USD)</th><th>Contribution to NAV</th></tr></thead><tbody><tr><td>Bear case</td><td>Security</td><td>DEMO-A</td><td>-600.00</td><td>-0.60%</td></tr><tr><td>Bear case</td><td>Security</td><td>DEMO-B</td><td>-2500.00</td><td>-2.50%</td></tr><tr><td>Bear case</td><td>Sector</td><td>China online consumer and merchants</td><td>-3100.00</td><td>-3.10%</td></tr><tr><td>Base case</td><td>Security</td><td>DEMO-A</td><td>+1200.00</td><td>+1.20%</td></tr><tr><td>Base case</td><td>Security</td><td>DEMO-B</td><td>+2250.00</td><td>+2.25%</td></tr><tr><td>Base case</td><td>Sector</td><td>China online consumer and merchants</td><td>+3450.00</td><td>+3.45%</td></tr><tr><td>Bull case</td><td>Security</td><td>DEMO-A</td><td>+2400.00</td><td>+2.40%</td></tr><tr><td>Bull case</td><td>Security</td><td>DEMO-B</td><td>+5500.00</td><td>+5.50%</td></tr><tr><td>Bull case</td><td>Sector</td><td>China online consumer and merchants</td><td>+7900.00</td><td>+7.90%</td></tr><tr><td>Tier 1 threshold</td><td>Security</td><td>DEMO-A</td><td>+360.00</td><td>+0.36%</td></tr><tr><td>Tier 1 threshold</td><td>Security</td><td>DEMO-B</td><td>-200.00</td><td>-0.20%</td></tr><tr><td>Tier 1 threshold</td><td>Sector</td><td>China online consumer and merchants</td><td>+160.00</td><td>+0.16%</td></tr></tbody></table><h3>What-If Position Sizing</h3><p>DEMO-A 3.00% → 15.00%. China online consumer and merchants exposure  25.00%, Limit 25.00%. Within portfolio limits. </p><table><thead><tr><th>Scenario</th><th>Current NAV change (USD)</th><th>Current drawdown</th><th>Proposed NAV change (USD)</th><th>Proposed drawdown</th><th>Drawdown change (pp)</th></tr></thead><tbody><tr><td>Bear case</td><td>-3100.00</td><td>3.10%</td><td>-5500.00</td><td>5.50%</td><td>+2.40</td></tr><tr><td>Tier 1 threshold</td><td>+160.00</td><td>0.00%</td><td>+1600.00</td><td>0.00%</td><td>+0.00</td></tr></tbody></table></section></div>
+    <section class="panel" id="consensus"><h2>Consensus Snapshot</h2><details><summary>DEMO-A · 2025-01-15 · USD</summary><p class="muted">Synthetic consensus estimates</p><div class="table-scroll"><table><thead><tr><th>Period</th><th>Metric</th><th>Consensus</th><th>Internal base case</th><th>Implied by quote</th></tr></thead><tbody><tr><td>FY2025</td><td>Revenue growth · %</td><td>7</td><td>9</td><td>5</td></tr></tbody></table></div></details></section>
+  </main>
+  <footer class="wrap">Investors are responsible for actual trades and position sizes.</footer>
+  <script>
+    const filters = document.getElementById('filters');
+    const sector = document.getElementById('sector-filter');
+    const sort = document.getElementById('sort-by');
+    const tbody = document.getElementById('watchlist-rows');
+    const rows = Array.from(tbody.rows);
+    function refresh() {
+      const key = sort.value;
+      rows.sort((first, second) => Number(first.dataset[key]) - Number(second.dataset[key]));
+      rows.forEach(row => {
+        row.hidden = sector.value !== '' && row.dataset.sector !== sector.value;
+        tbody.appendChild(row);
+      });
+      const visible = rows.filter(row => !row.hidden).length;
+      document.getElementById('row-count').textContent = visible + ' securities';
+    }
+    sector.addEventListener('change', refresh);
+    sort.addEventListener('change', refresh);
+    filters.hidden = false;
+  </script>
+</body>
+</html>

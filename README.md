@@ -1,10 +1,20 @@
 # AI Berkshire · AI 伯克希尔
 
-[Mastercard case / 万事达卡案例](#mastercard--万事达卡) · [Alphabet report / 谷歌研报](#alphabet--谷歌) · [English](#english) · [简体中文](#简体中文) · [Install / 安装](#install--安装)
+[Buy-side research terminal / 买方研究终端](#buy-side-research-terminal--买方研究终端) · [Mastercard case / 万事达卡案例](#mastercard--万事达卡) · [Alphabet report / 谷歌研报](#alphabet--谷歌) · [English](#english) · [简体中文](#简体中文) · [Install / 安装](#install--安装)
 
 **From how a company makes money to what would change your valuation.**
 
 **从公司怎么赚钱，到哪些证据会改变估值。**
+
+## Buy-side research terminal / 买方研究终端
+
+**Which company in a sector offers the widest margin of safety? What happens to portfolio drawdown if the position gets larger?** Filter the watchlist by sector, compare the discount to base value and the ratio of upside to downside, then use Risk X-Ray to compare current and proposed exposure and drawdown.
+
+**同一赛道里，哪家公司的报价留出了更大的安全边际？加大仓位会把组合回撤推到哪里？** 先按赛道筛选，比较基准折价和上行／下行赔率，再到 Risk X-Ray 核对拟议仓位计入后的赛道暴露和压力回撤。
+
+The demo uses fictional securities, synthetic valuations, and a simulated portfolio. Download the HTML from the file page and open it in a browser. It runs offline. [English HTML](docs/examples/buy-side-terminal-en.html)
+
+演示采用虚构标的、合成估值和模拟组合。从文件页下载 HTML 后用浏览器打开，即可离线使用。 [简体中文 HTML](docs/examples/buy-side-terminal.html)
 
 ## Mastercard / 万事达卡
 
