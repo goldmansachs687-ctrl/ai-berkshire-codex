@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>拼多多 · AI 伯克希尔</title>
+  <style>:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: #173342; background: #f6f4ef; --navy: #102c3a; --paper: #fffdf8;
+  --muted: #465d66; --line: #d7ded7; --teal: #115747; --rust: #942f24;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.58; }
+html[lang="en"] .zh, html:not([lang="en"]) .en, [hidden] { display: none !important; }
+a { color: var(--teal); text-underline-offset: .21em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #b17a3a; outline-offset: 3px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; transform: translateY(-150%); background: white; padding: .6rem; }
+.skip:focus { transform: translateY(0); z-index: 3; }
+.site-header, .site-footer { background: var(--navy); color: #dce9eb; }
+.site-header a, .site-footer a { color: #fff; }
+.nav-bar { min-height: 3.75rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+.brand { font-size: 1.1rem; font-weight: 760; text-decoration: none; white-space: nowrap; }
+.nav-bar nav, .languages { display: flex; align-items: center; gap: .65rem; }
+.nav-bar nav { gap: 1.2rem; font-size: .86rem; }
+.nav-bar nav a { text-decoration: none; }
+.languages button { color: #e0ebed; background: transparent; border: 1px solid #526e79; border-radius: .25rem; padding: .26rem .5rem; font-size: .83rem; }
+.languages button[aria-pressed="true"] { background: #294e5c; color: white; }
+.case-hero { padding-block: clamp(2rem, 6vw, 4.4rem); border-bottom: 1px solid var(--line); background: #eef1e8; }
+.hero-wrap { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: center; }
+.kicker { color: var(--teal); font-weight: 750; }
+.ticker { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: .5rem; font-size: .87rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.17; letter-spacing: -.03em; margin: .5rem 0 .9rem; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 1.06rem; max-width: 65ch; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.3rem; align-items: center; }
+.primary { background: var(--teal); color: white; font-weight: 680; text-decoration: none; padding: .55rem .9rem; border-radius: .32rem; }
+.case-meta { background: var(--navy); color: white; border-radius: .6rem; padding: 1.2rem; }
+.case-meta div + div { margin-top: .65rem; border-top: 1px solid #395766; padding-top: .65rem; }
+.case-meta dt { color: #bcd0d4; font-size: .79rem; }
+.case-meta dd { margin-top: .13rem; font-weight: 600; overflow-wrap: anywhere; }
+.reading { padding-bottom: 2.6rem; }
+.page-section { margin-top: 2.5rem; scroll-margin-top: 1.25rem; }
+h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin-bottom: .75rem; }
+h3 { font-size: 1.04rem; line-height: 1.42; }
+.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.study-card, .study-lab { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .45rem; padding: .9rem 1rem; }
+.study-card p, .study-lab p { color: var(--muted); margin-top: .4rem; font-size: .94rem; }
+.study-card a { display: inline-block; margin-top: .48rem; font-size: .79rem; }
+.evidence-value { display: block; color: var(--teal); font-size: 1.17rem; margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.study-lab { margin-bottom: .66rem; }
+.lab-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: .8rem; margin-block: .85rem; }
+.lab-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-content: start; }
+.lab-fields label { display: grid; gap: .14rem; min-width: 0; font-size: .83rem; align-content: end; }
+.lab-fields input { border: 1px solid #abbcb5; background: white; color: var(--navy); width: 100%; min-height: 2.15rem; padding: .35rem .45rem; border-radius: .25rem; font-variant-numeric: tabular-nums; }
+.lab-fields input[aria-invalid="true"] { border-color: var(--rust); }
+small { color: var(--muted); font-size: .74rem; white-space: nowrap; }
+.lab-results { background: #edf2ea; border-radius: .35rem; padding: .55rem .75rem; align-self: start; }
+.lab-results div { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; padding: .34rem 0; }
+.lab-results div + div { border-top: 1px solid var(--line); }
+.lab-results dt { font-size: .85rem; }
+.lab-results dd { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-lab [data-reset] { border: 1px solid #b8c7bf; background: transparent; color: var(--teal); border-radius: .3rem; padding: .32rem .62rem; font-size: .81rem; font-weight: 650; }
+.study-lab p.lab-error { color: var(--rust); margin-bottom: .5rem; }
+.study-lab p.lab-caveat { font-size: .79rem; margin-top: .55rem; }
+.sources ol { margin: 0; padding-left: 1.25rem; }
+.sources li { padding: .25rem 0; overflow-wrap: anywhere; }
+.sources p { font-size: .86rem; color: var(--muted); }
+.site-footer .wrap { padding-block: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .82rem; }
+@media (max-width: 735px) {
+  .wrap { width: calc(100% - 1.6rem); }
+  .hero-wrap, .study-grid, .lab-layout { grid-template-columns: 1fr; }
+  .nav-bar nav { gap: .6rem; }
+  .site-footer .wrap { flex-wrap: wrap; }
+}
+@media (max-width: 440px) {
+  .nav-bar nav a:not([data-home-link]) { display: none; }
+  .nav-bar { gap: .4rem; }
+  .lab-fields { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en">Skip to content</span></a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="../../index.html" data-home-link><span class="zh">AI 伯克希尔</span><span class="en">AI Berkshire</span></a>
+      <nav aria-label="导航 / Navigation">
+        <a href="../../index.html#cases" data-home-link><span class="zh">案例库</span><span class="en">Case library</span></a>
+        <a href="#evidence"><span class="zh">经营证据</span><span class="en">Evidence</span></a>
+        <a href="#lab"><span class="zh">参数试算</span><span class="en">Assumptions</span></a>
+      </nav>
+      <div class="languages" aria-label="语言 / Language">
+        <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap hero-wrap">
+        <div>
+          <p class="kicker"><span class="zh" lang="zh-CN">拼多多</span><span class="en" lang="en">PDD Holdings</span> <span class="ticker">PDD</span></p>
+          <h1 id="case-title"><span class="zh" lang="zh-CN">报价背后，需要多高的集团利润率？</span><span class="en" lang="en">What group margin does the quote require?</span></h1>
+          <p class="lead"><span class="zh" lang="zh-CN">单季营收基本持平，营业利润上升，经营现金流却下降。把两类收入、投放变化和现金计入分开，再用历史报价反解需要维持的集团利润率。</span><span class="en" lang="en">Quarterly revenue was roughly flat. Operating profit rose while operating cash flow fell. Separate the revenue mix, marketing spending and cash bridge before solving for the group margin implied by the historical quote.</span></p>
+          <div class="hero-links">
+            <a class="primary" href="#lab"><span class="zh">调参数看结果</span><span class="en">Test assumptions</span></a>
+            <a href="#sources"><span class="zh">查阅原始披露</span><span class="en">Read the filings</span></a>
+          </div>
+        </div>
+        <dl class="case-meta">
+          <div><dt><span class="zh">研究范围</span><span class="en">Scope</span></dt><dd><span class="zh" lang="zh-CN">公开财报 · 五年集团 FCFF 与反向估值</span><span class="en" lang="en">Public filings · Five-year group FCFF and reverse valuation</span></dd></div>
+          <div><dt><span class="zh">财务观察期</span><span class="en">Financial period</span></dt><dd><span class="zh" lang="zh-CN">2026 年第三季度 · 截至 9 月 30 日</span><span class="en" lang="en">Q3 2026 · Quarter ended September 30</span></dd></div>
+          <div><dt><span class="zh">案例时点</span><span class="en">Case date</span></dt><dd>2026-11-24</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="wrap reading">
+      <section class="page-section" id="business" aria-labelledby="business-title">
+        <h2 id="business-title"><span class="zh">生意怎样赚钱</span><span class="en">How the business makes money</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">商家为获客和交易服务付费</span><span class="en" lang="en">Merchants pay for reach and transaction services</span></h3><p><span class="zh" lang="zh-CN">商家为商品曝光购买在线营销服务，平台也从交易服务收取费用。营销收入增长可支持商家仍愿为流量付费的判断。交易服务下滑时，应另查订单、费率和业务组合。</span><span class="en" lang="en">Merchants pay for product visibility, and the platform also charges for transaction services. Marketing revenue growth supports continued demand for traffic. Weak transaction revenue calls for separate checks on orders, fees and business mix.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">合并数据能解释到哪里</span><span class="en" lang="en">What the consolidated data can explain</span></h3><p><span class="zh" lang="zh-CN">公告给出线上营销及其他、交易服务两类合并收入。它们都不是对拼多多国内主站或 Temu 的完整拆分。缺少可独立核对的 Temu 营业利润，就以集团现金流估值。</span><span class="en" lang="en">The release breaks consolidated revenue into online marketing and other services, and transaction services. Neither category maps cleanly to the domestic marketplace or Temu. The model uses group cash flows because it lacks a verifiable standalone Temu operating profit.</span></p></article></div>
+      </section>
+      <section class="page-section" id="evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title"><span class="zh">公开披露与经营证据</span><span class="en">Filings and operating evidence</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">集团营业收入</span><span class="en" lang="en">Group revenue</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">1,083.41 亿元人民币</span><span class="en" lang="en">RMB 108.341bn</span></strong><p><span class="zh" lang="zh-CN">上年同期为 1,082.77 亿元，按披露精度计算约增 0.06%。</span><span class="en" lang="en">Revenue was RMB 108.277bn a year earlier, approximately 0.06% growth using reported amounts.</span></p><a href="#source-pdd-q3"><span class="zh" lang="zh-CN">PDD Holdings 2026 年第三季度业绩（6-K 附件 99.1）</span><span class="en" lang="en">PDD Holdings Q3 2026 results (6-K Exhibit 99.1)</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">两类收入方向相反</span><span class="en" lang="en">Revenue categories moved in opposite directions</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">营销 +12% · 交易服务 −12%</span><span class="en" lang="en">Marketing +12% · Transaction services −12%</span></strong><p><span class="zh" lang="zh-CN">线上营销及其他 598.19 亿元，交易服务 485.22 亿元。增长率取自发行人公告。</span><span class="en" lang="en">Online marketing and other services reached RMB 59.819bn, while transaction services reached RMB 48.522bn. Growth rates are as reported.</span></p><a href="#source-pdd-q3"><span class="zh" lang="zh-CN">PDD Holdings 2026 年第三季度业绩（6-K 附件 99.1）</span><span class="en" lang="en">PDD Holdings Q3 2026 results (6-K Exhibit 99.1)</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">营业利润率和投放</span><span class="en" lang="en">Operating margin and marketing</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">28.76% · 三季度 GAAP</span><span class="en" lang="en">28.76% · Q3 GAAP</span></strong><p><span class="zh" lang="zh-CN">营业利润 311.64 ÷ 收入 1,083.41 亿元。销售与营销费用由 303.23 亿元降至 252.96 亿元。</span><span class="en" lang="en">Operating profit of RMB 31.164bn divided by RMB 108.341bn of revenue. Selling and marketing expense fell from RMB 30.323bn to RMB 25.296bn.</span></p><a href="#source-pdd-q3"><span class="zh" lang="zh-CN">PDD Holdings 2026 年第三季度业绩（6-K 附件 99.1）</span><span class="en" lang="en">PDD Holdings Q3 2026 results (6-K Exhibit 99.1)</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">经营现金流</span><span class="en" lang="en">Operating cash flow</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">430.19 亿元人民币</span><span class="en" lang="en">RMB 43.019bn</span></strong><p><span class="zh" lang="zh-CN">低于上年同期的 456.60 亿元。单季经营现金流含结算时点变化，不能直接替代长期 FCFF。</span><span class="en" lang="en">Down from RMB 45.660bn a year earlier. Quarterly operating cash flow includes settlement timing and does not measure long-run FCFF.</span></p><a href="#source-pdd-q3"><span class="zh" lang="zh-CN">PDD Holdings 2026 年第三季度业绩（6-K 附件 99.1）</span><span class="en" lang="en">PDD Holdings Q3 2026 results (6-K Exhibit 99.1)</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">反向估值的历史报价</span><span class="en" lang="en">Historical quote for reverse valuation</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">87.14 美元／ADS</span><span class="en" lang="en">US$87.14 per ADS</span></strong><p><span class="zh" lang="zh-CN">2026 年 11 月 23 日纳斯达克收盘，使用未复权 Close 栏。</span><span class="en" lang="en">Nasdaq regular-session close on November 23, 2026, using the unadjusted Close column.</span></p><a href="#source-pdd-quote"><span class="zh" lang="zh-CN">ChartExchange PDD 历史交易（11 月 23 日）</span><span class="en" lang="en">ChartExchange PDD historical trading (November 23)</span></a></article></div>
+      </section>
+      <section class="page-section" id="analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title"><span class="zh">证据如何改变估值判断</span><span class="en">How the evidence changes valuation</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">利润改善的两种解释</span><span class="en" lang="en">Two explanations for higher profit</span></h3><p><span class="zh" lang="zh-CN">销售与营销费用少了 50.27 亿元，约占当季营业利润同比增加额 61.38 亿元的 82%。一种解释是流量效率改善。反证是交易服务收入下滑且现金流走弱，降费可能也有开支时点、业务组合或让利方式变化。公开数据尚不能判定改善将持续。</span><span class="en" lang="en">Selling and marketing expense fell RMB 5.027bn, about 82% of the RMB 6.138bn operating-profit increase. More efficient traffic is one explanation. Falling transaction revenue and weaker cash flow also leave room for changes in spending timing, mix or incentives. The public figures do not establish persistence.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">用集团现金流问价格要什么</span><span class="en" lang="en">Ask what the quote requires from group cash flow</span></h3><p><span class="zh" lang="zh-CN">把过去十二个月集团收入 4,508.39713 亿元作为起点，当作该期已披露规模。给出增长、税率、税后经营利润到自由现金流的转换率及折现率后，五年现值对营业利润率是线性的。把估值接回同一 ADS 价格，可看维持利润率的要求，不把它当作唯一的市场共识。</span><span class="en" lang="en">Start from RMB 450.839713bn in trailing consolidated revenue. Once growth, tax, after-tax-operating-profit conversion and the discount rate are fixed, five-year present value is linear in margin. Repricing the same ADS exposes the sustained margin requirement, conditional on those inputs.</span></p></article></div>
+      </section>
+      <section class="page-section" id="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title"><span class="zh">交互试算</span><span class="en">Interactive valuation analysis</span></h2>
+        <noscript><p>交互试算需要 JavaScript。 / Enable JavaScript to use the calculators.</p></noscript>
+        <section class="study-lab" data-model="reverse_fcff" aria-labelledby="lab-title-1"><h3 id="lab-title-1"><span class="zh" lang="zh-CN">五年现金流与报价隐含利润率</span><span class="en" lang="en">Five-year cash flow and price-implied margin</span></h3><p><span class="zh" lang="zh-CN">逐年收入按所设增长率递增。每年 FCFF 取收入 × 营业利润率 ×（1 − 税率）× 现金转换率。以 WACC 年末折现，将第五年现金按永续增长率延展，接入现金调整后除以稀释 ADS 和汇率。反解时固定其余参数，由报价求隐含利润率。</span><span class="en" lang="en">Grow revenue annually. FCFF equals revenue times operating margin, one minus tax, and the cash conversion rate. Discount at WACC, extend year-five cash flow at terminal growth, apply the cash adjustment, then divide by diluted ADS and FX. Reverse valuation holds other inputs constant to solve for margin.</span></p><div class="lab-layout"><div class="lab-fields"><label><span><span class="zh" lang="zh-CN">滚动十二个月营收</span><span class="en" lang="en">Trailing revenue</span> <small>RMB m</small></span><input type="number" step="any" min="100000" max="1000000" inputmode="decimal" data-number="revenue" value="450839.713" required></label><label><span><span class="zh" lang="zh-CN">五年及永续营业利润率</span><span class="en" lang="en">Operating margin, forecast and terminal</span> <small>%</small></span><input type="number" step="any" min="0" max="60" inputmode="decimal" data-number="margin" value="20" required></label><label><span><span class="zh" lang="zh-CN">五年营收年增长率</span><span class="en" lang="en">Five-year annual revenue growth</span> <small>%</small></span><input type="number" step="any" min="-20" max="35" inputmode="decimal" data-number="growth" value="5" required></label><label><span><span class="zh" lang="zh-CN">正常化税率</span><span class="en" lang="en">Normalized tax rate</span> <small>%</small></span><input type="number" step="any" min="0" max="50" inputmode="decimal" data-number="tax" value="20" required></label><label><span><span class="zh" lang="zh-CN">税后经营利润转 FCFF 比例</span><span class="en" lang="en">After-tax operating profit converted to FCFF</span> <small>%</small></span><input type="number" step="any" min="10" max="100" inputmode="decimal" data-number="conversion" value="80" required></label><label><span><span class="zh" lang="zh-CN">折现率 WACC</span><span class="en" lang="en">Discount rate (WACC)</span> <small>%</small></span><input type="number" step="any" min="2" max="25" inputmode="decimal" data-number="wacc" value="11" required></label><label><span><span class="zh" lang="zh-CN">永续增长率</span><span class="en" lang="en">Terminal growth</span> <small>%</small></span><input type="number" step="any" min="0" max="9" inputmode="decimal" data-number="terminal_growth" value="2" required></label><label><span><span class="zh" lang="zh-CN">计入权益的现金调整</span><span class="en" lang="en">Cash adjustment included in equity</span> <small>RMB m</small></span><input type="number" step="any" min="0" max="455380" inputmode="decimal" data-number="net_cash" value="136614" required></label><label><span><span class="zh" lang="zh-CN">稀释加权 ADS</span><span class="en" lang="en">Weighted diluted ADS</span> <small>ADS m</small></span><input type="number" step="any" min="1000" max="2500" inputmode="decimal" data-number="ads" value="1474.25" required></label><label><span><span class="zh" lang="zh-CN">每美元人民币</span><span class="en" lang="en">RMB per US dollar</span> <small>RMB/USD</small></span><input type="number" step="any" min="4" max="11" inputmode="decimal" data-number="fx" value="6.7045" required></label><label><span><span class="zh" lang="zh-CN">待反解的参考报价</span><span class="en" lang="en">Price to reverse-solve</span> <small>USD/ADS</small></span><input type="number" step="any" min="1" max="500" inputmode="decimal" data-number="price" value="87.14" required></label></div><dl class="lab-results" aria-live="polite"><div><dt><span class="zh" lang="zh-CN">模型条件价值</span><span class="en" lang="en">Conditional model value</span> <small>USD/ADS</small></dt><dd><output data-result="per_ads">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">参考报价隐含营业利润率</span><span class="en" lang="en">Operating margin implied by reference price</span> <small>%</small></dt><dd><output data-result="implied_margin">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">首年收入</span><span class="en" lang="en">Year 1 revenue</span> <small>RMB m</small></dt><dd><output data-result="y1_revenue">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">第五年收入</span><span class="en" lang="en">Year 5 revenue</span> <small>RMB m</small></dt><dd><output data-result="y5_revenue">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">首年集团 FCFF</span><span class="en" lang="en">Year 1 group FCFF</span> <small>RMB m</small></dt><dd><output data-result="y1_fcff">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">第五年集团 FCFF</span><span class="en" lang="en">Year 5 group FCFF</span> <small>RMB m</small></dt><dd><output data-result="y5_fcff">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">终值占企业价值比例</span><span class="en" lang="en">Terminal share of enterprise value</span> <small>%</small></dt><dd><output data-result="terminal_share">—</output></dd></div></dl></div><p class="lab-error" role="status" hidden></p><button data-reset type="button"><span class="zh" lang="zh-CN">恢复原假设</span><span class="en" lang="en">Reset assumptions</span></button><p class="lab-caveat"><span class="zh" lang="zh-CN">营收用已披露滚动十二个月；ADS 用 5,897 百万稀释加权普通股 ÷ 4。现金调整初值 1,366.14 亿元为现金及等价物加短投 4,553.80 亿元的 30% 情景假设，未加受限现金及长投，不表示可分配现金。FX 用 2026-09-30 财报换算 6.7045 人民币／美元。增长、利润率、税率、现金转换、折现与永续均为试算假设，未映射 Temu 独立经营数据。</span><span class="en" lang="en">Revenue uses disclosed trailing amounts. ADS uses 5,897m weighted diluted ordinary shares divided by four. The default cash adjustment is RMB 136.614bn, an assumed 30% of RMB 455.380bn in cash, equivalents and short-term investments. It excludes restricted cash and long-term investments and is not distributable cash. FX uses the September 30, 2026 filing translation, 6.7045 RMB/USD. Growth, margin, tax, conversion, WACC and terminal growth are scenario inputs. No standalone Temu figures are imputed.</span></p></section>
+      </section>
+      <section class="page-section" id="monitor" aria-labelledby="monitor-title">
+        <h2 id="monitor-title"><span class="zh">哪些新证据会让判断改变</span><span class="en">What would change the conclusion</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">营销是否留下可持续收入</span><span class="en" lang="en">Does lower marketing leave durable revenue?</span></h3><p><span class="zh" lang="zh-CN">下份披露对照营销费用占收入和两类收入走势。若降费后交易业务进一步走弱，重估持续利润率与增长能否同时达到。</span><span class="en" lang="en">Compare marketing intensity and both revenue categories in the next release. If transaction weakness deepens as spending falls, revisit whether the modeled margin and growth can coexist.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">现金留存和可分配性</span><span class="en" lang="en">Cash retention and distributability</span></h3><p><span class="zh" lang="zh-CN">核对经营现金流、受限现金、应付商家和平台投入。用不同现金计入额测试估值空间，拿到清楚的资金归属或分配证据后再调整。</span><span class="en" lang="en">Check operating cash flows, restricted cash, merchant payables and platform investment. Stress-test how much cash to count and revisit credit when ownership or distribution evidence improves.</span></p></article></div>
+      </section>
+      <section class="page-section sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title"><span class="zh">原始资料</span><span class="en">Primary sources</span></h2>
+        <ol><li id="source-pdd-q3"><a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm"><span class="zh" lang="zh-CN">PDD Holdings 2026 年第三季度业绩（6-K 附件 99.1）</span><span class="en" lang="en">PDD Holdings Q3 2026 results (6-K Exhibit 99.1)</span></a><p><span class="zh" lang="zh-CN">2026 年 11 月 19 日发布。营收拆分、营业利润、现金流、资产负债、ADS 换算和报告换汇脚注。</span><span class="en" lang="en">Released November 19, 2026. Revenue breakdown, operating profit, cash flows, balance sheet, ADS ratio and FX translation footnote.</span></p></li><li id="source-pdd-annual"><a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm"><span class="zh" lang="zh-CN">PDD Holdings 2025 年 20-F</span><span class="en" lang="en">PDD Holdings 2025 Form 20-F</span></a><p><span class="zh" lang="zh-CN">财务报表和经营回顾，全年营收为 4,318.45713 亿元。加 2026 年前九个月 3,269.28 亿元，减 2025 年前九个月 3,079.34 亿元，得到试算的滚动收入。</span><span class="en" lang="en">Consolidated income statement and operating review. Rolling revenue is FY 2025 RMB 431.845713bn plus 9M 2026 RMB 326.928bn, minus 9M 2025 RMB 307.934bn.</span></p></li><li id="source-pdd-quote"><a href="https://chartexchange.com/symbol/nasdaq-pdd/historical"><span class="zh" lang="zh-CN">ChartExchange PDD 历史交易（11 月 23 日）</span><span class="en" lang="en">ChartExchange PDD historical trading (November 23)</span></a><p><span class="zh" lang="zh-CN">核对 2026-11-23 的 Close 栏，为美元／ADS。试算 FX 初值取财报脚注的 9 月 30 日汇率，并随参数可调。</span><span class="en" lang="en">Use the November 23, 2026 Close field in USD per ADS. The editable FX default comes from the release&#x27;s September 30 translation footnote.</span></p></li></ol>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap">
+    <a href="../../index.html#cases" data-home-link><span class="zh">返回案例库</span><span class="en">Back to the case library</span></a>
+    <p><span class="zh">历史案例与情景试算。实际交易与仓位由投资者决定。</span><span class="en">Historical case and scenario analysis. Actual trades and weights are the investor’s decision.</span></p>
+  </div></footer>
+  <script>/* Deterministic fixed-point arithmetic for the public case exercises. */
+(() => {
+  "use strict";
+
+  const digits = 24;
+  const scale = 10n ** BigInt(digits);
+  const hundred = 100n;
+  const product = (a, b) => a * b / scale;
+  const quotient = (a, b) => {
+    if (!b) throw new RangeError("denominator");
+    return a * scale / b;
+  };
+  const percent = (value) => value / hundred;
+  const abs = (value) => value < 0n ? -value : value;
+
+  function fixed(value) {
+    const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/u.exec(String(value));
+    if (!match) throw new RangeError("decimal");
+    const [, sign, whole, decimal, fraction] = match;
+    return (sign === "-" ? -1n : 1n) * (
+      BigInt(whole ?? "0") * scale + BigInt((decimal ?? fraction ?? "").slice(0, digits).padEnd(digits, "0"))
+    );
+  }
+
+  function perAds(v) {
+    const wacc = percent(v.wacc), perpetuity = percent(v.terminal_growth);
+    const fcffPerMargin = product(scale - percent(v.tax), percent(v.conversion));
+    if (wacc <= perpetuity || v.ads <= 0n || v.fx <= 0n || fcffPerMargin <= 0n) {
+      throw new RangeError("dcf_rates");
+    }
+    let revenue = v.revenue, discount = scale, revenuePV = 0n;
+    const annual = [];
+    for (let year = 0; year < 5; year += 1) {
+      revenue = product(revenue, scale + percent(v.growth));
+      discount = product(discount, scale + wacc);
+      revenuePV += quotient(revenue, discount);
+      annual.push(revenue);
+    }
+    const terminalPV = quotient(
+      quotient(product(revenue, scale + perpetuity), wacc - perpetuity), discount
+    );
+    const operatingPV = revenuePV + terminalPV;
+    const equityUnits = product(v.ads, v.fx);
+    const margin = percent(v.margin);
+    return {
+      per_ads: quotient(product(operatingPV, product(margin, fcffPerMargin)) + v.net_cash, equityUnits),
+      implied_margin: hundred * quotient(product(v.price, equityUnits) - v.net_cash, product(operatingPV, fcffPerMargin)),
+      y1_revenue: annual[0], y5_revenue: annual[4],
+      y1_fcff: product(annual[0], product(margin, fcffPerMargin)),
+      y5_fcff: product(annual[4], product(margin, fcffPerMargin)),
+      terminal_share: hundred * quotient(terminalPV, operatingPV)
+    };
+  }
+
+  const models = {
+    segment(v) {
+      const gross = product(v.revenue, percent(v.gross_margin));
+      return {gross_profit: gross, profit: gross - v.expenses, breakeven_margin: hundred * quotient(v.expenses, v.revenue)};
+    },
+    cash_capitalization(v) {
+      const cash = v.operating_cash - v.ppe - v.intangibles - v.lease;
+      const annualCash = product(cash, v.annual_factor);
+      return {period_cash: cash, annual_cash: annualCash, capitalized_cash: annualCash > 0n
+        ? quotient(annualCash, percent(v.discount)) : null};
+    },
+    inventory_cash(v) {
+      const daily = v.annual_cost / 365n;
+      const starting = product(daily, v.starting_days), ending = product(daily, v.scenario_days);
+      return {starting_balance: starting, scenario_balance: ending, cash_release: starting - ending};
+    },
+    reverse_fcff: perAds,
+    dso(v) {
+      const daily = quotient(v.revenue, v.period_days);
+      const starting = product(daily, v.starting_dso), ending = product(daily, v.scenario_dso);
+      return {per_day: daily, base_receivables: starting, scenario_receivables: ending, cash_tied: ending - starting};
+    },
+  };
+
+  function calculate(kind, entries) {
+    const values = Object.fromEntries(Object.entries(entries).map(([key, raw]) => [key, fixed(raw)]));
+    return models[kind](values);
+  }
+
+  function format(value) {
+    if (value === null) return "—";
+    const cents = (abs(value) * hundred + scale / 2n) / scale;
+    const whole = (cents / hundred).toString().replace(/\B(?=(\d{3})+(?!\d))/gu, ",");
+    const fraction = (cents % hundred).toString().padStart(2, "0");
+    return (value < 0n && cents ? "−" : "") + whole + "." + fraction;
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = {calculate, format};
+  if (typeof document === "undefined") return;
+
+  const lang = () => document.documentElement.lang === "en" ? "en" : "zh";
+  const boards = [...document.querySelectorAll("[data-model]")];
+  function refresh(board) {
+    const fields = [...board.querySelectorAll("[data-number]")];
+    const outputs = board.querySelectorAll("[data-result]");
+    const status = board.querySelector(".lab-error");
+    try {
+      for (const field of fields) field.setAttribute("aria-invalid", String(!field.validity.valid));
+      if (fields.some(field => !field.validity.valid)) throw new RangeError("control");
+      const inputs = Object.fromEntries(fields.map(field => [field.dataset.number, field.value]));
+      const result = calculate(board.dataset.model, inputs);
+      for (const output of outputs) output.textContent = format(result[output.dataset.result]);
+      status.hidden = true;
+    } catch (error) {
+      for (const output of outputs) output.textContent = "—";
+      status.textContent = lang() === "en"
+        ? "Check the input ranges. For DCF, WACC must exceed terminal growth."
+        : "请核对输入范围。DCF 折现率须高于永续增长率。";
+      status.hidden = false;
+    }
+  }
+
+  function setLanguage(language) {
+    document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+    const name = document.querySelector(".kicker ." + language);
+    if (name) document.title = name.textContent + (language === "en" ? " · AI Berkshire" : " · AI 伯克希尔");
+    for (const button of document.querySelectorAll("[data-language]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    }
+    for (const link of document.querySelectorAll("[data-home-link]")) {
+      const fragment = link.getAttribute("href").includes("#cases") ? "#cases" : "";
+      link.href = "../../index.html" + (language === "en" ? "?lang=en" : "") + fragment;
+    }
+    boards.forEach(refresh);
+  }
+
+  for (const button of document.querySelectorAll("[data-language]")) {
+    button.addEventListener("click", () => setLanguage(button.dataset.language));
+  }
+  for (const board of boards) {
+    board.addEventListener("input", () => refresh(board));
+    board.querySelector("[data-reset]").addEventListener("click", () => {
+      for (const field of board.querySelectorAll("[data-number]")) field.value = field.defaultValue;
+      refresh(board);
+    });
+  }
+  setLanguage(new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh");
+})();
+</script>
+</body>
+</html>

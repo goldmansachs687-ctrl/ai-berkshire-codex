@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>英伟达 · AI 伯克希尔</title>
+  <style>:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: #173342; background: #f6f4ef; --navy: #102c3a; --paper: #fffdf8;
+  --muted: #465d66; --line: #d7ded7; --teal: #115747; --rust: #942f24;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.58; }
+html[lang="en"] .zh, html:not([lang="en"]) .en, [hidden] { display: none !important; }
+a { color: var(--teal); text-underline-offset: .21em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #b17a3a; outline-offset: 3px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; transform: translateY(-150%); background: white; padding: .6rem; }
+.skip:focus { transform: translateY(0); z-index: 3; }
+.site-header, .site-footer { background: var(--navy); color: #dce9eb; }
+.site-header a, .site-footer a { color: #fff; }
+.nav-bar { min-height: 3.75rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+.brand { font-size: 1.1rem; font-weight: 760; text-decoration: none; white-space: nowrap; }
+.nav-bar nav, .languages { display: flex; align-items: center; gap: .65rem; }
+.nav-bar nav { gap: 1.2rem; font-size: .86rem; }
+.nav-bar nav a { text-decoration: none; }
+.languages button { color: #e0ebed; background: transparent; border: 1px solid #526e79; border-radius: .25rem; padding: .26rem .5rem; font-size: .83rem; }
+.languages button[aria-pressed="true"] { background: #294e5c; color: white; }
+.case-hero { padding-block: clamp(2rem, 6vw, 4.4rem); border-bottom: 1px solid var(--line); background: #eef1e8; }
+.hero-wrap { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: center; }
+.kicker { color: var(--teal); font-weight: 750; }
+.ticker { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: .5rem; font-size: .87rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.17; letter-spacing: -.03em; margin: .5rem 0 .9rem; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 1.06rem; max-width: 65ch; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.3rem; align-items: center; }
+.primary { background: var(--teal); color: white; font-weight: 680; text-decoration: none; padding: .55rem .9rem; border-radius: .32rem; }
+.case-meta { background: var(--navy); color: white; border-radius: .6rem; padding: 1.2rem; }
+.case-meta div + div { margin-top: .65rem; border-top: 1px solid #395766; padding-top: .65rem; }
+.case-meta dt { color: #bcd0d4; font-size: .79rem; }
+.case-meta dd { margin-top: .13rem; font-weight: 600; overflow-wrap: anywhere; }
+.reading { padding-bottom: 2.6rem; }
+.page-section { margin-top: 2.5rem; scroll-margin-top: 1.25rem; }
+h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin-bottom: .75rem; }
+h3 { font-size: 1.04rem; line-height: 1.42; }
+.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.study-card, .study-lab { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .45rem; padding: .9rem 1rem; }
+.study-card p, .study-lab p { color: var(--muted); margin-top: .4rem; font-size: .94rem; }
+.study-card a { display: inline-block; margin-top: .48rem; font-size: .79rem; }
+.evidence-value { display: block; color: var(--teal); font-size: 1.17rem; margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.study-lab { margin-bottom: .66rem; }
+.lab-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: .8rem; margin-block: .85rem; }
+.lab-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-content: start; }
+.lab-fields label { display: grid; gap: .14rem; min-width: 0; font-size: .83rem; align-content: end; }
+.lab-fields input { border: 1px solid #abbcb5; background: white; color: var(--navy); width: 100%; min-height: 2.15rem; padding: .35rem .45rem; border-radius: .25rem; font-variant-numeric: tabular-nums; }
+.lab-fields input[aria-invalid="true"] { border-color: var(--rust); }
+small { color: var(--muted); font-size: .74rem; white-space: nowrap; }
+.lab-results { background: #edf2ea; border-radius: .35rem; padding: .55rem .75rem; align-self: start; }
+.lab-results div { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; padding: .34rem 0; }
+.lab-results div + div { border-top: 1px solid var(--line); }
+.lab-results dt { font-size: .85rem; }
+.lab-results dd { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-lab [data-reset] { border: 1px solid #b8c7bf; background: transparent; color: var(--teal); border-radius: .3rem; padding: .32rem .62rem; font-size: .81rem; font-weight: 650; }
+.study-lab p.lab-error { color: var(--rust); margin-bottom: .5rem; }
+.study-lab p.lab-caveat { font-size: .79rem; margin-top: .55rem; }
+.sources ol { margin: 0; padding-left: 1.25rem; }
+.sources li { padding: .25rem 0; overflow-wrap: anywhere; }
+.sources p { font-size: .86rem; color: var(--muted); }
+.site-footer .wrap { padding-block: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .82rem; }
+@media (max-width: 735px) {
+  .wrap { width: calc(100% - 1.6rem); }
+  .hero-wrap, .study-grid, .lab-layout { grid-template-columns: 1fr; }
+  .nav-bar nav { gap: .6rem; }
+  .site-footer .wrap { flex-wrap: wrap; }
+}
+@media (max-width: 440px) {
+  .nav-bar nav a:not([data-home-link]) { display: none; }
+  .nav-bar { gap: .4rem; }
+  .lab-fields { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en">Skip to content</span></a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="../../index.html" data-home-link><span class="zh">AI 伯克希尔</span><span class="en">AI Berkshire</span></a>
+      <nav aria-label="导航 / Navigation">
+        <a href="../../index.html#cases" data-home-link><span class="zh">案例库</span><span class="en">Case library</span></a>
+        <a href="#evidence"><span class="zh">经营证据</span><span class="en">Evidence</span></a>
+        <a href="#lab"><span class="zh">参数试算</span><span class="en">Assumptions</span></a>
+      </nav>
+      <div class="languages" aria-label="语言 / Language">
+        <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap hero-wrap">
+        <div>
+          <p class="kicker"><span class="zh" lang="zh-CN">英伟达</span><span class="en" lang="en">NVIDIA</span> <span class="ticker">NVDA</span></p>
+          <h1 id="case-title"><span class="zh" lang="zh-CN">收入上修以后，回款要重估多少？</span><span class="en" lang="en">Revenue surprised. How much does collection timing change?</span></h1>
+          <p class="lead"><span class="zh" lang="zh-CN">用财报夜已经发布的管理层指引做对照，拆开收入兑现、产品毛利和回款。把应收天数从 60 调到 64，观察现金占用增加多少，再看财报后的治理事件。</span><span class="en" lang="en">Use management&#x27;s pre-release guidance as the benchmark. Separate revenue delivery, product margin and collections. Move DSO from 60 to 64 to test working capital, then follow the governance events after the earnings release.</span></p>
+          <div class="hero-links">
+            <a class="primary" href="#lab"><span class="zh">调参数看结果</span><span class="en">Test assumptions</span></a>
+            <a href="#sources"><span class="zh">查阅原始披露</span><span class="en">Read the filings</span></a>
+          </div>
+        </div>
+        <dl class="case-meta">
+          <div><dt><span class="zh">研究范围</span><span class="en">Scope</span></dt><dd><span class="zh" lang="zh-CN">财报夜首读 · 营运资金重估与后续事件</span><span class="en" lang="en">Earnings-night review · Working capital and subsequent events</span></dd></div>
+          <div><dt><span class="zh">财务观察期</span><span class="en">Financial period</span></dt><dd><span class="zh" lang="zh-CN">FY2027 Q3 · 截至 2026 年 10 月 25 日</span><span class="en" lang="en">FY2027 Q3 · Quarter ended October 25, 2026</span></dd></div>
+          <div><dt><span class="zh">案例时点</span><span class="en">Case date</span></dt><dd>2026-11-17</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="wrap reading">
+      <section class="page-section" id="business" aria-labelledby="business-title">
+        <h2 id="business-title"><span class="zh">生意怎样赚钱</span><span class="en">How the business makes money</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">收入取决于整套系统能否交付</span><span class="en" lang="en">Revenue depends on delivering the whole system</span></h3><p><span class="zh" lang="zh-CN">客户购买的不只是芯片。处理器、网络、软件和成套机架一起部署。Rubin 放量会改变发货节奏和产品组合，也会在向客户收款以前占用库存。</span><span class="en" lang="en">Customers deploy processors, networking, software and assembled systems together. The Rubin ramp can change shipment timing and product mix, while consuming inventory before cash is collected.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">把订单、确认收入和收现分成三步</span><span class="en" lang="en">Separate orders, recognized revenue and cash receipts</span></h3><p><span class="zh" lang="zh-CN">数据中心客户签多年协议能提供需求可见度。若付款条件变长，同样的账面盈利可能需要更多资金。客户融资及场地担保还可能带来与信用、回收和时点相关的尾部风险。</span><span class="en" lang="en">Multi-quarter data-center contracts provide demand visibility. Longer terms can tie up more working capital at the same reported profit. Customer financing and site guarantees can add exposure to credit, recoveries and timing.</span></p></article></div>
+      </section>
+      <section class="page-section" id="evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title"><span class="zh">公开披露与经营证据</span><span class="en">Filings and operating evidence</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">三季度收入对照原指引</span><span class="en" lang="en">Q3 revenue versus prior guidance</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">1,158.44 亿美元 · 高于中点 78.44 亿</span><span class="en" lang="en">US$115.844bn · US$7.844bn above midpoint</span></strong><p><span class="zh" lang="zh-CN">上一季的三季度指引为 1,080 亿美元 ±2%，未计中国数据中心计算收入。实际 CFO 说明列出 24 亿美元向中国的 Hopper 发货，比较时保留该范围差异。</span><span class="en" lang="en">The prior Q3 guide was US$108bn ±2% and excluded China data-center compute revenue. CFO commentary disclosed US$2.4bn of Hopper shipments to China. The comparison retains that difference in scope.</span></p><a href="#source-nvda-q3"><span class="zh" lang="zh-CN">英伟达 FY2027 Q3 财报公告（8-K 附件 99.1）</span><span class="en" lang="en">NVIDIA FY2027 Q3 earnings release (8-K Exhibit 99.1)</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">数据中心与毛利</span><span class="en" lang="en">Data Center and gross margin</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">1,076 亿美元 · 同比 +110%</span><span class="en" lang="en">US$107.6bn · +110% YoY</span></strong><p><span class="zh" lang="zh-CN">数据中心是市场平台口径。集团 GAAP 毛利率 74.8%，前季 75.0%。出货放量之际，Rubin 的初始爬坡压低了环比毛利率。</span><span class="en" lang="en">Data Center is a market platform. Group GAAP gross margin was 74.8% versus 75.0% in Q2. The initial Rubin ramp weighed on sequential margin as shipments rose.</span></p><a href="#source-nvda-cfo"><span class="zh" lang="zh-CN">英伟达 FY2027 Q3 CFO 说明（8-K 附件 99.2）</span><span class="en" lang="en">NVIDIA FY2027 Q3 CFO commentary (8-K Exhibit 99.2)</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">应收和库存</span><span class="en" lang="en">Receivables and inventory</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">64 天 · 上季 60 天</span><span class="en" lang="en">64 days · 60 in Q2</span></strong><p><span class="zh" lang="zh-CN">应收账款约 810 亿美元。CFO 指向发货时点和部分投资级客户的长付款条款。库存由 316 亿美元上升到约 397 亿美元。</span><span class="en" lang="en">Receivables were about US$81.0bn. The CFO cited shipment timing and extended terms for some investment-grade customers. Inventory rose to about US$39.7bn from US$31.6bn.</span></p><a href="#source-nvda-cfo"><span class="zh" lang="zh-CN">英伟达 FY2027 Q3 CFO 说明（8-K 附件 99.2）</span><span class="en" lang="en">NVIDIA FY2027 Q3 CFO commentary (8-K Exhibit 99.2)</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">公司定义自由现金流</span><span class="en" lang="en">Company-defined free cash flow</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">437.77 亿美元</span><span class="en" lang="en">US$43.777bn</span></strong><p><span class="zh" lang="zh-CN">公司用经营现金流扣购置固定及无形资产与相关本金支付。经营现金流环比变化也受联邦现金税支付时点影响。</span><span class="en" lang="en">The company deducts property, equipment and intangible purchases and related principal payments from operating cash flow. Timing of federal cash taxes also affected sequential operating cash flow.</span></p><a href="#source-nvda-cfo"><span class="zh" lang="zh-CN">英伟达 FY2027 Q3 CFO 说明（8-K 附件 99.2）</span><span class="en" lang="en">NVIDIA FY2027 Q3 CFO commentary (8-K Exhibit 99.2)</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">四季度管理层指引</span><span class="en" lang="en">Q4 management guidance</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">1,300 亿美元 ±3%</span><span class="en" lang="en">US$130bn ±3%</span></strong><p><span class="zh" lang="zh-CN">四季度多一周，指引未纳入中国数据中心计算收入。GAAP 和非 GAAP 毛利率指引均为 71%–72%，不要把额外周数或出货组合变化外推到长期。</span><span class="en" lang="en">Q4 includes an extra week and guidance excludes China data-center compute revenue. GAAP and non-GAAP gross margin guidance is 71%–72%. Do not extrapolate the extra week or product mix into long-run growth.</span></p><a href="#source-nvda-q3"><span class="zh" lang="zh-CN">英伟达 FY2027 Q3 财报公告（8-K 附件 99.1）</span><span class="en" lang="en">NVIDIA FY2027 Q3 earnings release (8-K Exhibit 99.1)</span></a></article></div>
+      </section>
+      <section class="page-section" id="analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title"><span class="zh">证据如何改变估值判断</span><span class="en">How the evidence changes valuation</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">首读先改近端，再验证回款</span><span class="en" lang="en">Update the near term first, then verify collections</span></h3><p><span class="zh" lang="zh-CN">财报发布于 2026 年 11 月 17 日美东时间。8-K 业绩、CFO 说明和补充财务同期公开，CFO 表示 10-Q 将随后提交。收入强于此前指引说明交付兑现，应先复核近端规模。应收天数走高，单独测量现金占用。前定对照是管理层指引，本案没有核实同日可比的卖方一致预期。</span><span class="en" lang="en">Fiscal Q3 results, CFO commentary and supplemental tables were released on November 17, 2026 ET. The CFO stated that the 10-Q would follow. Delivery above earlier guidance warrants a near-term revenue review. Test working capital separately as DSO rises. The benchmark is management guidance because there is no verified date-matched consensus in this case.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">对照经营现金与担保</span><span class="en" lang="en">Check operating cash and guarantees</span></h3><p><span class="zh" lang="zh-CN">财报季末最大担保总敞口为 1,180 亿美元，公司说明当时尚未发生担保赔付。敞口上限和预计损失含义不同。需要触发概率、抵押和回收时点，才能做有依据的损失试算。</span><span class="en" lang="en">Maximum gross guarantee exposure totaled US$118bn at quarter-end, with no payments made under the guarantees as reported. Gross exposure and expected loss measure different things. A loss model requires evidence on triggers, collateral and recovery timing.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">把财报后的信息留在自己的时点</span><span class="en" lang="en">Keep subsequent facts on their own dates</span></h3><p><span class="zh" lang="zh-CN">董事会 11 月 11 日接受黄仁勋辞任，由 Colette Kress 暂任 CEO 并继续担任 CFO。加州司法部 11 月 19 日发出调查传票，尚未形成违法认定。董事会 11 月 22 日恢复黄仁勋的职务，11 月 23 日公开。后两条单列跟踪，不用于评价财报夜已能知道什么。</span><span class="en" lang="en">The board accepted Jensen Huang&#x27;s resignation on November 11. Colette Kress served as interim CEO and remained CFO. California DOJ served an investigative subpoena on November 19, which was not a finding of wrongdoing. The board reinstated Huang on November 22 and disclosed it on November 23. The latter two events are tracked separately from the earnings-night information set.</span></p></article></div>
+      </section>
+      <section class="page-section" id="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title"><span class="zh">交互试算</span><span class="en">Interactive valuation analysis</span></h2>
+        <noscript><p>交互试算需要 JavaScript。 / Enable JavaScript to use the calculators.</p></noscript>
+        <section class="study-lab" data-model="dso" aria-labelledby="lab-title-1"><h3 id="lab-title-1"><span class="zh" lang="zh-CN">应收周转天数如何传到现金</span><span class="en" lang="en">Translate DSO into cash tied up</span></h3><p><span class="zh" lang="zh-CN">用收入 ÷ 季度天数估计每日销售额。同一收入下，额外现金占用＝每日销售额 ×（情景天数 − 起点天数）。</span><span class="en" lang="en">Estimate daily sales as quarter revenue divided by period days. At the same revenue, additional cash tied up equals daily sales times scenario DSO minus starting DSO.</span></p><div class="lab-layout"><div class="lab-fields"><label><span><span class="zh" lang="zh-CN">季度营收</span><span class="en" lang="en">Quarter revenue</span> <small>USD bn</small></span><input type="number" step="any" min="20" max="200" inputmode="decimal" data-number="revenue" value="115.844" required></label><label><span><span class="zh" lang="zh-CN">季度天数</span><span class="en" lang="en">Quarter days</span> <small>days</small></span><input type="number" step="any" min="70" max="110" inputmode="decimal" data-number="period_days" value="91" required></label><label><span><span class="zh" lang="zh-CN">起点应收天数</span><span class="en" lang="en">Starting DSO</span> <small>days</small></span><input type="number" step="any" min="20" max="120" inputmode="decimal" data-number="starting_dso" value="60" required></label><label><span><span class="zh" lang="zh-CN">情景应收天数</span><span class="en" lang="en">Scenario DSO</span> <small>days</small></span><input type="number" step="any" min="20" max="120" inputmode="decimal" data-number="scenario_dso" value="64" required></label></div><dl class="lab-results" aria-live="polite"><div><dt><span class="zh" lang="zh-CN">每多一天占用的现金</span><span class="en" lang="en">Cash tied up per additional day</span> <small>USD bn/day</small></dt><dd><output data-result="per_day">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">起点推算应收</span><span class="en" lang="en">Starting receivables proxy</span> <small>USD bn</small></dt><dd><output data-result="base_receivables">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">情景推算应收</span><span class="en" lang="en">Scenario receivables proxy</span> <small>USD bn</small></dt><dd><output data-result="scenario_receivables">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">新增现金占用</span><span class="en" lang="en">Additional cash tied up</span> <small>USD bn</small></dt><dd><output data-result="cash_tied">—</output></dd></div></dl></div><p class="lab-error" role="status" hidden></p><button data-reset type="button"><span class="zh" lang="zh-CN">恢复原假设</span><span class="en" lang="en">Reset assumptions</span></button><p class="lab-caveat"><span class="zh" lang="zh-CN">设 FY2027 Q3 为 13 周、91 天。以已披露的前季 60 天为可比起点，再用当季 64 天。按均匀销售计算的余额是敏感性代理，不能取代公司原始应收。模型只隔离回款速度，不含新收入、坏账、融资成本或其他营运资金变化。</span><span class="en" lang="en">Fiscal Q3 is modeled as 13 weeks, or 91 days. Use the reported Q2 60 days as the comparison and Q3 64 days as the scenario. The uniform-sales estimate is a sensitivity proxy and differs from reported receivables. It isolates collection speed, excluding new revenue effects, losses, financing cost and other working capital.</span></p></section>
+      </section>
+      <section class="page-section" id="monitor" aria-labelledby="monitor-title">
+        <h2 id="monitor-title"><span class="zh">哪些新证据会让判断改变</span><span class="en">What would change the conclusion</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">发货时点能否解释应收</span><span class="en" lang="en">Does shipment timing explain receivables?</span></h3><p><span class="zh" lang="zh-CN">下一季核对 DSO 能否向已披露的 60 天回落，并同时看账龄、客户集中度和实际收现。若继续上升且有续签账期变长的证据，提高长期营运资金投入。</span><span class="en" lang="en">Check whether DSO moves back toward the previously reported 60 days. Compare aging, customer concentration and collections. A further rise tied to longer renewal terms would raise modeled working capital needs.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">毛利率走弱来自爬坡还是常态</span><span class="en" lang="en">Is margin weakness temporary or structural?</span></h3><p><span class="zh" lang="zh-CN">按同口径追踪产品组合、库存和现金转换。只要额外周数和起量成本解释差异，就先改近端；若持续出现售价或成本结构变化，再改稳态假设。</span><span class="en" lang="en">Track mix, inventory and cash conversion on consistent definitions. Adjust the near term for calendar and ramp costs. Revisit steady-state assumptions if durable changes in pricing or costs emerge.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">治理、传票和担保的进展</span><span class="en" lang="en">Follow governance, the subpoena and guarantees</span></h3><p><span class="zh" lang="zh-CN">用后续公司和监管文件更新事件状态，分别记录客户融资条件、实际赔付和可回收额。事前风险记录与事后结果保留不同日期。</span><span class="en" lang="en">Use subsequent company and regulator disclosures to update status, recording credit terms, any actual guarantee payments and recoverable amounts separately. Date risks and outcomes independently.</span></p></article></div>
+      </section>
+      <section class="page-section sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title"><span class="zh">原始资料</span><span class="en">Primary sources</span></h2>
+        <ol><li id="source-nvda-q2"><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27cfocommentary.htm"><span class="zh" lang="zh-CN">英伟达 FY2027 Q2 CFO 说明（含 Q3 旧指引）</span><span class="en" lang="en">NVIDIA FY2027 Q2 CFO commentary, including prior Q3 guidance</span></a><p><span class="zh" lang="zh-CN">第三季度管理层指引是 1,080 亿美元 ±2%，前次应收周转天数 60 天。</span><span class="en" lang="en">Prior Q3 management guide: US$108bn ±2%; fiscal Q2 DSO: 60 days.</span></p></li><li id="source-nvda-q3"><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"><span class="zh" lang="zh-CN">英伟达 FY2027 Q3 财报公告（8-K 附件 99.1）</span><span class="en" lang="en">NVIDIA FY2027 Q3 earnings release (8-K Exhibit 99.1)</span></a><p><span class="zh" lang="zh-CN">11 月 17 日经营成绩与四季度指引。三季度报表营收为 115,844 百万美元。</span><span class="en" lang="en">November 17 operating results and Q4 guidance. Fiscal Q3 reported revenue was US$115,844m.</span></p></li><li id="source-nvda-cfo"><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"><span class="zh" lang="zh-CN">英伟达 FY2027 Q3 CFO 说明（8-K 附件 99.2）</span><span class="en" lang="en">NVIDIA FY2027 Q3 CFO commentary (8-K Exhibit 99.2)</span></a><p><span class="zh" lang="zh-CN">数据中心平台、发往中国的产品、回款、库存、担保与自由现金流计算。</span><span class="en" lang="en">Data Center platform, China shipments, DSO, inventory, guarantees and free cash flow reconciliation.</span></p></li><li id="source-nvda-transition"><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm"><span class="zh" lang="zh-CN">11 月 11 日管理层交接 8-K</span><span class="en" lang="en">November 11 leadership transition Form 8-K</span></a><p><span class="zh" lang="zh-CN">黄仁勋辞任，Colette Kress 暂任 CEO 并继续担任 CFO。</span><span class="en" lang="en">Jensen Huang resigned; Colette Kress became interim CEO while remaining CFO.</span></p></li><li id="source-nvda-subpoena"><a href="https://oag.ca.gov/node/633133"><span class="zh" lang="zh-CN">加州司法部 11 月 19 日调查传票公告</span><span class="en" lang="en">California DOJ November 19 investigative subpoena notice</span></a><p><span class="zh" lang="zh-CN">和财报夜不同的披露时点。公告说明调查范围，未给出结论。</span><span class="en" lang="en">A disclosure after earnings night. The notice describes the investigation&#x27;s scope without adjudicating it.</span></p></li><li id="source-nvda-reinstatement"><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"><span class="zh" lang="zh-CN">11 月 22 日恢复职务 8-K</span><span class="en" lang="en">November 22 reinstatement Form 8-K</span></a><p><span class="zh" lang="zh-CN">公司于 11 月 23 日披露，董事会前一天恢复黄仁勋 CEO 等职务。</span><span class="en" lang="en">The November 23 disclosure reports the board&#x27;s decision the prior day to reinstate Jensen Huang.</span></p></li></ol>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap">
+    <a href="../../index.html#cases" data-home-link><span class="zh">返回案例库</span><span class="en">Back to the case library</span></a>
+    <p><span class="zh">历史案例与情景试算。实际交易与仓位由投资者决定。</span><span class="en">Historical case and scenario analysis. Actual trades and weights are the investor’s decision.</span></p>
+  </div></footer>
+  <script>/* Deterministic fixed-point arithmetic for the public case exercises. */
+(() => {
+  "use strict";
+
+  const digits = 24;
+  const scale = 10n ** BigInt(digits);
+  const hundred = 100n;
+  const product = (a, b) => a * b / scale;
+  const quotient = (a, b) => {
+    if (!b) throw new RangeError("denominator");
+    return a * scale / b;
+  };
+  const percent = (value) => value / hundred;
+  const abs = (value) => value < 0n ? -value : value;
+
+  function fixed(value) {
+    const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/u.exec(String(value));
+    if (!match) throw new RangeError("decimal");
+    const [, sign, whole, decimal, fraction] = match;
+    return (sign === "-" ? -1n : 1n) * (
+      BigInt(whole ?? "0") * scale + BigInt((decimal ?? fraction ?? "").slice(0, digits).padEnd(digits, "0"))
+    );
+  }
+
+  function perAds(v) {
+    const wacc = percent(v.wacc), perpetuity = percent(v.terminal_growth);
+    const fcffPerMargin = product(scale - percent(v.tax), percent(v.conversion));
+    if (wacc <= perpetuity || v.ads <= 0n || v.fx <= 0n || fcffPerMargin <= 0n) {
+      throw new RangeError("dcf_rates");
+    }
+    let revenue = v.revenue, discount = scale, revenuePV = 0n;
+    const annual = [];
+    for (let year = 0; year < 5; year += 1) {
+      revenue = product(revenue, scale + percent(v.growth));
+      discount = product(discount, scale + wacc);
+      revenuePV += quotient(revenue, discount);
+      annual.push(revenue);
+    }
+    const terminalPV = quotient(
+      quotient(product(revenue, scale + perpetuity), wacc - perpetuity), discount
+    );
+    const operatingPV = revenuePV + terminalPV;
+    const equityUnits = product(v.ads, v.fx);
+    const margin = percent(v.margin);
+    return {
+      per_ads: quotient(product(operatingPV, product(margin, fcffPerMargin)) + v.net_cash, equityUnits),
+      implied_margin: hundred * quotient(product(v.price, equityUnits) - v.net_cash, product(operatingPV, fcffPerMargin)),
+      y1_revenue: annual[0], y5_revenue: annual[4],
+      y1_fcff: product(annual[0], product(margin, fcffPerMargin)),
+      y5_fcff: product(annual[4], product(margin, fcffPerMargin)),
+      terminal_share: hundred * quotient(terminalPV, operatingPV)
+    };
+  }
+
+  const models = {
+    segment(v) {
+      const gross = product(v.revenue, percent(v.gross_margin));
+      return {gross_profit: gross, profit: gross - v.expenses, breakeven_margin: hundred * quotient(v.expenses, v.revenue)};
+    },
+    cash_capitalization(v) {
+      const cash = v.operating_cash - v.ppe - v.intangibles - v.lease;
+      const annualCash = product(cash, v.annual_factor);
+      return {period_cash: cash, annual_cash: annualCash, capitalized_cash: annualCash > 0n
+        ? quotient(annualCash, percent(v.discount)) : null};
+    },
+    inventory_cash(v) {
+      const daily = v.annual_cost / 365n;
+      const starting = product(daily, v.starting_days), ending = product(daily, v.scenario_days);
+      return {starting_balance: starting, scenario_balance: ending, cash_release: starting - ending};
+    },
+    reverse_fcff: perAds,
+    dso(v) {
+      const daily = quotient(v.revenue, v.period_days);
+      const starting = product(daily, v.starting_dso), ending = product(daily, v.scenario_dso);
+      return {per_day: daily, base_receivables: starting, scenario_receivables: ending, cash_tied: ending - starting};
+    },
+  };
+
+  function calculate(kind, entries) {
+    const values = Object.fromEntries(Object.entries(entries).map(([key, raw]) => [key, fixed(raw)]));
+    return models[kind](values);
+  }
+
+  function format(value) {
+    if (value === null) return "—";
+    const cents = (abs(value) * hundred + scale / 2n) / scale;
+    const whole = (cents / hundred).toString().replace(/\B(?=(\d{3})+(?!\d))/gu, ",");
+    const fraction = (cents % hundred).toString().padStart(2, "0");
+    return (value < 0n && cents ? "−" : "") + whole + "." + fraction;
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = {calculate, format};
+  if (typeof document === "undefined") return;
+
+  const lang = () => document.documentElement.lang === "en" ? "en" : "zh";
+  const boards = [...document.querySelectorAll("[data-model]")];
+  function refresh(board) {
+    const fields = [...board.querySelectorAll("[data-number]")];
+    const outputs = board.querySelectorAll("[data-result]");
+    const status = board.querySelector(".lab-error");
+    try {
+      for (const field of fields) field.setAttribute("aria-invalid", String(!field.validity.valid));
+      if (fields.some(field => !field.validity.valid)) throw new RangeError("control");
+      const inputs = Object.fromEntries(fields.map(field => [field.dataset.number, field.value]));
+      const result = calculate(board.dataset.model, inputs);
+      for (const output of outputs) output.textContent = format(result[output.dataset.result]);
+      status.hidden = true;
+    } catch (error) {
+      for (const output of outputs) output.textContent = "—";
+      status.textContent = lang() === "en"
+        ? "Check the input ranges. For DCF, WACC must exceed terminal growth."
+        : "请核对输入范围。DCF 折现率须高于永续增长率。";
+      status.hidden = false;
+    }
+  }
+
+  function setLanguage(language) {
+    document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+    const name = document.querySelector(".kicker ." + language);
+    if (name) document.title = name.textContent + (language === "en" ? " · AI Berkshire" : " · AI 伯克希尔");
+    for (const button of document.querySelectorAll("[data-language]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    }
+    for (const link of document.querySelectorAll("[data-home-link]")) {
+      const fragment = link.getAttribute("href").includes("#cases") ? "#cases" : "";
+      link.href = "../../index.html" + (language === "en" ? "?lang=en" : "") + fragment;
+    }
+    boards.forEach(refresh);
+  }
+
+  for (const button of document.querySelectorAll("[data-language]")) {
+    button.addEventListener("click", () => setLanguage(button.dataset.language));
+  }
+  for (const board of boards) {
+    board.addEventListener("input", () => refresh(board));
+    board.querySelector("[data-reset]").addEventListener("click", () => {
+      for (const field of board.querySelectorAll("[data-number]")) field.value = field.defaultValue;
+      refresh(board);
+    });
+  }
+  setLanguage(new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh");
+})();
+</script>
+</body>
+</html>

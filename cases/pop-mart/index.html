@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>泡泡玛特 · AI 伯克希尔</title>
+  <style>:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: #173342; background: #f6f4ef; --navy: #102c3a; --paper: #fffdf8;
+  --muted: #465d66; --line: #d7ded7; --teal: #115747; --rust: #942f24;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.58; }
+html[lang="en"] .zh, html:not([lang="en"]) .en, [hidden] { display: none !important; }
+a { color: var(--teal); text-underline-offset: .21em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #b17a3a; outline-offset: 3px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; transform: translateY(-150%); background: white; padding: .6rem; }
+.skip:focus { transform: translateY(0); z-index: 3; }
+.site-header, .site-footer { background: var(--navy); color: #dce9eb; }
+.site-header a, .site-footer a { color: #fff; }
+.nav-bar { min-height: 3.75rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+.brand { font-size: 1.1rem; font-weight: 760; text-decoration: none; white-space: nowrap; }
+.nav-bar nav, .languages { display: flex; align-items: center; gap: .65rem; }
+.nav-bar nav { gap: 1.2rem; font-size: .86rem; }
+.nav-bar nav a { text-decoration: none; }
+.languages button { color: #e0ebed; background: transparent; border: 1px solid #526e79; border-radius: .25rem; padding: .26rem .5rem; font-size: .83rem; }
+.languages button[aria-pressed="true"] { background: #294e5c; color: white; }
+.case-hero { padding-block: clamp(2rem, 6vw, 4.4rem); border-bottom: 1px solid var(--line); background: #eef1e8; }
+.hero-wrap { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: center; }
+.kicker { color: var(--teal); font-weight: 750; }
+.ticker { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: .5rem; font-size: .87rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.17; letter-spacing: -.03em; margin: .5rem 0 .9rem; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 1.06rem; max-width: 65ch; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.3rem; align-items: center; }
+.primary { background: var(--teal); color: white; font-weight: 680; text-decoration: none; padding: .55rem .9rem; border-radius: .32rem; }
+.case-meta { background: var(--navy); color: white; border-radius: .6rem; padding: 1.2rem; }
+.case-meta div + div { margin-top: .65rem; border-top: 1px solid #395766; padding-top: .65rem; }
+.case-meta dt { color: #bcd0d4; font-size: .79rem; }
+.case-meta dd { margin-top: .13rem; font-weight: 600; overflow-wrap: anywhere; }
+.reading { padding-bottom: 2.6rem; }
+.page-section { margin-top: 2.5rem; scroll-margin-top: 1.25rem; }
+h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin-bottom: .75rem; }
+h3 { font-size: 1.04rem; line-height: 1.42; }
+.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.study-card, .study-lab { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .45rem; padding: .9rem 1rem; }
+.study-card p, .study-lab p { color: var(--muted); margin-top: .4rem; font-size: .94rem; }
+.study-card a { display: inline-block; margin-top: .48rem; font-size: .79rem; }
+.evidence-value { display: block; color: var(--teal); font-size: 1.17rem; margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.study-lab { margin-bottom: .66rem; }
+.lab-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: .8rem; margin-block: .85rem; }
+.lab-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-content: start; }
+.lab-fields label { display: grid; gap: .14rem; min-width: 0; font-size: .83rem; align-content: end; }
+.lab-fields input { border: 1px solid #abbcb5; background: white; color: var(--navy); width: 100%; min-height: 2.15rem; padding: .35rem .45rem; border-radius: .25rem; font-variant-numeric: tabular-nums; }
+.lab-fields input[aria-invalid="true"] { border-color: var(--rust); }
+small { color: var(--muted); font-size: .74rem; white-space: nowrap; }
+.lab-results { background: #edf2ea; border-radius: .35rem; padding: .55rem .75rem; align-self: start; }
+.lab-results div { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; padding: .34rem 0; }
+.lab-results div + div { border-top: 1px solid var(--line); }
+.lab-results dt { font-size: .85rem; }
+.lab-results dd { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-lab [data-reset] { border: 1px solid #b8c7bf; background: transparent; color: var(--teal); border-radius: .3rem; padding: .32rem .62rem; font-size: .81rem; font-weight: 650; }
+.study-lab p.lab-error { color: var(--rust); margin-bottom: .5rem; }
+.study-lab p.lab-caveat { font-size: .79rem; margin-top: .55rem; }
+.sources ol { margin: 0; padding-left: 1.25rem; }
+.sources li { padding: .25rem 0; overflow-wrap: anywhere; }
+.sources p { font-size: .86rem; color: var(--muted); }
+.site-footer .wrap { padding-block: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .82rem; }
+@media (max-width: 735px) {
+  .wrap { width: calc(100% - 1.6rem); }
+  .hero-wrap, .study-grid, .lab-layout { grid-template-columns: 1fr; }
+  .nav-bar nav { gap: .6rem; }
+  .site-footer .wrap { flex-wrap: wrap; }
+}
+@media (max-width: 440px) {
+  .nav-bar nav a:not([data-home-link]) { display: none; }
+  .nav-bar { gap: .4rem; }
+  .lab-fields { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en">Skip to content</span></a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="../../index.html" data-home-link><span class="zh">AI 伯克希尔</span><span class="en">AI Berkshire</span></a>
+      <nav aria-label="导航 / Navigation">
+        <a href="../../index.html#cases" data-home-link><span class="zh">案例库</span><span class="en">Case library</span></a>
+        <a href="#evidence"><span class="zh">经营证据</span><span class="en">Evidence</span></a>
+        <a href="#lab"><span class="zh">参数试算</span><span class="en">Assumptions</span></a>
+      </nav>
+      <div class="languages" aria-label="语言 / Language">
+        <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap hero-wrap">
+        <div>
+          <p class="kicker"><span class="zh" lang="zh-CN">泡泡玛特</span><span class="en" lang="en">POP MART</span> <span class="ticker">9992.HK</span></p>
+          <h1 id="case-title"><span class="zh" lang="zh-CN">畅销 IP 能留下多少现金？</span><span class="en" lang="en">How much cash can a hit IP leave behind?</span></h1>
+          <p class="lead"><span class="zh" lang="zh-CN">2026 年上半年收入增长 23.8%，经营活动现金流净额却同比下降。第三季度更新显示集团收入随后同比下降 45% 至 50%。判断 IP 能否持续变现，要把销售、库存、税款和渠道投入分开核对。</span><span class="en" lang="en">Revenue rose 23.8% in the first half of 2026, while net operating cash flow fell. The subsequent Q3 update flagged a 45% to 50% year-over-year drop in group revenue. Judging durable IP monetization means tracing sales, stock, tax payments and channel investment separately.</span></p>
+          <div class="hero-links">
+            <a class="primary" href="#lab"><span class="zh">调参数看结果</span><span class="en">Test assumptions</span></a>
+            <a href="#sources"><span class="zh">查阅原始披露</span><span class="en">Read the filings</span></a>
+          </div>
+        </div>
+        <dl class="case-meta">
+          <div><dt><span class="zh">研究范围</span><span class="en">Scope</span></dt><dd><span class="zh" lang="zh-CN">IP 与渠道研究 · 库存现金及零增长试算</span><span class="en" lang="en">IP and channels · inventory cash and zero-growth tests</span></dd></div>
+          <div><dt><span class="zh">财务观察期</span><span class="en">Financial period</span></dt><dd><span class="zh" lang="zh-CN">2026 年中报与三季度经营更新</span><span class="en" lang="en">H1 2026 interim report and Q3 trading update</span></dd></div>
+          <div><dt><span class="zh">案例时点</span><span class="en">Case date</span></dt><dd>2026-11-28</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="wrap reading">
+      <section class="page-section" id="business" aria-labelledby="business-title">
+        <h2 id="business-title"><span class="zh">生意怎样赚钱</span><span class="en">How the business makes money</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">一套 IP 可以变成多种产品</span><span class="en" lang="en">One IP can support multiple products</span></h3><p><span class="zh" lang="zh-CN">公司从艺术家 IP 和授权 IP 开发手办、毛绒等产品，再通过自营门店、机器人商店和线上渠道出售。2026 年上半年，THE MONSTERS 收入约 44.54 亿元，占集团收入约 25.9%，星星人收入约 26.50 亿元。持续增长既取决于成熟 IP 的复购，也取决于新品能否接棒。</span><span class="en" lang="en">Artist and licensed IP supports figures, plush and other products sold through stores, roboshops and online. In H1 2026 THE MONSTERS generated about RMB4.45 billion, or 25.9% of group revenue, and Twinkle Twinkle generated about RMB2.65 billion. Growth depends on repeat demand for established characters and whether new releases can take their place.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">渠道扩张需要备货和门店投入</span><span class="en" lang="en">Channel expansion ties up stock and store investment</span></h3><p><span class="zh" lang="zh-CN">上半年中国内地零售店收入同比增长 38.2%，同期美洲期末门店数从 2025 年底 64 家升至 86 家。门店数和收入增长有不同的期间，单店效率还需要同店销售、开业时间和租赁成本的数据。</span><span class="en" lang="en">Mainland China retail-store sales grew 38.2% year over year in H1. In the Americas, the store count rose from 64 at year-end 2025 to 86 at midyear. Sales growth and store counts use different comparison periods. Store productivity also requires comparable sales, opening dates and lease costs.</span></p></article></div>
+      </section>
+      <section class="page-section" id="evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title"><span class="zh">公开披露与经营证据</span><span class="en">Filings and operating evidence</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">2026 年上半年收入 / 经营利润</span><span class="en" lang="en">H1 2026 revenue / operating profit</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">171.73 亿元 / 67.25 亿元</span><span class="en" lang="en">RMB17.17bn / RMB6.72bn</span></strong><p><span class="zh" lang="zh-CN">收入同比增长 23.8%，经营利润同比增长 11.3%，集团毛利率由 70.3% 降至 69.7%。</span><span class="en" lang="en">Revenue rose 23.8% and operating profit rose 11.3% year over year. Group gross margin moved from 70.3% to 69.7%.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">经营活动所得现金净额</span><span class="en" lang="en">Net cash from operations</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">36.37 亿元 / 上年同期 59.77 亿元</span><span class="en" lang="en">RMB3.64bn / RMB5.98bn a year earlier</span></strong><p><span class="zh" lang="zh-CN">上半年已付所得税由 11.90 亿元升至 32.20 亿元。经营所得现金在计入已收利息和已付所得税前，由 69.75 亿元降至 67.64 亿元。</span><span class="en" lang="en">Cash taxes rose from RMB1.19 billion to RMB3.22 billion. Cash generated from operations before interest received and tax paid went from RMB6.98 billion to RMB6.76 billion.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">期末存货和存货周转天数</span><span class="en" lang="en">Period-end inventory and inventory turnover days</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">61.02 亿元 / 201 天</span><span class="en" lang="en">RMB6.10bn / 201 days</span></strong><p><span class="zh" lang="zh-CN">2025 年底存货为 54.73 亿元，全年库存周转为 123 天。管理层称部分库存为海外市场扩张提前准备。天数比较为半年对全年，可能受季节性影响。</span><span class="en" lang="en">Year-end 2025 inventory was RMB5.47 billion, with 123 inventory days for FY2025. Management attributed the stock build mainly to preparations for overseas expansion. The day counts compare H1 with a full year and can reflect seasonality.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">2026 年三季度集团收入同比</span><span class="en" lang="en">Q3 2026 group revenue growth</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">下降 45%–50%</span><span class="en" lang="en">Down 45%–50%</span></strong><p><span class="zh" lang="zh-CN">中国内地线下下降 5%–10%，线上下降 45%–50%，美洲下降 70%–75%。公司提供的是未经审核或审阅的同比区间。</span><span class="en" lang="en">Mainland China offline was down 5%–10%, online down 45%–50%, and the Americas down 70%–75%. The company supplied unaudited and unreviewed year-over-year ranges.</span></p><a href="#source-pop-q3"><span class="zh" lang="zh-CN">泡泡玛特 2026 年第三季度经营更新</span><span class="en" lang="en">POP MART Q3 2026 trading update</span></a></article></div>
+      </section>
+      <section class="page-section" id="analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title"><span class="zh">证据如何改变估值判断</span><span class="en">How the evidence changes valuation</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">把报表利润接到可复核的现金指标</span><span class="en" lang="en">Bridge reported earnings to a checkable cash measure</span></h3><p><span class="zh" lang="zh-CN">用经营现金流净额减去已收利息、固定资产与无形资产购置、租赁负债付款，得到上半年 23.18 亿元的现金代理值，较上年同期 51.48 亿元下降。它约占本期收入的 13.5%，上年同期约为 37.1%。这一口径把投入列出来，也保留了当期现金税款的影响。</span><span class="en" lang="en">After subtracting interest received, purchases of property, plant, equipment and intangibles, and lease liability payments from operating cash flow, the H1 cash proxy was RMB2.32 billion, against RMB5.15 billion a year earlier. It was about 13.5% of sales versus 37.1%. The calculation makes investment explicit and preserves the effect of taxes paid.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">检验现金底，而非外推爆款增长</span><span class="en" lang="en">Test cash earnings without extrapolating a hit</span></h3><p><span class="zh" lang="zh-CN">用可以维持的经营现金流除以资本化率，检验零增长下现金流的价值。默认只把上半年金额机械乘二，方便核对算式。三季度收入大幅回落后，上半年收入结构和税款现金流不足以代表下一年的常态。试算时应先输入自己能论证的可持续现金水平。</span><span class="en" lang="en">Divide sustainable cash flow by a capitalization rate to test its value at zero growth. The default simply doubles the half-year figure so the arithmetic can be checked. Following the Q3 sales drop, H1 revenue mix and tax cash payments may not represent the next year&#x27;s run rate. Set a cash level you can justify.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">库存一次性回款与利润率是两件事</span><span class="en" lang="en">A one-off inventory release differs from margin recovery</span></h3><p><span class="zh" lang="zh-CN">用年化销售成本乘以周转天数再除以 365，可测算不同天数占用的平均库存。降低周转天数可能一次性释放现金。实际金额还取决于售罄、折价和采购付款。现金释放不应作为每年持续现金流再资本化。</span><span class="en" lang="en">Annualized cost of sales multiplied by days and divided by 365 approximates average inventory tied up at different turnover rates. Fewer days may release cash once. The amount depends on sell-through, markdowns and supplier payments. Do not capitalize that release as recurring earnings.</span></p></article></div>
+      </section>
+      <section class="page-section" id="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title"><span class="zh">交互试算</span><span class="en">Interactive valuation analysis</span></h2>
+        <noscript><p>交互试算需要 JavaScript。 / Enable JavaScript to use the calculators.</p></noscript>
+        <section class="study-lab" data-model="cash_capitalization" aria-labelledby="lab-title-1"><h3 id="lab-title-1"><span class="zh" lang="zh-CN">租后现金收益资本化</span><span class="en" lang="en">Capitalize cash earnings after leases</span></h3><p><span class="zh" lang="zh-CN">期内现金代理＝经营现金流（先扣已收利息）减固定资产购置、无形资产购置和租赁负债付款。用年化倍数和资本化率把可持续现金折成零增长价值。</span><span class="en" lang="en">Start with operating cash flow after subtracting interest received, then deduct cash purchases of property and intangibles and lease liability payments. The annualization factor and capitalization rate convert sustainable cash to a zero-growth value.</span></p><div class="lab-layout"><div class="lab-fields"><label><span><span class="zh" lang="zh-CN">剔除已收利息后的经营现金流</span><span class="en" lang="en">Operating cash excluding interest received</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="12000" inputmode="decimal" data-number="operating_cash" value="3544.608" required></label><label><span><span class="zh" lang="zh-CN">固定资产购置</span><span class="en" lang="en">Property and equipment purchases</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="5000" inputmode="decimal" data-number="ppe" value="673.56" required></label><label><span><span class="zh" lang="zh-CN">无形资产购置</span><span class="en" lang="en">Intangible asset purchases</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="1000" inputmode="decimal" data-number="intangibles" value="50.579" required></label><label><span><span class="zh" lang="zh-CN">租赁负债付款</span><span class="en" lang="en">Lease liability payments</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="3000" inputmode="decimal" data-number="lease" value="502.889" required></label><label><span><span class="zh" lang="zh-CN">情景年化倍数</span><span class="en" lang="en">Scenario annualization factor</span> <small>×</small></span><input type="number" step="any" min="0.5" max="3" inputmode="decimal" data-number="annual_factor" value="2" required></label><label><span><span class="zh" lang="zh-CN">假设资本化率</span><span class="en" lang="en">Assumed capitalization rate</span> <small>%</small></span><input type="number" step="any" min="5" max="25" inputmode="decimal" data-number="discount" value="10" required></label></div><dl class="lab-results" aria-live="polite"><div><dt><span class="zh" lang="zh-CN">期内租后现金代理</span><span class="en" lang="en">Period cash proxy after leases</span> <small>RMBm</small></dt><dd><output data-result="period_cash">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">情景年化现金</span><span class="en" lang="en">Scenario annualized cash</span> <small>RMBm</small></dt><dd><output data-result="annual_cash">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">条件性零增长经营价值</span><span class="en" lang="en">Conditional zero-growth operating value</span> <small>RMBm</small></dt><dd><output data-result="capitalized_cash">—</output></dd></div></dl></div><p class="lab-error" role="status" hidden></p><button data-reset type="button"><span class="zh" lang="zh-CN">恢复原假设</span><span class="en" lang="en">Reset assumptions</span></button><p class="lab-caveat"><span class="zh" lang="zh-CN">默认输入来自 2026 年中报，年化倍数和资本化率由读者设定。这是集团经营现金的条件性价值，尚未接资产负债表或计算每股价值。</span><span class="en" lang="en">Default cash inputs come from the 2026 interim report. Annualization and cap rate are assumptions. This is a conditional value of group operating cash before a balance-sheet bridge or a per-share calculation.</span></p></section><section class="study-lab" data-model="inventory_cash" aria-labelledby="lab-title-2"><h3 id="lab-title-2"><span class="zh" lang="zh-CN">库存周转改善能释放多少现金</span><span class="en" lang="en">Cash release from faster inventory turnover</span></h3><p><span class="zh" lang="zh-CN">默认把 2026 年上半年销售成本乘二作为年化假设。保持销售成本不变，比较 201 天与所选周转天数对应的平均库存。</span><span class="en" lang="en">The default annual cost assumes twice the H1 2026 cost of sales. Keep costs constant and compare average inventory at 201 days with a chosen scenario.</span></p><div class="lab-layout"><div class="lab-fields"><label><span><span class="zh" lang="zh-CN">模型年化销售成本</span><span class="en" lang="en">Modeled annual cost of sales</span> <small>RMBm</small></span><input type="number" step="any" min="100" max="30000" inputmode="decimal" data-number="annual_cost" value="10414.362" required></label><label><span><span class="zh" lang="zh-CN">起始周转天数</span><span class="en" lang="en">Starting inventory days</span> <small>days</small></span><input type="number" step="any" min="1" max="365" inputmode="decimal" data-number="starting_days" value="201" required></label><label><span><span class="zh" lang="zh-CN">设定周转天数</span><span class="en" lang="en">Scenario inventory days</span> <small>days</small></span><input type="number" step="any" min="1" max="365" inputmode="decimal" data-number="scenario_days" value="150" required></label></div><dl class="lab-results" aria-live="polite"><div><dt><span class="zh" lang="zh-CN">起始平均库存</span><span class="en" lang="en">Starting average inventory</span> <small>RMBm</small></dt><dd><output data-result="starting_balance">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">情景平均库存</span><span class="en" lang="en">Scenario average inventory</span> <small>RMBm</small></dt><dd><output data-result="scenario_balance">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">一次性现金释放／占用</span><span class="en" lang="en">One-off cash release / absorption</span> <small>RMBm</small></dt><dd><output data-result="cash_release">—</output></dd></div></dl></div><p class="lab-error" role="status" hidden></p><button data-reset type="button"><span class="zh" lang="zh-CN">恢复原假设</span><span class="en" lang="en">Reset assumptions</span></button><p class="lab-caveat"><span class="zh" lang="zh-CN">默认比较的 150 天为情景，不是公司预测。模型推算平均库存占用，不等同于期末存货。</span><span class="en" lang="en">The 150-day comparison is a scenario assumption. The model estimates average working capital tied up in stock; period-end inventory is a separate balance.</span></p></section>
+      </section>
+      <section class="page-section" id="monitor" aria-labelledby="monitor-title">
+        <h2 id="monitor-title"><span class="zh">哪些新证据会让判断改变</span><span class="en">What would change the conclusion</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">哪些 IP 在贡献补货和复购</span><span class="en" lang="en">Which IP drives restocking and repeat sales?</span></h3><p><span class="zh" lang="zh-CN">下一期分别跟踪头部 IP 占比、其他 IP 的收入和毛利。新品收入抵消旧款下滑以后，再查看扣除促销和渠道投入能留下多少利润。</span><span class="en" lang="en">Track leading IP concentration and the sales and margin of other characters at the next disclosure. If new releases replace declines in older lines, check what is left after promotions and channel investment.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">库存天数下降能否带来现金</span><span class="en" lang="en">Do lower inventory days translate to cash?</span></h3><p><span class="zh" lang="zh-CN">把同口径周转天数、库存减值、自营店同店表现与经营现金流并列。通过打折去库存和通过正价销售回款，对长期盈利的意义不同。</span><span class="en" lang="en">Compare inventory days on a like-for-like basis with provisions, store productivity and operating cash flow. Discount-led clearance and full-price sell-through have different implications for durable earnings.</span></p></article></div>
+      </section>
+      <section class="page-section sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title"><span class="zh">原始资料</span><span class="en">Primary sources</span></h2>
+        <ol><li id="source-pop-interim"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400544.pdf"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a><p><span class="zh" lang="zh-CN">2026 年 9 月 24 日刊登。见财务概要第 5 页、IP 与渠道第 6–25 页、存货第 32 页及现金流量表第 69–70 页。</span><span class="en" lang="en">Published September 24, 2026. See p. 5 for financial highlights, pp. 6–25 for IP and channels, p. 32 for inventory and pp. 69–70 for cash flows.</span></p></li><li id="source-pop-q3"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf"><span class="zh" lang="zh-CN">泡泡玛特 2026 年第三季度经营更新</span><span class="en" lang="en">POP MART Q3 2026 trading update</span></a><p><span class="zh" lang="zh-CN">2026 年 10 月 27 日自愿公告。以初步管理账为基础，披露整体、地区和中国内地渠道的收入变动区间。</span><span class="en" lang="en">Voluntary announcement dated October 27, 2026. It gives group, regional and mainland China channel revenue growth ranges based on preliminary management accounts.</span></p></li></ol>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap">
+    <a href="../../index.html#cases" data-home-link><span class="zh">返回案例库</span><span class="en">Back to the case library</span></a>
+    <p><span class="zh">历史案例与情景试算。实际交易与仓位由投资者决定。</span><span class="en">Historical case and scenario analysis. Actual trades and weights are the investor’s decision.</span></p>
+  </div></footer>
+  <script>/* Deterministic fixed-point arithmetic for the public case exercises. */
+(() => {
+  "use strict";
+
+  const digits = 24;
+  const scale = 10n ** BigInt(digits);
+  const hundred = 100n;
+  const product = (a, b) => a * b / scale;
+  const quotient = (a, b) => {
+    if (!b) throw new RangeError("denominator");
+    return a * scale / b;
+  };
+  const percent = (value) => value / hundred;
+  const abs = (value) => value < 0n ? -value : value;
+
+  function fixed(value) {
+    const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/u.exec(String(value));
+    if (!match) throw new RangeError("decimal");
+    const [, sign, whole, decimal, fraction] = match;
+    return (sign === "-" ? -1n : 1n) * (
+      BigInt(whole ?? "0") * scale + BigInt((decimal ?? fraction ?? "").slice(0, digits).padEnd(digits, "0"))
+    );
+  }
+
+  function perAds(v) {
+    const wacc = percent(v.wacc), perpetuity = percent(v.terminal_growth);
+    const fcffPerMargin = product(scale - percent(v.tax), percent(v.conversion));
+    if (wacc <= perpetuity || v.ads <= 0n || v.fx <= 0n || fcffPerMargin <= 0n) {
+      throw new RangeError("dcf_rates");
+    }
+    let revenue = v.revenue, discount = scale, revenuePV = 0n;
+    const annual = [];
+    for (let year = 0; year < 5; year += 1) {
+      revenue = product(revenue, scale + percent(v.growth));
+      discount = product(discount, scale + wacc);
+      revenuePV += quotient(revenue, discount);
+      annual.push(revenue);
+    }
+    const terminalPV = quotient(
+      quotient(product(revenue, scale + perpetuity), wacc - perpetuity), discount
+    );
+    const operatingPV = revenuePV + terminalPV;
+    const equityUnits = product(v.ads, v.fx);
+    const margin = percent(v.margin);
+    return {
+      per_ads: quotient(product(operatingPV, product(margin, fcffPerMargin)) + v.net_cash, equityUnits),
+      implied_margin: hundred * quotient(product(v.price, equityUnits) - v.net_cash, product(operatingPV, fcffPerMargin)),
+      y1_revenue: annual[0], y5_revenue: annual[4],
+      y1_fcff: product(annual[0], product(margin, fcffPerMargin)),
+      y5_fcff: product(annual[4], product(margin, fcffPerMargin)),
+      terminal_share: hundred * quotient(terminalPV, operatingPV)
+    };
+  }
+
+  const models = {
+    segment(v) {
+      const gross = product(v.revenue, percent(v.gross_margin));
+      return {gross_profit: gross, profit: gross - v.expenses, breakeven_margin: hundred * quotient(v.expenses, v.revenue)};
+    },
+    cash_capitalization(v) {
+      const cash = v.operating_cash - v.ppe - v.intangibles - v.lease;
+      const annualCash = product(cash, v.annual_factor);
+      return {period_cash: cash, annual_cash: annualCash, capitalized_cash: annualCash > 0n
+        ? quotient(annualCash, percent(v.discount)) : null};
+    },
+    inventory_cash(v) {
+      const daily = v.annual_cost / 365n;
+      const starting = product(daily, v.starting_days), ending = product(daily, v.scenario_days);
+      return {starting_balance: starting, scenario_balance: ending, cash_release: starting - ending};
+    },
+    reverse_fcff: perAds,
+    dso(v) {
+      const daily = quotient(v.revenue, v.period_days);
+      const starting = product(daily, v.starting_dso), ending = product(daily, v.scenario_dso);
+      return {per_day: daily, base_receivables: starting, scenario_receivables: ending, cash_tied: ending - starting};
+    },
+  };
+
+  function calculate(kind, entries) {
+    const values = Object.fromEntries(Object.entries(entries).map(([key, raw]) => [key, fixed(raw)]));
+    return models[kind](values);
+  }
+
+  function format(value) {
+    if (value === null) return "—";
+    const cents = (abs(value) * hundred + scale / 2n) / scale;
+    const whole = (cents / hundred).toString().replace(/\B(?=(\d{3})+(?!\d))/gu, ",");
+    const fraction = (cents % hundred).toString().padStart(2, "0");
+    return (value < 0n && cents ? "−" : "") + whole + "." + fraction;
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = {calculate, format};
+  if (typeof document === "undefined") return;
+
+  const lang = () => document.documentElement.lang === "en" ? "en" : "zh";
+  const boards = [...document.querySelectorAll("[data-model]")];
+  function refresh(board) {
+    const fields = [...board.querySelectorAll("[data-number]")];
+    const outputs = board.querySelectorAll("[data-result]");
+    const status = board.querySelector(".lab-error");
+    try {
+      for (const field of fields) field.setAttribute("aria-invalid", String(!field.validity.valid));
+      if (fields.some(field => !field.validity.valid)) throw new RangeError("control");
+      const inputs = Object.fromEntries(fields.map(field => [field.dataset.number, field.value]));
+      const result = calculate(board.dataset.model, inputs);
+      for (const output of outputs) output.textContent = format(result[output.dataset.result]);
+      status.hidden = true;
+    } catch (error) {
+      for (const output of outputs) output.textContent = "—";
+      status.textContent = lang() === "en"
+        ? "Check the input ranges. For DCF, WACC must exceed terminal growth."
+        : "请核对输入范围。DCF 折现率须高于永续增长率。";
+      status.hidden = false;
+    }
+  }
+
+  function setLanguage(language) {
+    document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+    const name = document.querySelector(".kicker ." + language);
+    if (name) document.title = name.textContent + (language === "en" ? " · AI Berkshire" : " · AI 伯克希尔");
+    for (const button of document.querySelectorAll("[data-language]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    }
+    for (const link of document.querySelectorAll("[data-home-link]")) {
+      const fragment = link.getAttribute("href").includes("#cases") ? "#cases" : "";
+      link.href = "../../index.html" + (language === "en" ? "?lang=en" : "") + fragment;
+    }
+    boards.forEach(refresh);
+  }
+
+  for (const button of document.querySelectorAll("[data-language]")) {
+    button.addEventListener("click", () => setLanguage(button.dataset.language));
+  }
+  for (const board of boards) {
+    board.addEventListener("input", () => refresh(board));
+    board.querySelector("[data-reset]").addEventListener("click", () => {
+      for (const field of board.querySelectorAll("[data-number]")) field.value = field.defaultValue;
+      refresh(board);
+    });
+  }
+  setLanguage(new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh");
+})();
+</script>
+</body>
+</html>

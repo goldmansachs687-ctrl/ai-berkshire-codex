@@ -325,6 +325,7 @@ img { display: block; max-width: 100%; height: auto; }
         <span data-copy="brand">AI 伯克希尔</span>
       </a>
       <nav class="top-links" aria-label="案例导航" data-label="topNav">
+        <a href="../../index.html#cases" data-copy="caseLibrary">案例库</a>
         <a href="#business" data-copy="navBusiness">商业与证据</a>
         <a href="#valuation" data-copy="navValuation">五法估值</a>
         <a href="#debate" data-copy="navDebate">质询与估值</a>
@@ -432,7 +433,7 @@ img { display: block; max-width: 100%; height: auto; }
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a href="../../index.html" data-copy="home">返回 AI 伯克希尔</a>
+      <a href="../../index.html#cases" data-copy="caseLibrary">案例库</a>
       <p data-copy="footer">历史研究回放。实际交易与仓位由投资者决定。</p>
     </div>
   </footer>
@@ -445,6 +446,7 @@ img { display: block; max-width: 100%; height: auto; }
   const copy = {
     skip: ["跳至正文", "Skip to content"],
     brand: ["AI 伯克希尔", "AI Berkshire"],
+    caseLibrary: ["案例库", "Case library"],
     topNav: ["案例导航", "Case navigation"],
     navBusiness: ["商业与证据", "Business and evidence"],
     navValuation: ["五法估值", "Five-method valuation"],
@@ -712,7 +714,8 @@ img { display: block; max-width: 100%; height: auto; }
     document.querySelectorAll("[data-language]").forEach((button) =>
       button.setAttribute("aria-pressed", String(button.dataset.language === language)));
     document.querySelectorAll('a[href^="../../index.html"]').forEach((link) => {
-      link.href = "../../index.html" + (language === "en" ? "?lang=en" : "");
+      const fragment = link.getAttribute("href").includes("#cases") ? "#cases" : "";
+      link.href = "../../index.html" + (language === "en" ? "?lang=en" : "") + fragment;
     });
     renderIntroduction();
     controls("case-scenario-tabs", data.scenarios, scenarioIndex, (index) => {

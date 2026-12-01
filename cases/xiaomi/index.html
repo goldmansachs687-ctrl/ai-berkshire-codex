@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>小米集团 · AI 伯克希尔</title>
+  <style>:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: #173342; background: #f6f4ef; --navy: #102c3a; --paper: #fffdf8;
+  --muted: #465d66; --line: #d7ded7; --teal: #115747; --rust: #942f24;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.58; }
+html[lang="en"] .zh, html:not([lang="en"]) .en, [hidden] { display: none !important; }
+a { color: var(--teal); text-underline-offset: .21em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #b17a3a; outline-offset: 3px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; transform: translateY(-150%); background: white; padding: .6rem; }
+.skip:focus { transform: translateY(0); z-index: 3; }
+.site-header, .site-footer { background: var(--navy); color: #dce9eb; }
+.site-header a, .site-footer a { color: #fff; }
+.nav-bar { min-height: 3.75rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+.brand { font-size: 1.1rem; font-weight: 760; text-decoration: none; white-space: nowrap; }
+.nav-bar nav, .languages { display: flex; align-items: center; gap: .65rem; }
+.nav-bar nav { gap: 1.2rem; font-size: .86rem; }
+.nav-bar nav a { text-decoration: none; }
+.languages button { color: #e0ebed; background: transparent; border: 1px solid #526e79; border-radius: .25rem; padding: .26rem .5rem; font-size: .83rem; }
+.languages button[aria-pressed="true"] { background: #294e5c; color: white; }
+.case-hero { padding-block: clamp(2rem, 6vw, 4.4rem); border-bottom: 1px solid var(--line); background: #eef1e8; }
+.hero-wrap { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: center; }
+.kicker { color: var(--teal); font-weight: 750; }
+.ticker { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: .5rem; font-size: .87rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.17; letter-spacing: -.03em; margin: .5rem 0 .9rem; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 1.06rem; max-width: 65ch; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.3rem; align-items: center; }
+.primary { background: var(--teal); color: white; font-weight: 680; text-decoration: none; padding: .55rem .9rem; border-radius: .32rem; }
+.case-meta { background: var(--navy); color: white; border-radius: .6rem; padding: 1.2rem; }
+.case-meta div + div { margin-top: .65rem; border-top: 1px solid #395766; padding-top: .65rem; }
+.case-meta dt { color: #bcd0d4; font-size: .79rem; }
+.case-meta dd { margin-top: .13rem; font-weight: 600; overflow-wrap: anywhere; }
+.reading { padding-bottom: 2.6rem; }
+.page-section { margin-top: 2.5rem; scroll-margin-top: 1.25rem; }
+h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin-bottom: .75rem; }
+h3 { font-size: 1.04rem; line-height: 1.42; }
+.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.study-card, .study-lab { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .45rem; padding: .9rem 1rem; }
+.study-card p, .study-lab p { color: var(--muted); margin-top: .4rem; font-size: .94rem; }
+.study-card a { display: inline-block; margin-top: .48rem; font-size: .79rem; }
+.evidence-value { display: block; color: var(--teal); font-size: 1.17rem; margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.study-lab { margin-bottom: .66rem; }
+.lab-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: .8rem; margin-block: .85rem; }
+.lab-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-content: start; }
+.lab-fields label { display: grid; gap: .14rem; min-width: 0; font-size: .83rem; align-content: end; }
+.lab-fields input { border: 1px solid #abbcb5; background: white; color: var(--navy); width: 100%; min-height: 2.15rem; padding: .35rem .45rem; border-radius: .25rem; font-variant-numeric: tabular-nums; }
+.lab-fields input[aria-invalid="true"] { border-color: var(--rust); }
+small { color: var(--muted); font-size: .74rem; white-space: nowrap; }
+.lab-results { background: #edf2ea; border-radius: .35rem; padding: .55rem .75rem; align-self: start; }
+.lab-results div { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; padding: .34rem 0; }
+.lab-results div + div { border-top: 1px solid var(--line); }
+.lab-results dt { font-size: .85rem; }
+.lab-results dd { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-lab [data-reset] { border: 1px solid #b8c7bf; background: transparent; color: var(--teal); border-radius: .3rem; padding: .32rem .62rem; font-size: .81rem; font-weight: 650; }
+.study-lab p.lab-error { color: var(--rust); margin-bottom: .5rem; }
+.study-lab p.lab-caveat { font-size: .79rem; margin-top: .55rem; }
+.sources ol { margin: 0; padding-left: 1.25rem; }
+.sources li { padding: .25rem 0; overflow-wrap: anywhere; }
+.sources p { font-size: .86rem; color: var(--muted); }
+.site-footer .wrap { padding-block: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .82rem; }
+@media (max-width: 735px) {
+  .wrap { width: calc(100% - 1.6rem); }
+  .hero-wrap, .study-grid, .lab-layout { grid-template-columns: 1fr; }
+  .nav-bar nav { gap: .6rem; }
+  .site-footer .wrap { flex-wrap: wrap; }
+}
+@media (max-width: 440px) {
+  .nav-bar nav a:not([data-home-link]) { display: none; }
+  .nav-bar { gap: .4rem; }
+  .lab-fields { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en">Skip to content</span></a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="../../index.html" data-home-link><span class="zh">AI 伯克希尔</span><span class="en">AI Berkshire</span></a>
+      <nav aria-label="导航 / Navigation">
+        <a href="../../index.html#cases" data-home-link><span class="zh">案例库</span><span class="en">Case library</span></a>
+        <a href="#evidence"><span class="zh">经营证据</span><span class="en">Evidence</span></a>
+        <a href="#lab"><span class="zh">参数试算</span><span class="en">Assumptions</span></a>
+      </nav>
+      <div class="languages" aria-label="语言 / Language">
+        <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap hero-wrap">
+        <div>
+          <p class="kicker"><span class="zh" lang="zh-CN">小米集团</span><span class="en" lang="en">Xiaomi</span> <span class="ticker">1810.HK</span></p>
+          <h1 id="case-title"><span class="zh" lang="zh-CN">手机主业的毛利，能否覆盖汽车与 AI 的投入？</span><span class="en" lang="en">Can the core hardware business fund EV and AI investment?</span></h1>
+          <p class="lead"><span class="zh" lang="zh-CN">2026 年第三季度，手机与 AIoT 仍占集团收入近八成，但毛利率下滑。新能源车、AI 等创新业务的毛利为正，扣除分部经营开支后仍亏损。把两块业务拆开，才看得见主业盈利与新业务回报各自需要满足什么条件。</span><span class="en" lang="en">Smartphone and AIoT still accounted for nearly four-fifths of Q3 2026 group revenue, but its gross margin fell. The NEV, AI and other initiatives segment produced gross profit and a loss after segment operating expenses. Splitting the two shows what must hold for each engine to earn its keep.</span></p>
+          <div class="hero-links">
+            <a class="primary" href="#lab"><span class="zh">调参数看结果</span><span class="en">Test assumptions</span></a>
+            <a href="#sources"><span class="zh">查阅原始披露</span><span class="en">Read the filings</span></a>
+          </div>
+        </div>
+        <dl class="case-meta">
+          <div><dt><span class="zh">研究范围</span><span class="en">Scope</span></dt><dd><span class="zh" lang="zh-CN">双引擎研究 · 分部盈亏平衡试算</span><span class="en" lang="en">Two business engines · segment break-even</span></dd></div>
+          <div><dt><span class="zh">财务观察期</span><span class="en">Financial period</span></dt><dd><span class="zh" lang="zh-CN">2026 年第三季度</span><span class="en" lang="en">Q3 2026</span></dd></div>
+          <div><dt><span class="zh">案例时点</span><span class="en">Case date</span></dt><dd>2026-11-28</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="wrap reading">
+      <section class="page-section" id="business" aria-labelledby="business-title">
+        <h2 id="business-title"><span class="zh">生意怎样赚钱</span><span class="en">How the business makes money</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">手机与 AIoT 提供收入底座</span><span class="en" lang="en">Smartphone and AIoT provide the revenue base</span></h3><p><span class="zh" lang="zh-CN">手机和生活消费产品贡献硬件收入，互联网服务贡献广告、游戏等收入。第三季度互联网服务收入约占手机与 AIoT 分部的 11.3%，却贡献约 40.9% 的分部毛利。判断主业能否支撑投入，要同时看互联网服务毛利、硬件成本和分部经营开支。</span><span class="en" lang="en">Phones and lifestyle products generate hardware sales; internet services add advertising, gaming and other revenue. In Q3 internet services made up about 11.3% of segment sales and 40.9% of segment gross profit. The capacity to fund investment depends on service gross profit, hardware costs and segment operating expenses.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">汽车带来收入，AI 研发也要先投入</span><span class="en" lang="en">Vehicle sales add revenue while AI research requires upfront spending</span></h3><p><span class="zh" lang="zh-CN">创新业务分部涵盖新能源车、AI 和其他业务。第三季度新能源车收入约 227 亿元，其他相关业务约 12 亿元。交付量和售价决定收入，产品结构、元件成本、研发和营销决定毛利能否覆盖开支。</span><span class="en" lang="en">The new initiatives segment combines new energy vehicles, AI and other activities. Q3 NEV revenue was about RMB22.7 billion and other related revenue about RMB1.2 billion. Deliveries and pricing determine sales, while mix, component costs, research and marketing determine whether gross profit covers expenses.</span></p></article></div>
+      </section>
+      <section class="page-section" id="evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title"><span class="zh">公开披露与经营证据</span><span class="en">Filings and operating evidence</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">集团收入与经营利润</span><span class="en" lang="en">Group revenue and operating profit</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">1,072.40 亿元 / 65.72 亿元</span><span class="en" lang="en">RMB107.24bn / RMB6.57bn</span></strong><p><span class="zh" lang="zh-CN">第三季度集团收入同比下降 5.2%，经营利润同比下降 56.5%。</span><span class="en" lang="en">Q3 revenue fell 5.2% year over year and operating profit fell 56.5%.</span></p><a href="#source-xiaomi-q3"><span class="zh" lang="zh-CN">小米集团 2026 年第三季度业绩公告</span><span class="en" lang="en">Xiaomi Q3 2026 results announcement</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">手机 × AIoT 毛利率</span><span class="en" lang="en">Smartphone × AIoT gross margin</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">20.4% / 上年同期 22.1%</span><span class="en" lang="en">20.4% / 22.1% a year earlier</span></strong><p><span class="zh" lang="zh-CN">本季分部收入 833.56 亿元，毛利 170.29 亿元。手机毛利率从上年同期 11.1% 降至 9.2%。</span><span class="en" lang="en">Segment revenue was RMB83.36 billion and gross profit RMB17.03 billion. Smartphone gross margin fell from 11.1% to 9.2% year over year.</span></p><a href="#source-xiaomi-q3"><span class="zh" lang="zh-CN">小米集团 2026 年第三季度业绩公告</span><span class="en" lang="en">Xiaomi Q3 2026 results announcement</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">创新业务经营亏损</span><span class="en" lang="en">New initiatives loss from operations</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">约 34 亿元</span><span class="en" lang="en">About RMB3.4bn</span></strong><p><span class="zh" lang="zh-CN">披露分部收入 238.84 亿元，毛利润 45.85 亿元，毛利率 19.2%，经营开支约 80 亿元。该项亏损按分部毛利减经营开支计算。</span><span class="en" lang="en">The segment reported RMB23.88 billion of revenue, RMB4.59 billion of gross profit, a 19.2% gross margin, and about RMB8.0 billion of operating expenses. The company defines the loss as segment gross profit minus operating expenses.</span></p><a href="#source-xiaomi-q3"><span class="zh" lang="zh-CN">小米集团 2026 年第三季度业绩公告</span><span class="en" lang="en">Xiaomi Q3 2026 results announcement</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">创新业务资本开支</span><span class="en" lang="en">New initiatives capital expenditure</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">约 23 亿元</span><span class="en" lang="en">About RMB2.3bn</span></strong><p><span class="zh" lang="zh-CN">集团第三季度资本开支约 36 亿元。分部资本开支与当期经营开支各有口径，现金流重估还要跟踪营运资金与其他投入。</span><span class="en" lang="en">Group Q3 capital expenditure totaled about RMB3.6 billion. Segment operating expenses and capital spending use different measures. A cash-flow model also needs working capital and other investment assumptions.</span></p><a href="#source-xiaomi-q3"><span class="zh" lang="zh-CN">小米集团 2026 年第三季度业绩公告</span><span class="en" lang="en">Xiaomi Q3 2026 results announcement</span></a></article></div>
+      </section>
+      <section class="page-section" id="analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title"><span class="zh">证据如何改变估值判断</span><span class="en">How the evidence changes valuation</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">把主业利润和创新业务回报分开</span><span class="en" lang="en">Separate core earnings from new business returns</span></h3><p><span class="zh" lang="zh-CN">两块业务对产品结构和经营杠杆的反应不同。手机与 AIoT 的收入基数更大，硬件毛利率的小幅变动也会影响集团盈利。创新业务这一季每 100 元收入贡献约 19 元毛利，尚不足覆盖约 33 元经营开支。</span><span class="en" lang="en">The two businesses have different sensitivities to mix and operating leverage. The larger Smartphone × AIoT revenue base makes even small changes in hardware margins relevant to group earnings. New initiatives earned roughly RMB19 of gross profit per RMB100 of sales against roughly RMB33 of operating expenses.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">测算转正门槛</span><span class="en" lang="en">Test what it takes to break even</span></h3><p><span class="zh" lang="zh-CN">维持本季分部收入和约 80 亿元经营开支，毛利率约需达到 33.50% 才能覆盖开支。较高收入也能降低毛利率门槛，但扩产或研发提速可能推高费用。试算可独立调整收入、毛利率和开支来核对这个变化。</span><span class="en" lang="en">At disclosed segment sales and about RMB8.0 billion of spending, gross margin would need to reach about 33.50% to cover expenses. Higher revenue can lower the hurdle, while production or research expansion can raise expenses. The model lets you change revenue, margin and cost separately.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">拥有什么证据才重估</span><span class="en" lang="en">What would justify a revaluation?</span></h3><p><span class="zh" lang="zh-CN">更有说服力的证据是连续几个披露期内，创新业务毛利覆盖开支的程度提高，同时资本开支没有更快上升。主业也要继续跟踪手机、IoT 与互联网服务各自的毛利。把经营盈亏阈值接到集团折现模型时，需要另做现金流、资本桥和估值期限。</span><span class="en" lang="en">Stronger evidence would be successive disclosures showing improving gross profit coverage without faster capital spending. Track phone, IoT and internet-service margins separately as well. Valuing the group from this operating hurdle still requires cash-flow, balance sheet and horizon assumptions.</span></p></article></div>
+      </section>
+      <section class="page-section" id="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title"><span class="zh">交互试算</span><span class="en">Interactive valuation analysis</span></h2>
+        <noscript><p>交互试算需要 JavaScript。 / Enable JavaScript to use the calculators.</p></noscript>
+        <section class="study-lab" data-model="segment" aria-labelledby="lab-title-1"><h3 id="lab-title-1"><span class="zh" lang="zh-CN">创新业务分部盈亏平衡</span><span class="en" lang="en">New initiatives segment break-even</span></h3><p><span class="zh" lang="zh-CN">毛利＝收入×毛利率，经营盈亏＝毛利减经营开支，盈亏平衡毛利率＝经营开支÷收入。默认使用第三季度收入和披露的约数。</span><span class="en" lang="en">Gross profit equals revenue × gross margin. Subtract operating expenses to get the segment result. Break-even gross margin equals expenses ÷ revenue. Defaults use disclosed Q3 figures and rounded inputs.</span></p><div class="lab-layout"><div class="lab-fields"><label><span><span class="zh" lang="zh-CN">分部季度收入</span><span class="en" lang="en">Quarterly segment revenue</span> <small>RMBm</small></span><input type="number" step="any" min="1000" max="60000" inputmode="decimal" data-number="revenue" value="23883.6" required></label><label><span><span class="zh" lang="zh-CN">分部毛利率</span><span class="en" lang="en">Segment gross margin</span> <small>%</small></span><input type="number" step="any" min="0" max="60" inputmode="decimal" data-number="gross_margin" value="19.2" required></label><label><span><span class="zh" lang="zh-CN">分部季度经营开支</span><span class="en" lang="en">Quarterly segment operating expenses</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="18000" inputmode="decimal" data-number="expenses" value="8000" required></label></div><dl class="lab-results" aria-live="polite"><div><dt><span class="zh" lang="zh-CN">分部毛利</span><span class="en" lang="en">Segment gross profit</span> <small>RMBm</small></dt><dd><output data-result="gross_profit">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">分部经营盈亏</span><span class="en" lang="en">Segment result</span> <small>RMBm</small></dt><dd><output data-result="profit">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">盈亏平衡毛利率</span><span class="en" lang="en">Break-even gross margin</span> <small>%</small></dt><dd><output data-result="breakeven_margin">—</output></dd></div></dl></div><p class="lab-error" role="status" hidden></p><button data-reset type="button"><span class="zh" lang="zh-CN">恢复原假设</span><span class="en" lang="en">Reset assumptions</span></button><p class="lab-caveat"><span class="zh" lang="zh-CN">毛利率和经营开支为四舍五入数，默认结果接近公告的约 34 亿元亏损。此处求经营门槛，资本开支不进入经营开支。</span><span class="en" lang="en">Gross margin and operating expenses are rounded. The default approximates the disclosed RMB3.4 billion loss. The model isolates an operating hurdle, with capex separate.</span></p></section>
+      </section>
+      <section class="page-section" id="monitor" aria-labelledby="monitor-title">
+        <h2 id="monitor-title"><span class="zh">哪些新证据会让判断改变</span><span class="en">What would change the conclusion</span></h2>
+        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">分部毛利能否更快覆盖开支</span><span class="en" lang="en">Segment gross profit coverage</span></h3><p><span class="zh" lang="zh-CN">下一期分别比较创新业务毛利、研发与销售开支。交付量增加之后，确认毛利额的增幅能否超过经营开支。</span><span class="en" lang="en">Compare new initiatives gross profit, research spending and sales expenses at the next disclosure. Check whether gross profit outgrows operating expenses when deliveries rise.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">主业毛利与现金投入</span><span class="en" lang="en">Core margins and investment cash</span></h3><p><span class="zh" lang="zh-CN">拆解关键元件价格、产品结构与互联网服务毛利的变化。对照新业务资本开支，判断经营盈利改善能否转成现金。</span><span class="en" lang="en">Separate component prices and product mix from moves in internet-service gross profit. Compare margins with new-initiative capex to judge whether operating improvements translate to cash.</span></p></article></div>
+      </section>
+      <section class="page-section sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title"><span class="zh">原始资料</span><span class="en">Primary sources</span></h2>
+        <ol><li id="source-xiaomi-q3"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400538.pdf"><span class="zh" lang="zh-CN">小米集团 2026 年第三季度业绩公告</span><span class="en" lang="en">Xiaomi Q3 2026 results announcement</span></a><p><span class="zh" lang="zh-CN">2026 年 11 月 24 日发布。见摘要、业务回顾、第三季度同比财务回顾及分部附注。</span><span class="en" lang="en">Published November 24, 2026. See key highlights, business review, year-over-year financial review and the segment note.</span></p></li><li id="source-xiaomi-call"><a href="https://ir.mi.com/events/event-details/xiaomi-corporation-2026-third-quarter-results-announcement"><span class="zh" lang="zh-CN">小米集团第三季度业绩说明会入口</span><span class="en" lang="en">Xiaomi Q3 results event</span></a><p><span class="zh" lang="zh-CN">公司投资者关系页提供说明会和业绩简报。</span><span class="en" lang="en">The company investor-relations page links to the webcast and presentation.</span></p></li></ol>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap">
+    <a href="../../index.html#cases" data-home-link><span class="zh">返回案例库</span><span class="en">Back to the case library</span></a>
+    <p><span class="zh">历史案例与情景试算。实际交易与仓位由投资者决定。</span><span class="en">Historical case and scenario analysis. Actual trades and weights are the investor’s decision.</span></p>
+  </div></footer>
+  <script>/* Deterministic fixed-point arithmetic for the public case exercises. */
+(() => {
+  "use strict";
+
+  const digits = 24;
+  const scale = 10n ** BigInt(digits);
+  const hundred = 100n;
+  const product = (a, b) => a * b / scale;
+  const quotient = (a, b) => {
+    if (!b) throw new RangeError("denominator");
+    return a * scale / b;
+  };
+  const percent = (value) => value / hundred;
+  const abs = (value) => value < 0n ? -value : value;
+
+  function fixed(value) {
+    const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/u.exec(String(value));
+    if (!match) throw new RangeError("decimal");
+    const [, sign, whole, decimal, fraction] = match;
+    return (sign === "-" ? -1n : 1n) * (
+      BigInt(whole ?? "0") * scale + BigInt((decimal ?? fraction ?? "").slice(0, digits).padEnd(digits, "0"))
+    );
+  }
+
+  function perAds(v) {
+    const wacc = percent(v.wacc), perpetuity = percent(v.terminal_growth);
+    const fcffPerMargin = product(scale - percent(v.tax), percent(v.conversion));
+    if (wacc <= perpetuity || v.ads <= 0n || v.fx <= 0n || fcffPerMargin <= 0n) {
+      throw new RangeError("dcf_rates");
+    }
+    let revenue = v.revenue, discount = scale, revenuePV = 0n;
+    const annual = [];
+    for (let year = 0; year < 5; year += 1) {
+      revenue = product(revenue, scale + percent(v.growth));
+      discount = product(discount, scale + wacc);
+      revenuePV += quotient(revenue, discount);
+      annual.push(revenue);
+    }
+    const terminalPV = quotient(
+      quotient(product(revenue, scale + perpetuity), wacc - perpetuity), discount
+    );
+    const operatingPV = revenuePV + terminalPV;
+    const equityUnits = product(v.ads, v.fx);
+    const margin = percent(v.margin);
+    return {
+      per_ads: quotient(product(operatingPV, product(margin, fcffPerMargin)) + v.net_cash, equityUnits),
+      implied_margin: hundred * quotient(product(v.price, equityUnits) - v.net_cash, product(operatingPV, fcffPerMargin)),
+      y1_revenue: annual[0], y5_revenue: annual[4],
+      y1_fcff: product(annual[0], product(margin, fcffPerMargin)),
+      y5_fcff: product(annual[4], product(margin, fcffPerMargin)),
+      terminal_share: hundred * quotient(terminalPV, operatingPV)
+    };
+  }
+
+  const models = {
+    segment(v) {
+      const gross = product(v.revenue, percent(v.gross_margin));
+      return {gross_profit: gross, profit: gross - v.expenses, breakeven_margin: hundred * quotient(v.expenses, v.revenue)};
+    },
+    cash_capitalization(v) {
+      const cash = v.operating_cash - v.ppe - v.intangibles - v.lease;
+      const annualCash = product(cash, v.annual_factor);
+      return {period_cash: cash, annual_cash: annualCash, capitalized_cash: annualCash > 0n
+        ? quotient(annualCash, percent(v.discount)) : null};
+    },
+    inventory_cash(v) {
+      const daily = v.annual_cost / 365n;
+      const starting = product(daily, v.starting_days), ending = product(daily, v.scenario_days);
+      return {starting_balance: starting, scenario_balance: ending, cash_release: starting - ending};
+    },
+    reverse_fcff: perAds,
+    dso(v) {
+      const daily = quotient(v.revenue, v.period_days);
+      const starting = product(daily, v.starting_dso), ending = product(daily, v.scenario_dso);
+      return {per_day: daily, base_receivables: starting, scenario_receivables: ending, cash_tied: ending - starting};
+    },
+  };
+
+  function calculate(kind, entries) {
+    const values = Object.fromEntries(Object.entries(entries).map(([key, raw]) => [key, fixed(raw)]));
+    return models[kind](values);
+  }
+
+  function format(value) {
+    if (value === null) return "—";
+    const cents = (abs(value) * hundred + scale / 2n) / scale;
+    const whole = (cents / hundred).toString().replace(/\B(?=(\d{3})+(?!\d))/gu, ",");
+    const fraction = (cents % hundred).toString().padStart(2, "0");
+    return (value < 0n && cents ? "−" : "") + whole + "." + fraction;
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = {calculate, format};
+  if (typeof document === "undefined") return;
+
+  const lang = () => document.documentElement.lang === "en" ? "en" : "zh";
+  const boards = [...document.querySelectorAll("[data-model]")];
+  function refresh(board) {
+    const fields = [...board.querySelectorAll("[data-number]")];
+    const outputs = board.querySelectorAll("[data-result]");
+    const status = board.querySelector(".lab-error");
+    try {
+      for (const field of fields) field.setAttribute("aria-invalid", String(!field.validity.valid));
+      if (fields.some(field => !field.validity.valid)) throw new RangeError("control");
+      const inputs = Object.fromEntries(fields.map(field => [field.dataset.number, field.value]));
+      const result = calculate(board.dataset.model, inputs);
+      for (const output of outputs) output.textContent = format(result[output.dataset.result]);
+      status.hidden = true;
+    } catch (error) {
+      for (const output of outputs) output.textContent = "—";
+      status.textContent = lang() === "en"
+        ? "Check the input ranges. For DCF, WACC must exceed terminal growth."
+        : "请核对输入范围。DCF 折现率须高于永续增长率。";
+      status.hidden = false;
+    }
+  }
+
+  function setLanguage(language) {
+    document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+    const name = document.querySelector(".kicker ." + language);
+    if (name) document.title = name.textContent + (language === "en" ? " · AI Berkshire" : " · AI 伯克希尔");
+    for (const button of document.querySelectorAll("[data-language]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    }
+    for (const link of document.querySelectorAll("[data-home-link]")) {
+      const fragment = link.getAttribute("href").includes("#cases") ? "#cases" : "";
+      link.href = "../../index.html" + (language === "en" ? "?lang=en" : "") + fragment;
+    }
+    boards.forEach(refresh);
+  }
+
+  for (const button of document.querySelectorAll("[data-language]")) {
+    button.addEventListener("click", () => setLanguage(button.dataset.language));
+  }
+  for (const board of boards) {
+    board.addEventListener("input", () => refresh(board));
+    board.querySelector("[data-reset]").addEventListener("click", () => {
+      for (const field of board.querySelectorAll("[data-number]")) field.value = field.defaultValue;
+      refresh(board);
+    });
+  }
+  setLanguage(new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh");
+})();
+</script>
+</body>
+</html>

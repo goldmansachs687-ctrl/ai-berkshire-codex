@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-  <meta name="description" content="AI 伯克希尔结合长期估值、四角色取证、财报重估与组合风控的互动演示。">
-  <title>AI 伯克希尔 · 投研工作流演示</title>
+  <meta name="description" content="AI 伯克希尔公开投研站。了解财报取证、五法估值、反向 DCF、组合风控和财报后重估，阅读真实公司案例。">
+  <title>AI 伯克希尔 · 投研系统与公开案例</title>
   <style>:root {
   color-scheme: light;
   --page: #f6f4ef;
@@ -78,25 +78,34 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex="0"]:foc
 .quiet:hover, .secondary:not(:disabled):hover { background: #edf1eb; border-color: #8da79f; }
 .github-link { font-size: .9rem; font-weight: 650; color: var(--ink); }
 .hero-preview { background: var(--night); color: #dce6e7; padding: clamp(1.15rem, 2.8vw, 1.85rem); border-radius: .6rem; box-shadow: 0 12px 28px #203c4924; border: 1px solid #244854; }
-.preview-top { display: flex; justify-content: space-between; align-items: center; gap: .65rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #37525e; }
-.preview-top .eyebrow { color: #b9cece; }
-.preview-company { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .75rem; }
-.preview-company h2 { font-size: clamp(1.13rem, 2.4vw, 1.55rem); color: #fff; }
-.preview-symbol { color: #afc5cb; font-size: .76rem; letter-spacing: .062em; }
-.preview-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .9rem; }
-.preview-kpis div { display: grid; align-content: start; gap: .22rem; border-right: 1px solid #37525e; }
-.preview-kpis div:last-child { border: 0; padding-left: .45rem; }
-.preview-kpis dt { color: #b9cece; font-size: .82rem; }
-.preview-kpis dd { color: #fafdfc; font-size: clamp(1.03rem, 2.3vw, 1.56rem); font-weight: 670; margin: 0; }
-.preview-kpis dd.advantage { color: #a7dcc8; }
-.preview-date { font-size: .74rem; color: #b9cece; margin-top: 1rem; border-top: 1px solid #37525e; padding-top: .72rem; }
+.system-map h2 { color: #fff; font-size: 1.14rem; margin-bottom: .8rem; }
+.system-path { list-style: none; margin: 0; padding: 0; }
+.system-path li { padding: .62rem 0 .62rem 1.15rem; position: relative; }
+.system-path li + li { border-top: 1px solid #37525e; }
+.system-path li::before { content: ""; position: absolute; top: .88rem; left: 0; width: .48rem; height: .48rem; background: #9bd2be; border-radius: 50%; }
+.system-path li:last-child::before { background: #d7ae73; }
+.system-path h3 { color: #fafdfc; font-size: .92rem; }
+.system-path p { color: #c5d8d8; font-size: .84rem; margin-top: .2rem; }
 .pill { display: inline-flex; align-items: center; padding: .16rem .48rem; border-radius: .26rem; background: var(--green-pale); color: var(--green-dark); font-size: .72rem; font-weight: 690; }
-.pill-dark { color: #f2d2a2; background: #473b2e; }
 
 .workflow { padding-block: clamp(2.8rem, 6vw, 5rem); }
 .section-intro { margin-bottom: 1.45rem; }
 .section-intro h2 { font-size: clamp(1.72rem, 3.6vw, 2.52rem); margin-top: .38rem; letter-spacing: -.022em; }
 .section-intro > p:last-child:not(.eyebrow) { margin-top: .5rem; color: var(--muted); }
+.case-library { padding-block: clamp(2.45rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.case-card {
+  display: flex; flex-direction: column; align-items: flex-start; min-height: 10.25rem; gap: .36rem;
+  padding: 1rem 1.1rem; background: var(--paper); color: var(--body); text-decoration: none;
+  border: 1px solid var(--line); border-top: 3px solid #8ba59b; border-radius: .4rem;
+}
+.case-card:hover { border-color: #80a89a; background: #f7faf6; }
+.case-card h3 { font-size: 1.13rem; }
+.case-card p { color: var(--muted); font-size: .86rem; line-height: 1.48; }
+.case-symbol { color: var(--green-dark); font-size: .72rem; letter-spacing: .05em; font-weight: 690; }
+.case-action { color: var(--green-dark); font-weight: 680; font-size: .82rem; margin-top: auto; padding-top: .4rem; }
+.case-card:hover .case-action { text-decoration: underline; }
+.featured-case { grid-column: span 2; border-top-color: var(--green); }
 .journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin-bottom: .65rem; }
 .journey button {
   min-height: 3.05rem; padding: .55rem .72rem; display: flex; justify-content: center; align-items: center; gap: .5rem;
@@ -137,11 +146,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex="0"]:foc
 .ruler figcaption { display: grid; gap: .25rem; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; }
 .ruler figcaption span { color: var(--muted); font-size: .66rem; line-height: 1.25; }
 .ruler figcaption b { display: block; color: var(--ink); font-size: .68rem; font-weight: 690; margin-top: .18rem; }
-.hero-preview .ruler .track { stroke: #6d868b; }
-.hero-preview .ruler .segment, .hero-preview .ruler .mark { stroke: #90c3b7; }
-.hero-preview .ruler .quote { fill: #efc687; stroke: var(--night); }
-.hero-preview .ruler figcaption span { color: #bdcfd1; }
-.hero-preview .ruler figcaption b { color: #edf7f4; }
 
 .workbench-block { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .38rem; margin: .7rem 0 0; min-width: 0; }
 .workbench-block h4, .method-evidence h3 { margin-bottom: .45rem; }
@@ -186,7 +190,9 @@ tbody th { color: var(--ink); font-weight: 630; }
 .method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
 .method-grid article { border: 1px solid var(--line); border-radius: .38rem; background: #f7f8f2; padding: .72rem .8rem; }
 .model-code { display: inline-block; margin-bottom: .45rem; font-weight: 700; font-size: .71rem; letter-spacing: .08em; color: var(--green-dark); }
-.method-evidence { margin-top: .95rem; border-top: 1px solid #c9d3cd; padding-top: 1rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.method-evidence { margin-top: .95rem; border-top: 1px solid #c9d3cd; padding-top: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.05rem; }
+.method-note h3 { font-size: 1rem; }
+.method-note a { display: inline-block; margin-top: .4rem; font-size: .83rem; font-weight: 650; }
 .footer { color: #c5d7d7; background: var(--night); padding: 1.2rem 0; }
 .footer .content-width { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
 .footer span { color: #fff; font-size: .88rem; font-weight: 700; }
@@ -198,11 +204,13 @@ tbody th { color: var(--ink); font-weight: 630; }
   .peer-card { display: grid; grid-template-columns: 1.08fr 1fr; gap: 0 1rem; }
   .peer-card .ruler { grid-column: 2; grid-row: 1 / 3; align-self: center; }
   .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .content-width { width: calc(100% - 1.75rem); }
-  .topbar { min-height: 3.65rem; }
-  .top-links { display: none; }
+  .topbar { flex-wrap: wrap; padding-top: .65rem; gap: .46rem .65rem; }
+  .top-links { order: 3; flex-basis: 100%; justify-content: space-between; gap: .3rem; border-top: 1px solid #355361; }
+  .top-links a { display: flex; align-items: center; justify-content: center; min-height: 2.55rem; flex: 1; text-align: center; font-size: .76rem; line-height: 1.19; }
   .hero-inner, .research-grid, .principles { grid-template-columns: 1fr; }
   .hero-inner { padding-block: 2.3rem; }
   .hero h1 { max-width: 29rem; }
@@ -210,7 +218,7 @@ tbody th { color: var(--ink); font-weight: 630; }
   .journey button { justify-content: flex-start; }
   .research-grid { gap: 0; }
   .report-grid { grid-template-columns: 1fr; }
-  .method-evidence { align-items: flex-start; flex-direction: column; }
+  .method-evidence { grid-template-columns: 1fr; gap: .95rem; }
   .workflow-nav > .button { padding-inline: .55rem; font-size: .79rem; }
 }
 @media (max-width: 450px) {
@@ -218,6 +226,9 @@ tbody th { color: var(--ink); font-weight: 630; }
   .hero-actions { gap: .5rem; }
   .button { padding-inline: .7rem; }
   .step { padding: .75rem; }
+  .case-grid { grid-template-columns: 1fr; }
+  .featured-case { grid-column: auto; }
+  .case-card { min-height: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -227,7 +238,7 @@ tbody th { color: var(--ink); font-weight: 630; }
   .masthead, .workflow, .hero-actions, .hero-preview, .footer { display: none; }
   .hero-inner { display: block; padding: 0 0 1.2rem; }
   .methods { padding-block: 1.4rem; }
-  article, .method-evidence { break-inside: avoid; }
+  article, .case-card, .method-evidence { break-inside: avoid; }
 }
 </style>
 </head>
@@ -240,8 +251,9 @@ tbody th { color: var(--ink); font-weight: 630; }
         <span data-copy="brand">AI 伯克希尔</span>
       </a>
       <nav class="top-links" aria-label="页面导航" data-label="topNav">
+        <a href="#home" data-copy="navIntro">系统介绍</a>
+        <a href="#cases" data-copy="navCases">案例库</a>
         <a href="#demo" data-copy="navDemo">互动演示</a>
-        <a href="cases/mastercard/index.html" data-copy="caseLink">万事达卡案例</a>
         <a href="#methods" data-copy="methodLink">研究方法</a>
       </nav>
       <div class="languages" aria-label="语言 / Language">
@@ -254,28 +266,80 @@ tbody th { color: var(--ink); font-weight: 630; }
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-inner content-width">
         <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow" data-copy="heroKicker">AI 辅助的买方研究</p>
-          <h1 id="hero-title" data-copy="heroTitle">从安全边际，到哪条证据会改变判断</h1>
-          <p class="hero-lead" data-copy="heroLead">沿一个案例走完选股、估值、仓位试算和财报重估。先看生意值不值得长期持有，再看新证据是否伤及核心假设。</p>
+          <p class="eyebrow hero-eyebrow" data-copy="heroKicker">基本面投研系统</p>
+          <h1 id="hero-title" data-copy="heroTitle">从公开证据到可复算的投资判断</h1>
+          <p class="hero-lead" data-copy="heroLead">AI 伯克希尔把财报取证、独立多空和现金流估值放进同一套流程。读者可以检查关键证据、调整估值假设，再看新披露会怎样改变判断。</p>
           <div class="hero-actions">
-            <a class="button primary" href="#demo" data-copy="start">开始三分钟演示</a>
-            <a class="button quiet" href="cases/mastercard/index.html" data-copy="caseLink">万事达卡案例</a>
+            <a class="button primary" href="#cases" data-copy="browseCases">浏览真实案例</a>
+            <a class="button quiet" href="#demo" data-copy="start">试用投研沙盒</a>
             <a class="github-link" href="https://github.com/goldmansachs687-ctrl/ai-berkshire-codex" data-copy="github">GitHub ↗</a>
           </div>
         </div>
-        <aside class="hero-preview" aria-labelledby="preview-heading">
-          <div class="preview-top">
-            <span class="eyebrow" id="preview-heading" data-copy="previewTitle">案例估值快照</span>
-            <span class="pill pill-dark" data-copy="syntheticBadge">合成案例</span>
-          </div>
-          <div id="hero-snapshot"><noscript><p>启用 JavaScript 查看案例快照 / Enable JavaScript for the case snapshot.</p></noscript></div>
+        <aside class="hero-preview system-map" aria-labelledby="system-map-title">
+          <h2 id="system-map-title" data-copy="mapTitle">一项研究如何形成</h2>
+          <ol class="system-path">
+            <li>
+              <h3 data-copy="mapEvidenceTitle">取证与研究</h3>
+              <p data-copy="mapEvidence">查财报与公告，由商业、财务、行业、风险四角色独立取证。</p>
+            </li>
+            <li>
+              <h3 data-copy="mapValuationTitle">质询与估值</h3>
+              <p data-copy="mapValuation">结合 AIVA 分析与 LangGraph 多空复核，复算五法和反向 DCF。</p>
+            </li>
+            <li>
+              <h3 data-copy="mapRiskTitle">比较与风控</h3>
+              <p data-copy="mapRisk">比较同赛道的估值与赔率，再试算仓位、限额和压力损失。</p>
+            </li>
+            <li>
+              <h3 data-copy="mapReviewTitle">财报后重估</h3>
+              <p data-copy="mapReview">对照事前预测与首次可比实绩，判断该改参数还是重审前提。</p>
+            </li>
+          </ol>
         </aside>
+      </div>
+    </section>
+    <section class="case-library content-width" id="cases" aria-labelledby="cases-title">
+      <header class="section-intro">
+        <h2 id="cases-title" data-copy="casesTitle">公开案例库</h2>
+        <p data-copy="casesLead">从一个具体研究问题出发，沿原始出处核对经营证据，再在页面上试算假设。</p>
+      </header>
+      <div class="case-grid">
+        <a class="case-card" href="cases/xiaomi/index.html" data-case-link>
+          <span class="case-symbol">HKEX: 1810</span>
+          <h3 data-copy="caseXiaomiName">小米集团</h3>
+          <p data-copy="caseXiaomiBody">拆开手机、AIoT 与汽车业务，检验新业务的盈利门槛。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/pop-mart/index.html" data-case-link>
+          <span class="case-symbol">HKEX: 9992</span>
+          <h3 data-copy="casePopName">泡泡玛特</h3>
+          <p data-copy="casePopBody">从 IP、渠道和库存看增速，检验利润能留下多少现金。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/pdd/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: PDD</span>
+          <h3 data-copy="casePddName">拼多多</h3>
+          <p data-copy="casePddBody">从集团盈利与再投资入手，检验价格对应的经营要求。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card" href="cases/nvidia/index.html" data-case-link>
+          <span class="case-symbol">NASDAQ: NVDA</span>
+          <h3 data-copy="caseNvdaName">英伟达</h3>
+          <p data-copy="caseNvdaBody">把季度营收和应收账期放在一起，试算回款变化如何影响现金流。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
+        <a class="case-card featured-case" href="cases/mastercard/index.html" data-case-link>
+          <span class="case-symbol">NYSE: MA</span>
+          <h3 data-copy="caseMastercardName">万事达卡</h3>
+          <p data-copy="caseMastercardBody">从两条多空争点追到每股价值。五种估值方法均可调整参数并重新计算。</p>
+          <span class="case-action" data-copy="openCase">查看案例 →</span>
+        </a>
       </div>
     </section>
     <section class="workflow content-width" id="demo" aria-labelledby="demo-title">
       <div class="section-intro">
-        <p class="eyebrow" data-copy="demoKicker">研究流程演示</p>
-        <h2 id="demo-title" data-copy="demoTitle">同一家公司，四个研究决策</h2>
+        <p class="eyebrow" data-copy="demoKicker">投研沙盒</p>
+        <h2 id="demo-title" data-copy="demoTitle">用一个虚构标的走完四个研究环节</h2>
         <p data-copy="demoLead">这里的证券、报价、披露和组合均为虚构。实际交易与仓位由投资者决定。</p>
       </div>
       <noscript><p class="notice">请启用 JavaScript 进行演示 / Enable JavaScript to run the demo.</p></noscript>
@@ -1091,14 +1155,26 @@ tbody th { color: var(--ink); font-weight: 630; }
           <article><span class="model-code">EPV</span><h3 data-copy="epvTitle">强周期产能</h3><p data-copy="epvBody">用跨周期盈利与资产重置成本核对保守价值。</p></article>
         </div>
         <div class="method-evidence">
-          <div><h3 data-copy="checksTitle">每项判断都能回到它的依据</h3><p data-copy="checksBody">证据核验保留财期、币种和原文位置。预测检验冻结原预测，再用首次同口径披露和简单基准复查。</p></div>
-          <a class="button secondary" href="cases/mastercard/index.html" data-copy="publicCase">打开万事达卡完整案例 ↗</a>
+          <article class="method-note">
+            <h3 data-copy="fiveMethodsTitle">五种方法回答不同估值问题</h3>
+            <p data-copy="fiveMethodsBody">自由现金流折现、所有者收益／EPV、分部加总、前瞻企业价值倍数和前瞻 P/E，各自列出输入和适用条件。反向 DCF 用价格反推首年与第五年的经营条件。</p>
+            <a href="cases/mastercard/index.html#valuation" data-case-link data-copy="openValuation">打开五法试算 →</a>
+          </article>
+          <article class="method-note">
+            <h3 data-copy="checksTitle">证据、预测与交付</h3>
+            <p data-copy="checksBody">证据核验保留财期、币种和原文。事前锁定预测，披露后和实绩、简单基准对账。结果可写入三章研报、一页 IC Memo 或财报快评。</p>
+          </article>
+          <article class="method-note">
+            <h3 data-copy="portfolioTitle">从个股判断到组合风险</h3>
+            <p data-copy="portfolioBody">查看同赛道安全边际、赔率和仓位阶梯。用 Risk X-Ray 比较调仓前后的压力损失。模拟账本记录现金、限额、收益和归因。</p>
+            <a href="#demo" data-copy="openSandbox">打开投研沙盒 →</a>
+          </article>
         </div>
       </div>
     </section>
   </main>
   <footer class="footer">
-    <div class="content-width"><span data-copy="brand">AI 伯克希尔</span><p data-copy="footer">模拟研究仅供演示。实际交易与仓位由投资者决定。</p></div>
+    <div class="content-width"><span data-copy="brand">AI 伯克希尔</span><p data-copy="footer">公开案例和沙盒用于研究展示。实际交易与仓位由投资者决定。</p></div>
   </footer>
   <script id="case-fixture" type="application/json">{"schema_version":1,"synthetic":true,"hero_symbol":"DEMO-FW","quote_as_of":"2026-09-14T16:00:00-04:00","market":{"base_currency":"USD","nav":"1000000","cash":"850000","single_name_cap_pct":"18","sector_caps_pct":{"network_services":"25"},"sector_labels":{"network_services":"仓配网络软件"},"positions":{"DEMO-FW":{"price":"25","currency":"USD","fx_rate":"1","quantity":"1200","market_value":"30000","sector_group":"network_services"},"DEMO-QG":{"price":"30","currency":"USD","fx_rate":"1","quantity":"4000","market_value":"120000","sector_group":"network_services"}},"candidates":{"DEMO-FW":{"company":"霜纬联仓","company_en":"Frostweave Logistics","sector_group":"network_services","price":"25","currency":"USD","fx_rate":"1","bear":"18.545377","first_tier":"26.287704","base":"32.859630","bull":"43.731378"},"DEMO-QG":{"company":"港序系统","company_en":"Quayglyph Systems","sector_group":"network_services","price":"30","currency":"USD","fx_rate":"1","bear":"23","first_tier":"27.20","base":"34","bull":"39"},"DEMO-CR":{"company":"杉桥路由","company_en":"Cedarspan Routeware","sector_group":"network_services","price":"42","currency":"USD","fx_rate":"1","bear":"29","first_tier":"36","base":"45","bull":"55"}},"selected_symbol":"DEMO-FW","target_pct":"3"},"sector_labels_en":{"network_services":"Warehouse network software"},"pitch":{"zh":"霜纬联仓靠仓库订阅和订单量收费。25 美元的报价隐含未来五年收入年增约 6.8%。基准情景仍需证明，新增仓库能留住客户、用原有系统多接单，并按原付款条件收到现金。","en":"Frostweave earns warehouse subscriptions and per-order fees. At $25, the price implies about 6.8% annual revenue growth over five years. The base case still depends on new sites retaining customers, processing more orders on the existing platform, and collecting cash on original terms."},"roles":[{"id":"business","title":{"zh":"商业分析","en":"Business"},"finding":{"zh":"续约的 100 个样本客户里，94 个仍使用同一套排程和对账流程。更换系统要重做接口、培训和仓内异常处理，迁移成本来自实际工作量。","en":"Of 100 customers up for renewal, 94 kept the same scheduling and reconciliation workflows. Switching requires new integrations, training, and exception handling in the warehouse."},"source_id":"F01"},{"id":"financial","title":{"zh":"财务分析","en":"Financial"},"finding":{"zh":"近十二个月收入为 1.20 亿美元。前季现金转化率为 88%，后续 90% 的基准假设需要现有客户续约并按期回款。现金转化按企业自由现金流除以税后经营利润计算。","en":"Trailing revenue was $120 million. Last quarter converted 88% of after-tax operating profit to free cash flow. The 90% base assumption depends on renewals and on-time collections."},"source_id":"F02"},{"id":"industry","title":{"zh":"行业研究","en":"Industry"},"finding":{"zh":"两份仓储运营样本都显示处理量增长，但冷链客户的扩仓排期变长。订单量向上可以支持需求判断，确认收入仍要看部署时点。","en":"Both warehouse samples show higher throughput, while cold-chain expansions take longer to schedule. Volumes support the demand case. Deployment dates still drive revenue recognition."},"source_id":"F03"},{"id":"risk","title":{"zh":"风险评估","en":"Risk"},"finding":{"zh":"部分扩仓合同把账期从 30 天改到 60 天。收入能如期确认，现金可能推迟，下一季应把回款与收入分开跟踪。","en":"Some expansion contracts moved from 30- to 60-day terms. Revenue can stay on schedule while collections slip, so the next review needs a separate payment check."},"source_id":"F04"}],"debate":[{"title":{"zh":"迁移成本能撑住 14% 增长吗？","en":"Do switching costs support 14% growth?"},"bull":{"zh":"94% 的样本续约率和两份扩仓样本支持既有客户继续增购。","en":"A 94% sample renewal rate and two expansion samples support further sales to existing customers."},"bear":{"zh":"续约只能保住存量，跨仓上线变慢可能拖累增量。保守情景把五年收入增速降到 5%。","en":"Renewals defend the installed base. Slower site rollouts can still reduce incremental sales. The bear case uses 5% five-year revenue growth."},"resolution":{"zh":"保留有条件的 14% 基准增长。下季按上线仓数与已确认收入复核。","en":"Keep 14% growth as a conditional base. Recheck live sites against recognized revenue next quarter."},"source_id":"F03"},{"title":{"zh":"增量利润能按期变成现金吗？","en":"How much incremental profit arrives as cash?"},"bull":{"zh":"前季现金转化为 88%，订阅收费和预收能支撑 90% 的基准假设。","en":"Prior-quarter conversion was 88%. Recurring fees and prepayments support a 90% base assumption."},"bear":{"zh":"扩仓合同给出 60 天账期。收入即使兑现，增量资金也可能长期占在应收账款。","en":"Expansion contracts carry 60-day payment terms. Incremental cash can remain tied up in receivables even when revenue comes through."},"resolution":{"zh":"保留回款核验。单季低于预测先重估，连续两季现金转化低于 80% 才触发既定证伪红线。","en":"Check collections separately. A miss prompts a valuation review. The thesis fails after two consecutive quarters below 80% cash conversion."},"source_id":"F04"}],"reverse_dcf":{"fixed":{"zh":"用 2026-09-14 收盘 25.00 美元反解，固定折现率 10%、永续增速 2.5%、净现金按 80% 计入、基准现金转化率 90%。","en":"Solve against the $25.00 close on 2026-09-14, holding the discount rate at 10%, terminal growth at 2.5%, recognized net cash at 80%, and base cash conversion at 90%."},"rows":[{"label":{"zh":"Y1 收入","en":"Y1 revenue"},"unit":"USDm","implied":"128.152064","consensus":"132.600000","our_base":"136.800000"},{"label":{"zh":"Y5 收入","en":"Y5 revenue"},"unit":"USDm","implied":"166.687504","consensus":"197.693612","our_base":"231.049750"},{"label":{"zh":"未来五年收入年复合增速","en":"Five-year revenue CAGR"},"unit":"%","implied":"6.793387","consensus":"10.5","our_base":"14"}],"interpretation":{"zh":"固定现金转化后，现价隐含增速低于合成卖方中位情景。分歧集中在新增仓能否按期上线，以及增量收入能否及时回款。","en":"At fixed cash conversion, the quote implies slower growth than the synthetic median estimate. The dispute is whether new sites go live on time and whether the extra revenue converts to cash."}},"report":[{"title":{"zh":"第一章｜生意与护城河","en":"1. Business and moat"},"text":{"zh":"仓库把排程、异常处理和对账接到同一系统，续约靠日常工作流。继续跟踪客户在续约后是否把新仓也接进来。","en":"Scheduling, exception handling, and reconciliation share one system. The renewal test is whether customers also deploy the platform in their new warehouses."}},{"title":{"zh":"第二章｜现价与价值","en":"2. Price and value"},"text":{"zh":"按五年现金流折现加谨慎计入的净现金，用不同的扩仓增速与回款效率求保守、基准和顺利价值。用同一模型反解 25 美元需要的收入增速。","en":"Discount five years of cash flow and credit only part of net cash. Vary rollout growth and collection efficiency across three cases, then solve the same model for the revenue growth implied by $25."}},{"title":{"zh":"第三章｜跟踪与证伪","en":"3. Monitoring and thesis failure"},"text":{"zh":"每季把仓库上线、同口径收入与现金转化放在一起复查。单季转化不及预期调整估值，连续两季低于 80% 则撤回原持有逻辑。","en":"Review live sites, comparable revenue, and cash conversion together each quarter. A single miss changes the valuation review. Two consecutive quarters below 80% invalidate the holding thesis."}}],"earnings":{"period":"2026 Q3","freeze_as_of":"2026-09-14T16:00:00-04:00","release_as_of":"2026-11-06T08:00:00-05:00","source_id":"F06","metrics":[{"label":{"zh":"单季收入","en":"Quarterly revenue"},"unit":"USDm","forecast":"35","baseline":"32","actual":"35"},{"label":{"zh":"单季现金转化率","en":"Quarterly cash conversion"},"unit":"%","forecast":"90","baseline":"88","actual":"84"}],"updated_valuation":{"bear":"18.545377","first_tier":"24.631191","base":"30.788988","bull":"43.731378"},"parameter":{"label":{"zh":"基准现金转化率","en":"Base cash conversion"},"before":"90","after":"84","unit":"%"},"decision":{"zh":"触发重估。收入兑现，回款弱于预期。把基准现金转化率下调至 84%，作为回款改善前的重估情景，增长假设和两端情景不动。一档线从 26.29 降至 24.63 美元，冻结报价 25.00 美元失去一档价格余量，保留观察。","en":"Re-underwrite. Revenue met the forecast, but collections lagged. Use 84% cash conversion in the revised base pending collection evidence. Growth and the bear and bull cases stay fixed. The first price threshold falls from $26.29 to $24.63, leaving the frozen $25.00 quote above it."},"redline":{"zh":"证伪线为同口径现金转化连续两季低于 80%。Q2 为 88%，Q3 为 84%，本次未触发。","en":"Thesis failure requires two consecutive quarters below 80% cash conversion on the same basis. Q2 was 88% and Q3 was 84%. The threshold was not triggered."}},"sources":{"F01":{"title":{"zh":"虚构续约样本","en":"Synthetic renewal sample"},"note":{"zh":"本例固定的 100 个到期客户中，94 个续约，按客户数计算。","en":"Of 100 accounts in the fictional cohort, 94 renewed. The rate is measured by customer count."}},"F02":{"title":{"zh":"虚构经营底稿","en":"Synthetic operating worksheet"},"note":{"zh":"近十二个月收入 120 百万美元。Q2 收入 32 百万美元，企业自由现金流 5.28 百万美元，税后经营利润 6 百万美元。","en":"Trailing revenue was $120 million. Q2 revenue was $32 million, free cash flow to the firm was $5.28 million, and after-tax operating profit was $6 million."}},"F03":{"title":{"zh":"虚构行业交叉核对","en":"Synthetic sector cross-check"},"note":{"zh":"两份虚构的仓储运营样本记录订单量增长。冷链扩仓安装周期由四周延到六周。","en":"Two fictional warehouse samples show order growth. Installation lead time for cold-chain expansions increased from four to six weeks."}},"F04":{"title":{"zh":"虚构合同摘录","en":"Synthetic contract extracts"},"note":{"zh":"标准付款期为 30 天。审阅的四份扩仓合同中两份约定 60 天。","en":"Standard payment terms are 30 days. Two out of four fictional expansion contracts specify 60 days."}},"F05":{"title":{"zh":"事前合成预测快照","en":"Synthetic pre-release snapshot"},"note":{"zh":"9 月 14 日冻结本方 Q3 预测。简单基准取 Q2 原值，情景对照使用三份合成卖方路径的中位值。","en":"The Q3 forecast is frozen on 14 September. The simple benchmark carries forward Q2, and the consensus column uses the median of three synthetic sell-side paths."}},"F06":{"title":{"zh":"虚构第三季披露","en":"Synthetic Q3 release"},"note":{"zh":"Q3 收入 35 百万美元，企业自由现金流 5.88 百万美元，税后经营利润 7 百万美元，现金转化 84%。","en":"Q3 revenue was $35 million, free cash flow to the firm was $5.88 million, and after-tax operating profit was $7 million, giving 84% conversion."}}},"model":{"years":5,"wacc":"0.10","terminal_growth":"0.025","terminal_incremental_roic":"0.30","revenue_usdm":"120","nopat_margin":"0.21","net_cash_usdm":"36","net_cash_credit":"0.80","shares_m":"16","consensus_growth_inputs":["0.095","0.105","0.115"],"cash_conversion_floor_pct":"80","quarters_to_invalidate":2,"scenarios":{"bear":{"revenue_growth":"0.05","cash_conversion":"0.70"},"base":{"revenue_growth":"0.14","cash_conversion":"0.90"},"bull":{"revenue_growth":"0.21","cash_conversion":"0.96"}}}}</script>
   <script>(() => {
@@ -1108,17 +1184,40 @@ tbody th { color: var(--ink); font-weight: 630; }
     skip: ["跳至正文", "Skip to content"],
     brand: ["AI 伯克希尔", "AI Berkshire"],
     topNav: ["页面导航", "Site navigation"],
+    navIntro: ["系统介绍", "Overview"],
+    navCases: ["案例库", "Cases"],
     navDemo: ["互动演示", "Interactive demo"],
     methodLink: ["研究方法", "Methodology"],
-    heroKicker: ["AI 辅助的买方研究", "AI-assisted buy-side research"],
-    heroTitle: ["从安全边际，到哪条证据会改变判断", "From margin of safety to what would change your mind"],
-    heroLead: ["沿一个案例走完选股、估值、仓位试算和财报重估。先看生意值不值得长期持有，再看新证据是否伤及核心假设。", "Follow one case from screening and valuation to position sizing and earnings review. Decide whether the business merits long-term ownership, then test that judgment against new evidence."],
-    start: ["开始三分钟演示", "Start the three-minute demo"],
+    heroKicker: ["基本面投研系统", "Fundamental equity research"],
+    heroTitle: ["从公开证据到可复算的投资判断", "From public evidence to a thesis you can test"],
+    heroLead: ["AI 伯克希尔把财报取证、独立多空和现金流估值放进同一套流程。读者可以检查关键证据、调整估值假设，再看新披露会怎样改变判断。", "AI Berkshire connects primary-source research, independent opposing views and cash-flow valuation. Check the evidence, adjust the assumptions and see which new disclosures would change the thesis."],
+    browseCases: ["浏览真实案例", "Browse real cases"],
+    start: ["试用投研沙盒", "Try the research sandbox"],
     github: ["GitHub ↗", "GitHub ↗"],
-    previewTitle: ["案例估值快照", "Case valuation snapshot"],
-    syntheticBadge: ["合成案例", "Synthetic case"],
-    demoKicker: ["研究流程演示", "Research workflow"],
-    demoTitle: ["同一家公司，四个研究决策", "One company, four research decisions"],
+    mapTitle: ["一项研究如何形成", "How a thesis is built"],
+    mapEvidenceTitle: ["取证与研究", "Primary-source research"],
+    mapEvidence: ["查财报与公告，由商业、财务、行业、风险四角色独立取证。", "Four researchers cover the business, financials, industry and risks independently using filings and releases."],
+    mapValuationTitle: ["质询与估值", "Debate and valuation"],
+    mapValuation: ["结合 AIVA 分析与 LangGraph 多空复核，复算五法和反向 DCF。", "Use AIVA analysis and LangGraph bull and bear debate to test five valuation methods and the reverse DCF."],
+    mapRiskTitle: ["比较与风控", "Relative value and portfolio risk"],
+    mapRisk: ["比较同赛道的估值与赔率，再试算仓位、限额和压力损失。", "Compare valuations and payoffs across peers, then test sizing, limits and stressed losses."],
+    mapReviewTitle: ["财报后重估", "Earnings review"],
+    mapReview: ["对照事前预测与首次可比实绩，判断该改参数还是重审前提。", "Compare frozen forecasts with the first comparable results and decide which assumptions or thesis conditions to revisit."],
+    casesTitle: ["公开案例库", "Public case library"],
+    casesLead: ["从一个具体研究问题出发，沿原始出处核对经营证据，再在页面上试算假设。", "Start with a research question, inspect the operating evidence at its source, and test the assumptions in your browser."],
+    openCase: ["查看案例 →", "Read the case →"],
+    caseXiaomiName: ["小米集团", "Xiaomi"],
+    caseXiaomiBody: ["拆开手机、AIoT 与汽车业务，检验新业务的盈利门槛。", "Examine smartphones, AIoT and vehicles separately to test what it takes for the new business to be profitable."],
+    casePopName: ["泡泡玛特", "POP MART"],
+    casePopBody: ["从 IP、渠道和库存看增速，检验利润能留下多少现金。", "Trace growth through IP, channels and inventory to test how much profit turns into cash."],
+    casePddName: ["拼多多", "PDD Holdings"],
+    casePddBody: ["从集团盈利与再投资入手，检验价格对应的经营要求。", "Start from group earnings and reinvestment to test the operating assumptions behind a price."],
+    caseNvdaName: ["英伟达", "NVIDIA"],
+    caseNvdaBody: ["把季度营收和应收账期放在一起，试算回款变化如何影响现金流。", "Compare quarterly revenue with collection days and test what a change in collections means for cash flow."],
+    caseMastercardName: ["万事达卡", "Mastercard"],
+    caseMastercardBody: ["从两条多空争点追到每股价值。五种估值方法均可调整参数并重新计算。", "Trace two bull and bear disputes to per-share value. Adjust inputs and rerun all five valuation methods."],
+    demoKicker: ["投研沙盒", "Research sandbox"],
+    demoTitle: ["用一个虚构标的走完四个研究环节", "Four research decisions with a fictional company"],
     demoLead: ["这里的证券、报价、披露和组合均为虚构。实际交易与仓位由投资者决定。", "Securities, prices, disclosures and the portfolio in this demo are fictional. Actual trades and position sizes are the investor’s decision."],
     stepsNav: ["案例步骤", "Case steps"],
     tabScreen: ["晨会筛选", "Screen"],
@@ -1155,11 +1254,15 @@ tbody th { color: var(--ink); font-weight: 630; }
     roeBody: ["把可持续净资产回报与权益成本对照，结合资本约束估值。", "Value sustainable return on equity against the cost of equity and capital requirements."],
     epvTitle: ["强周期产能", "Deeply cyclical capacity"],
     epvBody: ["用跨周期盈利与资产重置成本核对保守价值。", "Cross-check conservative value using through-cycle earnings and replacement cost."],
-    checksTitle: ["每项判断都能回到它的依据", "Trace each judgment back to its evidence"],
-    checksBody: ["证据核验保留财期、币种和原文位置。预测检验冻结原预测，再用首次同口径披露和简单基准复查。", "Evidence checks retain period, currency and the original source. Freeze the forecast, then assess it against the first comparable disclosure and a simple benchmark."],
-    caseLink: ["万事达卡案例", "Mastercard case"],
-    publicCase: ["打开万事达卡完整案例 ↗", "Open the full Mastercard case ↗"],
-    footer: ["模拟研究仅供演示。实际交易与仓位由投资者决定。", "Illustrative research only. Actual trades and position sizes are the investor’s decision."],
+    fiveMethodsTitle: ["五种方法回答不同估值问题", "Five methods answer different valuation questions"],
+    fiveMethodsBody: ["自由现金流折现、所有者收益／EPV、分部加总、前瞻企业价值倍数和前瞻 P/E，各自列出输入和适用条件。反向 DCF 用价格反推首年与第五年的经营条件。", "Discounted free cash flow, owner earnings / EPV, sum of the parts, forward enterprise multiples and forward P/E have different inputs and use cases. Reverse DCF solves for the operating conditions implied by a price in years one and five."],
+    openValuation: ["打开五法试算 →", "Try the five valuation methods →"],
+    checksTitle: ["证据、预测与交付", "Evidence, forecasts and deliverables"],
+    checksBody: ["证据核验保留财期、币种和原文。事前锁定预测，披露后和实绩、简单基准对账。结果可写入三章研报、一页 IC Memo 或财报快评。", "Retain the period, currency and original source. Freeze forecasts and reconcile them against reported results and a simple benchmark. Deliver a three-chapter report, a one-page IC memo or an earnings review."],
+    portfolioTitle: ["从个股判断到组合风险", "From single-stock research to portfolio risk"],
+    portfolioBody: ["查看同赛道安全边际、赔率和仓位阶梯。用 Risk X-Ray 比较调仓前后的压力损失。模拟账本记录现金、限额、收益和归因。", "Compare margins of safety, payoff ratios and sizing tiers across peers. Risk X-Ray compares stressed losses before and after a resize. The simulated ledger tracks cash, limits, returns and attribution."],
+    openSandbox: ["打开投研沙盒 →", "Open the research sandbox →"],
+    footer: ["公开案例和沙盒用于研究展示。实际交易与仓位由投资者决定。", "Public cases and the sandbox demonstrate the research process. Actual trades and position sizes are the investor’s decision."],
     quote: ["报价", "Quote"],
     quoteDate: ["报价时点", "Quote as of"],
     discount: ["基准折价", "Discount to base"],
@@ -1272,12 +1375,6 @@ tbody th { color: var(--ink); font-weight: 630; }
   }
 
   function renderQuotes() {
-    const metrics = screenMetrics(currentCase);
-    $("#hero-snapshot").innerHTML = `<div class="preview-company">
-      <h2>${safe(tickerName(currentCase))}</h2><span class="preview-symbol">${safe(fixture.hero_symbol)}</span>
-      </div><dl class="preview-kpis"><div><dt>${tr("quote")}</dt><dd>${measure(currentCase.price, currentCase.currency)}</dd></div>
-      <div><dt>${tr("discount")}</dt><dd class="advantage">${metrics.margin}</dd></div></dl>
-      ${drawRuler(currentCase)}<p class="preview-date">${tr("quoteDate")} · ${safe(timestamp(fixture.quote_as_of))}</p>`;
     const sectorNames = lang === "zh" ? fixture.market.sector_labels : fixture.sector_labels_en;
     const cards = Object.entries(fixture.market.candidates).map(([symbol, record]) => {
       const hero = symbol === fixture.hero_symbol;
@@ -1399,7 +1496,7 @@ tbody th { color: var(--ink); font-weight: 630; }
     const open = new Set([...document.querySelectorAll("[data-detail][open]")].map((item) => item.dataset.detail));
     lang = locale;
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
-    document.title = locale === "zh" ? "AI 伯克希尔 · 投研工作流演示" : "AI Berkshire · Research Workflow Demo";
+    document.title = locale === "zh" ? "AI 伯克希尔 · 投研系统与公开案例" : "AI Berkshire · Research System and Public Cases";
     document.querySelectorAll("[data-copy]").forEach((element) => { element.textContent = tr(element.dataset.copy); });
     document.querySelectorAll("[data-label]").forEach((element) => {
       element.setAttribute("aria-label", tr(element.dataset.label));
@@ -1410,8 +1507,10 @@ tbody th { color: var(--ink); font-weight: 630; }
     document.querySelectorAll("[data-risk-lang]").forEach((block) => {
       block.hidden = block.dataset.riskLang !== locale;
     });
-    document.querySelectorAll('a[href^="cases/mastercard/index.html"]').forEach((link) => {
-      link.href = "cases/mastercard/index.html" + (locale === "en" ? "?lang=en" : "");
+    document.querySelectorAll("a[data-case-link]").forEach((link) => {
+      const [page, fragment] = link.getAttribute("href").split("#", 2);
+      const [path] = page.split("?", 1);
+      link.href = path + (locale === "en" ? "?lang=en" : "") + (fragment ? "#" + fragment : "");
     });
     renderQuotes();
     renderResearch();
