@@ -24,6 +24,8 @@ The demo uses fictional securities, synthetic valuations, and a simulated portfo
 
 ## Mastercard / 万事达卡
 
+**[Open the interactive case · 打开完整互动案例](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/cases/mastercard/)**
+
 **Can public evidence support slower growth in Mastercard’s services business?** Berkshire Team tests the two sides’ claims against the evidence and reruns the DCF with one assumption changed at a time.
 
 **公开证据支持下调万事达卡增值服务的增长预期吗？** 伯克希尔团队核对多空双方的依据，每次只改一项假设，再复算现金流折现估值（DCF）。
