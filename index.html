@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <meta name="description" content="AI 伯克希尔结合长期估值、四角色取证、财报重估与组合风控的互动演示。">
+  <title>AI 伯克希尔 · 投研工作流演示</title>
+  <style>:root {
+  color-scheme: light;
+  --page: #f6f4ef;
+  --paper: #fffdf8;
+  --ink: #102b3b;
+  --body: #2d4654;
+  --muted: #536775;
+  --line: #d7dedb;
+  --green: #126b5e;
+  --green-dark: #085044;
+  --green-pale: #e4f1eb;
+  --brass: #b98b52;
+  --night: #132d3c;
+  --soft-white: #e5f0ee;
+  --measure: 73rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--body); line-height: 1.6; }
+h1, h2, h3, h4, p, figure, dl { margin: 0; }
+h1, h2, h3, h4 { color: var(--ink); font-weight: 720; line-height: 1.19; }
+p, dd { overflow-wrap: anywhere; }
+a { color: var(--green-dark); text-underline-offset: .25em; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--green); outline-offset: 4px;
+}
+
+.content-width { width: min(var(--measure), calc(100% - 3.2rem)); margin-inline: auto; }
+.skip { position: absolute; z-index: 4; inset: .5rem auto auto .5rem; padding: .5rem 1rem; background: var(--paper); }
+.skip:not(:focus) { transform: translateY(-200%); }
+.masthead { background: var(--night); color: var(--soft-white); border-bottom: 1px solid #355361; }
+.masthead :focus-visible { outline-color: #a3d1c4; }
+.topbar { min-height: 4.4rem; display: flex; align-items: center; gap: clamp(.7rem, 2.8vw, 2rem); }
+.wordmark { display: inline-flex; align-items: center; gap: .7rem; color: inherit; font-weight: 700; letter-spacing: .02em; text-decoration: none; flex: 1; }
+.wordmark svg { color: #cba266; flex: 0 0 auto; }
+.top-links { display: flex; gap: clamp(.75rem, 2.2vw, 1.6rem); }
+.top-links a { color: #d4e2e4; font-size: .86rem; text-decoration: none; }
+.top-links a:hover { color: #fff; text-decoration: underline; }
+.languages { display: flex; padding: 2px; border: 1px solid #496472; border-radius: .35rem; }
+.languages button { background: transparent; color: #dbe9e8; border: 0; min-height: 2rem; padding: 0 .54rem; font-size: .75rem; border-radius: .23rem; }
+.languages button[aria-pressed="true"] { color: #fff; background: #2b4e5c; }
+
+.hero {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(115deg, transparent 42%, rgba(230, 235, 228, .75)),
+    repeating-linear-gradient(0deg, transparent 0 34px, rgba(40, 72, 81, .041) 35px 36px);
+}
+.hero-inner {
+  padding-block: clamp(3.1rem, 7vw, 6.3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  align-items: center;
+}
+.eyebrow { color: var(--green-dark); font-size: .76rem; font-weight: 730; letter-spacing: .105em; text-transform: uppercase; }
+.hero-eyebrow { display: flex; align-items: center; gap: .65rem; margin-bottom: .95rem; }
+.hero-eyebrow::before { width: 1.55rem; height: 2px; background: var(--brass); content: ""; }
+.hero h1 { font-size: clamp(2.28rem, 5.1vw, 4.38rem); letter-spacing: -.035em; text-wrap: balance; }
+.hero-lead { margin-top: 1.3rem; font-size: clamp(.99rem, 1.75vw, 1.18rem); color: #425965; max-width: 37rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-top: 1.75rem; }
+.button { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid transparent; border-radius: .35rem; font-weight: 660; font-size: .9rem; }
+.primary { background: var(--green-dark); color: #fff; }
+.primary:not(:disabled):hover { background: #143b33; }
+.quiet, .secondary { border-color: #c1ccc9; color: var(--ink); background: transparent; }
+.quiet:hover, .secondary:not(:disabled):hover { background: #edf1eb; border-color: #8da79f; }
+.github-link { font-size: .9rem; font-weight: 650; color: var(--ink); }
+.hero-preview { background: var(--night); color: #dce6e7; padding: clamp(1.15rem, 2.8vw, 1.85rem); border-radius: .6rem; box-shadow: 0 12px 28px #203c4924; border: 1px solid #244854; }
+.preview-top { display: flex; justify-content: space-between; align-items: center; gap: .65rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #37525e; }
+.preview-top .eyebrow { color: #b9cece; }
+.preview-company { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .75rem; }
+.preview-company h2 { font-size: clamp(1.13rem, 2.4vw, 1.55rem); color: #fff; }
+.preview-symbol { color: #afc5cb; font-size: .76rem; letter-spacing: .062em; }
+.preview-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .9rem; }
+.preview-kpis div { display: grid; align-content: start; gap: .22rem; border-right: 1px solid #37525e; }
+.preview-kpis div:last-child { border: 0; padding-left: .45rem; }
+.preview-kpis dt { color: #b9cece; font-size: .82rem; }
+.preview-kpis dd { color: #fafdfc; font-size: clamp(1.03rem, 2.3vw, 1.56rem); font-weight: 670; margin: 0; }
+.preview-kpis dd.advantage { color: #a7dcc8; }
+.preview-date { font-size: .74rem; color: #b9cece; margin-top: 1rem; border-top: 1px solid #37525e; padding-top: .72rem; }
+.pill { display: inline-flex; align-items: center; padding: .16rem .48rem; border-radius: .26rem; background: var(--green-pale); color: var(--green-dark); font-size: .72rem; font-weight: 690; }
+.pill-dark { color: #f2d2a2; background: #473b2e; }
+
+.workflow { padding-block: clamp(2.8rem, 6vw, 5rem); }
+.section-intro { margin-bottom: 1.45rem; }
+.section-intro h2 { font-size: clamp(1.72rem, 3.6vw, 2.52rem); margin-top: .38rem; letter-spacing: -.022em; }
+.section-intro > p:last-child:not(.eyebrow) { margin-top: .5rem; color: var(--muted); }
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin-bottom: .65rem; }
+.journey button {
+  min-height: 3.05rem; padding: .55rem .72rem; display: flex; justify-content: center; align-items: center; gap: .5rem;
+  background: #ecece5; border: 1px solid #d5dcd9; border-radius: .36rem; color: var(--ink); line-height: 1.3; text-align: left;
+}
+.journey button span { color: #4e6671; font-size: .73rem; }
+.journey button strong { font-size: .88rem; font-weight: 670; }
+.journey button:hover { border-color: #8aa79f; }
+.journey button[aria-selected="true"] { background: var(--night); border-color: var(--night); color: white; }
+.journey button[aria-selected="true"] span { color: #e0bc7f; }
+.workflow-shell { background: var(--paper); border: 1px solid var(--line); border-radius: .55rem; }
+.step { padding: clamp(1rem, 3.2vw, 2rem); }
+.step-heading { margin-bottom: 1.25rem; }
+.step-heading h3 { font-size: clamp(1.27rem, 2.7vw, 1.72rem); }
+.step-heading p { margin-top: .38rem; color: var(--muted); max-width: 60rem; }
+.workflow-nav {
+  border-top: 1px solid var(--line); padding: .8rem clamp(1rem, 3.2vw, 2rem);
+  display: flex; align-items: center; justify-content: space-between; gap: .4rem;
+}
+.workflow-nav span { color: var(--muted); font-size: .8rem; text-align: center; }
+.peer-grid { display: grid; gap: .65rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.peer-card { background: var(--paper); padding: .85rem; border: 1px solid var(--line); border-radius: .36rem; }
+.peer-card.case { border-color: #8cb5a8; box-shadow: inset 0 3px var(--green); background: #f6faf6; }
+.peer-heading { display: flex; justify-content: space-between; gap: .45rem; align-items: start; }
+.peer-heading h4 { font-size: 1rem; }
+.peer-heading p { color: var(--muted); font-size: .75rem; margin-top: .18rem; }
+.sector-line { font-size: .84rem; color: var(--muted); margin-bottom: .6rem; }
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .7rem; margin-top: .7rem; }
+.metric-grid div { display: grid; gap: .2rem; align-content: start; }
+.metric-grid dt { font-size: .74rem; color: var(--muted); }
+.metric-grid dd { margin: 0; font-size: .91rem; color: var(--ink); font-weight: 680; }
+.ruler { margin-top: .88rem; }
+.ruler svg { display: block; width: 100%; height: auto; }
+.ruler .track { stroke: #b9c7c3; stroke-width: 1.5; }
+.ruler .segment { stroke: #237762; stroke-width: 2.5; }
+.ruler .mark { stroke: #567d76; stroke-width: 1.45; }
+.ruler .quote { fill: var(--ink); stroke: var(--paper); stroke-width: 1; }
+.ruler figcaption { display: grid; gap: .25rem; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; }
+.ruler figcaption span { color: var(--muted); font-size: .66rem; line-height: 1.25; }
+.ruler figcaption b { display: block; color: var(--ink); font-size: .68rem; font-weight: 690; margin-top: .18rem; }
+.hero-preview .ruler .track { stroke: #6d868b; }
+.hero-preview .ruler .segment, .hero-preview .ruler .mark { stroke: #90c3b7; }
+.hero-preview .ruler .quote { fill: #efc687; stroke: var(--night); }
+.hero-preview .ruler figcaption span { color: #bdcfd1; }
+.hero-preview .ruler figcaption b { color: #edf7f4; }
+
+.workbench-block { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .38rem; margin: .7rem 0 0; min-width: 0; }
+.workbench-block h4, .method-evidence h3 { margin-bottom: .45rem; }
+.research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.disclosure { border-top: 1px solid var(--line); padding: .54rem 0; }
+.disclosure summary { cursor: pointer; color: var(--ink); font-weight: 650; font-size: .9rem; }
+.disclosure p { color: var(--body); font-size: .87rem; margin-top: .4rem; }
+.disclosure .source { font-size: .78rem; color: var(--muted); margin-top: .5rem; }
+.section-small, .setup-note { color: var(--muted); font-size: .83rem; }
+.decision-list { margin: .45rem 0 0; }
+.decision-list div { display: grid; gap: .15rem; margin-top: .55rem; }
+.decision-list dt { font-weight: 680; color: var(--green-dark); font-size: .77rem; }
+.decision-list dd { margin: 0; font-size: .86rem; }
+.table-wrap { overflow-x: auto; margin-top: .65rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .86rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .52rem .62rem; }
+thead th { background: #eaefeb; color: var(--ink); font-size: .78rem; }
+tbody th { color: var(--ink); font-weight: 630; }
+.data-table { min-width: 30rem; }
+.data-table :is(td, th):not(:first-child) { white-space: nowrap; text-align: right; }
+.return-line { color: var(--green-dark); font-size: .86rem; margin-top: .64rem; font-weight: 620; }
+.report-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.report-grid .disclosure { border: 0; border-radius: .32rem; padding: .65rem; background: #eff3ed; }
+.risk-shortcuts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.risk-shortcuts .button { min-height: 2.25rem; padding: .3rem .7rem; font-size: .81rem; }
+.risk-shortcuts .button:last-child { border-color: #bd9b83; }
+.risk-live { margin-bottom: 0 !important; }
+.earnings-times { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .83rem; color: var(--muted); }
+.earnings-times strong { color: var(--ink); }
+.earnings-actions { margin-top: .8rem; }
+.earnings-notice, .notice { margin-top: .75rem; padding: .68rem .8rem; background: #f1efe5; color: var(--muted); border-left: 3px solid var(--brass); font-size: .86rem; }
+.reestimate { border-left: 3px solid var(--green); background: #edf4ed; margin-top: .85rem; padding: .75rem; }
+.reestimate h4 { margin-bottom: .32rem; }
+.reestimate p { font-size: .86rem; margin: .28rem 0; }
+
+.methods { background: #ecefe8; border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 5.7vw, 4.25rem); }
+.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-bottom: .65rem; }
+.principles article { border: 1px solid #bfcdc7; background: var(--paper); padding: .95rem 1.05rem; border-top: 3px solid var(--green); border-radius: .38rem; }
+.principles article:nth-child(2) { border-top-color: var(--brass); }
+.principles h3, .method-grid h3 { font-size: 1rem; margin-bottom: .36rem; }
+.principles p, .method-grid p, .method-evidence p { font-size: .87rem; color: var(--muted); }
+.method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.method-grid article { border: 1px solid var(--line); border-radius: .38rem; background: #f7f8f2; padding: .72rem .8rem; }
+.model-code { display: inline-block; margin-bottom: .45rem; font-weight: 700; font-size: .71rem; letter-spacing: .08em; color: var(--green-dark); }
+.method-evidence { margin-top: .95rem; border-top: 1px solid #c9d3cd; padding-top: 1rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.footer { color: #c5d7d7; background: var(--night); padding: 1.2rem 0; }
+.footer .content-width { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+.footer span { color: #fff; font-size: .88rem; font-weight: 700; }
+.footer p { font-size: .8rem; }
+
+@media (max-width: 880px) {
+  .hero-inner { gap: 1.8rem; }
+  .peer-grid { grid-template-columns: 1fr; }
+  .peer-card { display: grid; grid-template-columns: 1.08fr 1fr; gap: 0 1rem; }
+  .peer-card .ruler { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .content-width { width: calc(100% - 1.75rem); }
+  .topbar { min-height: 3.65rem; }
+  .top-links { display: none; }
+  .hero-inner, .research-grid, .principles { grid-template-columns: 1fr; }
+  .hero-inner { padding-block: 2.3rem; }
+  .hero h1 { max-width: 29rem; }
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey button { justify-content: flex-start; }
+  .research-grid { gap: 0; }
+  .report-grid { grid-template-columns: 1fr; }
+  .method-evidence { align-items: flex-start; flex-direction: column; }
+  .workflow-nav > .button { padding-inline: .55rem; font-size: .79rem; }
+}
+@media (max-width: 450px) {
+  .peer-card { display: block; }
+  .hero-actions { gap: .5rem; }
+  .button { padding-inline: .7rem; }
+  .step { padding: .75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media print {
+  body, .hero, .methods, .footer { background: #fff; color: #111; }
+  .masthead, .workflow, .hero-actions, .hero-preview, .footer { display: none; }
+  .hero-inner { display: block; padding: 0 0 1.2rem; }
+  .methods { padding-block: 1.4rem; }
+  article, .method-evidence { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main" data-copy="skip">跳至正文</a>
+  <header class="masthead">
+    <div class="topbar content-width">
+      <a class="wordmark" href="#home" aria-label="AI Berkshire">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 23.5h26M5 20.5v-6m7 6v-9m7 9V7m7 14V4M5 10l7-3 7-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span data-copy="brand">AI 伯克希尔</span>
+      </a>
+      <nav class="top-links" aria-label="页面导航" data-label="topNav">
+        <a href="#demo" data-copy="navDemo">互动演示</a>
+        <a href="#methods" data-copy="methodLink">研究方法</a>
+      </nav>
+      <div class="languages" aria-label="语言 / Language">
+        <button type="button" data-language="zh" aria-pressed="true" lang="zh-CN">中文</button>
+        <button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-inner content-width">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow" data-copy="heroKicker">AI 辅助的买方研究</p>
+          <h1 id="hero-title" data-copy="heroTitle">从安全边际，到哪条证据会改变判断</h1>
+          <p class="hero-lead" data-copy="heroLead">沿一个案例走完选股、估值、仓位试算和财报重估。先看生意值不值得长期持有，再看新证据是否伤及核心假设。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#demo" data-copy="start">开始三分钟演示</a>
+            <a class="button quiet" href="#methods" data-copy="methodLink">研究方法</a>
+            <a class="github-link" href="https://github.com/goldmansachs687-ctrl/ai-berkshire-codex" data-copy="github">GitHub ↗</a>
+          </div>
+        </div>
+        <aside class="hero-preview" aria-labelledby="preview-heading">
+          <div class="preview-top">
+            <span class="eyebrow" id="preview-heading" data-copy="previewTitle">案例估值快照</span>
+            <span class="pill pill-dark" data-copy="syntheticBadge">合成案例</span>
+          </div>
+          <div id="hero-snapshot"><noscript><p>启用 JavaScript 查看案例快照 / Enable JavaScript for the case snapshot.</p></noscript></div>
+        </aside>
+      </div>
+    </section>
+    <section class="workflow content-width" id="demo" aria-labelledby="demo-title">
+      <div class="section-intro">
+        <p class="eyebrow" data-copy="demoKicker">研究流程演示</p>
+        <h2 id="demo-title" data-copy="demoTitle">同一家公司，四个研究决策</h2>
+        <p data-copy="demoLead">这里的证券、报价、披露和组合均为虚构。实际交易与仓位由投资者决定。</p>
+      </div>
+      <noscript><p class="notice">请启用 JavaScript 进行演示 / Enable JavaScript to run the demo.</p></noscript>
+      <nav class="journey" id="journey" aria-label="案例步骤" data-label="stepsNav" role="tablist" hidden>
+        <button type="button" id="tab-screen" role="tab" aria-controls="step-screen" aria-selected="true" data-step="0"><span>01</span><strong data-copy="tabScreen">晨会筛选</strong></button>
+        <button type="button" id="tab-research" role="tab" aria-controls="step-research" aria-selected="false" tabindex="-1" data-step="1"><span>02</span><strong data-copy="tabResearch">公司研究</strong></button>
+        <button type="button" id="tab-risk" role="tab" aria-controls="step-risk" aria-selected="false" tabindex="-1" data-step="2"><span>03</span><strong data-copy="tabRisk">事前风控</strong></button>
+        <button type="button" id="tab-earnings" role="tab" aria-controls="step-earnings" aria-selected="false" tabindex="-1" data-step="3"><span>04</span><strong data-copy="tabEarnings">财报后重估</strong></button>
+      </nav>
+      <div class="workflow-shell" id="workflow-shell" hidden>
+        <section class="step" id="step-screen" role="tabpanel" aria-labelledby="tab-screen" tabindex="0">
+          <header class="step-heading">
+            <h3 data-copy="screenTitle">同赛道，谁值得继续研究？</h3>
+            <p data-copy="screenLead">在同样的赛道风险下，先比较报价离基准和保守估值有多远。</p>
+          </header>
+          <div id="peer-list"></div>
+        </section>
+        <section class="step" id="step-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0" hidden>
+          <header class="step-heading">
+            <h3 data-copy="researchTitle">把价差追到一条经营假设</h3>
+            <p id="case-pitch"></p>
+          </header>
+          <div class="workbench-block" id="reverse-panel"></div>
+          <div class="research-grid">
+            <section class="workbench-block"><h4 data-copy="roleTitle">四角色取证</h4><div id="role-list"></div></section>
+            <section class="workbench-block"><h4 data-copy="debateTitle">LangGraph 多空质询</h4><div id="debate-list"></div></section>
+          </div>
+          <section class="workbench-block"><h4 data-copy="reportTitle">三章报告摘要</h4><div id="report-list"></div></section>
+        </section>
+        <section class="step" id="step-risk" role="tabpanel" aria-labelledby="tab-risk" tabindex="0" hidden>
+          <header class="step-heading">
+            <h3 data-copy="riskTitle">加仓前，先算组合会承担什么</h3>
+            <p data-copy="riskLead">标的起始占比 3%，同赛道的其他仓位合计 12%。模型同时检查单票、赛道和现金。</p>
+          </header>
+          <div class="risk-shortcuts">
+            <button type="button" class="button secondary" data-risk-target="3" data-copy="riskReset">现有仓位 · 3%</button>
+            <button type="button" class="button secondary" data-risk-target="10" data-copy="riskPass">试算 · 10%</button>
+            <button type="button" class="button secondary" data-risk-target="15" data-copy="riskBlock">试算 · 15%</button>
+          </div>
+          <div data-risk-lang="zh"><section class="risk-live" data-risk-live><style>.risk-live {
+  --live-navy: #17324b; --live-teal: #086653; --live-muted: #536577; --live-line: #dbe4ec;
+  margin-block: 1.2rem; padding: clamp(.85rem, 2.1vw, 1.3rem); border: 1px solid var(--live-line);
+  border-radius: .65rem; background: #fbfbf7; font-variant-numeric: tabular-nums;
+}
+.risk-live [hidden] { display: none !important; }
+.risk-live-head { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
+.risk-live .risk-live-head h3 { margin: 0; color: var(--live-navy); font-size: 1.12rem; }
+.risk-live-status { display: inline-block; border-radius: .3rem; padding: .23rem .55rem; background: #edf1f4; color: #304253; font-size: .82rem; font-weight: 650; }
+.risk-live-status[data-status="allowed"] { color: #075645; background: #e4f4ed; }
+.risk-live-status[data-status="blocked"] { color: #8e291b; background: #f9e8e2; }
+.risk-live-note, .risk-live-context { color: var(--live-muted); font-size: .86rem; margin: .65rem 0; }
+.risk-live-controls { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(10rem, 1.5fr) minmax(5.5rem, .55fr); gap: 1rem; align-items: start; margin-block: .85rem; }
+.risk-live-controls label { display: grid; gap: .35rem; color: var(--live-navy); font-weight: 650; font-size: .86rem; min-width: 0; }
+.risk-live-controls input, .risk-live-controls select {
+  color: var(--live-navy); font: inherit; min-width: 0; min-height: 2.35rem; width: 100%;
+  padding-inline: .48rem; border: 1px solid #aebfce; border-radius: .29rem; background: #fff;
+}
+.risk-live-controls input[type="range"] { padding: 0; min-height: 1.7rem; background: transparent; accent-color: var(--live-teal); border: none; }
+.risk-live-controls :focus-visible { outline: 2px solid #157691; outline-offset: 2px; }
+.risk-live-range, .risk-live-legend { display: flex; justify-content: space-between; gap: .65rem; color: var(--live-muted); font-size: .77rem; font-weight: 500; }
+.risk-live-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: .85rem 0; }
+.risk-live-metrics div { border: 1px solid var(--live-line); border-radius: .3rem; background: #fff; padding: .55rem .6rem; min-width: 0; }
+.risk-live-metrics dt { font-size: .77rem; color: var(--live-muted); }
+.risk-live-metrics dd { margin: .22rem 0 0; color: var(--live-navy); font-size: 1rem; font-weight: 680; overflow-wrap: anywhere; }
+.risk-live-metrics dd[data-direction="loss"] { color: #8e291b; }
+.risk-live-metrics dd[data-direction="gain"] { color: var(--live-teal); }
+.risk-live-chart { padding: .5rem .4rem; background: #fff; border: 1px solid var(--live-line); border-radius: .35rem; }
+.risk-live-chart svg { display: block; width: 100%; height: auto; overflow: visible; min-width: 18rem; }
+.risk-live-chart text { font-family: inherit; fill: var(--live-muted); font-variant-numeric: tabular-nums; }
+.risk-live-chart text[data-scenario-label] { fill: var(--live-navy); font-weight: 650; }
+.risk-live-chart .live-grid { stroke: var(--live-line); stroke-width: 1; }
+.risk-live-chart .live-current { fill: #4f7395; }
+.risk-live-chart .live-proposed { fill: var(--live-teal); }
+.risk-live-chart[data-blocked="true"] .live-proposed { fill: #a54e3e; }
+.risk-live-legend { justify-content: center; margin: .2rem 0 .3rem; }
+.risk-live-legend span::before { content: ""; display: inline-block; width: .72rem; height: .58rem; border-radius: .1rem; margin-right: .27rem; background: #4f7395; }
+.risk-live-legend span:last-child::before { background: var(--live-teal); }
+.risk-live-chart[data-blocked="true"] .risk-live-legend span:last-child::before { background: #a54e3e; }
+.risk-live-scroll { overflow-x: auto; margin-top: .6rem; }
+.risk-live-table th { white-space: nowrap; }
+.risk-live-table td, .risk-live-table th:not(:first-child) { text-align: right; white-space: nowrap; }
+@media (max-width: 750px) {
+  .risk-live-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .65rem; }
+  .risk-live-controls label:first-child { grid-column: 1 / -1; }
+  .risk-live-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .risk-live-chart { overflow-x: auto; }
+}
+</style><header class="risk-live-head"><h3>仓位实时试算</h3><output class="risk-live-status" data-live-status role="status">等待试算</output></header><p class="risk-live-note">现金随拟议仓位调整。持仓按各情景同时重估，报价和汇率沿用原快照。</p><noscript><p>启用 JavaScript 即可调整仓位并查看压力净值。</p></noscript><div class="risk-live-controls" data-live-controls hidden><label>试算标的<select data-live-symbol></select></label><label>拟议仓位范围<input data-live-slider type="range" min="0" max="18" step="0.01"><span class="risk-live-range"><span>0%</span><span>18%</span></span></label><label>拟议仓位 %<input data-live-target type="number" min="0" max="100" step="any" inputmode="decimal"></label></div><p class="risk-live-context" data-live-context></p><dl class="risk-live-metrics" data-live-metrics hidden><div><dt>当前情景最大回撤</dt><dd data-live-before>—</dd></div><div><dt>拟议情景最大回撤</dt><dd data-live-after>—</dd></div><div><dt>回撤变化</dt><dd data-live-delta>—</dd></div><div><dt>保守情景单票净值贡献</dt><dd data-live-contribution>—</dd></div></dl><div class="risk-live-chart" data-live-visuals hidden><svg data-live-chart viewBox="0 0 680 304" role="img" aria-label="四情景当前与拟议组合净值"><title>四情景当前与拟议组合净值</title></svg><p class="risk-live-legend"><span>当前组合</span><span>拟议组合</span></p></div><div class="risk-live-scroll" data-live-table-wrap hidden tabindex="0" aria-label="各情景组合净值与风险贡献"><table class="risk-live-table"><thead><tr><th scope="col">情景</th><th scope="col">当前组合净值</th><th scope="col">拟议组合净值</th><th scope="col">当前回撤</th><th scope="col">拟议回撤</th><th scope="col">单票贡献<br>当前 → 拟议</th></tr></thead><tbody data-live-table></tbody></table></div><script data-live-market type="application/json">{"base_currency":"USD","nav":"1000000","cash":"850000","single_name_cap_pct":"18","sector_caps_pct":{"network_services":"25"},"sector_labels":{"network_services":"\u4ed3\u914d\u7f51\u7edc\u8f6f\u4ef6"},"positions":{"DEMO-FW":{"price":"25","currency":"USD","fx_rate":"1","quantity":"1200","market_value":"30000","sector_group":"network_services"},"DEMO-QG":{"price":"30","currency":"USD","fx_rate":"1","quantity":"4000","market_value":"120000","sector_group":"network_services"}},"candidates":{"DEMO-FW":{"company":"\u971c\u7eac\u8054\u4ed3","company_en":"Frostweave Logistics","sector_group":"network_services","price":"25","currency":"USD","fx_rate":"1","bear":"18.545377","first_tier":"26.287704","base":"32.859630","bull":"43.731378"},"DEMO-QG":{"company":"\u6e2f\u5e8f\u7cfb\u7edf","company_en":"Quayglyph Systems","sector_group":"network_services","price":"30","currency":"USD","fx_rate":"1","bear":"23","first_tier":"27.20","base":"34","bull":"39"},"DEMO-CR":{"company":"\u6749\u6865\u8def\u7531","company_en":"Cedarspan Routeware","sector_group":"network_services","price":"42","currency":"USD","fx_rate":"1","bear":"29","first_tier":"36","base":"45","bull":"55"}},"selected_symbol":"DEMO-FW","target_pct":"3"}</script><script>/* Exact fixed-FX portfolio repricing. Number is used for SVG coordinates only. */
+(() => {
+  "use strict";
+
+  const scenarios = [
+    ["bear", "保守值"], ["first_tier", "一档线"], ["base", "基准值"], ["bull", "顺利值"],
+  ];
+  const zero = { n: 0n, d: 1n };
+  const hundred = { n: 100n, d: 1n };
+  const eighteen = { n: 18n, d: 1n };
+
+  function fraction(n, d = 1n) {
+    if (d === 0n) throw new Error("不能除以零");
+    if (n === 0n) return zero;
+    if (d < 0n) [n, d] = [-n, -d];
+    let first = n < 0n ? -n : n;
+    let second = d;
+    while (second !== 0n) [first, second] = [second, first % second];
+    return { n: n / first, d: d / first };
+  }
+
+  function decimal(value) {
+    const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i.exec(String(value).trim());
+    if (!match) throw new Error("需要有效的十进制数字");
+    const tail = match[3] ?? match[4] ?? "";
+    const digits = BigInt((match[2] ?? "0") + tail);
+    const scale = BigInt(tail.length) - BigInt(match[5] ?? "0");
+    if (scale > 1000n || scale < -1000n) throw new Error("数字超出计算范围");
+    const n = match[1] === "-" ? -digits : digits;
+    return scale >= 0n ? fraction(n, 10n ** scale) : fraction(n * 10n ** -scale);
+  }
+
+  const add = (a, b) => fraction(a.n * b.d + b.n * a.d, a.d * b.d);
+  const subtract = (a, b) => fraction(a.n * b.d - b.n * a.d, a.d * b.d);
+  const multiply = (a, b) => fraction(a.n * b.n, a.d * b.d);
+  const divide = (a, b) => fraction(a.n * b.d, a.d * b.n);
+  const compare = (a, b) => a.n * b.d - b.n * a.d;
+  const maximum = (a, b) => compare(a, b) >= 0n ? a : b;
+  const minimum = (a, b) => compare(a, b) <= 0n ? a : b;
+  const percentage = (value, nav) => multiply(divide(value, nav), hundred);
+
+  function roundedInteger(value, places) {
+    const n = value.n < 0n ? -value.n : value.n;
+    const scaled = n * 10n ** BigInt(places);
+    let result = scaled / value.d;
+    const rest = scaled % value.d;
+    // Match Decimal formatting at a half-cent tie.
+    if (rest * 2n > value.d || (rest * 2n === value.d && result % 2n === 1n)) result += 1n;
+    return result;
+  }
+
+  function format(value, places = 2, signed = false, grouped = true) {
+    const scaled = roundedInteger(value, places);
+    const digits = scaled.toString().padStart(places + 1, "0");
+    let whole = places ? digits.slice(0, -places) : digits;
+    if (grouped) whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const sign = scaled === 0n ? "" : value.n < 0n ? "−" : signed ? "+" : "";
+    return sign + whole + (places ? "." + digits.slice(-places) : "");
+  }
+
+  function percentageInput(value, places = 2) {
+    return format(value, places, false, false).replace(/^−/, "-");
+  }
+
+  function prepare(market) {
+    const candidates = {};
+    for (const [symbol, item] of Object.entries(market.candidates)) {
+      const strikes = Object.fromEntries(scenarios.map(([key]) => [key, decimal(item[key])]));
+      candidates[symbol] = {
+        ...item, price: decimal(item.price), ratesKnown: item.fx_rate != null && decimal(item.fx_rate).n > 0n,
+        strikes,
+      };
+    }
+    const positions = {};
+    for (const [symbol, item] of Object.entries(market.positions)) {
+      positions[symbol] = { ...item, price: decimal(item.price), marketValue: decimal(item.market_value) };
+    }
+    const nav = decimal(market.nav);
+    if (nav.n <= 0n) throw new Error("组合净值须为正");
+    return {
+      candidates, positions, nav, cash: decimal(market.cash),
+      singleCap: decimal(market.single_name_cap_pct),
+      sectorCaps: Object.fromEntries(Object.entries(market.sector_caps_pct).map(([key, v]) => [key, decimal(v)])),
+    };
+  }
+
+  function calculate(book, symbol, rawTarget) {
+    const selected = book.candidates[symbol];
+    if (!selected) throw new Error("请选择有估值数据的标的");
+    const target = decimal(rawTarget);
+    if (target.n < 0n || compare(target, hundred) > 0n) throw new Error("拟议仓位须在 0% 至 100% 之间");
+    const existing = book.positions[symbol];
+    const selectedPrice = existing?.price ?? selected.price;
+    const currentValue = existing?.marketValue ?? zero;
+    const targetValue = divide(multiply(book.nav, target), hundred);
+    const cashAfter = subtract(book.cash, subtract(targetValue, currentValue));
+    const sector = existing?.sector_group ?? selected.sector_group;
+    const cap = book.sectorCaps[sector];
+    let others = zero;
+    for (const [peer, holding] of Object.entries(book.positions)) {
+      if (peer !== symbol && holding.sector_group === sector) others = add(others, holding.marketValue);
+    }
+    const projected = percentage(add(others, targetValue), book.nav);
+    const issues = [];
+    if (compare(target, book.singleCap) > 0n) issues.push("single_name_cap");
+    if (!cap) issues.push("unknown_sector_cap");
+    else if (compare(projected, cap) > 0n) issues.push("sector_cap");
+    if (cashAfter.n < 0n) issues.push("insufficient_cash");
+    if (!selected.ratesKnown) issues.push("missing_fx");
+    const canPreview = cashAfter.n >= 0n && selected.ratesKnown;
+
+    let worstBefore = zero;
+    let worstAfter = canPreview ? zero : null;
+    const values = scenarios.map(([key, label]) => {
+      let beforeChange = zero;
+      let selectedBefore = zero;
+      for (const [held, position] of Object.entries(book.positions)) {
+        const strike = book.candidates[held].strikes[key];
+        const swing = divide(multiply(position.marketValue, subtract(strike, position.price)), position.price);
+        beforeChange = add(beforeChange, swing);
+        if (held === symbol) selectedBefore = swing;
+      }
+      const beforeDrawdown = maximum(zero, percentage(subtract(zero, beforeChange), book.nav));
+      worstBefore = maximum(worstBefore, beforeDrawdown);
+      const before = { nav: add(book.nav, beforeChange), drawdown: beforeDrawdown, contribution: selectedBefore };
+      if (!canPreview) return { key, label, before, after: null };
+      const selectedAfter = divide(multiply(targetValue, subtract(selected.strikes[key], selectedPrice)), selectedPrice);
+      const afterChange = add(subtract(beforeChange, selectedBefore), selectedAfter);
+      const afterDrawdown = maximum(zero, percentage(subtract(zero, afterChange), book.nav));
+      worstAfter = maximum(worstAfter, afterDrawdown);
+      const after = { nav: add(book.nav, afterChange), drawdown: afterDrawdown, contribution: selectedAfter };
+      return { key, label, before, after };
+    });
+    return {
+      allowed: issues.length === 0, issues, cap, projected, sector, cashAfter,
+      currentPct: percentage(currentValue, book.nav),
+      beforeSector: percentage(add(others, currentValue), book.nav),
+      values, worstBefore, worstAfter,
+      drawdownDelta: worstAfter === null ? null : subtract(worstAfter, worstBefore),
+    };
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = { prepare, calculate, decimal, format };
+  if (typeof document === "undefined") return;
+  const root = document.currentScript.closest("[data-risk-live]");
+  const query = (name) => root.querySelector(`[data-live-${name}]`);
+  const market = JSON.parse(query("market").textContent);
+  const english = market.language === "en";
+  const englishLabels = {
+    "保守值": "Bear", "一档线": "Tier 1", "基准值": "Base", "顺利值": "Bull",
+    "当前": "Current", "拟议": "Proposed", "其他赛道": "Other sectors",
+    "限额检查通过": "Within limits",
+    "不能除以零": "Division by zero",
+    "需要有效的十进制数字": "Enter a valid number",
+    "数字超出计算范围": "Number is out of range",
+    "组合净值须为正": "Portfolio NAV must be positive",
+    "请选择有估值数据的标的": "Select a security with valuation data",
+    "拟议仓位须在 0% 至 100% 之间": "Enter a weight between 0% and 100%",
+  };
+  const text = (value) => english ? englishLabels[value] ?? value : value;
+  const status = query("status");
+  const select = query("symbol");
+  const slider = query("slider");
+  const amount = query("target");
+  const unit = market.base_currency;
+  const chart = query("chart");
+  const visuals = query("visuals");
+  const svgNamespace = chart.namespaceURI;
+  const money = (value) => `${format(value)} ${unit}`;
+  const signedMoney = (value) => `${format(value, 2, true)} ${unit}`;
+  const percent = (value) => `${format(value)}%`;
+  const sectorName = (group) => market.sector_labels[group] ?? text("其他赛道");
+  let book;
+
+  function svgNode(parent, tag, attributes, value) {
+    const node = document.createElementNS(svgNamespace, tag);
+    for (const [key, attribute] of Object.entries(attributes)) node.setAttribute(key, attribute);
+    if (value !== undefined) node.textContent = value;
+    parent.appendChild(node);
+    return node;
+  }
+
+  function drawChart(result) {
+    chart.querySelector("g")?.remove();
+    const layer = svgNode(chart, "g", {});
+    const marks = result.values.flatMap((row) => row.after ? [row.before.nav, row.after.nav] : [row.before.nav]);
+    const low = marks.reduce(minimum, book.nav);
+    const high = marks.reduce(maximum, book.nav);
+    const span = subtract(high, low);
+    const padding = span.n === 0n ? multiply(book.nav, decimal("0.02")) : multiply(span, decimal("0.08"));
+    const start = maximum(zero, subtract(low, padding));
+    const end = add(high, padding);
+    const range = subtract(end, start);
+    const left = 68;
+    const width = 440;
+    const pixel = (v) => left + Number(roundedInteger(multiply(divide(subtract(v, start), range), decimal(width)), 0));
+    for (let index = 0; index <= 4; index += 1) {
+      const point = add(start, divide(multiply(range, decimal(index)), decimal(4)));
+      const x = pixel(point);
+      svgNode(layer, "line", { x1: x, y1: 12, x2: x, y2: 257, class: "live-grid" });
+      svgNode(layer, "text", { x, y: 276, "text-anchor": "middle", "font-size": 10 }, format(point));
+    }
+    const axisLabel = english ? `Scenario NAV (${unit})` : `情景净值（${unit}）`;
+    svgNode(layer, "text", { x: 288, y: 296, "text-anchor": "middle", "font-size": 11 }, axisLabel);
+
+    result.values.forEach((row, index) => {
+      const y = 25 + index * 60;
+      const scenario = text(row.label);
+      svgNode(layer, "text", { x: 5, y: y + 17, "font-size": 13, "data-scenario-label": row.key }, scenario);
+      [[row.before, "current", "当前", y], [row.after, "proposed", "拟议", y + 18]].forEach(([state, type, label, level]) => {
+        if (!state) return;
+        const bar = svgNode(layer, "rect", {
+          x: left, y: level, width: Math.max(1, pixel(state.nav) - left),
+          height: 11, rx: 2, class: `live-${type}`, [`data-live-${type}-bar`]: row.key,
+        });
+        const description = english ? `${text(label)} NAV` : `${label}净值`;
+        svgNode(bar, "title", {}, `${scenario} · ${description} ${money(state.nav)}`);
+        svgNode(layer, "text", { x: left + width + 12, y: level + 9, "font-size": 12 }, money(state.nav));
+      });
+    });
+    visuals.dataset.blocked = String(!result.allowed);
+  }
+
+  function drawTable(result) {
+    const table = query("table");
+    table.replaceChildren(...result.values.map((item) => {
+      const row = document.createElement("tr");
+      row.dataset.scenario = item.key;
+      const values = [
+        text(item.label), money(item.before.nav), item.after ? money(item.after.nav) : "—", percent(item.before.drawdown),
+        item.after ? percent(item.after.drawdown) : "—",
+        `${signedMoney(item.before.contribution)} → ${item.after ? signedMoney(item.after.contribution) : "—"}`,
+      ];
+      values.forEach((value, index) => {
+        const cell = document.createElement(index ? "td" : "th");
+        if (!index) cell.scope = "row";
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      return row;
+    }));
+  }
+
+  function refresh() {
+    try {
+      const candidate = market.candidates[select.value];
+      const result = calculate(book, select.value, amount.value);
+      const sector = sectorName(result.sector);
+      const labels = english ? {
+        single_name_cap: `Above the ${percent(book.singleCap)} single-name cap`,
+        sector_cap: `Above the ${result.cap && percent(result.cap)} cap for ${sector}`,
+        unknown_sector_cap: "No sector cap specified",
+        insufficient_cash: "Insufficient cash",
+        missing_fx: `No explicit rate for ${candidate.currency} to ${unit}`,
+      } : {
+        single_name_cap: `超过单票上限 ${percent(book.singleCap)}`,
+        sector_cap: `超过${sector}上限 ${result.cap && percent(result.cap)}`,
+        unknown_sector_cap: "缺少赛道限额",
+        insufficient_cash: "现金不足",
+        missing_fx: `缺少 ${candidate.currency} 至 ${unit} 的显式汇率`,
+      };
+      status.dataset.status = result.allowed ? "allowed" : "blocked";
+      const blocked = english ? "Blocked" : "拦截";
+      status.textContent = result.allowed ? text("限额检查通过") :
+        `${blocked} · ${result.issues.map((key) => labels[key]).join(english ? "; " : "；")}`;
+      const cashText = result.issues.includes("missing_fx") ? "—" : money(result.cashAfter);
+      const exposure = `${percent(result.beforeSector)} → ${percent(result.projected)}`;
+      query("context").textContent = english ?
+        `Current weight ${percent(result.currentPct)} · ${sector} exposure ${exposure} · Proposed cash ${cashText}` :
+        `当前仓位 ${percent(result.currentPct)} · ${sector}暴露 ${exposure} · 拟议现金 ${cashText}`;
+      query("before").textContent = percent(result.worstBefore);
+      query("after").textContent = result.worstAfter === null ? "—" : percent(result.worstAfter);
+      const delta = result.drawdownDelta;
+      const deltaField = query("delta");
+      deltaField.textContent = delta === null ? "—" : `${format(delta, 2, true)} ${english ? "pp" : "个百分点"}`;
+      deltaField.dataset.direction = delta?.n > 0n ? "loss" : delta?.n < 0n ? "gain" : "";
+      const bear = result.values[0];
+      query("contribution").textContent = `${signedMoney(bear.before.contribution)} → ${bear.after ? signedMoney(bear.after.contribution) : "—"}`;
+      drawChart(result);
+      drawTable(result);
+      for (const key of ["metrics", "visuals", "table-wrap"]) query(key).hidden = false;
+    } catch (error) {
+      status.dataset.status = "blocked";
+      status.textContent = `${english ? "Blocked" : "拦截"} · ${text(error.message)}`;
+      query("context").textContent = "";
+      for (const key of ["metrics", "visuals", "table-wrap"]) query(key).hidden = true;
+    }
+  }
+
+  function syncSlider() {
+    try {
+      slider.value = percentageInput(maximum(zero, minimum(eighteen, decimal(amount.value))));
+    } catch {
+      // Keep the thumb in place while the user edits the numeric field.
+    }
+    refresh();
+  }
+
+  try {
+    book = prepare(market);
+    const options = Object.entries(market.candidates).map(([symbol, item]) => {
+      const option = document.createElement("option");
+      option.value = symbol;
+      option.textContent = item.company === symbol ? symbol : `${item.company} · ${symbol}`;
+      return option;
+    });
+    select.replaceChildren(...options);
+    select.value = Object.hasOwn(market.candidates, market.selected_symbol) ? market.selected_symbol : options[0].value;
+    const holdingWeight = () => percentage(book.positions[select.value]?.marketValue ?? zero, book.nav);
+    amount.value = market.target_pct ?? percentageInput(holdingWeight(), 6);
+    slider.addEventListener("input", () => { amount.value = slider.value; refresh(); });
+    amount.addEventListener("input", syncSlider);
+    select.addEventListener("change", () => {
+      amount.value = percentageInput(holdingWeight(), 6);
+      syncSlider();
+    });
+    query("controls").hidden = false;
+    syncSlider();
+  } catch (error) {
+    status.dataset.status = "blocked";
+    status.textContent = `${english ? "Blocked" : "拦截"} · ${text(error.message)}`;
+  }
+})();
+</script></section></div>
+          <div data-risk-lang="en" lang="en" hidden><section class="risk-live" data-risk-live><style>.risk-live {
+  --live-navy: #17324b; --live-teal: #086653; --live-muted: #536577; --live-line: #dbe4ec;
+  margin-block: 1.2rem; padding: clamp(.85rem, 2.1vw, 1.3rem); border: 1px solid var(--live-line);
+  border-radius: .65rem; background: #fbfbf7; font-variant-numeric: tabular-nums;
+}
+.risk-live [hidden] { display: none !important; }
+.risk-live-head { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
+.risk-live .risk-live-head h3 { margin: 0; color: var(--live-navy); font-size: 1.12rem; }
+.risk-live-status { display: inline-block; border-radius: .3rem; padding: .23rem .55rem; background: #edf1f4; color: #304253; font-size: .82rem; font-weight: 650; }
+.risk-live-status[data-status="allowed"] { color: #075645; background: #e4f4ed; }
+.risk-live-status[data-status="blocked"] { color: #8e291b; background: #f9e8e2; }
+.risk-live-note, .risk-live-context { color: var(--live-muted); font-size: .86rem; margin: .65rem 0; }
+.risk-live-controls { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(10rem, 1.5fr) minmax(5.5rem, .55fr); gap: 1rem; align-items: start; margin-block: .85rem; }
+.risk-live-controls label { display: grid; gap: .35rem; color: var(--live-navy); font-weight: 650; font-size: .86rem; min-width: 0; }
+.risk-live-controls input, .risk-live-controls select {
+  color: var(--live-navy); font: inherit; min-width: 0; min-height: 2.35rem; width: 100%;
+  padding-inline: .48rem; border: 1px solid #aebfce; border-radius: .29rem; background: #fff;
+}
+.risk-live-controls input[type="range"] { padding: 0; min-height: 1.7rem; background: transparent; accent-color: var(--live-teal); border: none; }
+.risk-live-controls :focus-visible { outline: 2px solid #157691; outline-offset: 2px; }
+.risk-live-range, .risk-live-legend { display: flex; justify-content: space-between; gap: .65rem; color: var(--live-muted); font-size: .77rem; font-weight: 500; }
+.risk-live-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: .85rem 0; }
+.risk-live-metrics div { border: 1px solid var(--live-line); border-radius: .3rem; background: #fff; padding: .55rem .6rem; min-width: 0; }
+.risk-live-metrics dt { font-size: .77rem; color: var(--live-muted); }
+.risk-live-metrics dd { margin: .22rem 0 0; color: var(--live-navy); font-size: 1rem; font-weight: 680; overflow-wrap: anywhere; }
+.risk-live-metrics dd[data-direction="loss"] { color: #8e291b; }
+.risk-live-metrics dd[data-direction="gain"] { color: var(--live-teal); }
+.risk-live-chart { padding: .5rem .4rem; background: #fff; border: 1px solid var(--live-line); border-radius: .35rem; }
+.risk-live-chart svg { display: block; width: 100%; height: auto; overflow: visible; min-width: 18rem; }
+.risk-live-chart text { font-family: inherit; fill: var(--live-muted); font-variant-numeric: tabular-nums; }
+.risk-live-chart text[data-scenario-label] { fill: var(--live-navy); font-weight: 650; }
+.risk-live-chart .live-grid { stroke: var(--live-line); stroke-width: 1; }
+.risk-live-chart .live-current { fill: #4f7395; }
+.risk-live-chart .live-proposed { fill: var(--live-teal); }
+.risk-live-chart[data-blocked="true"] .live-proposed { fill: #a54e3e; }
+.risk-live-legend { justify-content: center; margin: .2rem 0 .3rem; }
+.risk-live-legend span::before { content: ""; display: inline-block; width: .72rem; height: .58rem; border-radius: .1rem; margin-right: .27rem; background: #4f7395; }
+.risk-live-legend span:last-child::before { background: var(--live-teal); }
+.risk-live-chart[data-blocked="true"] .risk-live-legend span:last-child::before { background: #a54e3e; }
+.risk-live-scroll { overflow-x: auto; margin-top: .6rem; }
+.risk-live-table th { white-space: nowrap; }
+.risk-live-table td, .risk-live-table th:not(:first-child) { text-align: right; white-space: nowrap; }
+@media (max-width: 750px) {
+  .risk-live-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .65rem; }
+  .risk-live-controls label:first-child { grid-column: 1 / -1; }
+  .risk-live-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .risk-live-chart { overflow-x: auto; }
+}
+</style><header class="risk-live-head"><h3>Live sizing simulator</h3><output class="risk-live-status" data-live-status role="status">Ready to simulate</output></header><p class="risk-live-note">Cash adjusts to the proposed weight. Each scenario reprices all holdings using the snapshot quotes and FX.</p><noscript><p>Enable JavaScript to change weights and compare stressed NAV.</p></noscript><div class="risk-live-controls" data-live-controls hidden><label>Security<select data-live-symbol></select></label><label>Proposed weight range<input data-live-slider type="range" min="0" max="18" step="0.01"><span class="risk-live-range"><span>0%</span><span>18%</span></span></label><label>Proposed weight %<input data-live-target type="number" min="0" max="100" step="any" inputmode="decimal"></label></div><p class="risk-live-context" data-live-context></p><dl class="risk-live-metrics" data-live-metrics hidden><div><dt>Worst current scenario</dt><dd data-live-before>—</dd></div><div><dt>Worst proposed scenario</dt><dd data-live-after>—</dd></div><div><dt>Drawdown change</dt><dd data-live-delta>—</dd></div><div><dt>Selected security contribution in bear case</dt><dd data-live-contribution>—</dd></div></dl><div class="risk-live-chart" data-live-visuals hidden><svg data-live-chart viewBox="0 0 680 304" role="img" aria-label="Current and proposed NAV across four scenarios"><title>Current and proposed NAV across four scenarios</title></svg><p class="risk-live-legend"><span>Current portfolio</span><span>Proposed portfolio</span></p></div><div class="risk-live-scroll" data-live-table-wrap hidden tabindex="0" aria-label="Scenario NAV and risk contribution"><table class="risk-live-table"><thead><tr><th scope="col">Scenario</th><th scope="col">Current NAV</th><th scope="col">Proposed NAV</th><th scope="col">Current drawdown</th><th scope="col">Proposed drawdown</th><th scope="col">Security contribution<br>Current → proposed</th></tr></thead><tbody data-live-table></tbody></table></div><script data-live-market type="application/json">{"base_currency":"USD","nav":"1000000","cash":"850000","single_name_cap_pct":"18","sector_caps_pct":{"network_services":"25"},"sector_labels":{"network_services":"Warehouse network software"},"positions":{"DEMO-FW":{"price":"25","currency":"USD","fx_rate":"1","quantity":"1200","market_value":"30000","sector_group":"network_services"},"DEMO-QG":{"price":"30","currency":"USD","fx_rate":"1","quantity":"4000","market_value":"120000","sector_group":"network_services"}},"candidates":{"DEMO-FW":{"company":"Frostweave Logistics","company_en":"Frostweave Logistics","sector_group":"network_services","price":"25","currency":"USD","fx_rate":"1","bear":"18.545377","first_tier":"26.287704","base":"32.859630","bull":"43.731378"},"DEMO-QG":{"company":"Quayglyph Systems","company_en":"Quayglyph Systems","sector_group":"network_services","price":"30","currency":"USD","fx_rate":"1","bear":"23","first_tier":"27.20","base":"34","bull":"39"},"DEMO-CR":{"company":"Cedarspan Routeware","company_en":"Cedarspan Routeware","sector_group":"network_services","price":"42","currency":"USD","fx_rate":"1","bear":"29","first_tier":"36","base":"45","bull":"55"}},"selected_symbol":"DEMO-FW","target_pct":"3","language":"en"}</script><script>/* Exact fixed-FX portfolio repricing. Number is used for SVG coordinates only. */
+(() => {
+  "use strict";
+
+  const scenarios = [
+    ["bear", "保守值"], ["first_tier", "一档线"], ["base", "基准值"], ["bull", "顺利值"],
+  ];
+  const zero = { n: 0n, d: 1n };
+  const hundred = { n: 100n, d: 1n };
+  const eighteen = { n: 18n, d: 1n };
+
+  function fraction(n, d = 1n) {
+    if (d === 0n) throw new Error("不能除以零");
+    if (n === 0n) return zero;
+    if (d < 0n) [n, d] = [-n, -d];
+    let first = n < 0n ? -n : n;
+    let second = d;
+    while (second !== 0n) [first, second] = [second, first % second];
+    return { n: n / first, d: d / first };
+  }
+
+  function decimal(value) {
+    const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i.exec(String(value).trim());
+    if (!match) throw new Error("需要有效的十进制数字");
+    const tail = match[3] ?? match[4] ?? "";
+    const digits = BigInt((match[2] ?? "0") + tail);
+    const scale = BigInt(tail.length) - BigInt(match[5] ?? "0");
+    if (scale > 1000n || scale < -1000n) throw new Error("数字超出计算范围");
+    const n = match[1] === "-" ? -digits : digits;
+    return scale >= 0n ? fraction(n, 10n ** scale) : fraction(n * 10n ** -scale);
+  }
+
+  const add = (a, b) => fraction(a.n * b.d + b.n * a.d, a.d * b.d);
+  const subtract = (a, b) => fraction(a.n * b.d - b.n * a.d, a.d * b.d);
+  const multiply = (a, b) => fraction(a.n * b.n, a.d * b.d);
+  const divide = (a, b) => fraction(a.n * b.d, a.d * b.n);
+  const compare = (a, b) => a.n * b.d - b.n * a.d;
+  const maximum = (a, b) => compare(a, b) >= 0n ? a : b;
+  const minimum = (a, b) => compare(a, b) <= 0n ? a : b;
+  const percentage = (value, nav) => multiply(divide(value, nav), hundred);
+
+  function roundedInteger(value, places) {
+    const n = value.n < 0n ? -value.n : value.n;
+    const scaled = n * 10n ** BigInt(places);
+    let result = scaled / value.d;
+    const rest = scaled % value.d;
+    // Match Decimal formatting at a half-cent tie.
+    if (rest * 2n > value.d || (rest * 2n === value.d && result % 2n === 1n)) result += 1n;
+    return result;
+  }
+
+  function format(value, places = 2, signed = false, grouped = true) {
+    const scaled = roundedInteger(value, places);
+    const digits = scaled.toString().padStart(places + 1, "0");
+    let whole = places ? digits.slice(0, -places) : digits;
+    if (grouped) whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const sign = scaled === 0n ? "" : value.n < 0n ? "−" : signed ? "+" : "";
+    return sign + whole + (places ? "." + digits.slice(-places) : "");
+  }
+
+  function percentageInput(value, places = 2) {
+    return format(value, places, false, false).replace(/^−/, "-");
+  }
+
+  function prepare(market) {
+    const candidates = {};
+    for (const [symbol, item] of Object.entries(market.candidates)) {
+      const strikes = Object.fromEntries(scenarios.map(([key]) => [key, decimal(item[key])]));
+      candidates[symbol] = {
+        ...item, price: decimal(item.price), ratesKnown: item.fx_rate != null && decimal(item.fx_rate).n > 0n,
+        strikes,
+      };
+    }
+    const positions = {};
+    for (const [symbol, item] of Object.entries(market.positions)) {
+      positions[symbol] = { ...item, price: decimal(item.price), marketValue: decimal(item.market_value) };
+    }
+    const nav = decimal(market.nav);
+    if (nav.n <= 0n) throw new Error("组合净值须为正");
+    return {
+      candidates, positions, nav, cash: decimal(market.cash),
+      singleCap: decimal(market.single_name_cap_pct),
+      sectorCaps: Object.fromEntries(Object.entries(market.sector_caps_pct).map(([key, v]) => [key, decimal(v)])),
+    };
+  }
+
+  function calculate(book, symbol, rawTarget) {
+    const selected = book.candidates[symbol];
+    if (!selected) throw new Error("请选择有估值数据的标的");
+    const target = decimal(rawTarget);
+    if (target.n < 0n || compare(target, hundred) > 0n) throw new Error("拟议仓位须在 0% 至 100% 之间");
+    const existing = book.positions[symbol];
+    const selectedPrice = existing?.price ?? selected.price;
+    const currentValue = existing?.marketValue ?? zero;
+    const targetValue = divide(multiply(book.nav, target), hundred);
+    const cashAfter = subtract(book.cash, subtract(targetValue, currentValue));
+    const sector = existing?.sector_group ?? selected.sector_group;
+    const cap = book.sectorCaps[sector];
+    let others = zero;
+    for (const [peer, holding] of Object.entries(book.positions)) {
+      if (peer !== symbol && holding.sector_group === sector) others = add(others, holding.marketValue);
+    }
+    const projected = percentage(add(others, targetValue), book.nav);
+    const issues = [];
+    if (compare(target, book.singleCap) > 0n) issues.push("single_name_cap");
+    if (!cap) issues.push("unknown_sector_cap");
+    else if (compare(projected, cap) > 0n) issues.push("sector_cap");
+    if (cashAfter.n < 0n) issues.push("insufficient_cash");
+    if (!selected.ratesKnown) issues.push("missing_fx");
+    const canPreview = cashAfter.n >= 0n && selected.ratesKnown;
+
+    let worstBefore = zero;
+    let worstAfter = canPreview ? zero : null;
+    const values = scenarios.map(([key, label]) => {
+      let beforeChange = zero;
+      let selectedBefore = zero;
+      for (const [held, position] of Object.entries(book.positions)) {
+        const strike = book.candidates[held].strikes[key];
+        const swing = divide(multiply(position.marketValue, subtract(strike, position.price)), position.price);
+        beforeChange = add(beforeChange, swing);
+        if (held === symbol) selectedBefore = swing;
+      }
+      const beforeDrawdown = maximum(zero, percentage(subtract(zero, beforeChange), book.nav));
+      worstBefore = maximum(worstBefore, beforeDrawdown);
+      const before = { nav: add(book.nav, beforeChange), drawdown: beforeDrawdown, contribution: selectedBefore };
+      if (!canPreview) return { key, label, before, after: null };
+      const selectedAfter = divide(multiply(targetValue, subtract(selected.strikes[key], selectedPrice)), selectedPrice);
+      const afterChange = add(subtract(beforeChange, selectedBefore), selectedAfter);
+      const afterDrawdown = maximum(zero, percentage(subtract(zero, afterChange), book.nav));
+      worstAfter = maximum(worstAfter, afterDrawdown);
+      const after = { nav: add(book.nav, afterChange), drawdown: afterDrawdown, contribution: selectedAfter };
+      return { key, label, before, after };
+    });
+    return {
+      allowed: issues.length === 0, issues, cap, projected, sector, cashAfter,
+      currentPct: percentage(currentValue, book.nav),
+      beforeSector: percentage(add(others, currentValue), book.nav),
+      values, worstBefore, worstAfter,
+      drawdownDelta: worstAfter === null ? null : subtract(worstAfter, worstBefore),
+    };
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = { prepare, calculate, decimal, format };
+  if (typeof document === "undefined") return;
+  const root = document.currentScript.closest("[data-risk-live]");
+  const query = (name) => root.querySelector(`[data-live-${name}]`);
+  const market = JSON.parse(query("market").textContent);
+  const english = market.language === "en";
+  const englishLabels = {
+    "保守值": "Bear", "一档线": "Tier 1", "基准值": "Base", "顺利值": "Bull",
+    "当前": "Current", "拟议": "Proposed", "其他赛道": "Other sectors",
+    "限额检查通过": "Within limits",
+    "不能除以零": "Division by zero",
+    "需要有效的十进制数字": "Enter a valid number",
+    "数字超出计算范围": "Number is out of range",
+    "组合净值须为正": "Portfolio NAV must be positive",
+    "请选择有估值数据的标的": "Select a security with valuation data",
+    "拟议仓位须在 0% 至 100% 之间": "Enter a weight between 0% and 100%",
+  };
+  const text = (value) => english ? englishLabels[value] ?? value : value;
+  const status = query("status");
+  const select = query("symbol");
+  const slider = query("slider");
+  const amount = query("target");
+  const unit = market.base_currency;
+  const chart = query("chart");
+  const visuals = query("visuals");
+  const svgNamespace = chart.namespaceURI;
+  const money = (value) => `${format(value)} ${unit}`;
+  const signedMoney = (value) => `${format(value, 2, true)} ${unit}`;
+  const percent = (value) => `${format(value)}%`;
+  const sectorName = (group) => market.sector_labels[group] ?? text("其他赛道");
+  let book;
+
+  function svgNode(parent, tag, attributes, value) {
+    const node = document.createElementNS(svgNamespace, tag);
+    for (const [key, attribute] of Object.entries(attributes)) node.setAttribute(key, attribute);
+    if (value !== undefined) node.textContent = value;
+    parent.appendChild(node);
+    return node;
+  }
+
+  function drawChart(result) {
+    chart.querySelector("g")?.remove();
+    const layer = svgNode(chart, "g", {});
+    const marks = result.values.flatMap((row) => row.after ? [row.before.nav, row.after.nav] : [row.before.nav]);
+    const low = marks.reduce(minimum, book.nav);
+    const high = marks.reduce(maximum, book.nav);
+    const span = subtract(high, low);
+    const padding = span.n === 0n ? multiply(book.nav, decimal("0.02")) : multiply(span, decimal("0.08"));
+    const start = maximum(zero, subtract(low, padding));
+    const end = add(high, padding);
+    const range = subtract(end, start);
+    const left = 68;
+    const width = 440;
+    const pixel = (v) => left + Number(roundedInteger(multiply(divide(subtract(v, start), range), decimal(width)), 0));
+    for (let index = 0; index <= 4; index += 1) {
+      const point = add(start, divide(multiply(range, decimal(index)), decimal(4)));
+      const x = pixel(point);
+      svgNode(layer, "line", { x1: x, y1: 12, x2: x, y2: 257, class: "live-grid" });
+      svgNode(layer, "text", { x, y: 276, "text-anchor": "middle", "font-size": 10 }, format(point));
+    }
+    const axisLabel = english ? `Scenario NAV (${unit})` : `情景净值（${unit}）`;
+    svgNode(layer, "text", { x: 288, y: 296, "text-anchor": "middle", "font-size": 11 }, axisLabel);
+
+    result.values.forEach((row, index) => {
+      const y = 25 + index * 60;
+      const scenario = text(row.label);
+      svgNode(layer, "text", { x: 5, y: y + 17, "font-size": 13, "data-scenario-label": row.key }, scenario);
+      [[row.before, "current", "当前", y], [row.after, "proposed", "拟议", y + 18]].forEach(([state, type, label, level]) => {
+        if (!state) return;
+        const bar = svgNode(layer, "rect", {
+          x: left, y: level, width: Math.max(1, pixel(state.nav) - left),
+          height: 11, rx: 2, class: `live-${type}`, [`data-live-${type}-bar`]: row.key,
+        });
+        const description = english ? `${text(label)} NAV` : `${label}净值`;
+        svgNode(bar, "title", {}, `${scenario} · ${description} ${money(state.nav)}`);
+        svgNode(layer, "text", { x: left + width + 12, y: level + 9, "font-size": 12 }, money(state.nav));
+      });
+    });
+    visuals.dataset.blocked = String(!result.allowed);
+  }
+
+  function drawTable(result) {
+    const table = query("table");
+    table.replaceChildren(...result.values.map((item) => {
+      const row = document.createElement("tr");
+      row.dataset.scenario = item.key;
+      const values = [
+        text(item.label), money(item.before.nav), item.after ? money(item.after.nav) : "—", percent(item.before.drawdown),
+        item.after ? percent(item.after.drawdown) : "—",
+        `${signedMoney(item.before.contribution)} → ${item.after ? signedMoney(item.after.contribution) : "—"}`,
+      ];
+      values.forEach((value, index) => {
+        const cell = document.createElement(index ? "td" : "th");
+        if (!index) cell.scope = "row";
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      return row;
+    }));
+  }
+
+  function refresh() {
+    try {
+      const candidate = market.candidates[select.value];
+      const result = calculate(book, select.value, amount.value);
+      const sector = sectorName(result.sector);
+      const labels = english ? {
+        single_name_cap: `Above the ${percent(book.singleCap)} single-name cap`,
+        sector_cap: `Above the ${result.cap && percent(result.cap)} cap for ${sector}`,
+        unknown_sector_cap: "No sector cap specified",
+        insufficient_cash: "Insufficient cash",
+        missing_fx: `No explicit rate for ${candidate.currency} to ${unit}`,
+      } : {
+        single_name_cap: `超过单票上限 ${percent(book.singleCap)}`,
+        sector_cap: `超过${sector}上限 ${result.cap && percent(result.cap)}`,
+        unknown_sector_cap: "缺少赛道限额",
+        insufficient_cash: "现金不足",
+        missing_fx: `缺少 ${candidate.currency} 至 ${unit} 的显式汇率`,
+      };
+      status.dataset.status = result.allowed ? "allowed" : "blocked";
+      const blocked = english ? "Blocked" : "拦截";
+      status.textContent = result.allowed ? text("限额检查通过") :
+        `${blocked} · ${result.issues.map((key) => labels[key]).join(english ? "; " : "；")}`;
+      const cashText = result.issues.includes("missing_fx") ? "—" : money(result.cashAfter);
+      const exposure = `${percent(result.beforeSector)} → ${percent(result.projected)}`;
+      query("context").textContent = english ?
+        `Current weight ${percent(result.currentPct)} · ${sector} exposure ${exposure} · Proposed cash ${cashText}` :
+        `当前仓位 ${percent(result.currentPct)} · ${sector}暴露 ${exposure} · 拟议现金 ${cashText}`;
+      query("before").textContent = percent(result.worstBefore);
+      query("after").textContent = result.worstAfter === null ? "—" : percent(result.worstAfter);
+      const delta = result.drawdownDelta;
+      const deltaField = query("delta");
+      deltaField.textContent = delta === null ? "—" : `${format(delta, 2, true)} ${english ? "pp" : "个百分点"}`;
+      deltaField.dataset.direction = delta?.n > 0n ? "loss" : delta?.n < 0n ? "gain" : "";
+      const bear = result.values[0];
+      query("contribution").textContent = `${signedMoney(bear.before.contribution)} → ${bear.after ? signedMoney(bear.after.contribution) : "—"}`;
+      drawChart(result);
+      drawTable(result);
+      for (const key of ["metrics", "visuals", "table-wrap"]) query(key).hidden = false;
+    } catch (error) {
+      status.dataset.status = "blocked";
+      status.textContent = `${english ? "Blocked" : "拦截"} · ${text(error.message)}`;
+      query("context").textContent = "";
+      for (const key of ["metrics", "visuals", "table-wrap"]) query(key).hidden = true;
+    }
+  }
+
+  function syncSlider() {
+    try {
+      slider.value = percentageInput(maximum(zero, minimum(eighteen, decimal(amount.value))));
+    } catch {
+      // Keep the thumb in place while the user edits the numeric field.
+    }
+    refresh();
+  }
+
+  try {
+    book = prepare(market);
+    const options = Object.entries(market.candidates).map(([symbol, item]) => {
+      const option = document.createElement("option");
+      option.value = symbol;
+      option.textContent = item.company === symbol ? symbol : `${item.company} · ${symbol}`;
+      return option;
+    });
+    select.replaceChildren(...options);
+    select.value = Object.hasOwn(market.candidates, market.selected_symbol) ? market.selected_symbol : options[0].value;
+    const holdingWeight = () => percentage(book.positions[select.value]?.marketValue ?? zero, book.nav);
+    amount.value = market.target_pct ?? percentageInput(holdingWeight(), 6);
+    slider.addEventListener("input", () => { amount.value = slider.value; refresh(); });
+    amount.addEventListener("input", syncSlider);
+    select.addEventListener("change", () => {
+      amount.value = percentageInput(holdingWeight(), 6);
+      syncSlider();
+    });
+    query("controls").hidden = false;
+    syncSlider();
+  } catch (error) {
+    status.dataset.status = "blocked";
+    status.textContent = `${english ? "Blocked" : "拦截"} · ${text(error.message)}`;
+  }
+})();
+</script></section></div>
+        </section>
+        <section class="step" id="step-earnings" role="tabpanel" aria-labelledby="tab-earnings" tabindex="0" hidden>
+          <header class="step-heading">
+            <h3 data-copy="earningsTitle">披露之后，哪条假设要改？</h3>
+            <p data-copy="earningsLead">先读公告前冻住的数字，随后按同一口径对照本季实绩。</p>
+          </header>
+          <div id="earnings-card"></div>
+        </section>
+        <div class="workflow-nav">
+          <button type="button" class="button secondary" id="previous-step" data-copy="previous">上一步</button>
+          <span id="step-counter" aria-live="polite"></span>
+          <button type="button" class="button primary" id="next-step" data-copy="next">下一步</button>
+        </div>
+      </div>
+    </section>
+    <section class="methods" id="methods" aria-labelledby="method-title">
+      <div class="content-width">
+        <div class="section-intro">
+          <p class="eyebrow" data-copy="methodKicker">系统如何工作</p>
+          <h2 id="method-title" data-copy="methodTitle">价值判断和证据复核各司其职</h2>
+        </div>
+        <div class="principles">
+          <article><h3 data-copy="strategyTitle">价投定锚</h3><p data-copy="strategyBody">从商业模式、护城河、资本配置和 5–10 年现金流出发，给出带条件的内在价值与安全边际。</p></article>
+          <article><h3 data-copy="tacticsTitle">买方听诊</h3><p data-copy="tacticsBody">用市场隐含预期、财报、同赛道证据与组合压力测试，定位需要复查的经营假设。</p></article>
+        </div>
+        <div class="method-grid">
+          <article><span class="model-code">FCFF</span><h3 data-copy="fcffTitle">稳态现金流</h3><p data-copy="fcffBody">从正常化利润扣除维持性再投资，折现企业自由现金流。</p></article>
+          <article><span class="model-code">CAPEX</span><h3 data-copy="capexTitle">重投入双引擎</h3><p data-copy="capexBody">分别看成熟业务能贡献多少现金、新投入何时开始回报。</p></article>
+          <article><span class="model-code">ROE</span><h3 data-copy="roeTitle">金融资产负债表</h3><p data-copy="roeBody">把可持续净资产回报与权益成本对照，结合资本约束估值。</p></article>
+          <article><span class="model-code">EPV</span><h3 data-copy="epvTitle">强周期产能</h3><p data-copy="epvBody">用跨周期盈利与资产重置成本核对保守价值。</p></article>
+        </div>
+        <div class="method-evidence">
+          <div><h3 data-copy="checksTitle">每项判断都能回到它的依据</h3><p data-copy="checksBody">证据核验保留财期、币种和原文位置。预测检验冻结原预测，再用首次同口径披露和简单基准复查。</p></div>
+          <a class="button secondary" href="https://github.com/goldmansachs687-ctrl/ai-berkshire-codex#mastercard--万事达卡" data-copy="publicCase">看已公开的万事达卡质询 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="content-width"><span data-copy="brand">AI 伯克希尔</span><p data-copy="footer">模拟研究仅供演示。实际交易与仓位由投资者决定。</p></div>
+  </footer>
+  <script id="case-fixture" type="application/json">{"schema_version":1,"synthetic":true,"hero_symbol":"DEMO-FW","quote_as_of":"2026-09-14T16:00:00-04:00","market":{"base_currency":"USD","nav":"1000000","cash":"850000","single_name_cap_pct":"18","sector_caps_pct":{"network_services":"25"},"sector_labels":{"network_services":"仓配网络软件"},"positions":{"DEMO-FW":{"price":"25","currency":"USD","fx_rate":"1","quantity":"1200","market_value":"30000","sector_group":"network_services"},"DEMO-QG":{"price":"30","currency":"USD","fx_rate":"1","quantity":"4000","market_value":"120000","sector_group":"network_services"}},"candidates":{"DEMO-FW":{"company":"霜纬联仓","company_en":"Frostweave Logistics","sector_group":"network_services","price":"25","currency":"USD","fx_rate":"1","bear":"18.545377","first_tier":"26.287704","base":"32.859630","bull":"43.731378"},"DEMO-QG":{"company":"港序系统","company_en":"Quayglyph Systems","sector_group":"network_services","price":"30","currency":"USD","fx_rate":"1","bear":"23","first_tier":"27.20","base":"34","bull":"39"},"DEMO-CR":{"company":"杉桥路由","company_en":"Cedarspan Routeware","sector_group":"network_services","price":"42","currency":"USD","fx_rate":"1","bear":"29","first_tier":"36","base":"45","bull":"55"}},"selected_symbol":"DEMO-FW","target_pct":"3"},"sector_labels_en":{"network_services":"Warehouse network software"},"pitch":{"zh":"霜纬联仓靠仓库订阅和订单量收费。25 美元的报价隐含未来五年收入年增约 6.8%。基准情景仍需证明，新增仓库能留住客户、用原有系统多接单，并按原付款条件收到现金。","en":"Frostweave earns warehouse subscriptions and per-order fees. At $25, the price implies about 6.8% annual revenue growth over five years. The base case still depends on new sites retaining customers, processing more orders on the existing platform, and collecting cash on original terms."},"roles":[{"id":"business","title":{"zh":"商业分析","en":"Business"},"finding":{"zh":"续约的 100 个样本客户里，94 个仍使用同一套排程和对账流程。更换系统要重做接口、培训和仓内异常处理，迁移成本来自实际工作量。","en":"Of 100 customers up for renewal, 94 kept the same scheduling and reconciliation workflows. Switching requires new integrations, training, and exception handling in the warehouse."},"source_id":"F01"},{"id":"financial","title":{"zh":"财务分析","en":"Financial"},"finding":{"zh":"近十二个月收入为 1.20 亿美元。前季现金转化率为 88%，后续 90% 的基准假设需要现有客户续约并按期回款。现金转化按企业自由现金流除以税后经营利润计算。","en":"Trailing revenue was $120 million. Last quarter converted 88% of after-tax operating profit to free cash flow. The 90% base assumption depends on renewals and on-time collections."},"source_id":"F02"},{"id":"industry","title":{"zh":"行业研究","en":"Industry"},"finding":{"zh":"两份仓储运营样本都显示处理量增长，但冷链客户的扩仓排期变长。订单量向上可以支持需求判断，确认收入仍要看部署时点。","en":"Both warehouse samples show higher throughput, while cold-chain expansions take longer to schedule. Volumes support the demand case. Deployment dates still drive revenue recognition."},"source_id":"F03"},{"id":"risk","title":{"zh":"风险评估","en":"Risk"},"finding":{"zh":"部分扩仓合同把账期从 30 天改到 60 天。收入能如期确认，现金可能推迟，下一季应把回款与收入分开跟踪。","en":"Some expansion contracts moved from 30- to 60-day terms. Revenue can stay on schedule while collections slip, so the next review needs a separate payment check."},"source_id":"F04"}],"debate":[{"title":{"zh":"迁移成本能撑住 14% 增长吗？","en":"Do switching costs support 14% growth?"},"bull":{"zh":"94% 的样本续约率和两份扩仓样本支持既有客户继续增购。","en":"A 94% sample renewal rate and two expansion samples support further sales to existing customers."},"bear":{"zh":"续约只能保住存量，跨仓上线变慢可能拖累增量。保守情景把五年收入增速降到 5%。","en":"Renewals defend the installed base. Slower site rollouts can still reduce incremental sales. The bear case uses 5% five-year revenue growth."},"resolution":{"zh":"保留有条件的 14% 基准增长。下季按上线仓数与已确认收入复核。","en":"Keep 14% growth as a conditional base. Recheck live sites against recognized revenue next quarter."},"source_id":"F03"},{"title":{"zh":"增量利润能按期变成现金吗？","en":"How much incremental profit arrives as cash?"},"bull":{"zh":"前季现金转化为 88%，订阅收费和预收能支撑 90% 的基准假设。","en":"Prior-quarter conversion was 88%. Recurring fees and prepayments support a 90% base assumption."},"bear":{"zh":"扩仓合同给出 60 天账期。收入即使兑现，增量资金也可能长期占在应收账款。","en":"Expansion contracts carry 60-day payment terms. Incremental cash can remain tied up in receivables even when revenue comes through."},"resolution":{"zh":"保留回款核验。单季低于预测先重估，连续两季现金转化低于 80% 才触发既定证伪红线。","en":"Check collections separately. A miss prompts a valuation review. The thesis fails after two consecutive quarters below 80% cash conversion."},"source_id":"F04"}],"reverse_dcf":{"fixed":{"zh":"用 2026-09-14 收盘 25.00 美元反解，固定折现率 10%、永续增速 2.5%、净现金按 80% 计入、基准现金转化率 90%。","en":"Solve against the $25.00 close on 2026-09-14, holding the discount rate at 10%, terminal growth at 2.5%, recognized net cash at 80%, and base cash conversion at 90%."},"rows":[{"label":{"zh":"Y1 收入","en":"Y1 revenue"},"unit":"USDm","implied":"128.152064","consensus":"132.600000","our_base":"136.800000"},{"label":{"zh":"Y5 收入","en":"Y5 revenue"},"unit":"USDm","implied":"166.687504","consensus":"197.693612","our_base":"231.049750"},{"label":{"zh":"未来五年收入年复合增速","en":"Five-year revenue CAGR"},"unit":"%","implied":"6.793387","consensus":"10.5","our_base":"14"}],"interpretation":{"zh":"固定现金转化后，现价隐含增速低于合成卖方中位情景。分歧集中在新增仓能否按期上线，以及增量收入能否及时回款。","en":"At fixed cash conversion, the quote implies slower growth than the synthetic median estimate. The dispute is whether new sites go live on time and whether the extra revenue converts to cash."}},"report":[{"title":{"zh":"第一章｜生意与护城河","en":"1. Business and moat"},"text":{"zh":"仓库把排程、异常处理和对账接到同一系统，续约靠日常工作流。继续跟踪客户在续约后是否把新仓也接进来。","en":"Scheduling, exception handling, and reconciliation share one system. The renewal test is whether customers also deploy the platform in their new warehouses."}},{"title":{"zh":"第二章｜现价与价值","en":"2. Price and value"},"text":{"zh":"按五年现金流折现加谨慎计入的净现金，用不同的扩仓增速与回款效率求保守、基准和顺利价值。用同一模型反解 25 美元需要的收入增速。","en":"Discount five years of cash flow and credit only part of net cash. Vary rollout growth and collection efficiency across three cases, then solve the same model for the revenue growth implied by $25."}},{"title":{"zh":"第三章｜跟踪与证伪","en":"3. Monitoring and thesis failure"},"text":{"zh":"每季把仓库上线、同口径收入与现金转化放在一起复查。单季转化不及预期调整估值，连续两季低于 80% 则撤回原持有逻辑。","en":"Review live sites, comparable revenue, and cash conversion together each quarter. A single miss changes the valuation review. Two consecutive quarters below 80% invalidate the holding thesis."}}],"earnings":{"period":"2026 Q3","freeze_as_of":"2026-09-14T16:00:00-04:00","release_as_of":"2026-11-06T08:00:00-05:00","source_id":"F06","metrics":[{"label":{"zh":"单季收入","en":"Quarterly revenue"},"unit":"USDm","forecast":"35","baseline":"32","actual":"35"},{"label":{"zh":"单季现金转化率","en":"Quarterly cash conversion"},"unit":"%","forecast":"90","baseline":"88","actual":"84"}],"updated_valuation":{"bear":"18.545377","first_tier":"24.631191","base":"30.788988","bull":"43.731378"},"parameter":{"label":{"zh":"基准现金转化率","en":"Base cash conversion"},"before":"90","after":"84","unit":"%"},"decision":{"zh":"触发重估。收入兑现，回款弱于预期。把基准现金转化率下调至 84%，作为回款改善前的重估情景，增长假设和两端情景不动。一档线从 26.29 降至 24.63 美元，冻结报价 25.00 美元失去一档价格余量，保留观察。","en":"Re-underwrite. Revenue met the forecast, but collections lagged. Use 84% cash conversion in the revised base pending collection evidence. Growth and the bear and bull cases stay fixed. The first price threshold falls from $26.29 to $24.63, leaving the frozen $25.00 quote above it."},"redline":{"zh":"证伪线为同口径现金转化连续两季低于 80%。Q2 为 88%，Q3 为 84%，本次未触发。","en":"Thesis failure requires two consecutive quarters below 80% cash conversion on the same basis. Q2 was 88% and Q3 was 84%. The threshold was not triggered."}},"sources":{"F01":{"title":{"zh":"虚构续约样本","en":"Synthetic renewal sample"},"note":{"zh":"本例固定的 100 个到期客户中，94 个续约，按客户数计算。","en":"Of 100 accounts in the fictional cohort, 94 renewed. The rate is measured by customer count."}},"F02":{"title":{"zh":"虚构经营底稿","en":"Synthetic operating worksheet"},"note":{"zh":"近十二个月收入 120 百万美元。Q2 收入 32 百万美元，企业自由现金流 5.28 百万美元，税后经营利润 6 百万美元。","en":"Trailing revenue was $120 million. Q2 revenue was $32 million, free cash flow to the firm was $5.28 million, and after-tax operating profit was $6 million."}},"F03":{"title":{"zh":"虚构行业交叉核对","en":"Synthetic sector cross-check"},"note":{"zh":"两份虚构的仓储运营样本记录订单量增长。冷链扩仓安装周期由四周延到六周。","en":"Two fictional warehouse samples show order growth. Installation lead time for cold-chain expansions increased from four to six weeks."}},"F04":{"title":{"zh":"虚构合同摘录","en":"Synthetic contract extracts"},"note":{"zh":"标准付款期为 30 天。审阅的四份扩仓合同中两份约定 60 天。","en":"Standard payment terms are 30 days. Two out of four fictional expansion contracts specify 60 days."}},"F05":{"title":{"zh":"事前合成预测快照","en":"Synthetic pre-release snapshot"},"note":{"zh":"9 月 14 日冻结本方 Q3 预测。简单基准取 Q2 原值，情景对照使用三份合成卖方路径的中位值。","en":"The Q3 forecast is frozen on 14 September. The simple benchmark carries forward Q2, and the consensus column uses the median of three synthetic sell-side paths."}},"F06":{"title":{"zh":"虚构第三季披露","en":"Synthetic Q3 release"},"note":{"zh":"Q3 收入 35 百万美元，企业自由现金流 5.88 百万美元，税后经营利润 7 百万美元，现金转化 84%。","en":"Q3 revenue was $35 million, free cash flow to the firm was $5.88 million, and after-tax operating profit was $7 million, giving 84% conversion."}}},"model":{"years":5,"wacc":"0.10","terminal_growth":"0.025","terminal_incremental_roic":"0.30","revenue_usdm":"120","nopat_margin":"0.21","net_cash_usdm":"36","net_cash_credit":"0.80","shares_m":"16","consensus_growth_inputs":["0.095","0.105","0.115"],"cash_conversion_floor_pct":"80","quarters_to_invalidate":2,"scenarios":{"bear":{"revenue_growth":"0.05","cash_conversion":"0.70"},"base":{"revenue_growth":"0.14","cash_conversion":"0.90"},"bull":{"revenue_growth":"0.21","cash_conversion":"0.96"}}}}</script>
+  <script>(() => {
+  "use strict";
+
+  const copy = {
+    skip: ["跳至正文", "Skip to content"],
+    brand: ["AI 伯克希尔", "AI Berkshire"],
+    topNav: ["页面导航", "Site navigation"],
+    navDemo: ["互动演示", "Interactive demo"],
+    methodLink: ["研究方法", "Methodology"],
+    heroKicker: ["AI 辅助的买方研究", "AI-assisted buy-side research"],
+    heroTitle: ["从安全边际，到哪条证据会改变判断", "From margin of safety to what would change your mind"],
+    heroLead: ["沿一个案例走完选股、估值、仓位试算和财报重估。先看生意值不值得长期持有，再看新证据是否伤及核心假设。", "Follow one case from screening and valuation to position sizing and earnings review. Decide whether the business merits long-term ownership, then test that judgment against new evidence."],
+    start: ["开始三分钟演示", "Start the three-minute demo"],
+    github: ["GitHub ↗", "GitHub ↗"],
+    previewTitle: ["案例估值快照", "Case valuation snapshot"],
+    syntheticBadge: ["合成案例", "Synthetic case"],
+    demoKicker: ["研究流程演示", "Research workflow"],
+    demoTitle: ["同一家公司，四个研究决策", "One company, four research decisions"],
+    demoLead: ["这里的证券、报价、披露和组合均为虚构。实际交易与仓位由投资者决定。", "Securities, prices, disclosures and the portfolio in this demo are fictional. Actual trades and position sizes are the investor’s decision."],
+    stepsNav: ["案例步骤", "Case steps"],
+    tabScreen: ["晨会筛选", "Screen"],
+    tabResearch: ["公司研究", "Research"],
+    tabRisk: ["事前风控", "Size the position"],
+    tabEarnings: ["财报后重估", "Review earnings"],
+    screenTitle: ["同赛道，谁值得继续研究？", "Which peer merits a closer look?"],
+    screenLead: ["在同样的赛道风险下，先比较报价离基准和保守估值有多远。", "With sector exposure held constant, compare where each quote sits against its base and bear values."],
+    researchTitle: ["把价差追到一条经营假设", "Trace the valuation gap to an operating assumption"],
+    roleTitle: ["四角色取证", "Evidence from four research roles"],
+    debateTitle: ["LangGraph 多空质询", "LangGraph bull and bear debate"],
+    reportTitle: ["三章报告摘要", "Three-chapter report summary"],
+    riskTitle: ["加仓前，先算组合会承担什么", "See what the portfolio takes on before sizing up"],
+    riskLead: ["标的起始占比 3%，同赛道的其他仓位合计 12%。模型同时检查单票、赛道和现金。", "The case starts at 3%, with another 12% in the same sector. The model checks single-name exposure, sector concentration and available cash."],
+    riskReset: ["现有仓位 · 3%", "Current position · 3%"],
+    riskPass: ["试算 · 10%", "Test · 10%"],
+    riskBlock: ["试算 · 15%", "Test · 15%"],
+    earningsTitle: ["披露之后，哪条假设要改？", "Which assumption changes after the release?"],
+    earningsLead: ["先读公告前冻住的数字，随后按同一口径对照本季实绩。", "Read the frozen pre-release figures first, then compare them with this quarter’s like-for-like results."],
+    previous: ["上一步", "Previous"],
+    next: ["下一步", "Next"],
+    restart: ["重看案例", "Restart case"],
+    methodKicker: ["系统如何工作", "How it works"],
+    methodTitle: ["价值判断和证据复核各司其职", "Underwrite value. Recheck the evidence."],
+    strategyTitle: ["价投定锚", "Long-term underwriting"],
+    strategyBody: ["从商业模式、护城河、资本配置和 5–10 年现金流出发，给出带条件的内在价值与安全边际。", "Start with the business model, moat, capital allocation and five to ten years of cash flow. State the conditions behind intrinsic value and the margin of safety."],
+    tacticsTitle: ["买方听诊", "Buy-side monitoring"],
+    tacticsBody: ["用市场隐含预期、财报、同赛道证据与组合压力测试，定位需要复查的经营假设。", "Use price-implied expectations, earnings, peer evidence and portfolio stress tests to identify which assumptions need another look."],
+    fcffTitle: ["稳态现金流", "Steady cash flow"],
+    fcffBody: ["从正常化利润扣除维持性再投资，折现企业自由现金流。", "Deduct maintenance reinvestment from normalized profits and discount free cash flow to the firm."],
+    capexTitle: ["重投入双引擎", "Capital-intensive growth"],
+    capexBody: ["分别看成熟业务能贡献多少现金、新投入何时开始回报。", "Estimate cash from the mature business and when new investment starts to pay off."],
+    roeTitle: ["金融资产负债表", "Financial balance sheets"],
+    roeBody: ["把可持续净资产回报与权益成本对照，结合资本约束估值。", "Value sustainable return on equity against the cost of equity and capital requirements."],
+    epvTitle: ["强周期产能", "Deeply cyclical capacity"],
+    epvBody: ["用跨周期盈利与资产重置成本核对保守价值。", "Cross-check conservative value using through-cycle earnings and replacement cost."],
+    checksTitle: ["每项判断都能回到它的依据", "Trace each judgment back to its evidence"],
+    checksBody: ["证据核验保留财期、币种和原文位置。预测检验冻结原预测，再用首次同口径披露和简单基准复查。", "Evidence checks retain period, currency and the original source. Freeze the forecast, then assess it against the first comparable disclosure and a simple benchmark."],
+    publicCase: ["看已公开的万事达卡质询 ↗", "Read the public Mastercard debate ↗"],
+    footer: ["模拟研究仅供演示。实际交易与仓位由投资者决定。", "Illustrative research only. Actual trades and position sizes are the investor’s decision."],
+    quote: ["报价", "Quote"],
+    quoteDate: ["报价时点", "Quote as of"],
+    discount: ["基准折价", "Discount to base"],
+    payoff: ["上行／下行", "Upside / downside"],
+    bear: ["保守", "Bear"],
+    first_tier: ["一档线", "Tier-one"],
+    base: ["基准", "Base"],
+    bull: ["顺利", "Bull"],
+    ruler: ["估值标尺", "Valuation ruler"],
+    caseLead: ["演示标的", "Case company"],
+    sector: ["赛道", "Sector"],
+    source: ["案例依据", "Case evidence"],
+    bullCase: ["多头", "Bull"],
+    bearCase: ["空头", "Bear"],
+    resolution: ["归纳与待核项", "Resolution and follow-up"],
+    reverse: ["反向 DCF 与预期差", "Reverse DCF and expectations gap"],
+    metric: ["经营指标", "Operating metric"],
+    implied: ["现价隐含", "Price implied"],
+    consensus: ["卖方一致预期", "Consensus"],
+    ourBase: ["本方基准", "Our base case"],
+    freezeTime: ["事前冻结", "Forecast frozen"],
+    releaseTime: ["财报披露", "Release time"],
+    forecast: ["事前预测", "Frozen forecast"],
+    baseline: ["简单基准", "Simple benchmark"],
+    actual: ["实绩", "Actual"],
+    reveal: ["公布财报", "Publish earnings"],
+    beforeRelease: ["等待披露。简单基准沿用上一季原值。", "Awaiting release. The simple benchmark carries forward last quarter."],
+    reestimate: ["重估结果", "Re-underwriting result"],
+    baseValue: ["每股基准值", "Base value per share"],
+    tierValue: ["一档线", "Tier-one price"],
+    redline: ["证伪条件", "Thesis failure condition"],
+  };
+
+  const $ = (selector) => document.querySelector(selector);
+  const fixture = JSON.parse($("#case-fixture").textContent);
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  const panels = [...document.querySelectorAll("[role=tabpanel]")];
+  const previous = $("#previous-step");
+  const next = $("#next-step");
+  const currentCase = fixture.market.candidates[fixture.hero_symbol];
+  const valuationKeys = ["bear", "first_tier", "base", "bull"];
+  let lang = "zh";
+  let step = 0;
+  let released = false;
+
+  function tr(key) { return copy[key][lang === "zh" ? 0 : 1]; }
+  function localized(value) { return value[lang]; }
+  function safe(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[character]);
+  }
+  function amount(value, decimals = 2) {
+    return new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    }).format(Number(value));
+  }
+  function exactRatio(numerator, denominator) {
+    const negative = numerator < 0n;
+    const absolute = (negative ? -numerator : numerator) * 100n;
+    const whole = absolute / denominator;
+    const remainder = absolute % denominator;
+    const rounded = whole + (remainder * 2n > denominator ||
+      (remainder * 2n === denominator && whole % 2n === 1n) ? 1n : 0n);
+    const integer = (rounded / 100n).toLocaleString(lang === "zh" ? "zh-CN" : "en-US");
+    return `${negative && rounded !== 0n ? "−" : ""}${integer}.${String(rounded % 100n).padStart(2, "0")}`;
+  }
+  function timestamp(time) {
+    return time.replace("T", " ").replace(/:00([+-])/, " UTC$1");
+  }
+  function unitLabel(unit) {
+    return unit === "USDm" ? (lang === "zh" ? "百万美元" : "USD m") : unit;
+  }
+  function measure(value, unit) {
+    return amount(value) + (unit === "%" ? "%" : ` ${unitLabel(unit)}`);
+  }
+  function tickerName(record) { return lang === "zh" ? record.company : record.company_en; }
+  function riskBlock(locale) { return $(`[data-risk-lang="${locale}"]`); }
+
+  function screenMetrics(record) {
+    const inputs = [record.price, record.bear, record.bull, record.base].map((value) => String(value).split("."));
+    const precision = Math.max(...inputs.map(([, fractional = ""]) => fractional.length));
+    const [price, bear, bull, base] = inputs.map(([whole, fractional = ""]) =>
+      BigInt(whole + fractional.padEnd(precision, "0"))
+    );
+    return {
+      margin: `${exactRatio((base - price) * 100n, base)}%`,
+      payoff: price > bear && price < bull ? `${exactRatio(bull - price, price - bear)}×` : "—",
+    };
+  }
+
+  function drawRuler(record) {
+    const values = valuationKeys.map((key) => Number(record[key]));
+    const quote = Number(record.price);
+    const left = Math.min(quote, ...values);
+    const right = Math.max(quote, ...values);
+    const x = (value) => right === left ? 160 : (12 + 296 * (value - left) / (right - left)).toFixed(2);
+    const marks = valuationKeys.map((key, index) => {
+      const mark = x(values[index]);
+      return `<path class="mark" d="M${mark} ${index % 2 ? 16 : 13}v${index % 2 ? 10 : 16}"><title>${tr(key)} · ${safe(record[key])} ${safe(record.currency)}</title></path>`;
+    }).join("");
+    const caption = valuationKeys.map((key) =>
+      `<span>${tr(key)}<b>${amount(record[key])}</b></span>`
+    ).join("");
+    return `<figure class="ruler" data-case-ruler><svg viewBox="0 0 320 40" role="img" aria-label="${tr("ruler")}">
+      <path class="track" d="M12 21h296"/><path class="segment" d="M${x(values[0])} 21H${x(values[3])}"/>${marks}
+      <circle class="quote" cx="${x(quote)}" cy="21" r="5"><title>${tr("quote")} · ${amount(record.price)} ${safe(record.currency)}</title></circle>
+      </svg><figcaption>${caption}</figcaption></figure>`;
+  }
+
+  function renderQuotes() {
+    const metrics = screenMetrics(currentCase);
+    $("#hero-snapshot").innerHTML = `<div class="preview-company">
+      <h2>${safe(tickerName(currentCase))}</h2><span class="preview-symbol">${safe(fixture.hero_symbol)}</span>
+      </div><dl class="preview-kpis"><div><dt>${tr("quote")}</dt><dd>${measure(currentCase.price, currentCase.currency)}</dd></div>
+      <div><dt>${tr("discount")}</dt><dd class="advantage">${metrics.margin}</dd></div></dl>
+      ${drawRuler(currentCase)}<p class="preview-date">${tr("quoteDate")} · ${safe(timestamp(fixture.quote_as_of))}</p>`;
+    const sectorNames = lang === "zh" ? fixture.market.sector_labels : fixture.sector_labels_en;
+    const cards = Object.entries(fixture.market.candidates).map(([symbol, record]) => {
+      const hero = symbol === fixture.hero_symbol;
+      const row = screenMetrics(record);
+      return `<article class="peer-card${hero ? " case" : ""}" data-peer="${safe(symbol)}">
+        <div class="peer-heading"><div><h4>${safe(tickerName(record))}</h4><p>${safe(symbol)}</p></div>
+        ${hero ? `<span class="pill">${tr("caseLead")}</span>` : ""}</div>
+        <dl class="metric-grid"><div><dt>${tr("quote")}</dt><dd>${measure(record.price, record.currency)}</dd></div>
+        <div><dt>${tr("discount")}</dt><dd>${row.margin}</dd></div><div><dt>${tr("payoff")}</dt><dd>${row.payoff}</dd></div></dl>
+        ${drawRuler(record)}</article>`;
+    }).join("");
+    $("#peer-list").innerHTML = `<p class="sector-line">${tr("sector")} · ${safe(sectorNames[currentCase.sector_group])} ·
+      ${tr("quoteDate")} ${safe(timestamp(fixture.quote_as_of))}</p><div class="peer-grid">${cards}</div>`;
+  }
+
+  function source(id) {
+    const item = fixture.sources[id];
+    return `<p class="source"><strong>${tr("source")} · ${safe(id)} · ${safe(localized(item.title))}</strong>
+      <br>${safe(localized(item.note))}</p>`;
+  }
+  function summary(id, title, contents) {
+    return `<details class="disclosure" data-detail="${safe(id)}"><summary>${safe(title)}</summary>${contents}</details>`;
+  }
+  function compareTable(columns, rows) {
+    return `<div class="table-wrap" tabindex="0"><table class="data-table"><thead><tr>
+      ${columns.map((column) => `<th scope="col">${tr(column)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(([name, ...values]) => `<tr><th scope="row">${safe(name)}</th>${values.map(
+        (value) => `<td>${safe(value)}</td>`
+      ).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function renderResearch() {
+    $("#case-pitch").textContent = localized(fixture.pitch);
+    const reverse = fixture.reverse_dcf;
+    const reverseRows = reverse.rows.map((row) => [
+      localized(row.label), measure(row.implied, row.unit),
+      measure(row.consensus, row.unit), measure(row.our_base, row.unit),
+    ]);
+    $("#reverse-panel").innerHTML = `<h4>${tr("reverse")}</h4><p class="setup-note">${safe(localized(reverse.fixed))}</p>
+      ${compareTable(["metric", "implied", "consensus", "ourBase"], reverseRows)}
+      <p class="return-line">${safe(localized(reverse.interpretation))}</p>${summary("reverse-source", localized(fixture.sources.F05.title), source("F05"))}`;
+    $("#role-list").innerHTML = fixture.roles.map((role) => summary(
+      `role-${role.id}`, localized(role.title), `<p>${safe(localized(role.finding))}</p>${source(role.source_id)}`
+    )).join("");
+    $("#debate-list").innerHTML = fixture.debate.map((debate, index) => {
+      const positions = [["bullCase", "bull"], ["bearCase", "bear"], ["resolution", "resolution"]].map(([key, field]) =>
+        `<div><dt>${tr(key)}</dt><dd>${safe(localized(debate[field]))}</dd></div>`
+      ).join("");
+      return summary(`debate-${index}`, localized(debate.title),
+        `<dl class="decision-list">${positions}</dl>${source(debate.source_id)}`);
+    }).join("");
+    const chapters = fixture.report.map((chapter, index) => summary(
+      `chapter-${index}`, localized(chapter.title), `<p>${safe(localized(chapter.text))}</p>`
+    ));
+    $("#report-list").innerHTML = `<div class="report-grid">${chapters.join("")}</div>`;
+  }
+
+  function renderEarnings(focus = false) {
+    const earnings = fixture.earnings;
+    const rows = earnings.metrics.map((metric) => [
+      localized(metric.label), measure(metric.forecast, metric.unit), measure(metric.baseline, metric.unit),
+      released ? measure(metric.actual, metric.unit) : "—",
+    ]);
+    const times = `<p class="earnings-times"><strong>${safe(earnings.period)}</strong>
+      <span>${tr("freezeTime")} · ${safe(timestamp(earnings.freeze_as_of))}</span>
+      ${released ? `<span>${tr("releaseTime")} · ${safe(timestamp(earnings.release_as_of))}</span>` : ""}</p>`;
+    const prediction = summary("earnings-pre", localized(fixture.sources.F05.title), source("F05"));
+    let state = `<div class="earnings-actions"><button type="button" class="button primary" id="reveal-earnings">
+      ${tr("reveal")}</button></div><p class="earnings-notice">${tr("beforeRelease")}</p>`;
+    if (released) {
+      const parameter = earnings.parameter;
+      const amountChange = (key) => `${measure(currentCase[key], currentCase.currency)}
+        → ${measure(earnings.updated_valuation[key], currentCase.currency)}`;
+      state = `<section class="reestimate" id="case-verdict" tabindex="-1"><h4>${tr("reestimate")}</h4>
+        <p><strong>${safe(localized(parameter.label))}</strong> · ${measure(parameter.before, parameter.unit)} → ${measure(parameter.after, parameter.unit)}</p>
+        <p><strong>${tr("baseValue")}</strong> · ${amountChange("base")}</p><p><strong>${tr("tierValue")}</strong> · ${amountChange("first_tier")}</p>
+        <p>${safe(localized(earnings.decision))}</p><p><strong>${tr("redline")}</strong> · ${safe(localized(earnings.redline))}</p></section>
+        ${summary("earnings-post", localized(fixture.sources[earnings.source_id].title), source(earnings.source_id))}`;
+    }
+    $("#earnings-card").innerHTML = times + compareTable(["metric", "forecast", "baseline", "actual"], rows) + prediction + state;
+    if (released) {
+      if (focus) $("#case-verdict").focus();
+    } else {
+      $("#reveal-earnings").addEventListener("click", () => {
+        released = true;
+        renderEarnings(true);
+      });
+    }
+  }
+
+  function applyRisk(locale, symbol, target) {
+    const block = riskBlock(locale);
+    const select = block.querySelector("[data-live-symbol]");
+    const field = block.querySelector("[data-live-target]");
+    if (!select || !field) return;
+    if (select.value !== symbol) {
+      select.value = symbol;
+      select.dispatchEvent(new Event("change", {bubbles: true}));
+    }
+    field.value = target;
+    field.dispatchEvent(new Event("input", {bubbles: true}));
+  }
+
+  function showStep(index, focus = false) {
+    step = index;
+    tabs.forEach((tab, position) => {
+      tab.setAttribute("aria-selected", String(index === position));
+      tab.tabIndex = index === position ? 0 : -1;
+      panels[position].hidden = index !== position;
+    });
+    previous.disabled = index === 0;
+    next.textContent = tr(index === panels.length - 1 ? "restart" : "next");
+    $("#step-counter").textContent = lang === "zh" ? `第 ${index + 1} 步，共 ${panels.length} 步` :
+      `Step ${index + 1} of ${panels.length}`;
+    if (focus) panels[index].focus();
+  }
+
+  function renderLanguage(locale) {
+    const open = new Set([...document.querySelectorAll("[data-detail][open]")].map((item) => item.dataset.detail));
+    lang = locale;
+    document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
+    document.title = locale === "zh" ? "AI 伯克希尔 · 投研工作流演示" : "AI Berkshire · Research Workflow Demo";
+    document.querySelectorAll("[data-copy]").forEach((element) => { element.textContent = tr(element.dataset.copy); });
+    document.querySelectorAll("[data-label]").forEach((element) => {
+      element.setAttribute("aria-label", tr(element.dataset.label));
+    });
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.language === locale));
+    });
+    document.querySelectorAll("[data-risk-lang]").forEach((block) => {
+      block.hidden = block.dataset.riskLang !== locale;
+    });
+    renderQuotes();
+    renderResearch();
+    renderEarnings();
+    document.querySelectorAll("[data-detail]").forEach((detail) => { detail.open = open.has(detail.dataset.detail); });
+    showStep(step);
+  }
+
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const old = riskBlock(lang);
+      const symbol = old.querySelector("[data-live-symbol]")?.value;
+      const target = old.querySelector("[data-live-target]")?.value;
+      const locale = button.dataset.language;
+      if (locale === lang) return;
+      renderLanguage(locale);
+      if (symbol && target !== undefined) applyRisk(locale, symbol, target);
+    });
+  });
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => { showStep(index); });
+    tab.addEventListener("keydown", (event) => {
+      const moves = {ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0, End: tabs.length - 1};
+      if (!Object.hasOwn(moves, event.key)) return;
+      event.preventDefault();
+      const target = moves[event.key];
+      showStep(target);
+      tabs[target].focus();
+    });
+  });
+  document.querySelectorAll("[data-risk-target]").forEach((button) => {
+    button.addEventListener("click", () => { applyRisk(lang, fixture.hero_symbol, button.dataset.riskTarget); });
+  });
+  previous.addEventListener("click", () => { showStep(step - 1, true); });
+  next.addEventListener("click", () => {
+    if (step < panels.length - 1) {
+      showStep(step + 1, true);
+      return;
+    }
+    released = false;
+    renderEarnings();
+    applyRisk(lang, fixture.hero_symbol, fixture.market.target_pct);
+    showStep(0, true);
+  });
+  renderLanguage(lang);
+  $("#journey").hidden = false;
+  $("#workflow-shell").hidden = false;
+})();
+</script>
+</body>
+</html>
