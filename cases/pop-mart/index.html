@@ -5,293 +5,1263 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
   <title>泡泡玛特 · AI 伯克希尔</title>
-  <style>:root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  color: #173342; background: #f6f4ef; --navy: #102c3a; --paper: #fffdf8;
-  --muted: #465d66; --line: #d7ded7; --teal: #115747; --rust: #942f24;
-}
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; line-height: 1.58; }
-html[lang="en"] .zh, html:not([lang="en"]) .en, [hidden] { display: none !important; }
-a { color: var(--teal); text-underline-offset: .21em; }
-button, input { font: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 3px solid #b17a3a; outline-offset: 3px; }
-h1, h2, h3, p, dl, dd { margin: 0; }
-.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
-.skip { position: absolute; transform: translateY(-150%); background: white; padding: .6rem; }
-.skip:focus { transform: translateY(0); z-index: 3; }
-.site-header, .site-footer { background: var(--navy); color: #dce9eb; }
-.site-header a, .site-footer a { color: #fff; }
-.nav-bar { min-height: 3.75rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
-.brand { font-size: 1.1rem; font-weight: 760; text-decoration: none; white-space: nowrap; }
-.nav-bar nav, .languages { display: flex; align-items: center; gap: .65rem; }
-.nav-bar nav { gap: 1.2rem; font-size: .86rem; }
-.nav-bar nav a { text-decoration: none; }
-.languages button { color: #e0ebed; background: transparent; border: 1px solid #526e79; border-radius: .25rem; padding: .26rem .5rem; font-size: .83rem; }
-.languages button[aria-pressed="true"] { background: #294e5c; color: white; }
-.case-hero { padding-block: clamp(2rem, 6vw, 4.4rem); border-bottom: 1px solid var(--line); background: #eef1e8; }
-.hero-wrap { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: center; }
-.kicker { color: var(--teal); font-weight: 750; }
-.ticker { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: .5rem; font-size: .87rem; }
-h1 { font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.17; letter-spacing: -.03em; margin: .5rem 0 .9rem; text-wrap: balance; }
-.lead { color: var(--muted); font-size: 1.06rem; max-width: 65ch; }
-.hero-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.3rem; align-items: center; }
-.primary { background: var(--teal); color: white; font-weight: 680; text-decoration: none; padding: .55rem .9rem; border-radius: .32rem; }
-.case-meta { background: var(--navy); color: white; border-radius: .6rem; padding: 1.2rem; }
-.case-meta div + div { margin-top: .65rem; border-top: 1px solid #395766; padding-top: .65rem; }
-.case-meta dt { color: #bcd0d4; font-size: .79rem; }
-.case-meta dd { margin-top: .13rem; font-weight: 600; overflow-wrap: anywhere; }
-.reading { padding-bottom: 2.6rem; }
-.page-section { margin-top: 2.5rem; scroll-margin-top: 1.25rem; }
-h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin-bottom: .75rem; }
-h3 { font-size: 1.04rem; line-height: 1.42; }
-.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-.study-card, .study-lab { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .45rem; padding: .9rem 1rem; }
-.study-card p, .study-lab p { color: var(--muted); margin-top: .4rem; font-size: .94rem; }
-.study-card a { display: inline-block; margin-top: .48rem; font-size: .79rem; }
-.evidence-value { display: block; color: var(--teal); font-size: 1.17rem; margin-top: .3rem; font-variant-numeric: tabular-nums; }
-.study-lab { margin-bottom: .66rem; }
-.lab-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: .8rem; margin-block: .85rem; }
-.lab-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-content: start; }
-.lab-fields label { display: grid; gap: .14rem; min-width: 0; font-size: .83rem; align-content: end; }
-.lab-fields input { border: 1px solid #abbcb5; background: white; color: var(--navy); width: 100%; min-height: 2.15rem; padding: .35rem .45rem; border-radius: .25rem; font-variant-numeric: tabular-nums; }
-.lab-fields input[aria-invalid="true"] { border-color: var(--rust); }
-small { color: var(--muted); font-size: .74rem; white-space: nowrap; }
-.lab-results { background: #edf2ea; border-radius: .35rem; padding: .55rem .75rem; align-self: start; }
-.lab-results div { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; padding: .34rem 0; }
-.lab-results div + div { border-top: 1px solid var(--line); }
-.lab-results dt { font-size: .85rem; }
-.lab-results dd { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.study-lab [data-reset] { border: 1px solid #b8c7bf; background: transparent; color: var(--teal); border-radius: .3rem; padding: .32rem .62rem; font-size: .81rem; font-weight: 650; }
-.study-lab p.lab-error { color: var(--rust); margin-bottom: .5rem; }
-.study-lab p.lab-caveat { font-size: .79rem; margin-top: .55rem; }
-.sources ol { margin: 0; padding-left: 1.25rem; }
-.sources li { padding: .25rem 0; overflow-wrap: anywhere; }
-.sources p { font-size: .86rem; color: var(--muted); }
-.site-footer .wrap { padding-block: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .82rem; }
-@media (max-width: 735px) {
-  .wrap { width: calc(100% - 1.6rem); }
-  .hero-wrap, .study-grid, .lab-layout { grid-template-columns: 1fr; }
-  .nav-bar nav { gap: .6rem; }
-  .site-footer .wrap { flex-wrap: wrap; }
-}
-@media (max-width: 440px) {
-  .nav-bar nav a:not([data-home-link]) { display: none; }
-  .nav-bar { gap: .4rem; }
-  .lab-fields { grid-template-columns: 1fr; }
-}
+  <style>:root{--ink:#182e30;--muted:#4e6464;--green:#145747;--paper:#fbfaf6;--line:#cdd7cf;--wash:#edf2e9;--clay:#8c452d;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0}html[lang="en"] .zh,html:not([lang="en"]) .en,[hidden]{display:none!important}html{scroll-padding-top:5rem}
+a{color:var(--green);text-underline-offset:.22em}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #aa6437;outline-offset:3px}
+h1,h2,h3,h4,p,dl,dd,figure{margin:0}h1,h2,h3,h4{line-height:1.32;text-wrap:balance}h2{font-size:clamp(1.55rem,2.4vw,2.05rem);letter-spacing:-.035em}h3{font-size:1.23rem}h4{font-size:1rem}
+.wrap{width:min(100% - 3rem,72rem);margin-inline:auto}.skip{position:fixed;top:-5rem;z-index:12;background:white;padding:1rem}.skip:focus{top:0}.mast{background:#173336;color:#f3f5e9}.mast-row,.tools,.languages,.chapter-bar .wrap,nav,.action-row{display:flex;align-items:center;gap:1rem}.mast-row{justify-content:space-between;padding:.82rem 0}.brand{font-weight:750;letter-spacing:.03em}.mast a,.site-footer a{color:inherit;text-decoration:none}.tools{font-size:.88rem}.languages{gap:0;border:1px solid #719089;border-radius:.35rem;padding:.14rem}.languages button{color:inherit;background:transparent;border:0;padding:.1rem .55rem}.languages button[aria-pressed=true]{color:var(--ink);background:#edf1db;border-radius:.2rem}
+.report-hero{display:grid;grid-template-columns:minmax(13rem,.85fr) 1.8fr;align-items:center;gap:clamp(1.3rem,5vw,5rem);padding-block:clamp(2rem,5vw,4.3rem)}.ticker{letter-spacing:.12em;font-size:.85rem;font-weight:700;color:var(--green)}h1{font-size:clamp(2.1rem,4.3vw,3.7rem);letter-spacing:-.05em;margin:.2rem 0 .7rem}.meta{font-size:.83rem;color:var(--muted)}.meta div{display:flex;gap:.5em}.meta dt{white-space:nowrap}.verdict{border-left:3px solid #9eaf7d;padding-left:clamp(1rem,3vw,2.1rem)}.verdict h2{font-size:.93rem;color:var(--green);margin-bottom:.55rem}.verdict p{font-size:clamp(1rem,1.6vw,1.22rem)}.verdict p+p{margin-top:.45rem}
+.chapter-bar{position:sticky;top:0;z-index:9;background:#f7f8ef;border-block:1px solid var(--line)}.chapter-bar .wrap{justify-content:space-between;padding-block:.55rem}.pin{font-size:.85rem}.chapter-bar a{text-decoration:none}.chapter-bar nav{gap:1.5rem}.chapter-bar nav a{font-weight:650;padding:.2rem 0;border-bottom:2px solid transparent}.chapter-bar nav a[aria-current]{border-color:var(--green)}.chapter{padding-block:2.4rem;border-bottom:1px solid var(--line)}.chapter>h2{margin-bottom:1.4rem}.chapter>h3,.debate,.method-block,.loss-risk,.ruler,.warnings{margin-top:1.6rem}.study-grid,.fields,.reference-cards,.reverse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}.study-card,.quote-card,.reverse-card{padding:1rem;background:white;border:1px solid var(--line);border-radius:.45rem;min-width:0}.study-card h3,.study-card h4{font-size:1.02rem}.study-card p,.context,.muted,.method-block>p,.quote-card small{color:var(--muted)}.study-card p{margin:.35rem 0 0}.study-card a,.source-ref{font-size:.81rem}.evidence-value{display:block;color:var(--green);font-size:1.17rem;margin-top:.3rem}.tradeoff,.redline,.workbench,.ruler{border-radius:.45rem;padding:1.1rem 1.3rem}.tradeoff{border-left:3px solid var(--green);background:var(--wash);margin-top:.8rem}.tradeoff strong{display:block;color:var(--green);margin-bottom:.22rem}.context{margin:.5rem 0 1rem}.reverse-card small,.quote-card small{display:block}.reverse-card strong,.quote-card b{font-variant-numeric:tabular-nums}.workbench{background:#e8efe7;margin-top:1.2rem}.switches,.action-row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.85rem 0}.switches button,.action-row button,.endpoint{border:1px solid #a0b2a7;background:#fff;color:var(--green);border-radius:.32rem;padding:.34rem .72rem}.switches button[aria-pressed=true],.endpoint[aria-pressed=true]{background:var(--green);color:white}.fields{margin:.8rem 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}.fields label,.method-input{display:grid;gap:.2rem;font-size:.84rem}.fields input,.method-input input{width:100%;min-width:0;padding:.37rem .55rem;color:var(--ink);border:1px solid #a5b6aa;border-radius:.25rem;font-variant-numeric:tabular-nums}.fields [aria-invalid=true],.method-input [aria-invalid=true]{border-color:var(--clay)}.action-row button{font-size:.83rem}.result,.details-body{margin:.6rem 0}.result{font-weight:650}.scroll-table{overflow-x:auto;margin:.6rem 0;max-width:100%}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91rem}th,td{padding:.39rem .6rem;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}caption{text-align:left;font-weight:700}.warnings,.redline{background:#f7efe3;border-left:3px solid #b58152;padding:1rem 1.2rem}.warnings h3,.redline h3,.loss-risk h3{margin-bottom:.35rem}.warnings ul,.details-body ul{margin:.45rem 0;padding-left:1.3rem}.method-block .fields{max-width:50rem}.quote-card b{font-size:1.45rem;color:var(--green)}.ruler{border:1px solid var(--line);background:white}.ruler figcaption{font-weight:700}.ruler-row{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(5rem,2fr) minmax(7rem,1fr);gap:1rem;align-items:center;margin:.52rem 0;font-size:.86rem}.ruler-track{position:relative;background:var(--line);height:2px}.ruler-dot{display:block;position:absolute;top:50%;height:.7rem;width:.7rem;border-radius:50%;background:var(--muted);transform:translate(-50%,-50%)}[data-point=quote] .ruler-dot{background:#ac693a}[data-point=personal] .ruler-dot{background:var(--green);outline:3px solid #c6e0c9}.ruler-row output{text-align:right;font-variant-numeric:tabular-nums}.redline,.chapter>h3+.study-grid{margin-top:.65rem}.sources{margin-block:1.2rem 2rem}.sources summary,summary{cursor:pointer;color:var(--green);font-weight:650}.sources li{margin:.5rem 0;overflow-wrap:anywhere}.sources li:target{background:var(--wash)}.site-footer{background:#173336;color:#e0e9df}.site-footer .wrap{padding:1rem 0;display:flex;justify-content:space-between;gap:1rem;font-size:.84rem}.disclosure{margin-top:.8rem}small{font-size:.82rem}#view-detail p{margin:.4rem 0}
+@media(max-width:700px){.wrap{width:calc(100% - 1.6rem)}.report-hero{grid-template-columns:1fr;gap:1.2rem}.chapter-bar .wrap{flex-wrap:wrap;gap:.2rem}.chapter-bar nav{gap:.8rem;font-size:.85rem}.pin{display:none}.chapter-bar nav{justify-content:space-between;width:100%}.chapter{padding-block:1.7rem}.ruler-row{grid-template-columns:1fr 1fr;gap:.3rem .8rem}.ruler-row output{grid-column:2;grid-row:1}.ruler-track{grid-column:1/-1;grid-row:2;margin-bottom:.3rem}.site-footer .wrap{display:block}.sources ol{padding-left:1.35rem}}
+.chapter-bar .pinned-verdict{display:none;padding:.48rem 0 .2rem;border-bottom:1px solid var(--line);font-size:.9rem}.pinned-verdict summary{display:list-item}.pinned-verdict div{padding:.4rem 0;max-height:35vh;overflow:auto}.pin-preview{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}body.has-pinned-verdict .chapter-bar .pinned-verdict{display:block}body.has-pinned-verdict .pin{display:none}body.has-pinned-verdict .chapter-links{justify-content:flex-end}.control-pair{padding:.62rem .8rem;border:1px solid #c5d2c5;background:#f7faf3;border-radius:.35rem;display:grid;grid-template-rows:1fr auto auto;gap:.38rem;font-size:.86rem}.fields input[type=range]{padding:0;accent-color:var(--green);background:transparent;border:0;min-height:1.2rem;cursor:pointer}.perspective-table{margin:.7rem 0}.perspective-table td{white-space:normal}.sources a,.context,.scroll-table{overflow-wrap:break-word}
+@media(max-width:700px){.chapter-bar .chapter-links{flex-wrap:nowrap}.pinned-verdict{font-size:.8rem}.chapter-bar .wrap.pinned-verdict{display:none}body.has-pinned-verdict .chapter-bar .wrap.pinned-verdict{display:block}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.chapter-bar nav{gap:.25rem;font-size:.77rem}.ruler-row output{max-width:12rem}}
+@media(prefers-reduced-motion:no-preference){.ruler-dot{transition:left .16s ease}}
+.method-comparison{margin:.4rem 0 1rem}.method-comparison[open]{background:var(--wash);padding:.7rem .9rem}.method-comparison .muted{font-size:.85rem}
+.quote-card details{margin-top:.35rem;font-size:.84rem}.quote-card details p{color:var(--muted);padding-top:.3rem}
 </style>
 </head>
 <body>
   <a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en">Skip to content</span></a>
-  <header class="site-header">
-    <div class="wrap nav-bar">
+  <header class="mast">
+    <div class="wrap mast-row">
       <a class="brand" href="../../index.html" data-home-link><span class="zh">AI 伯克希尔</span><span class="en">AI Berkshire</span></a>
-      <nav aria-label="导航 / Navigation">
-        <a href="../../index.html#cases" data-home-link><span class="zh">案例库</span><span class="en">Case library</span></a>
-        <a href="#evidence"><span class="zh">经营证据</span><span class="en">Evidence</span></a>
-        <a href="#lab"><span class="zh">参数试算</span><span class="en">Assumptions</span></a>
-      </nav>
-      <div class="languages" aria-label="语言 / Language">
-        <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
-        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+      <div class="tools"><a href="../../index.html#cases" data-home-link><span class="zh">案例库</span><span class="en">Case library</span></a>
+        <div class="languages" aria-label="语言 / Language"><button data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button data-language="en" lang="en" aria-pressed="false">EN</button></div>
       </div>
     </div>
   </header>
-  <main id="main">
-    <section class="case-hero" aria-labelledby="case-title">
-      <div class="wrap hero-wrap">
-        <div>
-          <p class="kicker"><span class="zh" lang="zh-CN">泡泡玛特</span><span class="en" lang="en">POP MART</span> <span class="ticker">9992.HK</span></p>
-          <h1 id="case-title"><span class="zh" lang="zh-CN">畅销 IP 能留下多少现金？</span><span class="en" lang="en">How much cash can a hit IP leave behind?</span></h1>
-          <p class="lead"><span class="zh" lang="zh-CN">2026 年上半年收入增长 23.8%，经营活动现金流净额却同比下降。第三季度更新显示集团收入随后同比下降 45% 至 50%。判断 IP 能否持续变现，要把销售、库存、税款和渠道投入分开核对。</span><span class="en" lang="en">Revenue rose 23.8% in the first half of 2026, while net operating cash flow fell. The subsequent Q3 update flagged a 45% to 50% year-over-year drop in group revenue. Judging durable IP monetization means tracing sales, stock, tax payments and channel investment separately.</span></p>
-          <div class="hero-links">
-            <a class="primary" href="#lab"><span class="zh">调参数看结果</span><span class="en">Test assumptions</span></a>
-            <a href="#sources"><span class="zh">查阅原始披露</span><span class="en">Read the filings</span></a>
-          </div>
-        </div>
-        <dl class="case-meta">
-          <div><dt><span class="zh">研究范围</span><span class="en">Scope</span></dt><dd><span class="zh" lang="zh-CN">IP 与渠道研究 · 库存现金及零增长试算</span><span class="en" lang="en">IP and channels · inventory cash and zero-growth tests</span></dd></div>
-          <div><dt><span class="zh">财务观察期</span><span class="en">Financial period</span></dt><dd><span class="zh" lang="zh-CN">2026 年中报与三季度经营更新</span><span class="en" lang="en">H1 2026 interim report and Q3 trading update</span></dd></div>
-          <div><dt><span class="zh">案例时点</span><span class="en">Case date</span></dt><dd>2026-11-28</dd></div>
-        </dl>
-      </div>
+  <div class="report-hero wrap" id="conclusion">
+    <div class="report-heading"><p class="ticker">9992.HK</p><h1><span class="zh" lang="zh-CN">泡泡玛特</span><span class="en" lang="en">POP MART</span></h1><dl class="meta"><div><dt><span class="zh" lang="zh-CN">研究日期（香港）</span><span class="en" lang="en">Study date (Hong Kong)</span></dt><dd>2026-11-28</dd></div><div><dt><span class="zh" lang="zh-CN">财务期间</span><span class="en" lang="en">Financial period</span></dt><dd><span class="zh" lang="zh-CN">2026 年中报与三季度经营更新</span><span class="en" lang="en">H1 2026 interim report and Q3 trading update</span></dd></div><div><dt><span class="zh" lang="zh-CN">历史报价</span><span class="en" lang="en">Historical quote</span></dt><dd><span class="zh" lang="zh-CN">2026-11-26 16:08 香港时间</span><span class="en" lang="en">2026-11-26 16:08 HKT</span></dd></div></dl></div>
+    <div class="verdict"><h2><span class="zh">核心结论</span><span class="en">Investment conclusion</span></h2><p><span class="zh" lang="zh-CN">泡泡玛特把角色做成可收集、可送礼的商品，靠新品吸引顾客再来。新角色能否接替旧爆款，要看正价销售留下的现金够不够补库存、付店租。</span><span class="en" lang="en">POP MART turns characters into collectibles and gifts that bring buyers back for new releases. New characters earn their keep when full-price sales cover fresh stock and shop rents as older hits fade.</span></p><p><span class="zh" lang="zh-CN">按 2026-11-26 16:08 香港时间 · HKD 138.10 的历史收盘价反推，稳态营业利润率须为 47.49%，对应 Y1 营业利润率 43.6%、营收 317.04 亿元人民币；Y5 营业利润率 47.5%、营收 435.81 亿元人民币。</span><span class="en" lang="en">The historical close (2026-11-26 16:08 HKT · HKD 138.10) implies sustainable operating margin of 47.49%, with Y1 margin 43.6%, revenue 31.70 CNY bn / Y5 margin 47.5%, revenue 43.58 CNY bn.</span></p></div>
+  </div>
+  <div class="chapter-bar">
+    <details class="pinned-verdict wrap" id="pinned-conclusion">
+      <summary><strong><span class="zh" lang="zh-CN">泡泡玛特</span><span class="en" lang="en">POP MART</span></strong> · <span class="zh">核心结论</span><span class="en">Investment conclusion</span> <span class="pin-preview">HKD 138.10</span></summary>
+      <div><span class="zh" lang="zh-CN">泡泡玛特把角色做成可收集、可送礼的商品，靠新品吸引顾客再来。新角色能否接替旧爆款，要看正价销售留下的现金够不够补库存、付店租。</span><span class="en" lang="en">POP MART turns characters into collectibles and gifts that bring buyers back for new releases. New characters earn their keep when full-price sales cover fresh stock and shop rents as older hits fade.</span> <span class="zh" lang="zh-CN">按 2026-11-26 16:08 香港时间 · HKD 138.10 的历史收盘价反推，稳态营业利润率须为 47.49%，对应 Y1 营业利润率 43.6%、营收 317.04 亿元人民币；Y5 营业利润率 47.5%、营收 435.81 亿元人民币。</span><span class="en" lang="en">The historical close (2026-11-26 16:08 HKT · HKD 138.10) implies sustainable operating margin of 47.49%, with Y1 margin 43.6%, revenue 31.70 CNY bn / Y5 margin 47.5%, revenue 43.58 CNY bn.</span></div>
+    </details>
+    <div class="wrap chapter-links">
+    <a class="pin" href="#conclusion"><span class="zh">核心结论 ↑</span><span class="en">Conclusion ↑</span></a>
+    <nav aria-label="研究章节 / Study chapters">
+      <a href="#business-model"><span class="zh">一、商业模式</span><span class="en">I. Business model</span></a>
+      <a href="#valuation-analysis"><span class="zh">二、估值分析</span><span class="en">II. Valuation analysis</span></a>
+      <a href="#margin-of-safety"><span class="zh">三、安全边际</span><span class="en">III. Margin of safety</span></a>
+    </nav>
+  </div></div>
+  <main id="main" class="wrap reading">
+    <section class="chapter" id="business-model">
+      <h2><span class="zh">一、商业模式</span><span class="en">I. Business model</span></h2>
+      <div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">一套 IP 可以变成多种产品</span><span class="en" lang="en">One IP can support multiple products</span></h4><p><span class="zh" lang="zh-CN">公司从艺术家 IP 和授权 IP 开发手办、毛绒等产品，再通过自营门店、机器人商店和线上渠道出售。2026 年上半年，THE MONSTERS 收入约 44.54 亿元，占集团收入约 25.9%，星星人收入约 26.50 亿元。持续增长既取决于成熟 IP 的复购，也取决于新品能否接棒。</span><span class="en" lang="en">Artist and licensed IP supports figures, plush and other products sold through stores, roboshops and online. In H1 2026 THE MONSTERS generated about RMB4.45 billion, or 25.9% of group revenue, and Twinkle Twinkle generated about RMB2.65 billion. Growth depends on repeat demand for established characters and whether new releases can take their place.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">渠道扩张需要备货和门店投入</span><span class="en" lang="en">Channel expansion ties up stock and store investment</span></h4><p><span class="zh" lang="zh-CN">上半年中国内地零售店收入同比增长 38.2%，同期美洲期末门店数从 2025 年底 64 家升至 86 家。门店数和收入增长有不同的期间，单店效率还需要同店销售、开业时间和租赁成本的数据。</span><span class="en" lang="en">Mainland China retail-store sales grew 38.2% year over year in H1. In the Americas, the store count rose from 64 at year-end 2025 to 86 at midyear. Sales growth and store counts use different comparison periods. Store productivity also requires comparable sales, opening dates and lease costs.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">复购能否抵消开店成本</span><span class="en" lang="en">Can repeat purchases pay for new stores?</span></h4><p><span class="zh" lang="zh-CN">2026 年上半年，内地有消费的会员中 51.6% 买过至少两次。董事长兼行政总裁王宁披露的权益约占已发行股份 49.14%，扩店、回购和股份奖励都会影响每股回报。若新品依赖折价才能售出，会员增加也未必足以支付存货和店租。</span><span class="en" lang="en">Among mainland members who bought in H1 2026, 51.6% made at least two purchases. Chairman and CEO Wang Ning reported interests in about 49.14% of issued shares. New stores, buybacks and share awards affect per-share returns. Membership growth may fail to cover stock and rent if new lines need markdowns.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">2026 年上半年收入 / 经营利润</span><span class="en" lang="en">H1 2026 revenue / operating profit</span></h4><strong class="evidence-value"><span class="zh" lang="zh-CN">171.73 亿元 / 67.25 亿元</span><span class="en" lang="en">RMB17.17bn / RMB6.72bn</span></strong><p><span class="zh" lang="zh-CN">收入同比增长 23.8%，经营利润同比增长 11.3%，集团毛利率由 70.3% 降至 69.7%。</span><span class="en" lang="en">Revenue rose 23.8% and operating profit rose 11.3% year over year. Group gross margin moved from 70.3% to 69.7%.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">经营活动所得现金净额</span><span class="en" lang="en">Net cash from operations</span></h4><strong class="evidence-value"><span class="zh" lang="zh-CN">36.37 亿元 / 上年同期 59.77 亿元</span><span class="en" lang="en">RMB3.64bn / RMB5.98bn a year earlier</span></strong><p><span class="zh" lang="zh-CN">上半年已付所得税由 11.90 亿元升至 32.20 亿元。经营所得现金在计入已收利息和已付所得税前，由 69.75 亿元降至 67.64 亿元。</span><span class="en" lang="en">Cash taxes rose from RMB1.19 billion to RMB3.22 billion. Cash generated from operations before interest received and tax paid went from RMB6.98 billion to RMB6.76 billion.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">期末存货和存货周转天数</span><span class="en" lang="en">Period-end inventory and inventory turnover days</span></h4><strong class="evidence-value"><span class="zh" lang="zh-CN">61.02 亿元 / 201 天</span><span class="en" lang="en">RMB6.10bn / 201 days</span></strong><p><span class="zh" lang="zh-CN">2025 年底存货为 54.73 亿元，全年库存周转为 123 天。管理层称部分库存为海外市场扩张提前准备。天数比较为半年对全年，可能受季节性影响。</span><span class="en" lang="en">Year-end 2025 inventory was RMB5.47 billion, with 123 inventory days for FY2025. Management attributed the stock build mainly to preparations for overseas expansion. The day counts compare H1 with a full year and can reflect seasonality.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">2026 年三季度集团收入同比</span><span class="en" lang="en">Q3 2026 group revenue growth</span></h4><strong class="evidence-value"><span class="zh" lang="zh-CN">下降 45%–50%</span><span class="en" lang="en">Down 45%–50%</span></strong><p><span class="zh" lang="zh-CN">中国内地线下下降 5%–10%，线上下降 45%–50%，美洲下降 70%–75%。公司提供的是未经审核或审阅的同比区间。</span><span class="en" lang="en">Mainland China offline was down 5%–10%, online down 45%–50%, and the Americas down 70%–75%. The company supplied unaudited and unreviewed year-over-year ranges.</span></p><a href="#source-pop-q3"><span class="zh" lang="zh-CN">泡泡玛特 2026 年第三季度经营更新</span><span class="en" lang="en">POP MART Q3 2026 trading update</span></a></article></div>
+      <div class="tradeoff"><strong><span class="zh" lang="zh-CN">经济原型</span><span class="en" lang="en">Economic archetype</span> · <span class="zh" lang="zh-CN">稳态现金流</span><span class="en" lang="en">Operating cash flow</span> · fcff</strong><span class="zh" lang="zh-CN">IP 可以在多地复用，门店和库存却要逐笔付钱。用集团 fcff 衡量新系列增长能否弥补海外单店经营效率下降。</span><span class="en" lang="en">Characters travel across markets, while each store and inventory order costs cash. Group FCFF tests whether new series can offset weaker overseas store productivity.</span></div>
     </section>
-    <div class="wrap reading">
-      <section class="page-section" id="business" aria-labelledby="business-title">
-        <h2 id="business-title"><span class="zh">生意怎样赚钱</span><span class="en">How the business makes money</span></h2>
-        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">一套 IP 可以变成多种产品</span><span class="en" lang="en">One IP can support multiple products</span></h3><p><span class="zh" lang="zh-CN">公司从艺术家 IP 和授权 IP 开发手办、毛绒等产品，再通过自营门店、机器人商店和线上渠道出售。2026 年上半年，THE MONSTERS 收入约 44.54 亿元，占集团收入约 25.9%，星星人收入约 26.50 亿元。持续增长既取决于成熟 IP 的复购，也取决于新品能否接棒。</span><span class="en" lang="en">Artist and licensed IP supports figures, plush and other products sold through stores, roboshops and online. In H1 2026 THE MONSTERS generated about RMB4.45 billion, or 25.9% of group revenue, and Twinkle Twinkle generated about RMB2.65 billion. Growth depends on repeat demand for established characters and whether new releases can take their place.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">渠道扩张需要备货和门店投入</span><span class="en" lang="en">Channel expansion ties up stock and store investment</span></h3><p><span class="zh" lang="zh-CN">上半年中国内地零售店收入同比增长 38.2%，同期美洲期末门店数从 2025 年底 64 家升至 86 家。门店数和收入增长有不同的期间，单店效率还需要同店销售、开业时间和租赁成本的数据。</span><span class="en" lang="en">Mainland China retail-store sales grew 38.2% year over year in H1. In the Americas, the store count rose from 64 at year-end 2025 to 86 at midyear. Sales growth and store counts use different comparison periods. Store productivity also requires comparable sales, opening dates and lease costs.</span></p></article></div>
-      </section>
-      <section class="page-section" id="evidence" aria-labelledby="evidence-title">
-        <h2 id="evidence-title"><span class="zh">公开披露与经营证据</span><span class="en">Filings and operating evidence</span></h2>
-        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">2026 年上半年收入 / 经营利润</span><span class="en" lang="en">H1 2026 revenue / operating profit</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">171.73 亿元 / 67.25 亿元</span><span class="en" lang="en">RMB17.17bn / RMB6.72bn</span></strong><p><span class="zh" lang="zh-CN">收入同比增长 23.8%，经营利润同比增长 11.3%，集团毛利率由 70.3% 降至 69.7%。</span><span class="en" lang="en">Revenue rose 23.8% and operating profit rose 11.3% year over year. Group gross margin moved from 70.3% to 69.7%.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">经营活动所得现金净额</span><span class="en" lang="en">Net cash from operations</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">36.37 亿元 / 上年同期 59.77 亿元</span><span class="en" lang="en">RMB3.64bn / RMB5.98bn a year earlier</span></strong><p><span class="zh" lang="zh-CN">上半年已付所得税由 11.90 亿元升至 32.20 亿元。经营所得现金在计入已收利息和已付所得税前，由 69.75 亿元降至 67.64 亿元。</span><span class="en" lang="en">Cash taxes rose from RMB1.19 billion to RMB3.22 billion. Cash generated from operations before interest received and tax paid went from RMB6.98 billion to RMB6.76 billion.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">期末存货和存货周转天数</span><span class="en" lang="en">Period-end inventory and inventory turnover days</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">61.02 亿元 / 201 天</span><span class="en" lang="en">RMB6.10bn / 201 days</span></strong><p><span class="zh" lang="zh-CN">2025 年底存货为 54.73 亿元，全年库存周转为 123 天。管理层称部分库存为海外市场扩张提前准备。天数比较为半年对全年，可能受季节性影响。</span><span class="en" lang="en">Year-end 2025 inventory was RMB5.47 billion, with 123 inventory days for FY2025. Management attributed the stock build mainly to preparations for overseas expansion. The day counts compare H1 with a full year and can reflect seasonality.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h3><span class="zh" lang="zh-CN">2026 年三季度集团收入同比</span><span class="en" lang="en">Q3 2026 group revenue growth</span></h3><strong class="evidence-value"><span class="zh" lang="zh-CN">下降 45%–50%</span><span class="en" lang="en">Down 45%–50%</span></strong><p><span class="zh" lang="zh-CN">中国内地线下下降 5%–10%，线上下降 45%–50%，美洲下降 70%–75%。公司提供的是未经审核或审阅的同比区间。</span><span class="en" lang="en">Mainland China offline was down 5%–10%, online down 45%–50%, and the Americas down 70%–75%. The company supplied unaudited and unreviewed year-over-year ranges.</span></p><a href="#source-pop-q3"><span class="zh" lang="zh-CN">泡泡玛特 2026 年第三季度经营更新</span><span class="en" lang="en">POP MART Q3 2026 trading update</span></a></article></div>
-      </section>
-      <section class="page-section" id="analysis" aria-labelledby="analysis-title">
-        <h2 id="analysis-title"><span class="zh">证据如何改变估值判断</span><span class="en">How the evidence changes valuation</span></h2>
-        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">把报表利润接到可复核的现金指标</span><span class="en" lang="en">Bridge reported earnings to a checkable cash measure</span></h3><p><span class="zh" lang="zh-CN">用经营现金流净额减去已收利息、固定资产与无形资产购置、租赁负债付款，得到上半年 23.18 亿元的现金代理值，较上年同期 51.48 亿元下降。它约占本期收入的 13.5%，上年同期约为 37.1%。这一口径把投入列出来，也保留了当期现金税款的影响。</span><span class="en" lang="en">After subtracting interest received, purchases of property, plant, equipment and intangibles, and lease liability payments from operating cash flow, the H1 cash proxy was RMB2.32 billion, against RMB5.15 billion a year earlier. It was about 13.5% of sales versus 37.1%. The calculation makes investment explicit and preserves the effect of taxes paid.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">检验现金底，而非外推爆款增长</span><span class="en" lang="en">Test cash earnings without extrapolating a hit</span></h3><p><span class="zh" lang="zh-CN">用可以维持的经营现金流除以资本化率，检验零增长下现金流的价值。默认只把上半年金额机械乘二，方便核对算式。三季度收入大幅回落后，上半年收入结构和税款现金流不足以代表下一年的常态。试算时应先输入自己能论证的可持续现金水平。</span><span class="en" lang="en">Divide sustainable cash flow by a capitalization rate to test its value at zero growth. The default simply doubles the half-year figure so the arithmetic can be checked. Following the Q3 sales drop, H1 revenue mix and tax cash payments may not represent the next year&#x27;s run rate. Set a cash level you can justify.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">库存一次性回款与利润率是两件事</span><span class="en" lang="en">A one-off inventory release differs from margin recovery</span></h3><p><span class="zh" lang="zh-CN">用年化销售成本乘以周转天数再除以 365，可测算不同天数占用的平均库存。降低周转天数可能一次性释放现金。实际金额还取决于售罄、折价和采购付款。现金释放不应作为每年持续现金流再资本化。</span><span class="en" lang="en">Annualized cost of sales multiplied by days and divided by 365 approximates average inventory tied up at different turnover rates. Fewer days may release cash once. The amount depends on sell-through, markdowns and supplier payments. Do not capitalize that release as recurring earnings.</span></p></article></div>
-      </section>
-      <section class="page-section" id="lab" aria-labelledby="lab-title">
-        <h2 id="lab-title"><span class="zh">交互试算</span><span class="en">Interactive valuation analysis</span></h2>
-        <noscript><p>交互试算需要 JavaScript。 / Enable JavaScript to use the calculators.</p></noscript>
-        <section class="study-lab" data-model="cash_capitalization" aria-labelledby="lab-title-1"><h3 id="lab-title-1"><span class="zh" lang="zh-CN">租后现金收益资本化</span><span class="en" lang="en">Capitalize cash earnings after leases</span></h3><p><span class="zh" lang="zh-CN">期内现金代理＝经营现金流（先扣已收利息）减固定资产购置、无形资产购置和租赁负债付款。用年化倍数和资本化率把可持续现金折成零增长价值。</span><span class="en" lang="en">Start with operating cash flow after subtracting interest received, then deduct cash purchases of property and intangibles and lease liability payments. The annualization factor and capitalization rate convert sustainable cash to a zero-growth value.</span></p><div class="lab-layout"><div class="lab-fields"><label><span><span class="zh" lang="zh-CN">剔除已收利息后的经营现金流</span><span class="en" lang="en">Operating cash excluding interest received</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="12000" inputmode="decimal" data-number="operating_cash" value="3544.608" required></label><label><span><span class="zh" lang="zh-CN">固定资产购置</span><span class="en" lang="en">Property and equipment purchases</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="5000" inputmode="decimal" data-number="ppe" value="673.56" required></label><label><span><span class="zh" lang="zh-CN">无形资产购置</span><span class="en" lang="en">Intangible asset purchases</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="1000" inputmode="decimal" data-number="intangibles" value="50.579" required></label><label><span><span class="zh" lang="zh-CN">租赁负债付款</span><span class="en" lang="en">Lease liability payments</span> <small>RMBm</small></span><input type="number" step="any" min="0" max="3000" inputmode="decimal" data-number="lease" value="502.889" required></label><label><span><span class="zh" lang="zh-CN">情景年化倍数</span><span class="en" lang="en">Scenario annualization factor</span> <small>×</small></span><input type="number" step="any" min="0.5" max="3" inputmode="decimal" data-number="annual_factor" value="2" required></label><label><span><span class="zh" lang="zh-CN">假设资本化率</span><span class="en" lang="en">Assumed capitalization rate</span> <small>%</small></span><input type="number" step="any" min="5" max="25" inputmode="decimal" data-number="discount" value="10" required></label></div><dl class="lab-results" aria-live="polite"><div><dt><span class="zh" lang="zh-CN">期内租后现金代理</span><span class="en" lang="en">Period cash proxy after leases</span> <small>RMBm</small></dt><dd><output data-result="period_cash">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">情景年化现金</span><span class="en" lang="en">Scenario annualized cash</span> <small>RMBm</small></dt><dd><output data-result="annual_cash">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">条件性零增长经营价值</span><span class="en" lang="en">Conditional zero-growth operating value</span> <small>RMBm</small></dt><dd><output data-result="capitalized_cash">—</output></dd></div></dl></div><p class="lab-error" role="status" hidden></p><button data-reset type="button"><span class="zh" lang="zh-CN">恢复原假设</span><span class="en" lang="en">Reset assumptions</span></button><p class="lab-caveat"><span class="zh" lang="zh-CN">默认输入来自 2026 年中报，年化倍数和资本化率由读者设定。这是集团经营现金的条件性价值，尚未接资产负债表或计算每股价值。</span><span class="en" lang="en">Default cash inputs come from the 2026 interim report. Annualization and cap rate are assumptions. This is a conditional value of group operating cash before a balance-sheet bridge or a per-share calculation.</span></p></section><section class="study-lab" data-model="inventory_cash" aria-labelledby="lab-title-2"><h3 id="lab-title-2"><span class="zh" lang="zh-CN">库存周转改善能释放多少现金</span><span class="en" lang="en">Cash release from faster inventory turnover</span></h3><p><span class="zh" lang="zh-CN">默认把 2026 年上半年销售成本乘二作为年化假设。保持销售成本不变，比较 201 天与所选周转天数对应的平均库存。</span><span class="en" lang="en">The default annual cost assumes twice the H1 2026 cost of sales. Keep costs constant and compare average inventory at 201 days with a chosen scenario.</span></p><div class="lab-layout"><div class="lab-fields"><label><span><span class="zh" lang="zh-CN">模型年化销售成本</span><span class="en" lang="en">Modeled annual cost of sales</span> <small>RMBm</small></span><input type="number" step="any" min="100" max="30000" inputmode="decimal" data-number="annual_cost" value="10414.362" required></label><label><span><span class="zh" lang="zh-CN">起始周转天数</span><span class="en" lang="en">Starting inventory days</span> <small>days</small></span><input type="number" step="any" min="1" max="365" inputmode="decimal" data-number="starting_days" value="201" required></label><label><span><span class="zh" lang="zh-CN">设定周转天数</span><span class="en" lang="en">Scenario inventory days</span> <small>days</small></span><input type="number" step="any" min="1" max="365" inputmode="decimal" data-number="scenario_days" value="150" required></label></div><dl class="lab-results" aria-live="polite"><div><dt><span class="zh" lang="zh-CN">起始平均库存</span><span class="en" lang="en">Starting average inventory</span> <small>RMBm</small></dt><dd><output data-result="starting_balance">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">情景平均库存</span><span class="en" lang="en">Scenario average inventory</span> <small>RMBm</small></dt><dd><output data-result="scenario_balance">—</output></dd></div><div><dt><span class="zh" lang="zh-CN">一次性现金释放／占用</span><span class="en" lang="en">One-off cash release / absorption</span> <small>RMBm</small></dt><dd><output data-result="cash_release">—</output></dd></div></dl></div><p class="lab-error" role="status" hidden></p><button data-reset type="button"><span class="zh" lang="zh-CN">恢复原假设</span><span class="en" lang="en">Reset assumptions</span></button><p class="lab-caveat"><span class="zh" lang="zh-CN">默认比较的 150 天为情景，不是公司预测。模型推算平均库存占用，不等同于期末存货。</span><span class="en" lang="en">The 150-day comparison is a scenario assumption. The model estimates average working capital tied up in stock; period-end inventory is a separate balance.</span></p></section>
-      </section>
-      <section class="page-section" id="monitor" aria-labelledby="monitor-title">
-        <h2 id="monitor-title"><span class="zh">哪些新证据会让判断改变</span><span class="en">What would change the conclusion</span></h2>
-        <div class="study-grid"><article class="study-card"><h3><span class="zh" lang="zh-CN">哪些 IP 在贡献补货和复购</span><span class="en" lang="en">Which IP drives restocking and repeat sales?</span></h3><p><span class="zh" lang="zh-CN">下一期分别跟踪头部 IP 占比、其他 IP 的收入和毛利。新品收入抵消旧款下滑以后，再查看扣除促销和渠道投入能留下多少利润。</span><span class="en" lang="en">Track leading IP concentration and the sales and margin of other characters at the next disclosure. If new releases replace declines in older lines, check what is left after promotions and channel investment.</span></p></article><article class="study-card"><h3><span class="zh" lang="zh-CN">库存天数下降能否带来现金</span><span class="en" lang="en">Do lower inventory days translate to cash?</span></h3><p><span class="zh" lang="zh-CN">把同口径周转天数、库存减值、自营店同店表现与经营现金流并列。通过打折去库存和通过正价销售回款，对长期盈利的意义不同。</span><span class="en" lang="en">Compare inventory days on a like-for-like basis with provisions, store productivity and operating cash flow. Discount-led clearance and full-price sell-through have different implications for durable earnings.</span></p></article></div>
-      </section>
-      <section class="page-section sources" id="sources" aria-labelledby="sources-title">
-        <h2 id="sources-title"><span class="zh">原始资料</span><span class="en">Primary sources</span></h2>
-        <ol><li id="source-pop-interim"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400544.pdf"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a><p><span class="zh" lang="zh-CN">2026 年 9 月 24 日刊登。见财务概要第 5 页、IP 与渠道第 6–25 页、存货第 32 页及现金流量表第 69–70 页。</span><span class="en" lang="en">Published September 24, 2026. See p. 5 for financial highlights, pp. 6–25 for IP and channels, p. 32 for inventory and pp. 69–70 for cash flows.</span></p></li><li id="source-pop-q3"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf"><span class="zh" lang="zh-CN">泡泡玛特 2026 年第三季度经营更新</span><span class="en" lang="en">POP MART Q3 2026 trading update</span></a><p><span class="zh" lang="zh-CN">2026 年 10 月 27 日自愿公告。以初步管理账为基础，披露整体、地区和中国内地渠道的收入变动区间。</span><span class="en" lang="en">Voluntary announcement dated October 27, 2026. It gives group, regional and mainland China channel revenue growth ranges based on preliminary management accounts.</span></p></li></ol>
-      </section>
-    </div>
+    <section class="chapter" id="valuation-analysis">
+      <h2><span class="zh">二、估值分析</span><span class="en">II. Valuation analysis</span></h2>
+      <h3><span class="zh">报价隐含怎样的经营条件？</span><span class="en">What does the price require?</span></h3>
+      <p class="context"><span class="zh" lang="zh-CN">按 2027–2031 年营收与净再投资路径、25% 税率、10.5% 折现率、2.5% 永续增速及 97.72 亿元净资本桥反推。各年租后利润率同时移动；另按 12% 折现重算。若五年利润率只能保持 30%，则改求所需营收和配套再投资。2026 上半年 IFRS 营业利润率 39.16%，加回使用权折旧、扣租赁现金后为 38.86%，相差 0.30 个百分点。</span><span class="en" lang="en">The reverse test holds the 2027–31 sales and reinvestment path, 25% tax, 10.5% WACC, 2.5% terminal growth and CNY9.77bn equity bridge fixed. It moves each post-lease margin in parallel, then tests 12% WACC. At a flat 30% margin it solves for revenue and matching reinvestment. H1 2026 IFRS operating margin of 39.16% falls to 38.86% after adding back right-of-use depreciation and deducting lease cash, a 0.30-point change.</span></p>
+      <div class="reverse-grid"><article class="reverse-card"><small><span class="zh" lang="zh-CN">稳态营业利润率</span><span class="en" lang="en">Sustainable operating margin</span> · 10.00% – 75.00%</small><strong>47.49%</strong><p><span class="zh" lang="zh-CN">回代每股价值</span><span class="en" lang="en">Recovered price</span> 138.10 · <span class="zh" lang="zh-CN">与报价相差</span><span class="en" lang="en">Residual</span> +0.000000<br><span class="zh" lang="zh-CN">Y1 营业利润率 43.6%、营收 317.04 亿元人民币；Y5 营业利润率 47.5%、营收 435.81 亿元人民币</span><span class="en" lang="en">Y1 margin 43.6%, revenue 31.70 CNY bn / Y5 margin 47.5%, revenue 43.58 CNY bn</span><br><span class="zh" lang="zh-CN">相对基准的 Y1／Y5 变化</span><span class="en" lang="en">Change from base at Y1 / Y5</span> +19.14 / +19.14<span class="zh" lang="zh-CN"> 个百分点</span><span class="en" lang="en"> percentage points</span></p></article><article class="reverse-card"><small><span class="zh" lang="zh-CN">稳态营业利润率</span><span class="en" lang="en">Sustainable operating margin</span> · 10.00% – 75.00%</small><strong>56.28%</strong><p><span class="zh" lang="zh-CN">回代每股价值</span><span class="en" lang="en">Recovered price</span> 138.10 · <span class="zh" lang="zh-CN">与报价相差</span><span class="en" lang="en">Residual</span> +0.000000<br><span class="zh" lang="zh-CN">Y1 营业利润率 52.4%、营收 317.04 亿元人民币；Y5 营业利润率 56.3%、营收 435.81 亿元人民币</span><span class="en" lang="en">Y1 margin 52.4%, revenue 31.70 CNY bn / Y5 margin 56.3%, revenue 43.58 CNY bn</span><br><span class="zh" lang="zh-CN">相对基准的 Y1／Y5 变化</span><span class="en" lang="en">Change from base at Y1 / Y5</span> +27.93 / +27.93<span class="zh" lang="zh-CN"> 个百分点</span><span class="en" lang="en"> percentage points</span></p><span class="zh" lang="zh-CN">企业资本成本</span><span class="en" lang="en">WACC</span> 12.00%</article><article class="reverse-card"><small><span class="zh" lang="zh-CN">营收倍数</span><span class="en" lang="en">Revenue scale</span> · 0.800× – 2.750×</small><strong>1.702×</strong><p><span class="zh" lang="zh-CN">回代每股价值</span><span class="en" lang="en">Recovered price</span> 138.10 · <span class="zh" lang="zh-CN">与报价相差</span><span class="en" lang="en">Residual</span> +0.000000<br><span class="zh" lang="zh-CN">Y1 营业利润率 30.0%、营收 539.56 亿元人民币；Y5 营业利润率 30.0%、营收 741.67 亿元人民币</span><span class="en" lang="en">Y1 margin 30.0%, revenue 53.96 CNY bn / Y5 margin 30.0%, revenue 74.17 CNY bn</span><br><span class="zh" lang="zh-CN">相对基准的 Y1／Y5 变化</span><span class="en" lang="en">Change from base at Y1 / Y5</span> +22.25 / +30.59 <span class="zh" lang="zh-CN">十亿元人民币</span><span class="en" lang="en">CNY bn</span></p><span class="zh" lang="zh-CN">稳态营业利润率</span><span class="en" lang="en">Sustainable operating margin</span> 30.00%</article></div><details class="disclosure"><summary><span class="zh" lang="zh-CN">核对报价和模型依据</span><span class="en" lang="en">Quote and model sources</span></summary><p><a class="source-ref" href="#source-pop-mart-quote"><span class="zh" lang="zh-CN">港股收市报价（经济通）</span><span class="en" lang="en">Hong Kong close (ET Net)</span></a> · <a class="source-ref" href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a> · <a class="source-ref" href="#source-pop-q3"><span class="zh" lang="zh-CN">泡泡玛特 2026 年第三季度经营更新</span><span class="en" lang="en">POP MART Q3 2026 trading update</span></a> · <a class="source-ref" href="#source-pop-mart-fx"><span class="zh" lang="zh-CN">中国外汇交易中心人民币中间价</span><span class="en" lang="en">CFETS central parity</span></a> · <a class="source-ref" href="#source-pop-mart-shares"><span class="zh" lang="zh-CN">联交所股份变动披露</span><span class="en" lang="en">HKEX share return</span></a> · <a class="source-ref" href="#source-pop-annual"><span class="zh" lang="zh-CN">泡泡玛特 2025 年报</span><span class="en" lang="en">POP MART 2025 annual report</span></a> · <a class="source-ref" href="#source-miniso-results"><span class="zh" lang="zh-CN">名创优品 2026 年前三季业绩</span><span class="en" lang="en">MINISO 2026 nine-month results</span></a> · <a class="source-ref" href="#source-miniso-q4"><span class="zh" lang="zh-CN">名创优品 2025 年第四季度业绩</span><span class="en" lang="en">MINISO Q4 2025 results</span></a> · <a class="source-ref" href="#source-miniso-price"><span class="zh" lang="zh-CN">名创优品同期港股价格</span><span class="en" lang="en">MINISO Hong Kong share quote</span></a> · <a class="source-ref" href="#source-pop-awards"><span class="zh" lang="zh-CN">泡泡玛特授出股份奖励公告</span><span class="en" lang="en">POP MART share award announcement</span></a></p></details>
+      <div class="workbench">
+        <h3><span class="zh">换一个投资人的假设</span><span class="en">Test an investor’s assumptions</span></h3>
+        <div class="switches" id="views"><button type="button" data-view="0" aria-pressed="false"><span class="zh" lang="zh-CN">旧款消化较慢</span><span class="en" lang="en">Slower clearance of older stock</span></button><button type="button" data-view="1" aria-pressed="false"><span class="zh" lang="zh-CN">多个角色接替旧爆款</span><span class="en" lang="en">Several characters replace past hits</span></button><button type="button" data-view="2" aria-pressed="false"><span class="zh" lang="zh-CN">海外销售回升，租约仍贵</span><span class="en" lang="en">Overseas recovery with expensive leases</span></button><button type="button" data-view="3" aria-pressed="false"><span class="zh" lang="zh-CN">畅销角色和新品一起增长</span><span class="en" lang="en">Hits and new releases grow together</span></button></div>
+        <div id="view-detail"></div>
+        <details class="perspective-table"><summary><span class="zh">对照所有视角的估值区间</span><span class="en">Compare all investor ranges</span></summary><div class="scroll-table"><table><thead><tr><th><span class="zh" lang="zh-CN">投资人视角</span><span class="en" lang="en">Investor view</span></th><th><span class="zh" lang="zh-CN">每股价值</span><span class="en" lang="en">Per-share value</span></th><th><span class="zh" lang="zh-CN">低值端／高值端折价</span><span class="en" lang="en">Discount at low / high end</span></th></tr></thead><tbody><tr><th><span class="zh" lang="zh-CN">旧款消化较慢</span><span class="en" lang="en">Slower clearance of older stock</span></th><td>34.57  –  52.38</td><td><span class="zh" lang="zh-CN">−299.5%（现价约为该估值的 4.0 倍）</span><span class="en" lang="en">−299.5% (price is about 4.0× this value)</span> / <span class="zh" lang="zh-CN">−163.6%（现价约为该估值的 2.6 倍）</span><span class="en" lang="en">−163.6% (price is about 2.6× this value)</span></td></tr><tr><th><span class="zh" lang="zh-CN">多个角色接替旧爆款</span><span class="en" lang="en">Several characters replace past hits</span></th><td>71.57  –  104.52</td><td>−92.9% / −32.1%</td></tr><tr><th><span class="zh" lang="zh-CN">海外销售回升，租约仍贵</span><span class="en" lang="en">Overseas recovery with expensive leases</span></th><td>72.88  –  105.04</td><td>−89.5% / −31.5%</td></tr><tr><th><span class="zh" lang="zh-CN">畅销角色和新品一起增长</span><span class="en" lang="en">Hits and new releases grow together</span></th><td>111.71  –  158.14</td><td>−23.6% / +12.7%</td></tr></tbody></table></div></details>
+        <div class="fields"><div class="control-pair"><span id="label-margin"><span class="zh" lang="zh-CN">长期营业利润率</span><span class="en" lang="en">Long-run operating margin</span> · %</span><input aria-labelledby="label-margin" type="range" data-slider="margin" step="0.5" min="12" max="65" value="28.3457008100522"><input aria-labelledby="label-margin" type="number" step="any" required data-control="margin" data-scale="100" min="12" max="65" value="28.3457008100522"></div><div class="control-pair"><span id="label-rev_scale"><span class="zh" lang="zh-CN">相对基准路径的收入</span><span class="en" lang="en">Revenue relative to base path</span> · %</span><input aria-labelledby="label-rev_scale" type="range" data-slider="rev_scale" step="1" min="55" max="200" value="100"><input aria-labelledby="label-rev_scale" type="number" step="any" required data-control="rev_scale" data-scale="100" min="55" max="200" value="100"></div><div class="control-pair"><span id="label-wacc"><span class="zh" lang="zh-CN">企业现金流折现率</span><span class="en" lang="en">Cost of capital</span> · %</span><input aria-labelledby="label-wacc" type="range" data-slider="wacc" step="0.25" min="7.5" max="15" value="10.5"><input aria-labelledby="label-wacc" type="number" step="any" required data-control="wacc" data-scale="100" min="7.5" max="15" value="10.5"></div><div class="control-pair"><span id="label-liquid_credit"><span class="zh" lang="zh-CN">计入股权价值的现金比例</span><span class="en" lang="en">Share of surplus cash credited</span> · %</span><input aria-labelledby="label-liquid_credit" type="range" data-slider="liquid_credit" step="5" min="0" max="100" value="80"><input aria-labelledby="label-liquid_credit" type="number" step="any" required data-control="liquid_credit" data-scale="100" min="0" max="100" value="80"></div></div>
+        <div class="action-row"><button id="reset-study"><span class="zh">恢复基准假设</span><span class="en">Reset to base</span></button><button id="clear-study"><span class="zh">清除个人试算</span><span class="en">Clear personal estimate</span></button></div>
+        <div id="personal-result" role="status" aria-live="polite"></div><div id="personal-reverse"></div>
+      </div>
+      <div class="debate"><h3><span class="zh">多空质询与每股价差</span><span class="en">Bull and bear cases and the value spread</span></h3><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">哪一方更接近下一轮订货？</span><span class="en" lang="en">Which outlook fits the next order cycle?</span></h4><p><span class="zh" lang="zh-CN">多方假设 2031 年收入 450–600 亿元，2027–31 年租后利润率保持 31%–36%；空方分别取 250–340 亿元和 25%–32%。按双方原来对五年固定利润率的定义，估值为 90.44–139.42 和 43.22–72.90 港元。海外门店的经营效率和库存周转若继续恶化，削弱多方判断。</span><span class="en" lang="en">Bulls see 2031 sales of CNY45–60bn and flat 2027–31 post-lease margins of 31–36%. Bears use CNY25–34bn and 25–32%. Preserving each side’s five-year flat-margin assumption yields HK$90.44–139.42 and HK$43.22–72.90. Weaker overseas store productivity and inventory turns challenge the bull view.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">收入规模比利润率解释更多价差</span><span class="en" lang="en">Revenue scale explains more of the gap</span></h4><p><span class="zh" lang="zh-CN">统一资本桥和折现率，双方中点相差每股 56.65 港元。按两种代入次序取平均，收入及其配套投资解释 41.82 港元，利润率解释 14.83 港元。</span><span class="en" lang="en">With the same equity bridge and WACC, the midpoints differ by HK$56.65 per share. Averaging both substitution orders attributes HK$41.82 to revenue and associated investment and HK$14.83 to operating margin.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article></div><div class="scroll-table"><table><caption><span class="zh" lang="zh-CN">从保守到顺利，按表中顺序逐项替换</span><span class="en" lang="en">Conservative to upside, changing one group at a time</span></caption><tbody><tr><th><span class="zh" lang="zh-CN">经营路径</span><span class="en" lang="en">Operating path</span></th><td>+44.86</td></tr><tr><th><span class="zh" lang="zh-CN">资本桥与稀释</span><span class="en" lang="en">Equity bridge and dilution</span></th><td>+2.76</td></tr><tr><th><span class="zh" lang="zh-CN">要求回报</span><span class="en" lang="en">Required return</span></th><td>+13.29</td></tr><tr><th><span class="zh" lang="zh-CN">合计 · 每股</span><span class="en" lang="en">Total per share</span></th><td>+60.91</td></tr></tbody></table></div><details class="disclosure"><summary><span class="zh" lang="zh-CN">经营证据与估算口径</span><span class="en" lang="en">Operating evidence and assumptions</span></summary><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">把报表利润接到可复核的现金指标</span><span class="en" lang="en">Bridge reported earnings to a checkable cash measure</span></h4><p><span class="zh" lang="zh-CN">用经营现金流净额减去已收利息、固定资产与无形资产购置、租赁负债付款，得到上半年 23.18 亿元的现金代理值，较上年同期 51.48 亿元下降。它约占本期收入的 13.5%，上年同期约为 37.1%。这一口径把投入列出来，也保留了当期现金税款的影响。</span><span class="en" lang="en">After subtracting interest received, purchases of property, plant, equipment and intangibles, and lease liability payments from operating cash flow, the H1 cash proxy was RMB2.32 billion, against RMB5.15 billion a year earlier. It was about 13.5% of sales versus 37.1%. The calculation makes investment explicit and preserves the effect of taxes paid.</span></p></article><article class="study-card"><h4><span class="zh" lang="zh-CN">检验现金底，而非外推爆款增长</span><span class="en" lang="en">Test cash earnings without extrapolating a hit</span></h4><p><span class="zh" lang="zh-CN">用可以维持的经营现金流除以资本化率，检验零增长下现金流的价值。默认只把上半年金额机械乘二，方便核对算式。三季度收入大幅回落后，上半年收入结构和税款现金流不足以代表下一年的常态。试算时应先输入自己能论证的可持续现金水平。</span><span class="en" lang="en">Divide sustainable cash flow by a capitalization rate to test its value at zero growth. The default simply doubles the half-year figure so the arithmetic can be checked. Following the Q3 sales drop, H1 revenue mix and tax cash payments may not represent the next year&#x27;s run rate. Set a cash level you can justify.</span></p></article><article class="study-card"><h4><span class="zh" lang="zh-CN">库存一次性回款与利润率是两件事</span><span class="en" lang="en">A one-off inventory release differs from margin recovery</span></h4><p><span class="zh" lang="zh-CN">用年化销售成本乘以周转天数再除以 365，可测算不同天数占用的平均库存。降低周转天数可能一次性释放现金。实际金额还取决于售罄、折价和采购付款。现金释放不应作为每年持续现金流再资本化。</span><span class="en" lang="en">Annualized cost of sales multiplied by days and divided by 365 approximates average inventory tied up at different turnover rates. Fewer days may release cash once. The amount depends on sell-through, markdowns and supplier payments. Do not capitalize that release as recurring earnings.</span></p></article></div></details></div>
+      <div class="method-block"><h3><span class="zh">五种方法交叉验证</span><span class="en">Five valuation cross-checks</span></h3>
+        <p>9992.HK · HKD <span class="zh" lang="zh-CN">每股</span><span class="en" lang="en">per share</span> · <span class="zh" lang="zh-CN">2026-11-26 16:08 香港时间</span><span class="en" lang="en">2026-11-26 16:08 HKT</span> · <span class="zh" lang="zh-CN">模型金额</span><span class="en" lang="en">Model amounts</span> <span class="zh" lang="zh-CN">十亿元人民币</span><span class="en" lang="en">CNY bn</span></p>
+        <div id="method-tabs" class="switches" aria-label="估值方法 / Valuation method"><button type="button" data-method="dcf" aria-pressed="true">DCF</button><button type="button" data-method="epv" aria-pressed="false">EPV</button><button type="button" data-method="sotp" aria-pressed="false">SOTP</button><button type="button" data-method="forward" aria-pressed="false">EV/EBIT · EV/FCFF</button><button type="button" data-method="pe" aria-pressed="false">P/E</button></div>
+        <details class="method-comparison"><summary><span class="zh">并排比较每股价值</span><span class="en">Compare values side by side</span></summary><div id="all-methods"></div></details>
+        <div id="method-content"><div class="scroll-table"><table><tbody><tr><th><span class="zh" lang="zh-CN">保守</span><span class="en" lang="en">Conservative</span></th><td>40.10</td><td><span class="zh" lang="zh-CN">−244.4%（现价约为该估值的 3.4 倍）</span><span class="en" lang="en">−244.4% (price is about 3.4× this value)</span></td></tr><tr><th><span class="zh" lang="zh-CN">基准</span><span class="en" lang="en">Base</span></th><td>77.80</td><td>−77.5%</td></tr><tr><th><span class="zh" lang="zh-CN">顺利</span><span class="en" lang="en">Upside</span></th><td>101.01</td><td>−36.7%</td></tr></tbody></table></div></div>
+      </div>
+      <aside class="warnings"><h3><span class="zh">模型假设需要留意什么？</span><span class="en">Model Sanity Warnings</span></h3><div id="sanity-warnings"><noscript><span class="zh" lang="zh-CN">启用 JavaScript 查看试算明细与模型提示。</span><span class="en" lang="en">Enable JavaScript for model details and warnings.</span></noscript></div></aside>
+      
+    </section>
+    <section class="chapter" id="margin-of-safety">
+      <h2><span class="zh">三、安全边际</span><span class="en">III. Margin of safety</span></h2>
+      <div class="reference-cards"><article class="quote-card"><h4><span class="zh" lang="zh-CN">第一档 · 基准值 × 80%</span><span class="en" lang="en">Tier 1 · 80% of base</span></h4><b>62.24 HKD</b><small><span class="zh" lang="zh-CN">报价减参考值</span><span class="en" lang="en">Quote less reference</span> +75.86</small><details><summary><span class="zh" lang="zh-CN">这条价格线要求什么</span><span class="en" lang="en">Operating assumptions</span></summary><p><span class="zh" lang="zh-CN">Y1 营业利润率 24.5%、营收 317.04 亿元人民币；Y5 营业利润率 28.3%、营收 435.81 亿元人民币</span><span class="en" lang="en">Y1 margin 24.5%, revenue 31.70 CNY bn / Y5 margin 28.3%, revenue 43.58 CNY bn</span> · <span class="zh" lang="zh-CN">折现率</span><span class="en" lang="en">Discount rate</span> 10.50%</p></details></article><article class="quote-card"><h4><span class="zh" lang="zh-CN">第二档 · 保守估值</span><span class="en" lang="en">Tier 2 · Conservative value</span></h4><b>40.10 HKD</b><small><span class="zh" lang="zh-CN">报价减参考值</span><span class="en" lang="en">Quote less reference</span> +98.00</small><details><summary><span class="zh" lang="zh-CN">这条价格线要求什么</span><span class="en" lang="en">Operating assumptions</span></summary><p><span class="zh" lang="zh-CN">Y1 营业利润率 18.2%、营收 292.43 亿元人民币；Y5 营业利润率 21.3%、营收 316.53 亿元人民币</span><span class="en" lang="en">Y1 margin 18.2%, revenue 29.24 CNY bn / Y5 margin 21.3%, revenue 31.65 CNY bn</span> · <span class="zh" lang="zh-CN">折现率</span><span class="en" lang="en">Discount rate</span> 11.75%</p></details></article></div><p class="details-body"><span class="zh" lang="zh-CN">报价尚未达到两档价格条件</span><span class="en" lang="en">The quote is above both price thresholds</span> · <span class="zh" lang="zh-CN">基准折价</span><span class="en" lang="en">Discount to base</span> −77.5%</p><p><span class="zh" lang="zh-CN">顺利／保守情景相对报价的回报</span><span class="en" lang="en">Upside / conservative return from the quote</span> −26.9% / −71.0% · <span class="zh" lang="zh-CN">潜在收益／潜在损失</span><span class="en" lang="en">Potential gain / potential loss</span> <span class="zh" lang="zh-CN">两端在报价同侧，不计算盈亏比</span><span class="en" lang="en">Both outcomes are on one side of the quote</span></p>
+      <figure class="ruler"><figcaption><span class="zh">每股估值标尺</span><span class="en">Value per share</span></figcaption><div id="value-ruler"><div class="scroll-table"><table><tbody><tr><th><span class="zh" lang="zh-CN">保守</span><span class="en" lang="en">Conservative</span></th><td>40.10</td><td><span class="zh" lang="zh-CN">−244.4%（现价约为该估值的 3.4 倍）</span><span class="en" lang="en">−244.4% (price is about 3.4× this value)</span></td></tr><tr><th><span class="zh" lang="zh-CN">基准</span><span class="en" lang="en">Base</span></th><td>77.80</td><td>−77.5%</td></tr><tr><th><span class="zh" lang="zh-CN">顺利</span><span class="en" lang="en">Upside</span></th><td>101.01</td><td>−36.7%</td></tr></tbody></table></div></div></figure>
+      <div class="loss-risk"><h3><span class="zh">什么会造成本金永久损失？</span><span class="en">What could cause a permanent loss?</span></h3><p><span class="zh" lang="zh-CN">用爆款高峰的销售预期签下多年租约、提前备货。热度下降时，公司仍要付租，降价清货又会同时损害毛利和现金。</span><span class="en" lang="en">Long leases and inventory bought for peak demand outlast a hit. Rent remains due, while markdowns drain margins and cash.</span></p></div>
+      <h3><span class="zh">下一次财报看什么</span><span class="en">What to check next quarter</span></h3><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">下一份年报的集团收入</span><span class="en" lang="en">Group revenue in the next annual report</span></h4><p><span class="zh" lang="zh-CN">原研究预计 2026 年收入 305–335 亿元，中心值 320 亿元。四季度跌幅能否较三季度收窄，可先判断新系列补货是否改善。</span><span class="en" lang="en">The research expects CNY30.5–33.5bn of 2026 revenue, centered on CNY32bn. A narrower decline in Q4 would suggest better reorders for new lines.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">全年归母净利率</span><span class="en" lang="en">Full-year net margin attributable to owners</span></h4><p><span class="zh" lang="zh-CN">研究区间为 20.5%–26.0%，中心值 23.5%。同时核对同店销售、库存及租金，区分正价销售和折价清货。</span><span class="en" lang="en">The research range is 20.5–26.0%, centered on 23.5%. Store productivity, inventory and rent distinguish full-price selling from clearance.</span></p><a href="#source-pop-interim"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a></article></div>
+      <aside class="redline"><h3><span class="zh">何时重估或重新考虑持有</span><span class="en">When to revalue or reconsider holding</span></h3><p><span class="zh" lang="zh-CN">若 2026 年收入达到区间而归母净利率低于 20.5%，先重算折扣、租金和库存。若开店持续占款、旧款只能大幅降价出售，复核品牌溢价是否还能支持持有。</span><span class="en" lang="en">If 2026 revenue reaches the research range but the parent net margin falls below 20.5%, revisit markdowns, rent and stock. Persistent cash burn on openings and deep discounts on older releases would put the holding thesis under review.</span></p></aside>
+    </section>
   </main>
-  <footer class="site-footer"><div class="wrap">
-    <a href="../../index.html#cases" data-home-link><span class="zh">返回案例库</span><span class="en">Back to the case library</span></a>
-    <p><span class="zh">历史案例与情景试算。实际交易与仓位由投资者决定。</span><span class="en">Historical case and scenario analysis. Actual trades and weights are the investor’s decision.</span></p>
-  </div></footer>
-  <script>/* Deterministic fixed-point arithmetic for the public case exercises. */
-(() => {
+  <details class="wrap sources" id="sources"><summary><span class="zh">原始来源</span><span class="en">Primary Sources</span></summary><ol><li id="source-pop-interim"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400544.pdf"><span class="zh" lang="zh-CN">泡泡玛特 2026 年中期报告</span><span class="en" lang="en">POP MART 2026 interim report</span></a><p><span class="zh" lang="zh-CN">2026 年 9 月 24 日刊登。见财务概要第 5 页、IP 与渠道第 6–25 页、存货第 32 页及现金流量表第 69–70 页。</span><span class="en" lang="en">Published September 24, 2026. See p. 5 for financial highlights, pp. 6–25 for IP and channels, p. 32 for inventory and pp. 69–70 for cash flows.</span></p></li><li id="source-pop-q3"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf"><span class="zh" lang="zh-CN">泡泡玛特 2026 年第三季度经营更新</span><span class="en" lang="en">POP MART Q3 2026 trading update</span></a><p><span class="zh" lang="zh-CN">2026 年 10 月 27 日自愿公告。以初步管理账为基础，披露整体、地区和中国内地渠道的收入变动区间。</span><span class="en" lang="en">Voluntary announcement dated October 27, 2026. It gives group, regional and mainland China channel revenue growth ranges based on preliminary management accounts.</span></p></li><li id="source-pop-mart-quote"><a href="https://content.etnet.com.hk/content/cpyrevamp/sc/stock_quote.php?code=09992"><span class="zh" lang="zh-CN">港股收市报价（经济通）</span><span class="en" lang="en">Hong Kong close (ET Net)</span></a><p><span class="zh" lang="zh-CN">与长桥于 11 月 26 日收市竞价后记录的价格核对。</span><span class="en" lang="en">Cross-checked with the November 26 Longbridge closing-auction snapshot.</span></p></li><li id="source-pop-mart-fx"><a href="https://www.chinamoney.com.cn/chinese/bkccpr/index.html?tab=2"><span class="zh" lang="zh-CN">中国外汇交易中心人民币中间价</span><span class="en" lang="en">CFETS central parity</span></a><p><span class="zh" lang="zh-CN">按 11 月 26 日每港元人民币换算所有每股估值。</span><span class="en" lang="en">All per-share results use November 26 CNY per HKD.</span></p></li><li id="source-pop-mart-shares"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112600613.pdf"><span class="zh" lang="zh-CN">联交所股份变动披露</span><span class="en" lang="en">HKEX share return</span></a><p><span class="zh" lang="zh-CN">按披露的已发行股份、已回购股份及注销进度核对分母。</span><span class="en" lang="en">Reconciles the denominator to issued shares and pending buyback cancellations.</span></p></li><li id="source-pop-annual"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100394.pdf"><span class="zh" lang="zh-CN">泡泡玛特 2025 年报</span><span class="en" lang="en">POP MART 2025 annual report</span></a><p><span class="zh" lang="zh-CN">利润率、IP 集中度、公司治理及门店。</span><span class="en" lang="en">Margins, character concentration, governance and stores.</span></p></li><li id="source-miniso-results"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700378.pdf"><span class="zh" lang="zh-CN">名创优品 2026 年前三季业绩</span><span class="en" lang="en">MINISO 2026 nine-month results</span></a><p><span class="zh" lang="zh-CN">用于计算零售同行的正常化稀释市盈率。</span><span class="en" lang="en">Used to estimate the retail comparator’s normalized diluted P/E.</span></p></li><li id="source-miniso-q4"><a href="https://ir.miniso.com/2026-03-31-MINISO-Group-Announces-December-Quarter-and-Full-Year-of-2025-Unaudited-Financial-Results"><span class="zh" lang="zh-CN">名创优品 2025 年第四季度业绩</span><span class="en" lang="en">MINISO Q4 2025 results</span></a><p><span class="zh" lang="zh-CN">用于计算零售同行的正常化稀释市盈率。</span><span class="en" lang="en">Used to estimate the retail comparator’s normalized diluted P/E.</span></p></li><li id="source-miniso-price"><a href="https://longbridge.com/zh-HK/quote/9896.HK"><span class="zh" lang="zh-CN">名创优品同期港股价格</span><span class="en" lang="en">MINISO Hong Kong share quote</span></a><p><span class="zh" lang="zh-CN">用于计算零售同行的正常化稀释市盈率。</span><span class="en" lang="en">Used to estimate the retail comparator’s normalized diluted P/E.</span></p></li><li id="source-pop-awards"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1015/2026101501003.pdf"><span class="zh" lang="zh-CN">泡泡玛特授出股份奖励公告</span><span class="en" lang="en">POP MART share award announcement</span></a><p><span class="zh" lang="zh-CN">股份来源及绩效归属条件。</span><span class="en" lang="en">Award funding and performance vesting terms.</span></p></li></ol></details>
+  <footer class="site-footer"><div class="wrap"><a href="../../index.html#cases" data-home-link><span class="zh">返回案例库</span><span class="en">Case library</span></a><p><span class="zh">AI 提供证据与估值范围，买卖与仓位由投资者决定。</span><span class="en">AI provides evidence and valuation ranges. Investors decide whether to trade and how much to hold.</span></p></div></footer>
+  <script id="study-data" type="application/json">{"case":{"symbol":"9992.HK","name":{"zh":"泡泡玛特","en":"POP MART"},"headline":{"zh":"畅销 IP 能留下多少现金？","en":"How much cash can a hit IP leave behind?"},"summary":{"zh":"泡泡玛特把角色做成可收集、可送礼的商品，靠新品吸引顾客再来。新角色能否接替旧爆款，要看正价销售留下的现金够不够补库存、付店租。","en":"POP MART turns characters into collectibles and gifts that bring buyers back for new releases. New characters earn their keep when full-price sales cover fresh stock and shop rents as older hits fade."},"period":{"zh":"2026 年中报与三季度经营更新","en":"H1 2026 interim report and Q3 trading update"},"scope":{"zh":"历史报价与条件估值","en":"Historical close and conditional valuation"},"research_date":"2026-11-28","business":[{"title":{"zh":"一套 IP 可以变成多种产品","en":"One IP can support multiple products"},"body":{"zh":"公司从艺术家 IP 和授权 IP 开发手办、毛绒等产品，再通过自营门店、机器人商店和线上渠道出售。2026 年上半年，THE MONSTERS 收入约 44.54 亿元，占集团收入约 25.9%，星星人收入约 26.50 亿元。持续增长既取决于成熟 IP 的复购，也取决于新品能否接棒。","en":"Artist and licensed IP supports figures, plush and other products sold through stores, roboshops and online. In H1 2026 THE MONSTERS generated about RMB4.45 billion, or 25.9% of group revenue, and Twinkle Twinkle generated about RMB2.65 billion. Growth depends on repeat demand for established characters and whether new releases can take their place."},"source":"pop-interim"},{"title":{"zh":"渠道扩张需要备货和门店投入","en":"Channel expansion ties up stock and store investment"},"body":{"zh":"上半年中国内地零售店收入同比增长 38.2%，同期美洲期末门店数从 2025 年底 64 家升至 86 家。门店数和收入增长有不同的期间，单店效率还需要同店销售、开业时间和租赁成本的数据。","en":"Mainland China retail-store sales grew 38.2% year over year in H1. In the Americas, the store count rose from 64 at year-end 2025 to 86 at midyear. Sales growth and store counts use different comparison periods. Store productivity also requires comparable sales, opening dates and lease costs."},"source":"pop-interim"},{"title":{"zh":"复购能否抵消开店成本","en":"Can repeat purchases pay for new stores?"},"body":{"zh":"2026 年上半年，内地有消费的会员中 51.6% 买过至少两次。董事长兼行政总裁王宁披露的权益约占已发行股份 49.14%，扩店、回购和股份奖励都会影响每股回报。若新品依赖折价才能售出，会员增加也未必足以支付存货和店租。","en":"Among mainland members who bought in H1 2026, 51.6% made at least two purchases. Chairman and CEO Wang Ning reported interests in about 49.14% of issued shares. New stores, buybacks and share awards affect per-share returns. Membership growth may fail to cover stock and rent if new lines need markdowns."},"source":"pop-interim"}],"evidence":[{"label":{"zh":"2026 年上半年收入 / 经营利润","en":"H1 2026 revenue / operating profit"},"value":{"zh":"171.73 亿元 / 67.25 亿元","en":"RMB17.17bn / RMB6.72bn"},"note":{"zh":"收入同比增长 23.8%，经营利润同比增长 11.3%，集团毛利率由 70.3% 降至 69.7%。","en":"Revenue rose 23.8% and operating profit rose 11.3% year over year. Group gross margin moved from 70.3% to 69.7%."},"source":"pop-interim"},{"label":{"zh":"经营活动所得现金净额","en":"Net cash from operations"},"value":{"zh":"36.37 亿元 / 上年同期 59.77 亿元","en":"RMB3.64bn / RMB5.98bn a year earlier"},"note":{"zh":"上半年已付所得税由 11.90 亿元升至 32.20 亿元。经营所得现金在计入已收利息和已付所得税前，由 69.75 亿元降至 67.64 亿元。","en":"Cash taxes rose from RMB1.19 billion to RMB3.22 billion. Cash generated from operations before interest received and tax paid went from RMB6.98 billion to RMB6.76 billion."},"source":"pop-interim"},{"label":{"zh":"期末存货和存货周转天数","en":"Period-end inventory and inventory turnover days"},"value":{"zh":"61.02 亿元 / 201 天","en":"RMB6.10bn / 201 days"},"note":{"zh":"2025 年底存货为 54.73 亿元，全年库存周转为 123 天。管理层称部分库存为海外市场扩张提前准备。天数比较为半年对全年，可能受季节性影响。","en":"Year-end 2025 inventory was RMB5.47 billion, with 123 inventory days for FY2025. Management attributed the stock build mainly to preparations for overseas expansion. The day counts compare H1 with a full year and can reflect seasonality."},"source":"pop-interim"},{"label":{"zh":"2026 年三季度集团收入同比","en":"Q3 2026 group revenue growth"},"value":{"zh":"下降 45%–50%","en":"Down 45%–50%"},"note":{"zh":"中国内地线下下降 5%–10%，线上下降 45%–50%，美洲下降 70%–75%。公司提供的是未经审核或审阅的同比区间。","en":"Mainland China offline was down 5%–10%, online down 45%–50%, and the Americas down 70%–75%. The company supplied unaudited and unreviewed year-over-year ranges."},"source":"pop-q3"}],"analysis":[{"title":{"zh":"把报表利润接到可复核的现金指标","en":"Bridge reported earnings to a checkable cash measure"},"body":{"zh":"用经营现金流净额减去已收利息、固定资产与无形资产购置、租赁负债付款，得到上半年 23.18 亿元的现金代理值，较上年同期 51.48 亿元下降。它约占本期收入的 13.5%，上年同期约为 37.1%。这一口径把投入列出来，也保留了当期现金税款的影响。","en":"After subtracting interest received, purchases of property, plant, equipment and intangibles, and lease liability payments from operating cash flow, the H1 cash proxy was RMB2.32 billion, against RMB5.15 billion a year earlier. It was about 13.5% of sales versus 37.1%. The calculation makes investment explicit and preserves the effect of taxes paid."}},{"title":{"zh":"检验现金底，而非外推爆款增长","en":"Test cash earnings without extrapolating a hit"},"body":{"zh":"用可以维持的经营现金流除以资本化率，检验零增长下现金流的价值。默认只把上半年金额机械乘二，方便核对算式。三季度收入大幅回落后，上半年收入结构和税款现金流不足以代表下一年的常态。试算时应先输入自己能论证的可持续现金水平。","en":"Divide sustainable cash flow by a capitalization rate to test its value at zero growth. The default simply doubles the half-year figure so the arithmetic can be checked. Following the Q3 sales drop, H1 revenue mix and tax cash payments may not represent the next year's run rate. Set a cash level you can justify."}},{"title":{"zh":"库存一次性回款与利润率是两件事","en":"A one-off inventory release differs from margin recovery"},"body":{"zh":"用年化销售成本乘以周转天数再除以 365，可测算不同天数占用的平均库存。降低周转天数可能一次性释放现金。实际金额还取决于售罄、折价和采购付款。现金释放不应作为每年持续现金流再资本化。","en":"Annualized cost of sales multiplied by days and divided by 365 approximates average inventory tied up at different turnover rates. Fewer days may release cash once. The amount depends on sell-through, markdowns and supplier payments. Do not capitalize that release as recurring earnings."}}],"monitor":[{"title":{"zh":"下一份年报的集团收入","en":"Group revenue in the next annual report"},"body":{"zh":"原研究预计 2026 年收入 305–335 亿元，中心值 320 亿元。四季度跌幅能否较三季度收窄，可先判断新系列补货是否改善。","en":"The research expects CNY30.5–33.5bn of 2026 revenue, centered on CNY32bn. A narrower decline in Q4 would suggest better reorders for new lines."},"source":"pop-interim"},{"title":{"zh":"全年归母净利率","en":"Full-year net margin attributable to owners"},"body":{"zh":"研究区间为 20.5%–26.0%，中心值 23.5%。同时核对同店销售、库存及租金，区分正价销售和折价清货。","en":"The research range is 20.5–26.0%, centered on 23.5%. Store productivity, inventory and rent distinguish full-price selling from clearance."},"source":"pop-interim"}],"sources":[{"id":"pop-interim","title":{"zh":"泡泡玛特 2026 年中期报告","en":"POP MART 2026 interim report"},"url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400544.pdf","note":{"zh":"2026 年 9 月 24 日刊登。见财务概要第 5 页、IP 与渠道第 6–25 页、存货第 32 页及现金流量表第 69–70 页。","en":"Published September 24, 2026. See p. 5 for financial highlights, pp. 6–25 for IP and channels, p. 32 for inventory and pp. 69–70 for cash flows."}},{"id":"pop-q3","title":{"zh":"泡泡玛特 2026 年第三季度经营更新","en":"POP MART Q3 2026 trading update"},"url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf","note":{"zh":"2026 年 10 月 27 日自愿公告。以初步管理账为基础，披露整体、地区和中国内地渠道的收入变动区间。","en":"Voluntary announcement dated October 27, 2026. It gives group, regional and mainland China channel revenue growth ranges based on preliminary management accounts."}},{"id":"pop-mart-quote","url":"https://content.etnet.com.hk/content/cpyrevamp/sc/stock_quote.php?code=09992","title":{"zh":"港股收市报价（经济通）","en":"Hong Kong close (ET Net)"},"note":{"zh":"与长桥于 11 月 26 日收市竞价后记录的价格核对。","en":"Cross-checked with the November 26 Longbridge closing-auction snapshot."}},{"id":"pop-mart-fx","url":"https://www.chinamoney.com.cn/chinese/bkccpr/index.html?tab=2","title":{"zh":"中国外汇交易中心人民币中间价","en":"CFETS central parity"},"note":{"zh":"按 11 月 26 日每港元人民币换算所有每股估值。","en":"All per-share results use November 26 CNY per HKD."}},{"id":"pop-mart-shares","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112600613.pdf","title":{"zh":"联交所股份变动披露","en":"HKEX share return"},"note":{"zh":"按披露的已发行股份、已回购股份及注销进度核对分母。","en":"Reconciles the denominator to issued shares and pending buyback cancellations."}},{"id":"pop-annual","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100394.pdf","title":{"zh":"泡泡玛特 2025 年报","en":"POP MART 2025 annual report"},"note":{"zh":"利润率、IP 集中度、公司治理及门店。","en":"Margins, character concentration, governance and stores."}},{"id":"miniso-results","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700378.pdf","title":{"zh":"名创优品 2026 年前三季业绩","en":"MINISO 2026 nine-month results"},"note":{"zh":"用于计算零售同行的正常化稀释市盈率。","en":"Used to estimate the retail comparator’s normalized diluted P/E."}},{"id":"miniso-q4","url":"https://ir.miniso.com/2026-03-31-MINISO-Group-Announces-December-Quarter-and-Full-Year-of-2025-Unaudited-Financial-Results","title":{"zh":"名创优品 2025 年第四季度业绩","en":"MINISO Q4 2025 results"},"note":{"zh":"用于计算零售同行的正常化稀释市盈率。","en":"Used to estimate the retail comparator’s normalized diluted P/E."}},{"id":"miniso-price","url":"https://longbridge.com/zh-HK/quote/9896.HK","title":{"zh":"名创优品同期港股价格","en":"MINISO Hong Kong share quote"},"note":{"zh":"用于计算零售同行的正常化稀释市盈率。","en":"Used to estimate the retail comparator’s normalized diluted P/E."}},{"id":"pop-awards","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1015/2026101501003.pdf","title":{"zh":"泡泡玛特授出股份奖励公告","en":"POP MART share award announcement"},"note":{"zh":"股份来源及绩效归属条件。","en":"Award funding and performance vesting terms."}}],"labs":[{"kind":"cash_capitalization","title":{"zh":"租后现金收益资本化","en":"Capitalize cash earnings after leases"},"intro":{"zh":"期内现金代理＝经营现金流（先扣已收利息）减固定资产购置、无形资产购置和租赁负债付款。用年化倍数和资本化率把可持续现金折成零增长价值。","en":"Start with operating cash flow after subtracting interest received, then deduct cash purchases of property and intangibles and lease liability payments. The annualization factor and capitalization rate convert sustainable cash to a zero-growth value."},"caveat":{"zh":"默认输入来自 2026 年中报，年化倍数和资本化率由读者设定。这是集团经营现金的条件性价值，尚未接资产负债表或计算每股价值。","en":"Default cash inputs come from the 2026 interim report. Annualization and cap rate are assumptions. This is a conditional value of group operating cash before a balance-sheet bridge or a per-share calculation."},"inputs":[{"key":"operating_cash","label":{"zh":"剔除已收利息后的经营现金流","en":"Operating cash excluding interest received"},"value":"3544.608","min":"0","max":"12000","step":"0.001","unit":"RMBm"},{"key":"ppe","label":{"zh":"固定资产购置","en":"Property and equipment purchases"},"value":"673.56","min":"0","max":"5000","step":"0.001","unit":"RMBm"},{"key":"intangibles","label":{"zh":"无形资产购置","en":"Intangible asset purchases"},"value":"50.579","min":"0","max":"1000","step":"0.001","unit":"RMBm"},{"key":"lease","label":{"zh":"租赁负债付款","en":"Lease liability payments"},"value":"502.889","min":"0","max":"3000","step":"0.001","unit":"RMBm"},{"key":"annual_factor","label":{"zh":"情景年化倍数","en":"Scenario annualization factor"},"value":"2","min":"0.5","max":"3","step":"0.1","unit":"×"},{"key":"discount","label":{"zh":"假设资本化率","en":"Assumed capitalization rate"},"value":"10","min":"5","max":"25","step":"0.1","unit":"%"}],"outputs":[{"key":"period_cash","label":{"zh":"期内租后现金代理","en":"Period cash proxy after leases"},"unit":"RMBm"},{"key":"annual_cash","label":{"zh":"情景年化现金","en":"Scenario annualized cash"},"unit":"RMBm"},{"key":"capitalized_cash","label":{"zh":"条件性零增长经营价值","en":"Conditional zero-growth operating value"},"unit":"RMBm"}]},{"kind":"inventory_cash","title":{"zh":"库存周转改善能释放多少现金","en":"Cash release from faster inventory turnover"},"intro":{"zh":"默认把 2026 年上半年销售成本乘二作为年化假设。保持销售成本不变，比较 201 天与所选周转天数对应的平均库存。","en":"The default annual cost assumes twice the H1 2026 cost of sales. Keep costs constant and compare average inventory at 201 days with a chosen scenario."},"caveat":{"zh":"默认比较的 150 天为情景，不是公司预测。模型推算平均库存占用，不等同于期末存货。","en":"The 150-day comparison is a scenario assumption. The model estimates average working capital tied up in stock; period-end inventory is a separate balance."},"inputs":[{"key":"annual_cost","label":{"zh":"模型年化销售成本","en":"Modeled annual cost of sales"},"value":"10414.362","min":"100","max":"30000","step":"0.001","unit":"RMBm"},{"key":"starting_days","label":{"zh":"起始周转天数","en":"Starting inventory days"},"value":"201","min":"1","max":"365","step":"1","unit":"days"},{"key":"scenario_days","label":{"zh":"设定周转天数","en":"Scenario inventory days"},"value":"150","min":"1","max":"365","step":"1","unit":"days"}],"outputs":[{"key":"starting_balance","label":{"zh":"起始平均库存","en":"Starting average inventory"},"unit":"RMBm"},{"key":"scenario_balance","label":{"zh":"情景平均库存","en":"Scenario average inventory"},"unit":"RMBm"},{"key":"cash_release","label":{"zh":"一次性现金释放／占用","en":"One-off cash release / absorption"},"unit":"RMBm"}]}],"archetype":"fcff","valuation":{"methods":{"epv":{"normalized_nopat":"5.814936750000000000000000000912052500","depreciation_amortization":"0.760903","maintenance_capex":"1.412375","maintenance_lease_cost":"0","maintenance_nwc_investment":"0.15","sbc_adjustment":"0","wacc":".105","capital_bridge":"9.7716021760","shares":"1.323639203","book_equity":"23.059024"},"sotp":{"unavailable":true},"pe":{"net_income":"5.674936750000000000000000001","diluted_shares":"1.323639203","pe_multiple":"7.99557759259259259259259259153406695908436"},"forward":{"ebit":"7.753249000000000000000000001","fcff":"4.960318750000000000000000000912052500","capital_bridge":"9.7716021760","shares":"1.323639203"}},"model":{"amountUnit":"人民币十亿元","tax":".25","g":".025","roic":".20","cashExposure":"12.50131647","fixedBridge":"-0.229451","equityUnits":"1.323639203","fx":"0.85582","scaleReinvestmentWithRev":true,"taxLossRefund":false,"marginMode":"parallel_shift","balance_date":"2026-06-30","valuation_as_of":"2026-11-26","stub_period_fcf":"1.50","fadeYears":0,"forecast":[{"fiscalYear":2027,"revenue":"31.704300","margin":"0.2445488151449487924350955549","grossCashCapex":"1.607875","nonLeaseDa":"0.760903","deltaWorkingCapital":"0.007646","netReinvestment":"0.854618","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2028,"revenue":"34.012029","margin":"0.2560709330219611420418346697","grossCashCapex":"2.092089","nonLeaseDa":"0.816289","deltaWorkingCapital":"0.341764","netReinvestment":"1.617564","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2029,"revenue":"36.957871","margin":"0.2668816948357225447320815639","grossCashCapex":"2.301168","nonLeaseDa":"0.886989","deltaWorkingCapital":"0.458795","netReinvestment":"1.872974","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2030,"revenue":"40.238819","margin":"0.2757171882020195473430768433","grossCashCapex":"2.445036","nonLeaseDa":"0.965732","deltaWorkingCapital":"0.501405","netReinvestment":"1.980709","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2031,"revenue":"43.580558","margin":"0.2834570081005215674383976451","grossCashCapex":"2.532221","nonLeaseDa":"1.045933","deltaWorkingCapital":"0.442908","netReinvestment":"1.929196","adjustableRevenue":true,"adjustableMargin":true}],"margin":"0.2834570081005215674383976451","wacc":".105","liquid_credit":".80"},"reference_controls":{"rev_scale":"1","margin":"0.2834570081005215674383976451","wacc":".105","liquid_credit":".80","g":"0.025"},"case_controls":{"conservative":{"rev_scale":"1","margin":"0.2134979730160973453167048184","wacc":".1175","liquid_credit":".55","g":"0.025"},"base":{"rev_scale":"1","margin":"0.2834570081005215674383976451","wacc":".105","liquid_credit":".80","g":"0.025"},"upside":{"rev_scale":"1","margin":"0.3205459458087167614610405066","wacc":".105","liquid_credit":".80","g":"0.025"}},"case_models":{"conservative":{"amountUnit":"人民币十亿元","tax":".25","g":".025","roic":".20","cashExposure":"12.50131647","fixedBridge":"-0.229451","equityUnits":"1.323639203","fx":"0.85582","scaleReinvestmentWithRev":true,"taxLossRefund":false,"marginMode":"parallel_shift","balance_date":"2026-06-30","valuation_as_of":"2026-11-26","stub_period_fcf":"1.50","fadeYears":0,"forecast":[{"fiscalYear":2027,"revenue":"29.243212","margin":"0.1824425442731803879820041656","grossCashCapex":"1.407900","nonLeaseDa":"0.701837","deltaWorkingCapital":"0.892075","netReinvestment":"1.598138","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2028,"revenue":"29.123909","margin":"0.1858739841550802812905369262","grossCashCapex":"1.430450","nonLeaseDa":"0.698974","deltaWorkingCapital":"-0.184943","netReinvestment":"0.546533","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2029,"revenue":"29.660932","margin":"0.1949159672393301734416167368","grossCashCapex":"1.534002","nonLeaseDa":"0.711862","deltaWorkingCapital":"-0.096511","netReinvestment":"0.725629","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2030,"revenue":"30.609804","margin":"0.2052209165158326397646976113","grossCashCapex":"1.616062","nonLeaseDa":"0.734635","deltaWorkingCapital":"0.005031","netReinvestment":"0.886458","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2031,"revenue":"31.653418","margin":"0.2134979730160973453167048184","grossCashCapex":"1.659811","nonLeaseDa":"0.759682","deltaWorkingCapital":"0.017703","netReinvestment":"0.917832","adjustableRevenue":true,"adjustableMargin":true}],"margin":"0.2134979730160973453167048184","wacc":".1175","liquid_credit":".55"},"upside":{"amountUnit":"人民币十亿元","tax":".25","g":".025","roic":".20","cashExposure":"12.50131647","fixedBridge":"-0.229451","equityUnits":"1.323639203","fx":"0.85582","scaleReinvestmentWithRev":true,"taxLossRefund":false,"marginMode":"parallel_shift","balance_date":"2026-06-30","valuation_as_of":"2026-11-26","stub_period_fcf":"1.50","fadeYears":0,"forecast":[{"fiscalYear":2027,"revenue":"34.102420","margin":"0.2846476584359702331975267444","grossCashCapex":"2.275032","nonLeaseDa":"0.818458","deltaWorkingCapital":"-0.211923","netReinvestment":"1.244651","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2028,"revenue":"37.915983","margin":"0.2936580597158723275089557879","grossCashCapex":"2.789919","nonLeaseDa":"0.909984","deltaWorkingCapital":"0.525507","netReinvestment":"2.405442","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2029,"revenue":"42.636970","margin":"0.3040123922971074164041206493","grossCashCapex":"3.112927","nonLeaseDa":"1.023287","deltaWorkingCapital":"0.653457","netReinvestment":"2.743097","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2030,"revenue":"47.838025","margin":"0.3123707141181100181288838743","grossCashCapex":"3.331993","nonLeaseDa":"1.148113","deltaWorkingCapital":"0.684908","netReinvestment":"2.868788","adjustableRevenue":true,"adjustableMargin":true},{"fiscalYear":2031,"revenue":"53.105824","margin":"0.3205459458087167614610405066","grossCashCapex":"3.441219","nonLeaseDa":"1.274540","deltaWorkingCapital":"0.634374","netReinvestment":"2.801053","adjustableRevenue":true,"adjustableMargin":true}],"margin":"0.3205459458087167614610405066","wacc":".105","liquid_credit":".80"}},"reverse_cases":[{"key":"margin","low":".10","high":".75","controls":{}},{"key":"margin","low":".10","high":".75","controls":{"wacc":".12"}},{"key":"rev_scale","low":".80","high":"2.75","controls":{"margin":".30"},"model":{"marginMode":"flat","margin":".30"}}],"controls":[{"key":"margin","min":0.12,"max":0.65,"step":0.005,"label":{"zh":"长期营业利润率","en":"Long-run operating margin"},"unit":"%","scale":100},{"key":"rev_scale","min":0.55,"max":2,"step":0.01,"label":{"zh":"相对基准路径的收入","en":"Revenue relative to base path"},"unit":"%","scale":100},{"key":"wacc","min":0.075,"max":0.15,"step":0.0025,"label":{"zh":"企业现金流折现率","en":"Cost of capital"},"unit":"%","scale":100},{"key":"liquid_credit","min":0,"max":1,"step":0.05,"label":{"zh":"计入股权价值的现金比例","en":"Share of surplus cash credited"},"unit":"%","scale":100}],"expected_cases":{"conservative":"40.0979173345460543630773408968832426165013","base":"77.8045035056549903949512065527456691714232","upside":"101.011644250488163015175745669681590924551"},"price":"138.10","quote_date":"2026-11-26T16:08:07+08:00","quote_unit":"HKD/share","amount_unit":"CNY bn","fixed_note":{"zh":"按 2027–2031 年营收与净再投资路径、25% 税率、10.5% 折现率、2.5% 永续增速及 97.72 亿元净资本桥反推。各年租后利润率同时移动；另按 12% 折现重算。若五年利润率只能保持 30%，则改求所需营收和配套再投资。2026 上半年 IFRS 营业利润率 39.16%，加回使用权折旧、扣租赁现金后为 38.86%，相差 0.30 个百分点。","en":"The reverse test holds the 2027–31 sales and reinvestment path, 25% tax, 10.5% WACC, 2.5% terminal growth and CNY9.77bn equity bridge fixed. It moves each post-lease margin in parallel, then tests 12% WACC. At a flat 30% margin it solves for revenue and matching reinvestment. H1 2026 IFRS operating margin of 39.16% falls to 38.86% after adding back right-of-use depreciation and deducting lease cash, a 0.30-point change."},"views":[{"title":{"zh":"旧款消化较慢","en":"Slower clearance of older stock"},"body":{"zh":"海外销售走弱，减少开店仍要付租。若库存下降且正价销售恢复，应上调收入和租后利润。","en":"Weak overseas demand leaves rents to pay even as openings slow. Falling stock alongside full-price sales would support higher revenue and post-lease margins."},"endpoints":[{"scenario":"base","controls":{"rev_scale":".82","margin":".20","wacc":".12","liquid_credit":".50","g":"0.025"},"label":{"zh":"较低端","en":"Lower end"}},{"scenario":"base","controls":{"rev_scale":".90","margin":".24","wacc":".1125","liquid_credit":".65","g":"0.025"},"label":{"zh":"较高端","en":"Upper end"}}]},{"title":{"zh":"多个角色接替旧爆款","en":"Several characters replace past hits"},"body":{"zh":"假设常规系列也有复购，海外销售回暖。若收入集中到少数新品而库存上升，应下调利润率。","en":"Assume repeat purchases spread across series and international sales recover. A narrow hit list and rising stock would argue for lower margins."},"endpoints":[{"scenario":"base","controls":{"rev_scale":".95","margin":".29","wacc":".11","liquid_credit":".75","g":"0.025"},"label":{"zh":"较低端","en":"Lower end"}},{"scenario":"base","controls":{"rev_scale":"1.06","margin":".34","wacc":".1025","liquid_credit":".85","g":"0.025"},"label":{"zh":"较高端","en":"Upper end"}}]},{"title":{"zh":"海外销售回升，租约仍贵","en":"Overseas recovery with expensive leases"},"body":{"zh":"收入和利润好转，仍有较多资金压在库存和租赁上，投资者要求更高回报。若现金回收追上销售，折现率才有下调依据。","en":"Sales and margins recover but leases and stock still tie up funds. A higher required return persists until cash collections catch up."},"endpoints":[{"scenario":"base","controls":{"rev_scale":"1.05","margin":".32","wacc":".125","liquid_credit":".55","g":"0.025"},"label":{"zh":"较低端","en":"Lower end"}},{"scenario":"base","controls":{"rev_scale":"1.15","margin":".37","wacc":".115","liquid_credit":".65","g":"0.025"},"label":{"zh":"较高端","en":"Upper end"}}]},{"title":{"zh":"畅销角色和新品一起增长","en":"Hits and new releases grow together"},"body":{"zh":"头部系列守住正价，新角色在多地补货。下一期若销售只靠新店、原有门店转弱，重算同店和利润。","en":"Flagship lines hold full price and new characters win reorders internationally. Growth driven solely by new openings would call for lower same-store sales and margins."},"endpoints":[{"scenario":"base","controls":{"rev_scale":"1.10","margin":".35","wacc":".1025","liquid_credit":".85","g":"0.025"},"label":{"zh":"较低端","en":"Lower end"}},{"scenario":"base","controls":{"rev_scale":"1.21","margin":".40","wacc":".095","liquid_credit":"1","g":"0.025"},"label":{"zh":"较高端","en":"Upper end"}}]}],"debate":[{"title":{"zh":"哪一方更接近下一轮订货？","en":"Which outlook fits the next order cycle?"},"body":{"zh":"多方假设 2031 年收入 450–600 亿元，2027–31 年租后利润率保持 31%–36%；空方分别取 250–340 亿元和 25%–32%。按双方原来对五年固定利润率的定义，估值为 90.44–139.42 和 43.22–72.90 港元。海外门店的经营效率和库存周转若继续恶化，削弱多方判断。","en":"Bulls see 2031 sales of CNY45–60bn and flat 2027–31 post-lease margins of 31–36%. Bears use CNY25–34bn and 25–32%. Preserving each side’s five-year flat-margin assumption yields HK$90.44–139.42 and HK$43.22–72.90. Weaker overseas store productivity and inventory turns challenge the bull view."},"source":"pop-interim"},{"title":{"zh":"收入规模比利润率解释更多价差","en":"Revenue scale explains more of the gap"},"body":{"zh":"统一资本桥和折现率，双方中点相差每股 56.65 港元。按两种代入次序取平均，收入及其配套投资解释 41.82 港元，利润率解释 14.83 港元。","en":"With the same equity bridge and WACC, the midpoints differ by HK$56.65 per share. Averaging both substitution orders attributes HK$41.82 to revenue and associated investment and HK$14.83 to operating margin."},"source":"pop-interim"}],"method_notes":{"dcf":{"zh":"显式期从 2027 年起。过渡期现金人民币 15 亿元已在资本桥计入一次。末年库存和设备仍占资金，终值现金以末年可实现的水平封顶。","en":"Explicit cash starts in 2027. The equity bridge already includes estimated CNY1.5bn of transition cash. Final-year inventory and equipment needs cap the recurring terminal cash flow."},"epv":{"zh":"维持日常业务的设备、库存和店租均消耗现金。6 月归母权益人民币 230.59 亿元，折合每股 20.36 港元，仅作账面参照；创作者关系、角色认知度和现有门店网络缺少市场重建报价。","en":"Keeping stores running requires equipment, inventory and lease payments. June common equity of CNY23.06bn is HK$20.36 per modeled share on a book basis. There is no observed replacement price for creator relationships, character awareness or established stores."},"sotp":{"zh":"中报披露不同地区的利润，但共用 IP 和总部开支。地区库存、租约、资产和现金流缺少完整拆分，集团以 FCFF 为主；强行给每个地区估价可能重复计入角色收益。","en":"The interim report gives regional profit, but regions share IP and overhead. Inventory, leases, assets and cash flows lack a full regional split. Group FCFF avoids double-counting shared character earnings."},"forward":{"zh":"按 2027 年租后 EBIT 和全部再投资后的 FCFF 求集团报价隐含倍数。授权为主的企业及含联营投资的零售商难以提供同口径的企业价值。","en":"Implied group multiples use 2027 post-lease EBIT and FCFF after all reinvestment. Licensing businesses and retailers with associates have different enterprise-value boundaries."},"pe":{"zh":"每股值用 2027 年租后归母盈利和名创优品的正常化前瞻市盈率直接计算。两家公司业务组合不同，单一同行只能用于观察零售业务承压时的价格。","en":"Apply MINISO’s estimated normalized forward P/E directly to 2027 post-lease earnings attributable to common shareholders. The businesses differ, so this one-peer multiple is a retail stress comparison."}},"sources":["pop-interim","pop-q3","pop-mart-quote","pop-mart-fx","pop-mart-shares","pop-annual","miniso-results","miniso-q4","miniso-price","pop-awards"]},"quote":{"value":"138.10","date":"2026-11-26T16:08:07+08:00","currency":"HKD","source":"pop-mart-quote","security":"09992.HK","symbol":"9992.HK"},"tradeoff":{"zh":"IP 可以在多地复用，门店和库存却要逐笔付钱。用集团 fcff 衡量新系列增长能否弥补海外单店经营效率下降。","en":"Characters travel across markets, while each store and inventory order costs cash. Group FCFF tests whether new series can offset weaker overseas store productivity."},"risk":{"zh":"用爆款高峰的销售预期签下多年租约、提前备货。热度下降时，公司仍要付租，降价清货又会同时损害毛利和现金。","en":"Long leases and inventory bought for peak demand outlast a hit. Rent remains due, while markdowns drain margins and cash."},"redline":{"zh":"若 2026 年收入达到区间而归母净利率低于 20.5%，先重算折扣、租金和库存。若开店持续占款、旧款只能大幅降价出售，复核品牌溢价是否还能支持持有。","en":"If 2026 revenue reaches the research range but the parent net margin falls below 20.5%, revisit markdowns, rent and stock. Persistent cash burn on openings and deep discounts on older releases would put the holding thesis under review."}},"snapshot":{"reference":{"forecast":[{"year":1,"revenue":31.7043,"margin":0.2445488151449488,"nopat":5.81493675,"net_reinvestment":0.854618,"fcff":4.96031875,"pv":4.488976244343891,"ebit":7.753249},{"year":2,"revenue":34.012029,"margin":0.25607093302196116,"nopat":6.532119,"net_reinvestment":1.617564,"fcff":4.914555,"pv":4.024942159251449,"ebit":8.709492},{"year":3,"revenue":36.957871,"margin":0.26688169483572255,"nopat":7.3975344375,"net_reinvestment":1.872974,"fcff":5.5245604375,"pv":4.094594464390453,"ebit":9.86337925},{"year":4,"revenue":40.238819,"margin":0.27571718820201957,"nopat":8.3209005234375,"net_reinvestment":1.980709,"fcff":6.3401915234375,"pv":4.252587566553841,"ebit":11.09453403125},{"year":5,"revenue":43.580558,"margin":0.28345700810052155,"nopat":9.264910936523437,"net_reinvestment":1.929196,"fcff":7.335714936523438,"pv":4.452778134129902,"ebit":12.35321458203125}],"fade_pv":0.0,"stub_pv":0.0,"bridge":9.771602176,"value":77.80450350565499,"explicit_pv":21.313878568669537,"terminal_pv":57.05121984353937,"terminal_fcff":7.519107809936523,"explicit_incremental_roic":0.41792231293305254,"terminal_cap_triggered":true,"operating_value":78.36509841220891,"equity_value":88.13670058820891,"terminal_pv_share":0.7280182249429941,"anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.2445488151449488,"nopat":5.81493675,"net_reinvestment":0.854618,"fcff":4.96031875,"pv":4.488976244343891,"ebit":7.753249},"y5":{"year":5,"revenue":43.580558,"margin":0.28345700810052155,"nopat":9.264910936523437,"net_reinvestment":1.929196,"fcff":7.335714936523438,"pv":4.452778134129902,"ebit":12.35321458203125}},"warnings":[{"code":"terminal_cap"}]},"cases":{"conservative":{"forecast":[{"year":1,"revenue":29.243212,"margin":0.18244254427318038,"nopat":4.0014045,"net_reinvestment":1.598138,"fcff":2.4032665,"pv":2.1505740492170022,"ebit":5.335206},{"year":2,"revenue":29.123909,"margin":0.18587398415508027,"nopat":4.06003275,"net_reinvestment":0.546533,"fcff":3.51349975,"pv":2.813486679779189,"ebit":5.413377},{"year":3,"revenue":29.660932,"margin":0.19491596723933016,"nopat":4.3360419375,"net_reinvestment":0.725629,"fcff":3.6104129375,"pv":2.58710634651618,"ebit":5.78138925},{"year":4,"revenue":30.609804,"margin":0.20522091651583263,"nopat":4.7113290234375,"net_reinvestment":0.886458,"fcff":3.8248710234375,"pv":2.45259968356338,"ebit":6.28177203125},{"year":5,"revenue":31.653418,"margin":0.21349797301609735,"nopat":5.068455436523437,"net_reinvestment":0.917832,"fcff":4.150623436523437,"pv":2.381637582851438,"ebit":6.75794058203125}],"fade_pv":0.0,"stub_pv":0.0,"bridge":6.6462730585,"value":40.097917334546054,"explicit_pv":12.385404341927188,"terminal_pv":26.391119161326742,"terminal_fcff":4.2543890224365235,"explicit_incremental_roic":0.22826620869925224,"terminal_cap_triggered":true,"operating_value":38.776523503253934,"equity_value":45.422796561753934,"terminal_pv_share":0.6805952874839885,"anchors":{"y1":{"year":1,"revenue":29.243212,"margin":0.18244254427318038,"nopat":4.0014045,"net_reinvestment":1.598138,"fcff":2.4032665,"pv":2.1505740492170022,"ebit":5.335206},"y5":{"year":5,"revenue":31.653418,"margin":0.21349797301609735,"nopat":5.068455436523437,"net_reinvestment":0.917832,"fcff":4.150623436523437,"pv":2.381637582851438,"ebit":6.75794058203125}},"warnings":[{"code":"terminal_cap"}]},"base":{"forecast":[{"year":1,"revenue":31.7043,"margin":0.2445488151449488,"nopat":5.81493675,"net_reinvestment":0.854618,"fcff":4.96031875,"pv":4.488976244343891,"ebit":7.753249},{"year":2,"revenue":34.012029,"margin":0.25607093302196116,"nopat":6.532119,"net_reinvestment":1.617564,"fcff":4.914555,"pv":4.024942159251449,"ebit":8.709492},{"year":3,"revenue":36.957871,"margin":0.26688169483572255,"nopat":7.3975344375,"net_reinvestment":1.872974,"fcff":5.5245604375,"pv":4.094594464390453,"ebit":9.86337925},{"year":4,"revenue":40.238819,"margin":0.27571718820201957,"nopat":8.3209005234375,"net_reinvestment":1.980709,"fcff":6.3401915234375,"pv":4.252587566553841,"ebit":11.09453403125},{"year":5,"revenue":43.580558,"margin":0.28345700810052155,"nopat":9.264910936523437,"net_reinvestment":1.929196,"fcff":7.335714936523438,"pv":4.452778134129902,"ebit":12.35321458203125}],"fade_pv":0.0,"stub_pv":0.0,"bridge":9.771602176,"value":77.80450350565499,"explicit_pv":21.313878568669537,"terminal_pv":57.05121984353937,"terminal_fcff":7.519107809936523,"explicit_incremental_roic":0.41792231293305254,"terminal_cap_triggered":true,"operating_value":78.36509841220891,"equity_value":88.13670058820891,"terminal_pv_share":0.7280182249429941,"anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.2445488151449488,"nopat":5.81493675,"net_reinvestment":0.854618,"fcff":4.96031875,"pv":4.488976244343891,"ebit":7.753249},"y5":{"year":5,"revenue":43.580558,"margin":0.28345700810052155,"nopat":9.264910936523437,"net_reinvestment":1.929196,"fcff":7.335714936523438,"pv":4.452778134129902,"ebit":12.35321458203125}},"warnings":[{"code":"terminal_cap"}]},"upside":{"forecast":[{"year":1,"revenue":34.10242,"margin":0.28464765843597023,"nopat":7.2803805,"net_reinvestment":1.244651,"fcff":6.0357295,"pv":5.462198642533937,"ebit":9.707174},{"year":2,"revenue":37.915983,"margin":0.29365805971587233,"nopat":8.3507505,"net_reinvestment":2.405442,"fcff":5.9453085,"pv":4.869112835527528,"ebit":11.134334},{"year":3,"revenue":42.63697,"margin":0.3040123922971074,"nopat":9.7216254375,"net_reinvestment":2.743097,"fcff":6.9785284375,"pv":5.1722203482146005,"ebit":12.96216725},{"year":4,"revenue":47.838025,"margin":0.31237071411811,"nopat":11.2073985234375,"net_reinvestment":2.868788,"fcff":8.3386105234375,"pv":5.592996883961543,"ebit":14.94319803125},{"year":5,"revenue":53.105824,"margin":0.32054594580871676,"nopat":12.767142436523438,"net_reinvestment":2.801053,"fcff":9.966089436523438,"pv":6.049415157176995,"ebit":17.02285658203125}],"fade_pv":0.0,"stub_pv":0.0,"bridge":9.771602176,"value":101.01164425048816,"explicit_pv":27.145943867414605,"terminal_pv":77.50813170133024,"terminal_fcff":10.215241672436523,"explicit_incremental_roic":0.45484107074941926,"terminal_cap_triggered":true,"operating_value":104.65407556874484,"equity_value":114.42567774474485,"terminal_pv_share":0.74061264485029,"anchors":{"y1":{"year":1,"revenue":34.10242,"margin":0.28464765843597023,"nopat":7.2803805,"net_reinvestment":1.244651,"fcff":6.0357295,"pv":5.462198642533937,"ebit":9.707174},"y5":{"year":5,"revenue":53.105824,"margin":0.32054594580871676,"nopat":12.767142436523438,"net_reinvestment":2.801053,"fcff":9.966089436523438,"pv":6.049415157176995,"ebit":17.02285658203125}},"warnings":[{"code":"terminal_cap"}]}},"reverse":[{"key":"margin","low":0.1,"high":0.75,"low_price":19.94981804813901,"high_price":217.1399593512411,"low_anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.061091807044427224,"nopat":1.4526547335589755,"net_reinvestment":0.854618,"fcff":0.5980367335589756,"pv":0.5412097136280322,"ebit":1.936872978078634},"y5":{"year":5,"revenue":43.580558,"margin":0.1,"nopat":3.26854185,"net_reinvestment":1.929196,"fcff":1.33934585,"pv":0.8129827789824141,"ebit":4.3580558}},"high_anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.7110918070444272,"nopat":16.908500983558977,"net_reinvestment":0.854618,"fcff":16.053882983558974,"pv":14.52840089009862,"ebit":22.544667978078635},"y5":{"year":5,"revenue":43.580558,"margin":0.75,"nopat":24.514063875,"net_reinvestment":1.929196,"fcff":22.584867875,"pv":13.709012237554735,"ebit":32.6854185}},"status":"solved","controls":{"rev_scale":"1","margin":0.4748948412851503,"wacc":".105","liquid_credit":".80","g":"0.025"},"solved_value":0.4748948412851503,"recovered_price":138.1,"roundtrip_error":3.2699054917e-29,"anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.4359866483295775,"nopat":10.366988620976569,"net_reinvestment":0.854618,"fcff":9.512370620976569,"pv":8.608480199978795,"ebit":13.822651494635425},"y5":{"year":5,"revenue":43.580558,"margin":0.4748948412851503,"nopat":15.522136630896215,"net_reinvestment":1.929196,"fcff":13.592940630896216,"pv":8.250913420644096,"ebit":20.696182174528285}}},{"key":"margin","low":0.1,"high":0.75,"low_price":17.899029852521725,"high_price":183.40532716980456,"low_anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.061091807044427224,"nopat":1.4526547335589755,"net_reinvestment":0.854618,"fcff":0.5980367335589756,"pv":0.5339613692490853,"ebit":1.936872978078634},"y5":{"year":5,"revenue":43.580558,"margin":0.1,"nopat":3.26854185,"net_reinvestment":1.929196,"fcff":1.33934585,"pv":0.7599808043852548,"ebit":4.3580558}},"high_anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.7110918070444272,"nopat":16.908500983558977,"net_reinvestment":0.854618,"fcff":16.053882983558974,"pv":14.33382409246337,"ebit":22.544667978078635},"y5":{"year":5,"revenue":43.580558,"margin":0.75,"nopat":24.514063875,"net_reinvestment":1.929196,"fcff":22.584867875,"pv":12.815260565131256,"ebit":32.6854185}},"status":"solved","controls":{"rev_scale":"1","margin":0.5627736369124562,"wacc":".12","liquid_credit":".80","g":"0.025"},"solved_value":0.5627736369124562,"recovered_price":138.1,"roundtrip_error":-3.7772800798e-29,"anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.5238654439568834,"nopat":12.456590396131665,"net_reinvestment":0.854618,"fcff":11.601972396131664,"pv":10.358903925117557,"ebit":16.60878719484222},"y5":{"year":5,"revenue":43.580558,"margin":0.5627736369124562,"nopat":18.394491843250677,"net_reinvestment":1.929196,"fcff":16.46529584325068,"pv":9.342851048812257,"ebit":24.525989124334238}}},{"key":"rev_scale","low":0.8,"high":2.75,"low_price":69.48885575965487,"high_price":217.8418599048852,"low_anchors":{"y1":{"year":1,"revenue":25.36344,"margin":0.3,"nopat":5.706774,"net_reinvestment":0.6836944,"fcff":5.0230796,"pv":4.545773393665159,"ebit":7.609032},"y5":{"year":5,"revenue":34.8644464,"margin":0.3,"nopat":7.84450044,"net_reinvestment":1.5433568,"fcff":6.30114364,"pv":3.8247934745268104,"ebit":10.45933392}},"high_anchors":{"y1":{"year":1,"revenue":87.186825,"margin":0.3,"nopat":19.617035625,"net_reinvestment":2.3501995,"fcff":17.266836125,"pv":15.626096040723981,"ebit":26.1560475},"y5":{"year":5,"revenue":119.8465345,"margin":0.3,"nopat":26.9654702625,"net_reinvestment":5.305289,"fcff":21.6601812625,"pv":13.14772756868591,"ebit":35.95396035}},"status":"solved","controls":{"rev_scale":1.7018471317082156,"margin":".30","wacc":".105","liquid_credit":".80","g":"0.025"},"solved_value":1.7018471317082156,"recovered_price":138.1,"roundtrip_error":1.8420409754e-29,"anchors":{"y1":{"year":1,"revenue":53.95587201781678,"margin":0.3,"nopat":12.140071204008775,"net_reinvestment":1.4544291920062118,"fcff":10.685642012002564,"pv":9.670264264255714,"ebit":16.186761605345033},"y5":{"year":5,"revenue":74.16744763054352,"margin":0.3,"nopat":16.687675716872295,"net_reinvestment":3.2831966791029625,"fcff":13.404479037769331,"pv":8.13651725499969,"ebit":22.250234289163057}}}],"attribution":{"low_value":40.097917334546054,"high_value":101.01164425048816,"spread":60.91372691594211,"factors":[{"key":"operating_path","amount":44.86182422305864},{"key":"capital_bridge","amount":2.758949207946473},{"key":"discount_rate","amount":13.292953484936996}]},"methods":{"dcf":{"forecast":[{"year":1,"revenue":31.7043,"margin":0.2445488151449488,"nopat":5.81493675,"net_reinvestment":0.854618,"fcff":4.96031875,"pv":4.488976244343891,"ebit":7.753249},{"year":2,"revenue":34.012029,"margin":0.25607093302196116,"nopat":6.532119,"net_reinvestment":1.617564,"fcff":4.914555,"pv":4.024942159251449,"ebit":8.709492},{"year":3,"revenue":36.957871,"margin":0.26688169483572255,"nopat":7.3975344375,"net_reinvestment":1.872974,"fcff":5.5245604375,"pv":4.094594464390453,"ebit":9.86337925},{"year":4,"revenue":40.238819,"margin":0.27571718820201957,"nopat":8.3209005234375,"net_reinvestment":1.980709,"fcff":6.3401915234375,"pv":4.252587566553841,"ebit":11.09453403125},{"year":5,"revenue":43.580558,"margin":0.28345700810052155,"nopat":9.264910936523437,"net_reinvestment":1.929196,"fcff":7.335714936523438,"pv":4.452778134129902,"ebit":12.35321458203125}],"fade_pv":0.0,"stub_pv":0.0,"bridge":9.771602176,"value":77.80450350565499,"explicit_pv":21.313878568669537,"terminal_pv":57.05121984353937,"terminal_fcff":7.519107809936523,"explicit_incremental_roic":0.41792231293305254,"terminal_cap_triggered":true,"operating_value":78.36509841220891,"equity_value":88.13670058820891,"terminal_pv_share":0.7280182249429941,"anchors":{"y1":{"year":1,"revenue":31.7043,"margin":0.2445488151449488,"nopat":5.81493675,"net_reinvestment":0.854618,"fcff":4.96031875,"pv":4.488976244343891,"ebit":7.753249},"y5":{"year":5,"revenue":43.580558,"margin":0.28345700810052155,"nopat":9.264910936523437,"net_reinvestment":1.929196,"fcff":7.335714936523438,"pv":4.452778134129902,"ebit":12.35321458203125}},"warnings":[{"code":"terminal_cap"}]},"epv":{"owner_earnings":5.01346475,"wacc":0.105,"operating_value":47.747283333333336,"bridge":9.771602176,"equity_value":57.51888550933333,"value":50.77599115221472,"book_per_share":20.355832492837838},"sotp":{"unavailable":true,"value":null},"forward":{"market_ev":146.66765008845263,"bridge":9.771602176,"shares":1.323639203,"ebit":7.753249,"ev_ebit_multiple":null,"implied_ev_ebit":18.916927611695773,"value":null,"fcff":4.96031875,"ev_fcff_multiple":null,"implied_ev_fcff":29.5681905701025,"fcff_value":null},"pe":{"eps":5.009668314255172,"implied_pe":27.566695305362238,"pe_multiple":7.995577592592593,"value":40.055191719779764}},"warnings":[{"code":"terminal_cap"}]}}</script>
+  <script>/* The build embeds the four installed assumption-panel evaluators here. */
+(function (root) {
   "use strict";
-
-  const digits = 24;
-  const scale = 10n ** BigInt(digits);
-  const hundred = 100n;
-  const product = (a, b) => a * b / scale;
-  const quotient = (a, b) => {
-    if (!b) throw new RangeError("denominator");
-    return a * scale / b;
+  const native = { fcff: function evaluate(model, controls) {
+  const refundLosses = model.taxLossRefund ?? true;
+  if (typeof refundLosses !== "boolean") throw Error("taxLossRefund 须为布尔值。");
+  const afterTax = (ebit, tax) => !refundLosses && ebit < 0 ? ebit : ebit * (1 - tax);
+  const rawFadeYears = model.fadeYears ?? 0;
+  if (!["number", "string"].includes(typeof rawFadeYears) ||
+      (typeof rawFadeYears === "string" && !rawFadeYears.trim())) {
+    throw Error("fadeYears 须为 0 至 20 的非负整数。");
+  }
+  const fadeYears = Number(rawFadeYears);
+  if (!Number.isInteger(fadeYears) || fadeYears < 0 || fadeYears > 20) {
+    throw Error("fadeYears 须为 0 至 20 的非负整数。");
+  }
+  const rawRoicCap = model.sanityRoicCap;
+  const sanityRoicCap = rawRoicCap == null ? 0.50 : Number(rawRoicCap);
+  if (rawRoicCap != null && (typeof rawRoicCap === "boolean" || !(Number.isFinite(sanityRoicCap) && sanityRoicCap > 0))) {
+    throw Error("sanityRoicCap 须为正数。");
+  }
+  const parseIsoDate = (value, label) => {
+    if (typeof value !== "string") throw Error(label + " 须为有效的 ISO 日期（YYYY-MM-DD）。");
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/.exec(value);
+    if (!m) throw Error(label + " 须为有效的 ISO 日期（YYYY-MM-DD）。");
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+      throw Error(label + " 须为有效的 ISO 日期（YYYY-MM-DD）。");
+    }
+    return Date.UTC(y, mo - 1, d);
   };
-  const percent = (value) => value / hundred;
-  const abs = (value) => value < 0n ? -value : value;
+  const rawScale = controls.rev_scale ?? model.rev_scale ?? 1;
+  const revScale = Number(rawScale);
+  if (typeof rawScale === "boolean" || !(Number.isFinite(revScale) && revScale > 0)) {
+    throw Error("营收倍数 rev_scale 须为正。");
+  }
+  const forecast = model.forecast || model.rows || [];
+  const marginMode = model.marginMode ?? "flat";
+  if (!["flat", "parallel_shift"].includes(marginMode)) {
+    throw Error("marginMode 须为 flat 或 parallel_shift。");
+  }
+  const baseSteadyMargin = marginMode === "parallel_shift" && forecast.length
+    ? Number(model.margin ?? forecast[forecast.length - 1]?.margin)
+    : null;
+  if (marginMode === "parallel_shift" && forecast.length && !Number.isFinite(baseSteadyMargin)) {
+    throw Error("请核对平行移动模式的基准稳态利润率。");
+  }
+  const margin = Number(controls.margin ?? model.margin ?? baseSteadyMargin);
+  const delta = marginMode === "parallel_shift" && forecast.length ? margin - baseSteadyMargin : 0;
+  const liquidCredit = Number(controls.liquid_credit ?? model.liquid_credit ?? 1);
+  const wacc = Number(controls.wacc ?? controls.rate ?? model.wacc);
+  const g = Number(controls.g ?? model.g ?? 0);
+  const roic = Number(model.roic);
+  const cashExposure = Number(model.cashExposure ?? 0);
+  const fixedBridge = Number(model.fixedBridge ?? model.bridge ?? 0);
+  const equityUnits = Number(model.equityUnits ?? model.shares);
+  const fx = Number(model.fx ?? 1);
+  const amountUnit = model.amountUnit || "";
+  if (!(wacc > g && g >= 0 && roic > 0 && g <= roic)) {
+    throw Error("折现率须高于永续增速，永续增速须介于零和增量投入资本回报率之间。");
+  }
+  if (!(Number.isFinite(margin) && equityUnits > 0 && fx > 0 && forecast.length && liquidCredit >= 0 && liquidCredit <= 1)) {
+    throw Error("请核对现金计入比例、股数、汇率和预测期。");
+  }
+  let explicitPV = 0;
+  let firstNopat = 0;
+  let nopat;
+  let fcff;
+  let sumReinvestment = 0;
+  const detail = [];
+  const amount = value => value.toFixed(2) + (amountUnit ? " " + amountUnit : "");
+  const revenueSelection = forecast.some(row => row.adjustableRevenue !== undefined);
+  const scaleReinvestment = model.scaleReinvestmentWithRev ?? false;
+  if (typeof scaleReinvestment !== "boolean") throw Error("scaleReinvestmentWithRev 须为布尔值。");
+  forecast.forEach((row, i) => {
+    const rate = marginMode === "parallel_shift"
+      ? (row.adjustableMargin === false ? Number(row.margin) : Number(row.margin ?? baseSteadyMargin) + delta)
+      : (row.adjustableMargin ? margin : Number(row.margin));
+    if (!Number.isFinite(rate)) throw Error("经营预测或资本桥数据不完整。");
+    const rowScale = !revenueSelection || row.adjustableRevenue ? revScale : 1;
+    const revenue = row.revenue * rowScale;
+    nopat = afterTax(revenue * rate, row.tax ?? model.tax ?? 0);
+    if (i === 0) firstNopat = nopat;
+    const reinvestment = Number(row.netReinvestment ?? row.net_reinvestment ?? 0) * (scaleReinvestment ? rowScale : 1);
+    sumReinvestment += reinvestment;
+    fcff = nopat - reinvestment;
+    explicitPV += fcff / (1 + wacc) ** (i + 1);
+    detail.push(["Y" + (i + 1) + " 企业自由现金流", amount(fcff)]);
+  });
+  const steadyRate = g / roic;
+  const endRate = nopat !== 0 ? 1 - fcff / nopat : null;
+  // Do not create a fade from round-off at an exactly steady reinvestment rate.
+  const rateNoise = 4 * Number.EPSILON * Math.max(1, Math.abs(endRate), Math.abs(steadyRate));
+  const effectiveFadeYears = fadeYears > 0 && nopat > 0 && endRate - steadyRate > rateNoise ? fadeYears : 0;
+  let fadePV = 0;
+  const fadeForecast = [];
+  for (let k = 1; k <= effectiveFadeYears; k++) {
+    const year = forecast.length + k;
+    const fadeNopat = nopat * (1 + g) ** k;
+    const reinvestmentRate = endRate + (steadyRate - endRate) * k / (effectiveFadeYears + 1);
+    const fadeFCFF = fadeNopat * (1 - reinvestmentRate);
+    const pv = fadeFCFF / (1 + wacc) ** year;
+    fadePV += pv;
+    fadeForecast.push({year, nopat: fadeNopat, net_reinvestment_rate: reinvestmentRate,
+      fcff_ex_maint: fadeFCFF, maint_capex: 0, fcff: fadeFCFF, pv});
+  }
+  const theoreticalTerminal = nopat * (1 + g) ** (effectiveFadeYears + 1) * (1 - steadyRate);
+  // With no configured fade, retain the original terminal cap and valuation exactly.
+  // A configured but inactive fade uses next year's theory, with no artificial delay.
+  const terminalFCFF = fadeYears === 0 ? Math.min(fcff * (1 + g), theoreticalTerminal) : theoreticalTerminal;
+  // Classification ignores only floating-point noise; the old capped amount is unchanged.
+  const capNoise = 4 * Number.EPSILON * Math.max(Math.abs(terminalFCFF), Math.abs(theoreticalTerminal));
+  const terminalCapTriggered = fadeYears === 0 && theoreticalTerminal - terminalFCFF > capNoise;
+  const impliedTerminalRoic = !terminalCapTriggered ? roic
+    : g > 0 && endRate > 0 && nopat > 0 ? g / endRate : null;
+  const pct = rate => (Math.floor(rate * 10000 + 0.5 + 1e-8) / 100).toFixed(2) + "%";
+  const warnings = terminalCapTriggered ? [
+    `终值已按末年现金流封顶：末年净再投资率 ${pct(endRate)}，理论稳态再投资率 ${pct(steadyRate)}，隐含永续 ROIC ${impliedTerminalRoic == null ? "无法计算" : pct(impliedTerminalRoic)}。请核实是否为永久维护开支，或配置 fadeYears 过渡期。`
+  ] : [];
+  // Treat floating-point cancellation at the zero FCFF boundary as zero.
+  const terminalNoise = Number.EPSILON * Math.abs(nopat) * (1 + g) ** (effectiveFadeYears + 1);
+  if (terminalFCFF <= terminalNoise) throw Error("永续期自由现金流须为正，无法对非正现金流做永续资本化。");
+  const terminalPV = terminalFCFF / (wacc - g) / (1 + wacc) ** (forecast.length + effectiveFadeYears);
+  const bridge = cashExposure * liquidCredit + fixedBridge;
+  const value = (explicitPV + fadePV + terminalPV + bridge) / equityUnits / fx;
+  if (!Number.isFinite(value)) throw Error("经营预测或资本桥数据不完整。");
 
-  function fixed(value) {
-    const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/u.exec(String(value));
-    if (!match) throw new RangeError("decimal");
-    const [, sign, whole, decimal, fraction] = match;
-    return (sign === "-" ? -1n : 1n) * (
-      BigInt(whole ?? "0") * scale + BigInt((decimal ?? fraction ?? "").slice(0, digits).padEnd(digits, "0"))
-    );
+  const incRoic = nopat > firstNopat && sumReinvestment > 0 ? (nopat - firstNopat) / sumReinvestment : null;
+  const opPV = explicitPV + fadePV + terminalPV;
+  const tvShare = opPV > 0 ? terminalPV / opPV : null;
+  const sanityEntries = [];
+  if (incRoic !== null && incRoic - sanityRoicCap > 4 * Number.EPSILON * Math.max(1, Math.abs(incRoic), Math.abs(sanityRoicCap))) {
+    const w = `显式期隐含增量 ROIC 偏高（${pct(incRoic)}，阈值 ${pct(sanityRoicCap)}）：预测末期较首年 NOPAT 增量与显式期净再投资之和的比值偏高，请核实利润增速或再投资假设是否偏乐观。`;
+    warnings.push(w);
+    sanityEntries.push(["增量 ROIC 体检提示", w]);
+  }
+  if (tvShare !== null && tvShare - 0.75 > 4 * Number.EPSILON) {
+    const w = `终值占比过高：终值现值占经营现值合计的 ${pct(tvShare)}（超过 75.00%），估值对永续增速、ROIC 与折现率高度敏感，请核实显式期长度及终值假设。`;
+    warnings.push(w);
+    sanityEntries.push(["终值占比体检提示", w]);
+  }
+  const bridgeObj = model.capital_bridge && typeof model.capital_bridge === "object" ? model.capital_bridge : {};
+  const rawBalDate = model.balance_date ?? model.balanceDate ?? bridgeObj.balance_date;
+  const rawAsOfDate = model.valuation_as_of ?? model.valuationAsOf ?? bridgeObj.valuation_as_of;
+  const stubFcf = model.stub_period_fcf ?? model.stubPeriodFcf ?? bridgeObj.stub_period_fcf ?? bridgeObj.stubPeriodFcf;
+  if (rawBalDate != null && rawAsOfDate != null) {
+    const balMs = parseIsoDate(rawBalDate, "balance_date");
+    const asOfMs = parseIsoDate(rawAsOfDate, "valuation_as_of");
+    const gapDays = Math.round((asOfMs - balMs) / 86400000);
+    if (gapDays > 90 && stubFcf == null) {
+      const balIso = rawBalDate.slice(0, 10), asOfIso = rawAsOfDate.slice(0, 10);
+      const w = `资产负债表跨期空窗提示：资产负债表日（${balIso}）距估值基准日（${asOfIso}）已间隔 ${gapDays} 天（超过 90 天），且资本桥未提供过渡期现金流估算（stub_period_fcf），请核实并补充过渡期现金流估算或说明空窗影响。`;
+      warnings.push(w);
+      sanityEntries.push(["跨期现金空窗提示", w]);
+    }
   }
 
-  function perAds(v) {
-    const wacc = percent(v.wacc), perpetuity = percent(v.terminal_growth);
-    const fcffPerMargin = product(scale - percent(v.tax), percent(v.conversion));
-    if (wacc <= perpetuity || v.ads <= 0n || v.fx <= 0n || fcffPerMargin <= 0n) {
-      throw new RangeError("dcf_rates");
-    }
-    let revenue = v.revenue, discount = scale, revenuePV = 0n;
-    const annual = [];
-    for (let year = 0; year < 5; year += 1) {
-      revenue = product(revenue, scale + percent(v.growth));
-      discount = product(discount, scale + wacc);
-      revenuePV += quotient(revenue, discount);
-      annual.push(revenue);
-    }
-    const terminalPV = quotient(
-      quotient(product(revenue, scale + perpetuity), wacc - perpetuity), discount
-    );
-    const operatingPV = revenuePV + terminalPV;
-    const equityUnits = product(v.ads, v.fx);
-    const margin = percent(v.margin);
-    return {
-      per_ads: quotient(product(operatingPV, product(margin, fcffPerMargin)) + v.net_cash, equityUnits),
-      implied_margin: hundred * quotient(product(v.price, equityUnits) - v.net_cash, product(operatingPV, fcffPerMargin)),
-      y1_revenue: annual[0], y5_revenue: annual[4],
-      y1_fcff: product(annual[0], product(margin, fcffPerMargin)),
-      y5_fcff: product(annual[4], product(margin, fcffPerMargin)),
-      terminal_share: hundred * quotient(terminalPV, operatingPV)
-    };
+  detail.push(["预测期现值合计", amount(explicitPV)],
+              ["终值封顶状态", terminalCapTriggered ? "已按末年现金流封顶" : "未触发封顶"],
+              ["理论稳态首年现金流（扣增量维护前）", amount(theoreticalTerminal)],
+              ["采用的终值现金流（扣增量维护前）", amount(terminalFCFF)],
+              ["终值增量维护开支", amount(0)],
+              ["隐含永续 ROIC", impliedTerminalRoic == null ? "无法计算" : pct(impliedTerminalRoic)],
+              ["配置过渡年数", fadeYears + " 年"], ["实际过渡年数", effectiveFadeYears + " 年"],
+              ["过渡期现值合计", amount(fadePV)]);
+  for (const row of fadeForecast) {
+    const label = "Y" + row.year + " 过渡期";
+    detail.push([label + " NOPAT", amount(row.nopat)],
+                [label + "净再投资率", pct(row.net_reinvestment_rate)],
+                [label + "现金流（扣增量维护前）", amount(row.fcff_ex_maint)],
+                [label + "增量维护开支", amount(row.maint_capex)],
+                [label + "企业自由现金流", amount(row.fcff)], [label + "现金流现值", amount(row.pv)]);
   }
-
-  const models = {
-    segment(v) {
-      const gross = product(v.revenue, percent(v.gross_margin));
-      return {gross_profit: gross, profit: gross - v.expenses, breakeven_margin: hundred * quotient(v.expenses, v.revenue)};
-    },
-    cash_capitalization(v) {
-      const cash = v.operating_cash - v.ppe - v.intangibles - v.lease;
-      const annualCash = product(cash, v.annual_factor);
-      return {period_cash: cash, annual_cash: annualCash, capitalized_cash: annualCash > 0n
-        ? quotient(annualCash, percent(v.discount)) : null};
-    },
-    inventory_cash(v) {
-      const daily = v.annual_cost / 365n;
-      const starting = product(daily, v.starting_days), ending = product(daily, v.scenario_days);
-      return {starting_balance: starting, scenario_balance: ending, cash_release: starting - ending};
-    },
-    reverse_fcff: perAds,
-    dso(v) {
-      const daily = quotient(v.revenue, v.period_days);
-      const starting = product(daily, v.starting_dso), ending = product(daily, v.scenario_dso);
-      return {per_day: daily, base_receivables: starting, scenario_receivables: ending, cash_tied: ending - starting};
-    },
+  if (terminalCapTriggered) detail.push(["终值封顶提示", warnings[0]]);
+  for (const entry of sanityEntries) detail.push(entry);
+  detail.push(["永续期首年现金流", amount(terminalFCFF)],
+              ["终值折现", amount(terminalPV)], ["资本桥净额", amount(bridge)]);
+  return { value, detail, theoretical_terminal_fcff: theoreticalTerminal,
+    base_terminal_fcff: terminalFCFF, terminal_maint: 0, terminal_fcff: terminalFCFF, terminal_pv: terminalPV,
+    terminal_cap_triggered: terminalCapTriggered, implied_terminal_roic: impliedTerminalRoic,
+    explicit_incremental_roic: incRoic, terminal_pv_share: tvShare,
+    warnings, fade_years: fadeYears, fade_pv: fadePV, fade_forecast: fadeForecast };
+}
+,
+capex: function evaluate(model, controls) {
+  const refundLosses = model.taxLossRefund ?? true;
+  if (typeof refundLosses !== "boolean") throw Error("taxLossRefund 须为布尔值。");
+  const afterTax = (ebit, tax) => !refundLosses && ebit < 0 ? ebit : ebit * (1 - tax);
+  const rawFadeYears = model.fadeYears ?? 0;
+  if (!["number", "string"].includes(typeof rawFadeYears) ||
+      (typeof rawFadeYears === "string" && !rawFadeYears.trim())) {
+    throw Error("fadeYears 须为 0 至 20 的非负整数。");
+  }
+  const fadeYears = Number(rawFadeYears);
+  if (!Number.isInteger(fadeYears) || fadeYears < 0 || fadeYears > 20) {
+    throw Error("fadeYears 须为 0 至 20 的非负整数。");
+  }
+  const rawRoicCap = model.sanityRoicCap;
+  const sanityRoicCap = rawRoicCap == null ? 0.50 : Number(rawRoicCap);
+  if (rawRoicCap != null && (typeof rawRoicCap === "boolean" || !(Number.isFinite(sanityRoicCap) && sanityRoicCap > 0))) {
+    throw Error("sanityRoicCap 须为正数。");
+  }
+  const parseIsoDate = (value, label) => {
+    if (typeof value !== "string") throw Error(label + " 须为有效的 ISO 日期（YYYY-MM-DD）。");
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/.exec(value);
+    if (!m) throw Error(label + " 须为有效的 ISO 日期（YYYY-MM-DD）。");
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+      throw Error(label + " 须为有效的 ISO 日期（YYYY-MM-DD）。");
+    }
+    return Date.UTC(y, mo - 1, d);
   };
-
-  function calculate(kind, entries) {
-    const values = Object.fromEntries(Object.entries(entries).map(([key, raw]) => [key, fixed(raw)]));
-    return models[kind](values);
+  const wacc = Number(controls.wacc ?? controls.rate);
+  const g = Number(controls.g ?? model.g ?? 0);
+  const coreEbit = controls.core_ebit ?? controls.firstEbit;
+  const extraCapex = Number(controls.extra_capex ?? 0);
+  const maintCapex = Number(controls.maint_capex ?? controls.maintenance ?? 0);
+  const bridgeCredit = Number(controls.liquid_credit ?? controls.bridge_credit ?? model.liquid_credit ?? 1);
+  const rows = model.forecast || model.rows || [];
+  const roic = Number(model.roic);
+  const units = Number(model.equityUnits ?? model.shares);
+  const fx = Number(model.fx ?? 1);
+  const unitLabel = model.amountUnit || "";
+  if (!(wacc > g && g >= 0 && roic > 0 && g <= roic)) {
+    throw Error("折现率须高于永续增速，永续增速须介于零和增量投入资本回报率之间。");
   }
-
-  function format(value) {
-    if (value === null) return "—";
-    const cents = (abs(value) * hundred + scale / 2n) / scale;
-    const whole = (cents / hundred).toString().replace(/\B(?=(\d{3})+(?!\d))/gu, ",");
-    const fraction = (cents % hundred).toString().padStart(2, "0");
-    return (value < 0n && cents ? "−" : "") + whole + "." + fraction;
+  if (!(units > 0 && fx > 0 && rows.length && bridgeCredit >= 0 && bridgeCredit <= 1 && maintCapex >= 0)) {
+    throw Error("请核对股数、汇率、预测期、常态维护开支及资本桥计入比例。");
   }
+  const ebitMode = model.ebitMode ?? "y1_only";
+  if (!["y1_only", "parallel_shift"].includes(ebitMode)) {
+    throw Error("ebitMode 须为 y1_only 或 parallel_shift。");
+  }
+  const rawMaintStart = model.maintStartYear ?? rows.length + 1;
+  const maintStart = Number(rawMaintStart);
+  if (typeof rawMaintStart === "boolean" || !Number.isInteger(maintStart) || maintStart < 1 || maintStart > rows.length + 1) {
+    throw Error("maintStartYear 须为有效的整数年份。");
+  }
+  const rawExpansionRoic = controls.expansion_roic ?? model.expansionRoic ?? 0;
+  const expansionRoic = Number(rawExpansionRoic);
+  if (typeof rawExpansionRoic === "boolean" || !(Number.isFinite(expansionRoic) && expansionRoic >= 0)) {
+    throw Error("expansionRoic 须为非负数。");
+  }
+  const rawExpansionLag = model.expansionLag ?? 1;
+  const expansionLag = Number(rawExpansionLag);
+  if (typeof rawExpansionLag === "boolean" || !Number.isInteger(expansionLag) || expansionLag < 0) {
+    throw Error("expansionLag 须为有效的整数年份。");
+  }
+  const expansionNopat = Math.max(extraCapex, 0) * expansionRoic;
+  const parallel = ebitMode === "parallel_shift";
+  const ebitSelection = parallel && rows.some(row => row.adjustableEbit !== undefined);
+  const baseEbit = (row, applyMargin = true) => Number(row.ebit ?? (
+    row.revenue * (applyMargin && row.adjustableMargin ? controls.margin ?? row.margin : row.margin)
+  ));
+  const delta = parallel && coreEbit != null ? Number(coreEbit) - baseEbit(rows[0], false) : 0;
+  const amount = v => v.toFixed(2) + (unitLabel ? " " + unitLabel : "");
+  let explicitPV = 0, firstNopat = 0, lastForecastNopat = 0, sumReinvestment = 0, nopat = 0, fcffExMaint = 0;
+  const detail = [];
+  rows.forEach((row, i) => {
+    const year = i + 1;
+    const useCore = row.adjustableEbit !== undefined ? Boolean(row.adjustableEbit) : i === 0;
+    const ebit = parallel
+      ? baseEbit(row) + (!ebitSelection || row.adjustableEbit ? delta : 0)
+      : useCore && coreEbit != null ? Number(coreEbit) : baseEbit(row);
+    const tax = Number(row.tax ?? model.tax ?? 0);
+    const useExtra = row.adjustableCapex !== undefined ? Boolean(row.adjustableCapex) : (i === 0);
+    const reinvestExMaint = Number(row.netReinvestment ?? row.net_reinvestment ?? 0) + (useExtra ? extraCapex : 0);
+    nopat = afterTax(ebit, tax) + (year >= 1 + expansionLag ? expansionNopat : 0);
+    if (i === 0) firstNopat = nopat;
+    lastForecastNopat = nopat;
+    const rowMaint = year >= maintStart ? maintCapex : 0;
+    sumReinvestment += reinvestExMaint + rowMaint;
+    fcffExMaint = nopat - reinvestExMaint;
+    const fcff = fcffExMaint - rowMaint;
+    explicitPV += fcff / (1 + wacc) ** (i + 1);
+    detail.push(["Y" + (i + 1) + " 企业自由现金流", amount(fcff)]);
+  });
+  if (expansionLag >= rows.length) {
+    // 终值采用扩建投产后的常态回报。
+    nopat += expansionNopat;
+    fcffExMaint += expansionNopat;
+  }
+  const steadyRate = g / roic;
+  const endRate = nopat !== 0 ? 1 - fcffExMaint / nopat : null;
+  // Do not create a fade from round-off at an exactly steady reinvestment rate.
+  const rateNoise = 4 * Number.EPSILON * Math.max(1, Math.abs(endRate), Math.abs(steadyRate));
+  const effectiveFadeYears = fadeYears > 0 && nopat > 0 && endRate - steadyRate > rateNoise ? fadeYears : 0;
+  let fadePV = 0;
+  const fadeForecast = [];
+  for (let k = 1; k <= effectiveFadeYears; k++) {
+    const year = rows.length + k;
+    const fadeNopat = nopat * (1 + g) ** k;
+    const reinvestmentRate = endRate + (steadyRate - endRate) * k / (effectiveFadeYears + 1);
+    const fadeExMaint = fadeNopat * (1 - reinvestmentRate);
+    const maint = maintCapex * (1 + g) ** (maintStart <= rows.length ? k : k - 1);
+    const fadeFCFF = fadeExMaint - maint;
+    const pv = fadeFCFF / (1 + wacc) ** year;
+    fadePV += pv;
+    fadeForecast.push({year, nopat: fadeNopat, net_reinvestment_rate: reinvestmentRate,
+      fcff_ex_maint: fadeExMaint, maint_capex: maint, fcff: fadeFCFF, pv});
+  }
+  const theoreticalTerminal = nopat * (1 + g) ** (effectiveFadeYears + 1) * (1 - steadyRate);
+  // With no configured fade, retain the original cap before extra maintenance.
+  // Long expansion lags have already normalized both nopat and fcffExMaint above.
+  const baseTerminal = fadeYears === 0 ? Math.min(fcffExMaint * (1 + g), theoreticalTerminal) : theoreticalTerminal;
+  const terminalMaint = maintCapex * (1 + g) ** (maintStart <= rows.length ? effectiveFadeYears + 1 : effectiveFadeYears);
+  const terminalFCFF = baseTerminal - terminalMaint;
+  // Classification ignores only floating-point noise; the old capped amount is unchanged.
+  const capNoise = 4 * Number.EPSILON * Math.max(Math.abs(baseTerminal), Math.abs(theoreticalTerminal));
+  const terminalCapTriggered = fadeYears === 0 && theoreticalTerminal - baseTerminal > capNoise;
+  const impliedTerminalRoic = !terminalCapTriggered ? roic
+    : g > 0 && endRate > 0 && nopat > 0 ? g / endRate : null;
+  const pct = rate => (Math.floor(rate * 10000 + 0.5 + 1e-8) / 100).toFixed(2) + "%";
+  const warnings = terminalCapTriggered ? [
+    `终值已按末年现金流封顶：末年净再投资率 ${pct(endRate)}，理论稳态再投资率 ${pct(steadyRate)}，隐含永续 ROIC ${impliedTerminalRoic == null ? "无法计算" : pct(impliedTerminalRoic)}。请核实是否为永久维护开支，或配置 fadeYears 过渡期。`
+  ] : [];
+  // Protect the zero crossing when subtraction cancels cash flows in double precision.
+  const terminalNoise = Number.EPSILON * (Math.abs(nopat) * (1 + g) ** (effectiveFadeYears + 1) + terminalMaint);
+  if (terminalFCFF <= terminalNoise) throw Error("永续期自由现金流须为正，无法对非正现金流做永续资本化。");
+  const terminalPV = terminalFCFF / (wacc - g) / (1 + wacc) ** (rows.length + effectiveFadeYears);
+  const bridge = Number(model.cashExposure ?? 0) * bridgeCredit + Number(model.fixedBridge ?? model.bridge ?? 0);
+  const value = (explicitPV + fadePV + terminalPV + bridge) / units / fx;
+  if (!Number.isFinite(value)) throw Error("经营预测或资本桥数据不完整。");
 
-  if (typeof module !== "undefined" && module.exports) module.exports = {calculate, format};
-  if (typeof document === "undefined") return;
-
-  const lang = () => document.documentElement.lang === "en" ? "en" : "zh";
-  const boards = [...document.querySelectorAll("[data-model]")];
-  function refresh(board) {
-    const fields = [...board.querySelectorAll("[data-number]")];
-    const outputs = board.querySelectorAll("[data-result]");
-    const status = board.querySelector(".lab-error");
-    try {
-      for (const field of fields) field.setAttribute("aria-invalid", String(!field.validity.valid));
-      if (fields.some(field => !field.validity.valid)) throw new RangeError("control");
-      const inputs = Object.fromEntries(fields.map(field => [field.dataset.number, field.value]));
-      const result = calculate(board.dataset.model, inputs);
-      for (const output of outputs) output.textContent = format(result[output.dataset.result]);
-      status.hidden = true;
-    } catch (error) {
-      for (const output of outputs) output.textContent = "—";
-      status.textContent = lang() === "en"
-        ? "Check the input ranges. For DCF, WACC must exceed terminal growth."
-        : "请核对输入范围。DCF 折现率须高于永续增长率。";
-      status.hidden = false;
+  const incRoic = lastForecastNopat > firstNopat && sumReinvestment > 0
+    ? (lastForecastNopat - firstNopat) / sumReinvestment : null;
+  const opPV = explicitPV + fadePV + terminalPV;
+  const tvShare = opPV > 0 ? terminalPV / opPV : null;
+  const sanityEntries = [];
+  if (incRoic !== null && incRoic - sanityRoicCap > 4 * Number.EPSILON * Math.max(1, Math.abs(incRoic), Math.abs(sanityRoicCap))) {
+    const w = `显式期隐含增量 ROIC 偏高（${pct(incRoic)}，阈值 ${pct(sanityRoicCap)}）：预测末期较首年 NOPAT 增量与显式期净再投资之和的比值偏高，请核实利润增速或再投资假设是否偏乐观。`;
+    warnings.push(w);
+    sanityEntries.push(["增量 ROIC 体检提示", w]);
+  }
+  if (tvShare !== null && tvShare - 0.75 > 4 * Number.EPSILON) {
+    const w = `终值占比过高：终值现值占经营现值合计的 ${pct(tvShare)}（超过 75.00%），估值对永续增速、ROIC 与折现率高度敏感，请核实显式期长度及终值假设。`;
+    warnings.push(w);
+    sanityEntries.push(["终值占比体检提示", w]);
+  }
+  const bridgeObj = model.capital_bridge && typeof model.capital_bridge === "object" ? model.capital_bridge : {};
+  const rawBalDate = model.balance_date ?? model.balanceDate ?? bridgeObj.balance_date;
+  const rawAsOfDate = model.valuation_as_of ?? model.valuationAsOf ?? bridgeObj.valuation_as_of;
+  const stubFcf = model.stub_period_fcf ?? model.stubPeriodFcf ?? bridgeObj.stub_period_fcf ?? bridgeObj.stubPeriodFcf;
+  if (rawBalDate != null && rawAsOfDate != null) {
+    const balMs = parseIsoDate(rawBalDate, "balance_date");
+    const asOfMs = parseIsoDate(rawAsOfDate, "valuation_as_of");
+    const gapDays = Math.round((asOfMs - balMs) / 86400000);
+    if (gapDays > 90 && stubFcf == null) {
+      const balIso = rawBalDate.slice(0, 10), asOfIso = rawAsOfDate.slice(0, 10);
+      const w = `资产负债表跨期空窗提示：资产负债表日（${balIso}）距估值基准日（${asOfIso}）已间隔 ${gapDays} 天（超过 90 天），且资本桥未提供过渡期现金流估算（stub_period_fcf），请核实并补充过渡期现金流估算或说明空窗影响。`;
+      warnings.push(w);
+      sanityEntries.push(["跨期现金空窗提示", w]);
     }
   }
 
-  function setLanguage(language) {
-    document.documentElement.lang = language === "en" ? "en" : "zh-CN";
-    const name = document.querySelector(".kicker ." + language);
-    if (name) document.title = name.textContent + (language === "en" ? " · AI Berkshire" : " · AI 伯克希尔");
-    for (const button of document.querySelectorAll("[data-language]")) {
-      button.setAttribute("aria-pressed", String(button.dataset.language === language));
-    }
-    for (const link of document.querySelectorAll("[data-home-link]")) {
-      const fragment = link.getAttribute("href").includes("#cases") ? "#cases" : "";
-      link.href = "../../index.html" + (language === "en" ? "?lang=en" : "") + fragment;
-    }
-    boards.forEach(refresh);
+  detail.push(["预测期现值合计", amount(explicitPV)],
+              ["终值封顶状态", terminalCapTriggered ? "已按末年现金流封顶" : "未触发封顶"],
+              ["理论稳态首年现金流（扣增量维护前）", amount(theoreticalTerminal)],
+              ["采用的终值现金流（扣增量维护前）", amount(baseTerminal)],
+              ["终值增量维护开支", amount(terminalMaint)],
+              ["隐含永续 ROIC", impliedTerminalRoic == null ? "无法计算" : pct(impliedTerminalRoic)],
+              ["配置过渡年数", fadeYears + " 年"], ["实际过渡年数", effectiveFadeYears + " 年"],
+              ["过渡期现值合计", amount(fadePV)]);
+  for (const row of fadeForecast) {
+    const label = "Y" + row.year + " 过渡期";
+    detail.push([label + " NOPAT", amount(row.nopat)],
+                [label + "净再投资率", pct(row.net_reinvestment_rate)],
+                [label + "现金流（扣增量维护前）", amount(row.fcff_ex_maint)],
+                [label + "增量维护开支", amount(row.maint_capex)],
+                [label + "企业自由现金流", amount(row.fcff)], [label + "现金流现值", amount(row.pv)]);
   }
-
-  for (const button of document.querySelectorAll("[data-language]")) {
-    button.addEventListener("click", () => setLanguage(button.dataset.language));
+  if (terminalCapTriggered) detail.push(["终值封顶提示", warnings[0]]);
+  for (const entry of sanityEntries) detail.push(entry);
+  detail.push(["永续期首年现金流（扣增量维护后）", amount(terminalFCFF)],
+              ["终值折现", amount(terminalPV)], ["资本桥净额", amount(bridge)]);
+  return { value, detail, theoretical_terminal_fcff: theoreticalTerminal,
+    base_terminal_fcff: baseTerminal, terminal_maint: terminalMaint, terminal_fcff: terminalFCFF, terminal_pv: terminalPV,
+    terminal_cap_triggered: terminalCapTriggered, implied_terminal_roic: impliedTerminalRoic,
+    explicit_incremental_roic: incRoic, terminal_pv_share: tvShare,
+    warnings, fade_years: fadeYears, fade_pv: fadePV, fade_forecast: fadeForecast };
+}
+,
+roe: function evaluate(model, controls) {
+  const roe = Number(controls.roe ?? model.roe);
+  const haircut = Number(controls.bv_haircut ?? controls.haircut ?? 0);
+  const ke = Number(controls.ke ?? controls.wacc ?? controls.rate);
+  const g = Number(controls.g ?? model.g ?? 0);
+  const terminalRoe = Number(controls.terminal_roe ?? controls.terminalRoe ?? model.terminalRoe ?? model.terminal_roe ?? roe);
+  // payoutRatio 为综合资本返还比例，包含现金分红与净回购。
+  const rawPayout = controls.payout_ratio ?? controls.payoutRatio ?? model.payoutRatio ?? model.payout_ratio;
+  const payout = Number(rawPayout);
+  if (rawPayout != null && (typeof rawPayout === "boolean" || !(payout >= 0 && payout <= 1.5))) {
+    throw Error("综合资本返还比例须介于 0% 与 150% 之间。");
   }
-  for (const board of boards) {
-    board.addEventListener("input", () => refresh(board));
-    board.querySelector("[data-reset]").addEventListener("click", () => {
-      for (const field of board.querySelectorAll("[data-number]")) field.value = field.defaultValue;
-      refresh(board);
+  const rawDilution = controls.dilution_factor ?? controls.dilutionFactor ?? model.dilutionFactor ?? model.dilution_factor ?? 1;
+  const dilution = Number(rawDilution);
+  if (typeof rawDilution === "boolean" || !(dilution > 0 && dilution <= 1)) {
+    throw Error("稀释因子须大于 0 且不超过 1。");
+  }
+  const bookLabel = model.bookLabel ?? "期初每股净资产";
+  const bvps = Number(model.bvps ?? model.bookValue);
+  const rawHorizon = model.horizon ?? 5;
+  const horizon = Number(rawHorizon);
+  if (typeof rawHorizon === "boolean" || !Number.isInteger(horizon) || horizon < 0) {
+    throw Error("horizon 须为有效的整数年份。");
+  }
+  const units = Number(model.equityUnits ?? model.shares ?? 1);
+  const fx = Number(model.fx ?? 1);
+  const unitLabel = model.amountUnit || "";
+  if (!(ke > g && g >= 0 && Number.isFinite(roe) && Number.isFinite(terminalRoe))) {
+    throw Error("股权要求回报率须高于非负的永续增速，净资产收益率须为有效数值。");
+  }
+  if (g > terminalRoe) {
+    throw Error("内生永续增速不能高于可持续净资产收益率（ROE）。");
+  }
+  if (!(bvps > 0 && haircut >= 0 && haircut < 1 && units > 0 && fx > 0)) {
+    throw Error("请核对期初净资产、坏账扣减比例（0% 至 100% 之间）、预测期、股数和汇率。");
+  }
+  const amount = v => v.toFixed(2) + (unitLabel ? " " + unitLabel : "");
+  const adjBV0 = bvps * (1 - haircut);
+  const bvGrowth = rawPayout == null ? g : roe * (1 - payout);
+  if (1 + bvGrowth <= Number.EPSILON) {
+    throw Error("显式期净资产增长因子 1 + ROE × (1 − 综合资本返还比例) 须为正。");
+  }
+  let explicitRI = 0;
+  for (let t = 1; t <= horizon; t++) {
+    const bvStart = adjBV0 * (1 + bvGrowth) ** (t - 1);
+    explicitRI += (bvStart * (roe - ke)) / (1 + ke) ** t;
+  }
+  const terminalBV = adjBV0 * (1 + bvGrowth) ** horizon;
+  const terminalRI = terminalBV * (terminalRoe - ke);
+  const terminalPV = terminalRI / (ke - g) / (1 + ke) ** horizon;
+  const cashExposure = Number(model.cashExposure ?? 0);
+  const liquidCredit = Number(controls.liquid_credit ?? model.liquid_credit ?? 1);
+  if (!(liquidCredit >= 0 && liquidCredit <= 1)) {
+    throw Error("现金计入比例须介于 0% 与 100% 之间。");
+  }
+  const bridge = Number(model.fixedBridge ?? model.bridge ?? 0) + cashExposure * liquidCredit;
+  if ((bridge !== 0 || cashExposure !== 0) && model.equityUnits == null && model.shares == null) {
+    throw Error("使用总额资本桥时请填写对应的股数。");
+  }
+  if (model.bridgePerShare !== undefined && (model.fixedBridge !== undefined || model.bridge !== undefined || model.cashExposure !== undefined)) {
+    throw Error("每股资本桥和总额资本桥仅可填写一项。");
+  }
+  const bridgePerShare = Number(model.bridgePerShare ?? (bridge / units));
+  const perShare = (adjBV0 + explicitRI + terminalPV + bridgePerShare) * dilution;
+  // fx = 财报币种 / 报价币种，例如汇丰 USD/HKD = 0.12853。
+  const value = perShare / fx;
+  if (!Number.isFinite(value)) throw Error("净资产或剩余收益数据不完整。");
+  const detail = [
+    [bookLabel, amount(bvps)],
+    [model.bookLabel ? "扣减后" + bookLabel : "扣减后每股净资产", amount(adjBV0)],
+    ["每股预测期剩余收益现值", amount(explicitRI)],
+    ["每股永续期剩余收益现值", amount(terminalPV)],
+    ["每股资本桥", amount(bridgePerShare)],
+    [model.bookLabel ? "隐含价格／期初每股价值" : "隐含市净率（相对期初净资产）", (perShare / bvps).toFixed(2) + "x"]
+  ];
+  if (rawPayout != null) detail.push(["综合资本返还（现金分红加净回购）", (payout * 100).toFixed(2) + "%"]);
+  detail.push(["稀释因子", (dilution * 100).toFixed(2) + "%"]);
+  return { value, detail };
+}
+,
+epv: function evaluate(model, controls) {
+  const refundLosses = model.taxLossRefund ?? true;
+  if (typeof refundLosses !== "boolean") throw Error("taxLossRefund 须为布尔值。");
+  const afterTax = (ebit, tax) => !refundLosses && ebit < 0 ? ebit : ebit * (1 - tax);
+  const midMargin = Number(controls.mid_margin ?? controls.margin);
+  const cycleYears = Number(controls.cycle_years ?? model.cycleYears ?? 0);
+  const maintCapex = Number(controls.maint_capex ?? controls.maintenance ?? model.maintCapex ?? 0);
+  const wacc = Number(controls.wacc ?? controls.rate);
+  const g = Number(controls.g ?? model.g ?? 0);
+  const bridgeCredit = Number(controls.liquid_credit ?? controls.bridge_credit ?? model.liquid_credit ?? 1);
+  const rawHorizon = model.horizon ?? 5;
+  const horizon = Number(rawHorizon);
+  if (typeof rawHorizon === "boolean" || !Number.isInteger(horizon) || horizon < 1) {
+    throw Error("horizon 须为有效的整数年份。");
+  }
+  const tax = Number(model.tax ?? 0);
+  const da = Number(model.da ?? 0);
+  const normalNwc = Number(model.normalNwc ?? 0);
+  const cycleNwc = Number(model.cycleNwc ?? normalNwc);
+  const cycleMode = model.cycleMode ?? "peak_to_mid";
+  if (!["peak_to_mid", "trough_to_mid"].includes(cycleMode)) {
+    throw Error("cycleMode 须为 peak_to_mid 或 trough_to_mid。");
+  }
+  const waccBasis = model.waccBasis;
+  if (waccBasis != null && !["real", "nominal"].includes(waccBasis)) {
+    throw Error("waccBasis 须为 real 或 nominal。");
+  }
+  const rawReproduction = model.reproductionValuePerShare;
+  const reproduction = Number(rawReproduction);
+  if (rawReproduction != null && (typeof rawReproduction === "boolean" || !(Number.isFinite(reproduction) && reproduction > 0))) {
+    throw Error("每股重置成本须为正。");
+  }
+  const cycleRev = Number(model.cycleRevenue ?? model.midRevenue);
+  const midRev = Number(model.midRevenue);
+  const cycleMargin = Number(controls.cycle_margin ?? model.cycleMargin ?? midMargin);
+  const cycleExtraCapex = Number(model.cycleExtraCapex ?? 0);
+  const units = Number(model.equityUnits ?? model.shares);
+  const fx = Number(model.fx ?? 1);
+  const unitLabel = model.amountUnit || "";
+  if (g !== 0 || !(wacc > 0)) {
+    throw Error("跨周期 EPV 要求永续增速为零、折现率为正。");
+  }
+  if (!(midRev > 0 && cycleRev > 0 && units > 0 && fx > 0 && cycleYears >= 0 && cycleYears <= horizon && maintCapex >= 0 && bridgeCredit >= 0 && bridgeCredit <= 1)) {
+    throw Error("请核对跨周期营收、景气持续年数、常态维持开支、股数和汇率。");
+  }
+  const amount = v => v.toFixed(2) + (unitLabel ? " " + unitLabel : "");
+  const cycleNopat = afterTax(cycleRev * cycleMargin, tax);
+  const midNopat = afterTax(midRev * midMargin, tax);
+  const cycleFCFF = cycleNopat + da - maintCapex - cycleExtraCapex - cycleNwc;
+  const midOwnerEarnings = midNopat + da - maintCapex - normalNwc;
+  // Decimal-zero owner earnings can leave a binary floating-point residue.
+  const roundingNoise = Number.EPSILON * (Math.abs(midNopat) + Math.abs(da) + maintCapex + Math.abs(normalNwc));
+  if (midOwnerEarnings <= roundingNoise) throw Error("跨周期常态所有者收益须为正，无法对非正收益做永续资本化。");
+  let explicitPV = 0;
+  const detail = [];
+  for (let t = 1; t <= horizon; t++) {
+    const w = Math.max(0, Math.min(1, cycleYears - (t - 1)));
+    const fcff = w * cycleFCFF + (1 - w) * midOwnerEarnings;
+    explicitPV += fcff / (1 + wacc) ** t;
+    detail.push(["Y" + t + (cycleMode === "trough_to_mid" ? " 自由现金流（周期底部权重 " : " 自由现金流（景气权重 ") + (w * 100).toFixed(0) + "%）", amount(fcff)]);
+  }
+  const terminalEPV = midOwnerEarnings / wacc;
+  const terminalPV = terminalEPV / (1 + wacc) ** horizon;
+  const bridge = Number(model.cashExposure ?? 0) * bridgeCredit + Number(model.fixedBridge ?? model.bridge ?? 0);
+  const value = (explicitPV + terminalPV + bridge) / units / fx;
+  if (!Number.isFinite(value)) throw Error("周期过渡或跨周期所有者收益数据不完整。");
+  detail.push(["跨周期常态所有者收益", amount(midOwnerEarnings)], ["过渡期现值合计", amount(explicitPV)],
+              ["跨周期永续 EPV 折现", amount(terminalPV)], ["资本桥净额", amount(bridge)]);
+  const warnings = waccBasis === "nominal" ? ["名义折现率配零增长隐含实际盈利萎缩。"] : [];
+  if (warnings.length) detail.push(["折现率口径", warnings[0]]);
+  if (rawReproduction != null) {
+    detail.push(["每股重置成本", reproduction.toFixed(2)], ["EPV / 重置成本", (value / reproduction).toFixed(2) + "x"]);
+  }
+  return { value, detail, warnings };
+}
+ };
+  function num(input) {
+    if (input == null || typeof input === "boolean" || String(input).trim() === "" || !Number.isFinite(Number(input))) {
+      throw new RangeError("Expected a finite model input");
+    }
+    return Number(input);
+  }
+  function checkControls(spec, values) {
+    for (const control of spec.controls ?? []) {
+      if (!(control.key in values)) continue;
+      const value=num(values[control.key]);
+      if (value < num(control.min) || value > num(control.max)) throw new RangeError("Input outside study bounds");
+    }
+  }
+  function inputs(company, overrides, name) {
+    const spec = company.valuation;
+    checkControls(spec, overrides);
+    if (!(name in spec.case_controls)) throw new RangeError("Unknown valuation scenario");
+    return [spec.case_models?.[name] ?? spec.model,
+      {...spec.reference_controls, ...spec.case_controls?.[name], ...overrides}];
+  }
+  function fcffRows(m, c) {
+    const rows = m.forecast ?? m.rows;
+    const parallel = m.marginMode === "parallel_shift";
+    const steady = num(m.margin ?? rows[rows.length-1].margin);
+    const margin = num(c.margin ?? steady);
+    const applyToSelected = rows.some(r => "adjustableRevenue" in r);
+    return rows.map((r, i) => {
+      const scale = !applyToSelected || r.adjustableRevenue ? num(c.rev_scale ?? m.rev_scale ?? 1) : 1;
+      const revenue = num(r.revenue) * scale;
+      let rate = num(r.margin ?? steady);
+      if (parallel && r.adjustableMargin !== false) rate += margin - steady;
+      if (!parallel && r.adjustableMargin) rate = margin;
+      const ebit = revenue * rate;
+      const nopat = ebit < 0 && m.taxLossRefund === false ? ebit : ebit * (1 - num(r.tax ?? m.tax ?? 0));
+      const net = num(r.netReinvestment ?? r.net_reinvestment ?? 0) * (m.scaleReinvestmentWithRev ? scale : 1);
+      return {year: i + 1, revenue, margin: rate, ebit, nopat, net_reinvestment: net, fcff: nopat - net};
     });
   }
-  setLanguage(new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh");
+  function capexRows(m, c) {
+    const rows = m.forecast ?? m.rows;
+    const parallel = m.ebitMode === "parallel_shift";
+    const specified = rows.some(r => "adjustableEbit" in r);
+    const baseEbit = (r, margin) => num(r.ebit ?? (r.revenue * (margin && r.adjustableMargin ? c.margin ?? r.margin : r.margin)));
+    const core = c.core_ebit ?? c.firstEbit;
+    const change = core == null ? 0 : num(core) - baseEbit(rows[0], false);
+    const extra = num(c.extra_capex ?? 0);
+    const maintain = num(c.maint_capex ?? c.maintenance ?? 0);
+    const newEarnings = Math.max(extra, 0) * num(c.expansion_roic ?? m.expansionRoic ?? 0);
+    return rows.map((r, i) => {
+      let ebit = baseEbit(r, true);
+      if (parallel) ebit += !specified || r.adjustableEbit ? change : 0;
+      else if ((r.adjustableEbit ?? (i === 0)) && core != null) ebit = num(core);
+      let nopat = ebit < 0 && m.taxLossRefund === false ? ebit : ebit * (1 - num(r.tax ?? m.tax ?? 0));
+      if (i >= num(m.expansionLag ?? 1)) nopat += newEarnings;
+      let net = num(r.netReinvestment ?? r.net_reinvestment ?? 0);
+      if (r.adjustableCapex ?? (i === 0)) net += extra;
+      if (i + 1 >= num(m.maintStartYear ?? rows.length + 1)) net += maintain;
+      return {year: i + 1, ebit, nopat, net_reinvestment: net, fcff: nopat - net};
+    });
+  }
+  function cashflow(kind, m, c, original) {
+    const forecast = kind === "fcff" ? fcffRows(m, c) : capexRows(m, c);
+    const wacc = num(c.wacc ?? c.rate ?? m.wacc), growth = num(c.g ?? m.g ?? 0);
+    const offset = num(m.discountOffset ?? 0);
+    if (offset < 0 || offset > 1) throw new RangeError("Fractional stub must be within one year");
+    const stub = num(m.stubCash ?? 0) / (1 + wacc) ** offset;
+    let explicit = stub;
+    for (const r of forecast) {
+      r.pv = r.fcff / (1 + wacc) ** (r.year + offset);
+      explicit += r.pv;
+    }
+    let terminal = original.terminal_fcff, pv = original.terminal_pv;
+    const theory = original.theoretical_terminal_fcff, used = original.base_terminal_fcff;
+    let capped = theory - used > 1e-12 * Math.max(Math.abs(theory), Math.abs(used));
+    if (["discountOffset","stubCash","terminalCostRate","uncappedTerminal"].some(k => k in m)) {
+      if (kind !== "fcff" || original.fade_pv) throw new RangeError("Stub adjustments require an explicit FCFF path");
+      if (m.uncappedTerminal) {
+        terminal = original.theoretical_terminal_fcff;
+        capped = false;
+      }
+      terminal -= forecast[forecast.length-1].revenue * (1 + growth) * num(m.terminalCostRate ?? 0);
+      if (terminal <= 0) throw new RangeError("Sustainable cash after recurring support must be positive");
+      pv = terminal / (wacc - growth) / (1 + wacc) ** (forecast.length + offset);
+    }
+    const op = explicit + original.fade_pv + pv;
+    const bridge = num(m.cashExposure ?? 0) * num(c.liquid_credit ?? c.bridge_credit ?? m.liquid_credit ?? 1)
+      + num(m.fixedBridge ?? m.bridge ?? 0);
+    const equity = op + bridge;
+    return {forecast, explicit_pv: explicit, stub_pv: stub, fade_pv: original.fade_pv, terminal_pv: pv,
+      terminal_fcff: terminal, terminal_cap_triggered: capped, bridge, operating_value: op, equity_value: equity,
+      value: equity / num(m.equityUnits ?? m.shares) / num(m.fx ?? 1),
+      explicit_incremental_roic: original.explicit_incremental_roic, terminal_pv_share: op > 0 ? pv / op : null};
+  }
+  function residualIncome(m, c, original) {
+    const roe = num(c.roe ?? m.roe), ke = num(c.ke ?? c.wacc ?? c.rate), g = num(c.g ?? m.g ?? 0);
+    const payout = c.payout_ratio ?? c.payoutRatio ?? m.payoutRatio ?? m.payout_ratio;
+    const increase = payout == null ? g : roe * (1 - num(payout));
+    const book = num(m.bvps ?? m.bookValue) * (1 - num(c.bv_haircut ?? c.haircut ?? 0));
+    const horizon = num(m.horizon ?? 5);
+    const forecast = Array.from({length: horizon}, (_, i) => {
+      const bv_start = book * (1 + increase) ** i;
+      const residual_income = bv_start * (roe - ke);
+      return {year: i+1, roe, bv_start, residual_income, pv: residual_income / (1 + ke) ** (i+1)};
+    });
+    const terminalRoe = num(c.terminal_roe ?? c.terminalRoe ?? m.terminalRoe ?? m.terminal_roe ?? roe);
+    const terminal = book * (1 + increase) ** horizon * (terminalRoe-ke) / (ke-g) / (1+ke) ** horizon;
+    const units = num(m.equityUnits ?? m.shares ?? 1);
+    const bridge = m.bridgePerShare != null ? num(m.bridgePerShare)*units :
+      num(m.fixedBridge ?? m.bridge ?? 0) + num(m.cashExposure ?? 0)*num(c.liquid_credit ?? m.liquid_credit ?? 1);
+    return {forecast, stub_pv:0, fade_pv:0, value: original.value, bridge, adj_bv0: book,
+      dilution_factor:num(c.dilution_factor ?? c.dilutionFactor ?? m.dilutionFactor ?? m.dilution_factor ?? 1),
+      operating_value:null, equity_value: original.value * units * num(m.fx ?? 1),
+      explicit_pv:forecast.reduce((s,r)=>s+r.pv,0), terminal_pv:terminal};
+  }
+  function cycleEarnings(m, c, original) {
+    const rate = num(c.wacc ?? c.rate), midMargin = num(c.mid_margin ?? c.margin);
+    const cycleMargin = num(c.cycle_margin ?? m.cycleMargin ?? midMargin);
+    const midRev = num(m.midRevenue), cycRev = num(m.cycleRevenue ?? midRev);
+    const net = num(m.da ?? 0) - num(c.maint_capex ?? c.maintenance ?? m.maintCapex ?? 0);
+    const tax = ebit => ebit < 0 && m.taxLossRefund === false ? ebit : ebit * (1-num(m.tax ?? 0));
+    const midOwner = tax(midRev*midMargin) + net - num(m.normalNwc ?? 0);
+    const cycOwner = tax(cycRev*cycleMargin) + net - num(m.cycleNwc ?? m.normalNwc ?? 0) - num(m.cycleExtraCapex ?? 0);
+    const horizon = num(m.horizon ?? 5), duration = num(c.cycle_years ?? m.cycleYears ?? 0);
+    const forecast = Array.from({length: horizon}, (_, i) => {
+      const w = Math.max(0,Math.min(1,duration-i));
+      const revenue = w*cycRev + (1-w)*midRev;
+      const ebit = w*cycRev*cycleMargin + (1-w)*midRev*midMargin;
+      const fcff = w*cycOwner + (1-w)*midOwner;
+      const nopat = w*tax(cycRev*cycleMargin) + (1-w)*tax(midRev*midMargin);
+      return {year:i+1,cycle_weight:w,revenue,margin:ebit/revenue,ebit,nopat,net_reinvestment:nopat-fcff,fcff,pv:fcff/(1+rate)**(i+1)};
+    });
+    const terminal = midOwner/rate/(1+rate)**horizon, explicit = forecast.reduce((s,r)=>s+r.pv,0);
+    const bridge = num(m.fixedBridge ?? m.bridge ?? 0) + num(m.cashExposure ?? 0)*num(c.liquid_credit ?? c.bridge_credit ?? m.liquid_credit ?? 1);
+    return {forecast, value:original.value, bridge, stub_pv:0,fade_pv:0,explicit_pv:explicit,
+      terminal_pv:terminal,terminal_fcff:midOwner,mid_owner_earnings:midOwner,operating_value:explicit+terminal,
+      explicit_incremental_roic:null,terminal_cap_triggered:false,terminal_pv_share:explicit+terminal>0 ? terminal/(explicit+terminal) : null, equity_value:explicit+terminal+bridge,
+      reproduction_value_per_share:m.reproductionValuePerShare == null ? null : num(m.reproductionValuePerShare)};
+  }
+  function alerts(company, m, controls, r) {
+    const items = [];
+    if (r.explicit_incremental_roic > num(m.sanityRoicCap ?? .50) + 1e-14) items.push({code:"roic",value:r.explicit_incremental_roic});
+    if (r.terminal_pv_share > .75 + 1e-14) {
+      const warning={code:"terminal_share",value:r.terminal_pv_share,years:r.forecast.length};
+      const slider=company.valuation.controls?.find(control=>control.key==="wacc");
+      if (slider) {
+        for (const name of ["min","max"]) {
+          const wacc=num(slider[name]);
+          let alt;
+          try { alt=calculate(company,m,{...controls,wacc},false); } catch { continue; }
+          warning[name+"_wacc"]=wacc;
+          warning[name+"_wacc_value"]=alt.value;
+        }
+      }
+      items.push(warning);
+    }
+    if (r.terminal_cap_triggered) items.push({code:"terminal_cap"});
+    const bal = m.balance_date ?? m.balanceDate, asof = m.valuation_as_of ?? m.valuationAsOf ?? company.quote.date;
+    if (bal && asof && (m.stub_period_fcf ?? m.stubPeriodFcf) == null) {
+      const days = (Date.parse(asof.slice(0,10))-Date.parse(bal.slice(0,10)))/86400000;
+      if (days > 90) items.push({code:"stale_balance",value:days});
+    }
+    if (company.archetype === "epv" && m.waccBasis === "nominal") items.push({code:"nominal_epv"});
+    for (const part of company.valuation.methods.sotp.segments ?? []) {
+      if (num(part.enterprise_value)<0) items.push({code:"negative_segment",id:part.id,value:num(part.enterprise_value)});
+    }
+    return items;
+  }
+  function calculate(company, model, settings, diagnostics=true) {
+    const kind = company.archetype;
+    if (kind === "roe" && model.lifeInsurer) {
+      if (model.bookBasis === "evps") model = {...model, bvps:num(model.evps)};
+      else if (model.bookBasis === "bvps_plus_after_tax_csm") model = {...model, bvps:num(model.bvps) + num(model.afterTaxCsmPerShare)};
+      else throw new RangeError("Life insurers require EVPS or BVPS plus after-tax CSM");
+    }
+    const raw = native[kind](model,settings);
+    let r;
+    if (kind === "roe") r = residualIncome(model, settings, raw);
+    else if (kind === "epv") r = cycleEarnings(model, settings, raw);
+    else r = cashflow(kind,model,settings,raw);
+    if (r.forecast.length < 5) throw new RangeError("Five explicit years required");
+    r.anchors = {y1:r.forecast[0], y5:r.forecast[4]};
+    r.warnings = diagnostics ? alerts(company,model,settings,r) : [];
+    return r;
+  }
+  function evaluate(company, overrides={}, scenario="base") {
+    return calculate(company, ...inputs(company,overrides,scenario));
+  }
+  function reverse(company, index=0, changes={}) {
+    const spec = company.valuation;
+    const request = spec.reverse_cases[index], key = request.key, model = {...spec.model, ...request.model};
+    checkControls(spec,changes);
+    const fixed = {...spec.reference_controls,...request.controls,...changes};
+    const target = num(company.quote.value);
+    const at = x => calculate(company,model,{...fixed,[key]:x},false);
+    const probe = x => { try { return at(x); } catch { return null; } };
+    let a = num(request.low), b = num(request.high);
+    if (a >= b) throw new RangeError("Invalid reverse bounds");
+    let left = probe(a), right = probe(b);
+    if (!left || !right) {
+      let inside = null;
+      for (let i=0;i<=64;i++) {
+        const x = a+(b-a)*i/64;
+        if (probe(x)) { inside=x; break; }
+      }
+      if (inside==null) return {key,status:"infeasible",low:a,high:b};
+      function edge(invalid,valid) {
+        for (let i=0;i<55;i++) {
+          const mid=(valid+invalid)/2;
+          if (probe(mid)) valid=mid;
+          else invalid=mid;
+        }
+        return valid;
+      }
+      if (!left) { a=edge(a,inside); left=at(a); }
+      if (!right) { b=edge(b,inside); right=at(b); }
+    }
+    const result={key,low:a,high:b,low_price:left.value,high_price:right.value,low_anchors:left.anchors,high_anchors:right.anchors};
+    if (target < Math.min(left.value,right.value) || target > Math.max(left.value,right.value) || left.value===right.value) {
+      const nearest=Math.abs(left.value-target)<=Math.abs(right.value-target) ? left : right;
+      return {...result,status:"outside",anchors:nearest.anchors};
+    }
+    for (let i=0;i<90;i++) {
+      const mid=(a+b)/2;
+      if ((at(mid).value < target)===(right.value > left.value)) a=mid;
+      else b=mid;
+    }
+    const solved=(a+b)/2, check=at(solved);
+    return {...result,status:"solved",controls:{...fixed,[key]:solved},solved_value:solved,recovered_price:check.value,
+      roundtrip_error:check.value-target,anchors:check.anchors};
+  }
+  const groups={
+    maintenance:["extra_capex","maint_capex","maintenance","maintStartYear","expansionRoic","expansion_roic","expansionLag"],
+    terminal:["g","roic","terminal_roe","terminalRoe","terminalCostRate","fadeYears","uncappedTerminal"],
+    capital_bridge:["cashExposure","bridge","fixedBridge","liquid_credit","bridge_credit","bv_haircut","bridgePerShare","dilution_factor"],
+    discount_rate:["wacc","rate","ke"]
+  };
+  function attribution(company) {
+    const low=inputs(company,{},"conservative"), high=inputs(company,{},"upside");
+    const low_value=calculate(company,...low,false).value, high_value=calculate(company,...high,false).value;
+    const spread=high_value-low_value;
+    const edits={};
+    low.forEach((row,slot)=>{
+      for (const k of new Set([...Object.keys(row),...Object.keys(high[slot])])) {
+        if (JSON.stringify(row[k])===JSON.stringify(high[slot][k])) continue;
+        const group=Object.keys(groups).find(name=>groups[name].includes(k)) ?? "operating_path";
+        (edits[group]??=[]).push([slot,k]);
+      }
+    });
+    const ordered=["operating_path",...Object.keys(groups)].filter(k=>k in edits);
+    function path(remaining,state,previous) {
+      if (!remaining.length) return [];
+      for (const group of remaining) {
+        const next=state.map(row=>({...row}));
+        for (const [slot,key] of edits[group]) {
+          if (key in high[slot]) next[slot][key]=high[slot][key];
+          else delete next[slot][key];
+        }
+        let value;
+        try { value=calculate(company,...next,false).value; } catch { continue; }
+        const tail=path(remaining.filter(k=>k!==group),next,value);
+        if (tail) return [{key:group,amount:value-previous},...tail];
+      }
+      return null;
+    }
+    return {low_value,high_value,spread,factors:path(ordered,low,low_value) ?? [{key:"joint",amount:spread}]};
+  }
+  function methods(company, overrides={}, scenario="base", changes={}) {
+    const [model, assumptions]=inputs(company,overrides,scenario);
+    const fx=num(model.fx ?? 1),price=num(company.quote.value);
+    const result={dcf:company.archetype==="roe" ? {unavailable:true} : calculate(company,model,assumptions)};
+    for (const key of ["epv","sotp","forward","pe"]) {
+      const r={...company.valuation.methods[key],...changes[key]};
+      if (r.unavailable) { result[key]={unavailable:true,value:null}; continue; }
+      if (key==="pe") {
+        const shares=num(r.diluted_shares);
+        if (shares<=0) throw new RangeError("Diluted shares must be positive");
+        const eps=num(r.net_income)/shares/fx, mult=r.pe_multiple==null ? null : num(r.pe_multiple);
+        if (mult!=null && mult<=0) throw new RangeError("P/E must be positive");
+        result[key]={eps,implied_pe:eps>0 ? price/eps : null,pe_multiple:mult,value:eps>0 && mult!=null ? eps*mult : null};
+        continue;
+      }
+      const bridge=num(r.capital_bridge), shares=num(r.shares);
+      if (shares<=0) throw new RangeError("Shares must be positive");
+      let ev;
+      if (key==="epv") {
+        const deductions=["maintenance_capex","maintenance_nwc_investment","maintenance_lease_cost","sbc_adjustment"]
+          .map(k=>num(r[k] ?? 0));
+        if (Math.min(num(r.depreciation_amortization),...deductions)<0) throw new RangeError("Depreciation and maintenance costs must be nonnegative");
+        const owner=num(r.normalized_nopat)+num(r.depreciation_amortization)-deductions.reduce((sum,v)=>sum+v,0);
+        const wacc=num(r.wacc);
+        if (wacc<=0) throw new RangeError("EPV requires positive WACC");
+        if (owner<=0) {result[key]={unavailable:true,owner_earnings:owner,value:null};continue;}
+        ev=owner/wacc;
+        result[key]={owner_earnings:owner,wacc};
+      } else if (key==="sotp") {
+        const revised=r.segment_values ?? {};
+        if (Object.keys(revised).some(id=>!r.segments.some(s=>s.id===id))) throw new RangeError("Unknown SOTP segment");
+        const segments=r.segments.map(s=>({id:s.id,enterprise_value:num(revised[s.id] ?? s.enterprise_value)}));
+        if (new Set(segments.map(s=>s.id)).size!==segments.length || segments.length<2) throw new RangeError("SOTP requires distinct parts");
+        const overhead=num(r.unallocated_cost_pv ?? 0);
+        if (overhead<0) throw new RangeError("Unallocated cost must be nonnegative");
+        ev=segments.reduce((total,s)=>total+s.enterprise_value,0)-overhead;
+        const warnings=segments.filter(s=>s.enterprise_value<0).map(s=>({code:"negative_segment",id:s.id,value:s.enterprise_value}));
+        result[key]={segments,overhead,warnings};
+      } else {
+        const market_ev=price*shares*fx-bridge;
+        result[key]={market_ev,bridge,shares};
+        for (const metric of ["ebit","fcff"]) {
+          const multiple="ev_"+metric+"_multiple", valueKey=metric==="ebit" ? "value" : "fcff_value";
+          const target=r[metric]==null ? null : num(r[metric]),mult=r[multiple]==null ? null : num(r[multiple]);
+          if (mult!=null && mult<=0) throw new RangeError("An enterprise multiple must be positive");
+          Object.assign(result[key],{[metric]:target,[multiple]:mult,["implied_ev_"+metric]:target>0 ? market_ev/target : null,
+            [valueKey]:target>0 && mult!=null ? (target*mult+bridge)/shares/fx : null});
+        }
+        continue;
+      }
+      const equity=ev+bridge;
+      Object.assign(result[key],{bridge,operating_value:ev,equity_value:equity,value:equity/shares/fx});
+      if (key==="epv" && r.book_equity!=null) result[key].book_per_share=num(r.book_equity)/shares/fx;
+    }
+    return result;
+  }
+  root.StudyModel = {evaluate,reverse,attribution,methods};
+  if (typeof module !== "undefined" && module.exports) module.exports=root.StudyModel;
+})(globalThis);
+</script>
+  <script>/* Offline report interactions. All values remain in model units until formatted. */
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const {case: company, snapshot} = JSON.parse(get("study-data").textContent);
+  const model = window.StudyModel, spec = company.valuation, quote = Number(company.quote.value);
+  const controls = Array.from(document.querySelectorAll("[data-control]"));
+  const currency = company.quote.currency;
+  let language = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "zh";
+  let scenario = "base", view = null, endpoint = null, overrides = {}, changed = {}, personal = false;
+  let method = "dcf", methodChanges = {}, methodInvalid = false;
+  const say = (zh,en) => language === "zh" ? zh : en;
+  const local = item => typeof item === "object" && item !== null ? item[language] : item;
+  const node = (tag, content, cls) => {
+    const el = document.createElement(tag);
+    if (content !== undefined && content !== null) el.textContent = content;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const number = (v,d=2,signed=false) => {
+    if (v === null || v === undefined || !Number.isFinite(Number(v))) return "—";
+    const n = Math.abs(Number(v)) < .5*10**-d ? 0 : Number(v);
+    return (signed && n>0 ? "+" : "") + n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).replace("-","−");
+  };
+  const money = value => currency+" "+number(value);
+  const pct = n => number(n*100,1)+"%";
+  const amount = () => {
+    const unit = local(spec.amount_unit);
+    const units = {"USD million":"百万美元","USD billion":"十亿美元","USD bn":"十亿美元","CNY bn":"十亿元人民币","CNY billion":"十亿元人民币"};
+    return language==="zh" && units[unit] ? units[unit] : unit;
+  };
+  function discount(v) {
+    if (!(v>0)) return say("价值非正，报价减价值为 ","Nonpositive value; quote less value ")+money(quote-v);
+    const r=1-quote/v;
+    return number(100*r,1,true)+"%"+(r < -1 ? say("（现价约为该估值的 "+number(quote/v,1)+" 倍）"," (price is about "+number(quote/v,1)+"× this value)") : "");
+  }
+  function table(headers,rows,caption) {
+    const scroll=node("div",null,"scroll-table"), el=node("table");
+    if (caption) el.append(node("caption",caption));
+    if (headers.length) {
+      const head=el.createTHead().insertRow();
+      headers.forEach(h=>{const cell=node("th",h);cell.scope="col";head.append(cell);});
+    }
+    const body=el.createTBody();
+    rows.forEach(values=>{
+      const row=body.insertRow();
+      values.forEach((v,i)=>{const cell=node(i ? "td":"th",v);if (!i) cell.scope="row";row.append(cell);});
+    });
+    scroll.append(el);
+    return scroll;
+  }
+  const fieldName={
+    margin:["稳态营业利润率","Sustainable margin"], mid_margin:["跨周期营业利润率","Through-cycle margin"], rev_scale:["收入倍数","Revenue scale"],
+    core_ebit:["首年核心营业利润","Year-one core EBIT"], maint_capex:["年度维护支出","Annual maintenance"], roe:["可持续净资产收益率","Sustainable ROE"],
+    bv_haircut:["期初净资产折价","Opening book haircut"], cycle_years:["周期持续年数","Years in cycle"], wacc:["资本成本","WACC"],
+    g:["永续增长","Terminal growth"],liquid_credit:["剩余现金计入比例","Surplus cash credited"],bridge_credit:["资本桥计入比例","Capital bridge credit"],
+    expansion_roic:["扩建回报率","Expansion ROIC"],extra_capex:["一次性扩建","One-time expansion"]
+  };
+  const nameOf=k=>say(...(fieldName[k]||[k,k]));
+  const rateKeys=["margin","mid_margin","roe","bv_haircut","wacc","ke","g","liquid_credit","bridge_credit","expansion_roic"];
+  const showInput=(key,n)=>rateKeys.includes(key)?pct(n):number(n)+(key==="rev_scale"?"×":"");
+  function anchor(row) {
+    const parts=[];
+    if (row.margin!=null) parts.push(say("利润率 ","margin ")+pct(row.margin));
+    if (company.archetype==="fcff") parts.push(say("收入 ","revenue ")+number(row.revenue)+" "+amount());
+    if (company.archetype==="capex") parts.push("EBIT "+number(row.ebit)+" "+amount());
+    if (row.roe!=null) parts.push("ROE "+pct(row.roe));
+    if (!parts.length) parts.push("FCFF "+number(row.fcff)+" "+amount());
+    return parts.join(" · ");
+  }
+  function dynamicReverse() {
+    const region=get("personal-reverse");
+    region.replaceChildren();
+    if (!personal) return;
+    const chosenModel=spec.case_models?.[scenario]||spec.model;
+    const requests=spec.reverse_cases.map(req=>({...req,controls:Object.fromEntries(
+      Object.entries(req.controls||{}).filter(([k,v])=>Number(v)!==Number(spec.reference_controls[k]))
+    )}));
+    const selected={...company,valuation:{...spec,reverse_cases:requests,model:chosenModel,reference_controls:{...spec.reference_controls,...spec.case_controls[scenario],...overrides}}};
+    const lines=[];
+    spec.reverse_cases.forEach((req,i)=>{
+      const res=model.reverse(selected,i,changed);
+      let result=res.status==="solved" ? showInput(req.key,res.solved_value)+" · "+say("回代 ","Recovered ")+money(res.recovered_price)+" · Δ "+number(res.roundtrip_error,6,true)
+        : res.status==="outside" ? say("报价超出边界 ","Outside boundaries ")+money(res.low_price)+" / "+money(res.high_price) : say("区间内无有效解","No feasible point");
+      if(res.anchors) result+=" · Y1 "+anchor(res.anchors.y1)+" / Y5 "+anchor(res.anchors.y5);
+      lines.push([nameOf(req.key),result]);
+    });
+    region.append(table([],lines,say("按所选假设再反推","Reverse valuation with the selected assumptions")));
+  }
+  function renderView() {
+    document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.view)===view)));
+    const region=get("view-detail");region.replaceChildren();
+    if(view===null) return;
+    const v=spec.views[view];
+    region.append(node("p",local(v.body)));
+    const group=node("div",null,"switches");
+    v.endpoints.forEach((ep,i)=>{
+      const value=model.evaluate(company,ep.controls,ep.scenario||"base").value;
+      const button=node("button",local(ep.label)+" · "+money(value)+" · "+discount(value),"endpoint");
+      button.dataset.endpoint=i;button.type="button";button.setAttribute("aria-pressed",String(endpoint===i));
+      button.addEventListener("click",()=>selectEndpoint(i));group.append(button);
+    });
+    region.append(group);
+  }
+  function syncFields() {
+    const settings={...spec.reference_controls,...spec.case_controls[scenario],...overrides};
+    controls.forEach(el=>{
+      const key=el.dataset.control;
+      el.value=Number((Number(settings[key])*Number(el.dataset.scale)).toPrecision(14));
+      el.setAttribute("aria-invalid",String(!el.validity.valid));
+      document.querySelector('[data-slider="'+key+'"]').value=el.value;
+    });
+  }
+  function selectEndpoint(i) {
+    endpoint=i;const ep=spec.views[view].endpoints[i];
+    scenario=ep.scenario||"base";overrides={...ep.controls};changed={};personal=true;
+    syncFields();renderView();render();
+  }
+  function renderRuler(v) {
+    const region=get("value-ruler");
+    const bear=snapshot.cases.conservative.value,base=snapshot.cases.base.value;
+    const points=[["quote",say("历史报价","Historical quote"),quote],["conservative",say("保守值 · 第二档","Conservative · Tier 2"),bear],
+      ["base",say("基准估值","Base value"),base],["upside",say("顺利估值","Upside value"),snapshot.cases.upside.value]];
+    if(base>0) points.push(["tier-one",say("第一档","Tier 1"),base*.8]);
+    if(v!==null) points.push(["personal",say("个人估值","Personal value"),v]);
+    const low=Math.min(...points.map(p=>p[2])),high=Math.max(...points.map(p=>p[2])),span=high-low||1;
+    region.replaceChildren();
+    points.forEach(([key,label,val])=>{
+      const row=node("div",null,"ruler-row");row.dataset.point=key;
+      const track=node("span",null,"ruler-track"),dot=node("i",null,"ruler-dot");track.setAttribute("aria-hidden","true");
+      dot.style.left=(4+92*(val-low)/span)+"%";track.append(dot);
+      let details=money(val);
+      if(key!=="quote") details+=" · "+discount(val);
+      row.append(node("span",label),track,node("output",details));
+      region.append(row);
+    });
+  }
+  function renderWarnings(items) {
+    const region=get("sanity-warnings");region.replaceChildren();
+    if(!items.length){region.append(node("p",say("所选假设未触发模型的预设提醒。","No predefined model warning is triggered by these assumptions.")));return;}
+    const list=node("ul");
+    for(const w of items){
+      let message;
+      switch(w.code){
+        case "roic": message=say("显式期增量投入资本回报率为 "+pct(w.value)+"。核对利润增长是否需要更多设备、营运资金或客户支持；可降低利润假设再看每股价值。","Incremental return on explicit-period reinvestment is "+pct(w.value)+". Check whether additional equipment, working capital or customer support is needed to deliver that profit growth.");break;
+        case "terminal_share": message=say(w.years+" 年显式期之后的终值占经营价值 "+pct(w.value)+"，远期假设对结果影响较大。","Terminal value beyond "+w.years+" years accounts for "+pct(w.value)+" of operating value, making distant assumptions material.");
+          if(w.min_wacc_value!=null && w.max_wacc_value!=null) message+=say(" 折现率取 "," At discount rates of ")+pct(w.min_wacc)+" / "+pct(w.max_wacc)+say(" 时，每股分别为 "," the corresponding values are ")+money(w.min_wacc_value)+" / "+money(w.max_wacc_value)+".";break;
+        case "negative_segment": message=say("分部 ","Segment ")+segmentName(w.id)+" · "+number(w.value)+" "+amount()+say("。亏损业务消耗其他分部赚取的现金，经营价值已按负数计入加总。"," of negative enterprise value. Its cash losses reduce the sum of the parts.");break;
+        case "stale_balance": message=say("资产负债表与估值日相隔 "+w.value+" 天，中间现金流缺少独立估计。期间新增现金或债务会改变权益价值。","The balance sheet precedes the valuation by "+w.value+" days without a separate stub cash-flow estimate. Interim cash or borrowing changes equity value.");break;
+        case "terminal_cap": message=say("末年现金转化约束了终值。若盈利不能变成现金，单靠调高长期回报率无法实现理论终值。","Final-year cash conversion caps the terminal value. Raising long-run ROIC alone cannot deliver the theoretical terminal cash flow.");break;
+        case "nominal_epv": message=say("按名义折现率和零名义增长计算，隐含购买力下降。","Zero nominal growth at a nominal discount rate implies declining real earnings.");break;
+        default: message=w.code;
+      }
+      list.append(node("li",message));
+    }
+    region.append(list);
+  }
+  const translations={
+    explicit_pv:["预测期现金流现值","Explicit-period cash-flow PV"],fade_pv:["过渡期现值","Fade-period PV"],stub_pv:["过渡现金流现值（已计入预测期）","Stub PV (included in explicit PV)"],
+    terminal_pv:["终值现值","Terminal-value PV"],operating_value:["经营价值","Operating value"],bridge:["由经营价值到股权价值的调整","Enterprise-to-equity bridge"],
+    equity_value:["普通股股权价值","Common equity value"],value:["每股价值","Value per quoted share"],book_per_share:["每股账面参照","Book value per share"],
+    owner_earnings:["维持经营后的所有者收益","Owner earnings after upkeep"],overhead:["未分配费用现值","PV of unallocated cost"],market_ev:["报价隐含企业价值","Enterprise value at the quote"],
+    ebit:["首年营业利润","Forward EBIT"],fcff:["首年企业自由现金流","Forward FCFF"],implied_ev_ebit:["报价隐含 EV/EBIT","Market EV/EBIT"],implied_ev_fcff:["报价隐含 EV/FCFF","Market EV/FCFF"],
+    fcff_value:["按 EV/FCFF 计算的每股价值","Per share at the EV/FCFF multiple"],eps:["正常化前瞻稀释每股收益","Normalized forward diluted EPS"],implied_pe:["报价隐含 P/E","P/E at the quote"],
+    normalized_nopat:["常态税后营业利润","Normalized NOPAT"],depreciation_amortization:["折旧摊销","Depreciation and amortization"],maintenance_capex:["维持性资本开支","Maintenance capex"],maintenance_nwc_investment:["必要营运资金投入","Maintenance working capital"],
+    maintenance_lease_cost:["维持性租赁成本","Maintenance lease cost"],sbc_adjustment:["股权薪酬调整","Stock compensation adjustment"],unallocated_cost_pv:["未分配费用现值","PV of unallocated costs"],
+    ev_ebit_multiple:["EV/EBIT 倍数","EV/EBIT multiple"],ev_fcff_multiple:["EV/FCFF 倍数","EV/FCFF multiple"],pe_multiple:["P/E 倍数","P/E multiple"],net_income:["正常化归母盈利","Normalized common net income"],diluted_shares:["稀释股数","Diluted shares"]
+  };
+  const label=k=>say(...(translations[k]||[k,k]));
+  function segmentName(id) {
+    const seg=spec.methods.sotp?.segments?.find(x=>x.id===id);
+    return local(seg?.label||seg?.name||id);
+  }
+  function parameter(key,title,value,unit,type) {
+    const wrapper=node("label",null,"method-input");wrapper.append(node("span",title+" · "+unit));
+    const el=node("input");el.type="number";el.step="any";el.required=true;el.dataset.methodKey=key;if(type) el.dataset.segment="true";el.value=value??"";
+    if (!type && ["maintenance_capex","unallocated_cost_pv","ev_ebit_multiple","ev_fcff_multiple","pe_multiple"].includes(key)) el.min="0";
+    wrapper.append(el);return wrapper;
+  }
+  function drawMethodControls(frame) {
+    frame.replaceChildren();
+    const base=spec.methods[method], modifications=methodChanges[method]||{};
+    if(!base||base.unavailable) return;
+    const keys={epv:["maintenance_capex"],sotp:["unallocated_cost_pv"],forward:["ev_ebit_multiple","ev_fcff_multiple"],pe:["pe_multiple"]}[method]||[];
+    keys.forEach(key=>frame.append(parameter(key,label(key),modifications[key]??base[key],key.includes("multiple")?"×":amount())));
+    if(method==="sotp") base.segments.forEach(part=>frame.append(parameter(part.id,segmentName(part.id)+" EV",modifications.segment_values?.[part.id]??part.enterprise_value,amount(),true)));
+  }
+  function methodDetails(results) {
+    const current=results[method], parts=[node("p",local(spec.method_notes[method]),"muted")];
+    if(current.unavailable) {
+      if(current.owner_earnings!=null) parts.push(node("p",label("owner_earnings")+" "+number(current.owner_earnings)+" "+amount()));
+      parts.push(node("p",say("当前假设或公开披露无法支持独立每股估值。","The assumptions or disclosures do not support a standalone per-share estimate.")));
+      return parts;
+    }
+    const annual=method==="dcf"?current.forecast:null;
+    if(annual){
+      const keys=["revenue","margin","ebit","nopat","net_reinvestment","fcff","pv"].filter(k=>annual.some(r=>r[k]!=null));
+      const headings={revenue:say("营收","Revenue"),margin:say("利润率","Margin"),ebit:"EBIT",nopat:"NOPAT",net_reinvestment:say("净再投资","Net reinvestment"),fcff:"FCFF",pv:say("现值","PV")};
+      parts.push(table([say("年度","Year"),...keys.map(k=>headings[k])],annual.map((r,i)=>["Y"+(i+1),...keys.map(k=>k==="margin"?pct(r[k]):number(r[k]))]),say("逐年现金流 · ","Annual cash flows · ")+amount()));
+    }
+    if(method==="sotp") parts.push(table([say("分部","Segment"),"EV · "+amount()],current.segments.map(s=>[segmentName(s.id),number(s.enterprise_value)])));
+    let keys={dcf:["explicit_pv","stub_pv","fade_pv","terminal_pv","operating_value","bridge","equity_value","value"],epv:["owner_earnings","operating_value","bridge","equity_value","book_per_share","value"],sotp:["overhead","operating_value","bridge","equity_value","value"],forward:["market_ev","ebit","fcff","implied_ev_ebit","implied_ev_fcff","value","fcff_value"],pe:["eps","implied_pe","value"]}[method];
+    const cashKeys=["value","fcff_value","eps","book_per_share"];
+    const lines=keys.filter(k=>k in current&&!((k==="stub_pv"||k==="fade_pv")&&!current[k])).map(k=>[label(k),current[k]==null?say("不适用","N/A"):cashKeys.includes(k)?money(current[k]):number(current[k])+(k.startsWith("implied")?"×":" "+amount())]);
+    if(method==="epv"){
+      const row={...spec.methods.epv,...methodChanges.epv};
+      for(const key of ["normalized_nopat","depreciation_amortization","maintenance_capex","maintenance_nwc_investment","maintenance_lease_cost","sbc_adjustment"].reverse())
+        if(row[key]!=null) lines.unshift([label(key),number(row[key])+" "+amount()]);
+    }
+    if(method==="pe") ["net_income","diluted_shares"].reverse().forEach(k=>lines.unshift([label(k),number(spec.methods.pe[k])]));
+    if(method==="dcf"&&current.reproduction_value_per_share)lines.push([say("每股账面／重置成本参照","Book / reproduction reference per share"),money(current.reproduction_value_per_share)]);
+    parts.push(table([],lines));
+    return parts;
+  }
+  function renderMethod(results, rebuild=true) {
+    const compare = get("all-methods");
+    const labels = {dcf:"DCF",epv:"EPV",sotp:"SOTP",forward:"EV/EBIT",pe:"P/E"};
+    const comparison = Object.entries(labels).flatMap(([key,title])=>{
+      const result = results[key];
+      const line = (name,v)=>[name,Number.isFinite(v)?money(v):say("未单独定价","No independent value"),Number.isFinite(v)?discount(v):"—"];
+      return key === "forward" ? [line(title,result.value),line("EV/FCFF",result.fcff_value)] : [line(title,result.value)];
+    });
+    compare.replaceChildren(table([say("方法","Method"),say("每股价值","Per share"),say("报价相对估值的折价","Discount to value")],comparison),
+      node("p",say("DCF 跟随上方经营假设。其余方法使用各自列出的正常化盈利、资本桥及倍数，可在相应页签修改。","DCF follows the operating assumptions above. Each cross-check uses its stated normalized inputs, equity bridge and multiples, editable in its own tab."),"muted"));
+    const region=get("method-content");
+    if(rebuild||!get("method-fields")){
+      const frame=node("div",null,"fields");frame.id="method-fields";
+      const output=node("div");output.id="method-results";
+      region.replaceChildren(frame,output);drawMethodControls(frame);
+    }
+    get("method-results").replaceChildren(...methodDetails(results));
+    document.querySelectorAll("[data-method]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.method===method)));
+  }
+  function render(rebuild=true) {
+    const out=get("personal-result"), r=get("personal-reverse");
+    try {
+      if(controls.some(el=>!el.validity.valid)) throw Error("inputs");
+      const computed=model.evaluate(company,overrides,scenario);
+      const val=computed.value;
+      if (!Number.isFinite(val)) throw Error("value");
+      out.textContent=personal ? say("个人估值 ","Personal value ")+money(val)+" · "+say("相对报价折价 ","Discount to value ")+discount(val)+" · "+say("个人第一档 ","Personal tier 1 ")+(val>0?money(val*.8):"—")+" · "+say("原保守线 ","Frozen tier 2 ")+(snapshot.cases.conservative.value>0?money(snapshot.cases.conservative.value):"—")
+        : say("当前显示原基准 ","Showing the original base ")+money(val)+say("。选取视角或修改参数，即可在下方标尺上比较个人估值。",". Select a view or edit an assumption to add a personal marker below.");
+      renderRuler(personal?val:null);
+      dynamicReverse();
+      const methods=model.methods(company,overrides,scenario,methodChanges);
+      if(methodInvalid){
+        get("method-results").replaceChildren(node("p",say("请填写有效的估值参数。","Enter valid method assumptions.")));get("all-methods").replaceChildren();
+      }else renderMethod(methods,rebuild);
+      const warnings=computed.warnings.filter(w=>w.code!=="negative_segment").concat(methods.sotp?.warnings||computed.warnings.filter(w=>w.code==="negative_segment"));
+      renderWarnings(warnings);
+    }catch(error){
+      out.textContent=say("当前假设无法得到有效估值。请检查范围、终值现金流及折现率。","These assumptions produce no valid valuation. Check bounds, terminal cash flow and the discount rate.");
+      r.replaceChildren();renderRuler(null);get("all-methods").replaceChildren();get("method-content").replaceChildren();get("sanity-warnings").replaceChildren(node("p",out.textContent));
+    }
+  }
+  function setLanguage(lang) {
+    language=lang;document.documentElement.lang=lang==="en"?"en":"zh-CN";
+    document.title=local(company.name)+" · "+say("AI 伯克希尔","AI Berkshire");
+    document.querySelectorAll("[data-language]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.language===lang)));
+    document.querySelectorAll("[data-home-link]").forEach(a=>{a.href="../../index.html"+(lang==="en"?"?lang=en":"")+(a.hash||"");});
+    renderView();render();
+  }
+  function reset(active) {
+    view=null;endpoint=null;scenario="base";overrides={};changed={};personal=active;methodChanges={};methodInvalid=false;
+    syncFields();renderView();render();
+  }
+  document.querySelectorAll("[data-slider]").forEach(slider=>slider.addEventListener("input",()=>{
+    const input=controls.find(el=>el.dataset.control===slider.dataset.slider);
+    input.value=slider.value;input.dispatchEvent(new Event("input",{bubbles:true}));
+  }));
+  controls.forEach(el=>el.addEventListener("input",()=>{
+    const key=el.dataset.control;personal=true;endpoint=null;
+    if(el.validity.valid) document.querySelector('[data-slider="'+key+'"]').value=el.value;
+    el.setAttribute("aria-invalid",String(!el.validity.valid));
+    if(el.validity.valid){overrides[key]=el.valueAsNumber/Number(el.dataset.scale);changed[key]=overrides[key];}
+    renderView();render();
+  }));
+  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=Number(b.dataset.view);selectEndpoint(0);}));
+  get("reset-study").addEventListener("click",()=>reset(true));get("clear-study").addEventListener("click",()=>reset(false));
+  document.querySelectorAll("[data-method]").forEach(b=>b.addEventListener("click",()=>{method=b.dataset.method;methodInvalid=false;render();}));
+  get("method-content").addEventListener("input",event=>{
+    const el=event.target;if(!el.dataset.methodKey) return;
+    el.setCustomValidity(el.dataset.methodKey.endsWith("_multiple") && el.value!=="" && el.valueAsNumber<=0
+      ? say("倍数须大于零。","The multiple must be positive.") : "");
+    el.setAttribute("aria-invalid",String(!el.validity.valid));
+    methodInvalid=[...get("method-fields").querySelectorAll("input")].some(input=>!input.validity.valid && (input.value!==""||spec.methods[method][input.dataset.methodKey]!=null||input.dataset.segment));
+    const row=methodChanges[method]??={};
+    const target=el.dataset.segment?(row.segment_values??={}):row;
+    if(el.validity.valid) target[el.dataset.methodKey]=el.valueAsNumber;
+    else if(!methodInvalid) delete target[el.dataset.methodKey];
+    render(false);
+  });
+  document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.language)));
+  const openSource=()=>{if(location.hash.startsWith("#source-")){get("sources").open=true;get(location.hash.slice(1))?.scrollIntoView();}};
+  addEventListener("hashchange",openSource);
+  document.addEventListener("click",event=>{if(event.target.closest('a[href^="#source-"]'))get("sources").open=true;});
+  const nav=document.querySelectorAll(".chapter-bar nav a");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(([entry])=>{
+      document.body.classList.toggle("has-pinned-verdict",!entry.isIntersecting && entry.boundingClientRect.bottom<=0);
+      if(entry.isIntersecting) get("pinned-conclusion").open=false;
+    }).observe(get("conclusion"));
+    const observer=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting).forEach(e=>nav.forEach(a=>{if(a.hash==="#"+e.target.id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");}));},{rootMargin:"-5% 0px -80% 0px"});
+    document.querySelectorAll("main>.chapter").forEach(section=>observer.observe(section));
+  }
+  syncFields();setLanguage(language);openSource();
 })();
 </script>
-</body>
-</html>
+</body></html>
