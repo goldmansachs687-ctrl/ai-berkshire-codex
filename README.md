@@ -2,9 +2,9 @@
 
 **[Open the public website · 打开公开网站](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/)** · **[Case library · 案例库](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/#cases)** · **[Interactive sandbox · 互动沙盒](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/#demo)**
 
-The website introduces the research system and links five interactive company studies: Xiaomi, POP MART, PDD, NVIDIA and Mastercard.
+The website links eleven interactive company studies covering all seven Magnificent Seven companies (Apple, Microsoft, Alphabet, Amazon, NVIDIA, Meta Platforms and Tesla), plus Xiaomi, POP MART, PDD and Mastercard. Each study connects public evidence to valuation assumptions you can adjust.
 
-网站从系统介绍进入五个真实公司案例。小米、泡泡玛特、拼多多、英伟达和万事达卡均附公开证据与可调参数试算。
+网站收录十一家公司的互动研究，涵盖美股科技七姐妹（苹果、微软、Alphabet、亚马逊、英伟达、Meta 和特斯拉），以及小米、泡泡玛特、拼多多和万事达卡。每篇都可查阅公开证据、调整估值假设。
 
 [Buy-side research terminal / 买方研究终端](#buy-side-research-terminal--买方研究终端) · [Mastercard case / 万事达卡案例](#mastercard--万事达卡) · [Alphabet report / 谷歌研报](#alphabet--谷歌) · [English](#english) · [简体中文](#简体中文) · [Install / 安装](#install--安装)
 
@@ -24,7 +24,7 @@ The demo uses fictional securities, synthetic valuations, and a simulated portfo
 
 ## Mastercard / 万事达卡
 
-**[Open the interactive case · 打开完整互动案例](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/cases/mastercard/)** · **[Edit assumptions in five valuation methods · 五法估值与参数试算](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/cases/mastercard/#valuation)**
+**[Open the interactive case · 打开完整互动案例](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/cases/mastercard/)** · **[Edit assumptions in five valuation methods · 五法估值与参数试算](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/cases/mastercard/#valuation-analysis)**
 
 **Can public evidence support slower growth in Mastercard’s services business?** Berkshire Team tests the two sides’ claims against the evidence and reruns the DCF with one assumption changed at a time.
 
