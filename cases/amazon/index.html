@@ -5,20 +5,284 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
   <title>亚马逊 · AI 伯克希尔</title>
-  <style>:root{--ink:#182e30;--muted:#4e6464;--green:#145747;--paper:#fbfaf6;--line:#cdd7cf;--wash:#edf2e9;--clay:#8c452d;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}
-*{box-sizing:border-box}body{margin:0}html[lang="en"] .zh,html:not([lang="en"]) .en,[hidden]{display:none!important}html{scroll-padding-top:5rem}
-a{color:var(--green);text-underline-offset:.22em}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #aa6437;outline-offset:3px}
-h1,h2,h3,h4,p,dl,dd,figure{margin:0}h1,h2,h3,h4{line-height:1.32;text-wrap:balance}h2{font-size:clamp(1.55rem,2.4vw,2.05rem);letter-spacing:-.035em}h3{font-size:1.23rem}h4{font-size:1rem}
-.wrap{width:min(100% - 3rem,72rem);margin-inline:auto}.skip{position:fixed;top:-5rem;z-index:12;background:white;padding:1rem}.skip:focus{top:0}.mast{background:#173336;color:#f3f5e9}.mast-row,.tools,.languages,.chapter-bar .wrap,nav,.action-row{display:flex;align-items:center;gap:1rem}.mast-row{justify-content:space-between;padding:.82rem 0}.brand{font-weight:750;letter-spacing:.03em}.mast a,.site-footer a{color:inherit;text-decoration:none}.tools{font-size:.88rem}.languages{gap:0;border:1px solid #719089;border-radius:.35rem;padding:.14rem}.languages button{color:inherit;background:transparent;border:0;padding:.1rem .55rem}.languages button[aria-pressed=true]{color:var(--ink);background:#edf1db;border-radius:.2rem}
-.report-hero{display:grid;grid-template-columns:minmax(13rem,.85fr) 1.8fr;align-items:center;gap:clamp(1.3rem,5vw,5rem);padding-block:clamp(2rem,5vw,4.3rem)}.ticker{letter-spacing:.12em;font-size:.85rem;font-weight:700;color:var(--green)}h1{font-size:clamp(2.1rem,4.3vw,3.7rem);letter-spacing:-.05em;margin:.2rem 0 .7rem}.meta{font-size:.83rem;color:var(--muted)}.meta div{display:flex;gap:.5em}.meta dt{white-space:nowrap}.verdict{border-left:3px solid #9eaf7d;padding-left:clamp(1rem,3vw,2.1rem)}.verdict h2{font-size:.93rem;color:var(--green);margin-bottom:.55rem}.verdict p{font-size:clamp(1rem,1.6vw,1.22rem)}.verdict p+p{margin-top:.45rem}
-.chapter-bar{position:sticky;top:0;z-index:9;background:#f7f8ef;border-block:1px solid var(--line)}.chapter-bar .wrap{justify-content:space-between;padding-block:.55rem}.pin{font-size:.85rem}.chapter-bar a{text-decoration:none}.chapter-bar nav{gap:1.5rem}.chapter-bar nav a{font-weight:650;padding:.2rem 0;border-bottom:2px solid transparent}.chapter-bar nav a[aria-current]{border-color:var(--green)}.chapter{padding-block:2.4rem;border-bottom:1px solid var(--line)}.chapter>h2{margin-bottom:1.4rem}.chapter>h3,.debate,.method-block,.loss-risk,.ruler,.warnings{margin-top:1.6rem}.study-grid,.fields,.reference-cards,.reverse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}.study-card,.quote-card,.reverse-card{padding:1rem;background:white;border:1px solid var(--line);border-radius:.45rem;min-width:0}.study-card h3,.study-card h4{font-size:1.02rem}.study-card p,.context,.muted,.method-block>p,.quote-card small{color:var(--muted)}.study-card p{margin:.35rem 0 0}.study-card a,.source-ref{font-size:.81rem}.evidence-value{display:block;color:var(--green);font-size:1.17rem;margin-top:.3rem}.tradeoff,.redline,.workbench,.ruler{border-radius:.45rem;padding:1.1rem 1.3rem}.tradeoff{border-left:3px solid var(--green);background:var(--wash);margin-top:.8rem}.tradeoff strong{display:block;color:var(--green);margin-bottom:.22rem}.context{margin:.5rem 0 1rem}.reverse-card small,.quote-card small{display:block}.reverse-card strong,.quote-card b{font-variant-numeric:tabular-nums}.workbench{background:#e8efe7;margin-top:1.2rem}.switches,.action-row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.85rem 0}.switches button,.action-row button,.endpoint{border:1px solid #a0b2a7;background:#fff;color:var(--green);border-radius:.32rem;padding:.34rem .72rem}.switches button[aria-pressed=true],.endpoint[aria-pressed=true]{background:var(--green);color:white}.fields{margin:.8rem 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}.fields label,.method-input{display:grid;gap:.2rem;font-size:.84rem}.fields input,.method-input input{width:100%;min-width:0;padding:.37rem .55rem;color:var(--ink);border:1px solid #a5b6aa;border-radius:.25rem;font-variant-numeric:tabular-nums}.fields [aria-invalid=true],.method-input [aria-invalid=true]{border-color:var(--clay)}.action-row button{font-size:.83rem}.result,.details-body{margin:.6rem 0}.result{font-weight:650}.scroll-table{overflow-x:auto;margin:.6rem 0;max-width:100%}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91rem}th,td{padding:.39rem .6rem;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}caption{text-align:left;font-weight:700}.warnings,.redline{background:#f7efe3;border-left:3px solid #b58152;padding:1rem 1.2rem}.warnings h3,.redline h3,.loss-risk h3{margin-bottom:.35rem}.warnings ul,.details-body ul{margin:.45rem 0;padding-left:1.3rem}.method-block .fields{max-width:50rem}.quote-card b{font-size:1.45rem;color:var(--green)}.ruler{border:1px solid var(--line);background:white}.ruler figcaption{font-weight:700}.ruler-row{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(5rem,2fr) minmax(7rem,1fr);gap:1rem;align-items:center;margin:.52rem 0;font-size:.86rem}.ruler-track{position:relative;background:var(--line);height:2px}.ruler-dot{display:block;position:absolute;top:50%;height:.7rem;width:.7rem;border-radius:50%;background:var(--muted);transform:translate(-50%,-50%)}[data-point=quote] .ruler-dot{background:#ac693a}[data-point=personal] .ruler-dot{background:var(--green);outline:3px solid #c6e0c9}.ruler-row output{text-align:right;font-variant-numeric:tabular-nums}.redline,.chapter>h3+.study-grid{margin-top:.65rem}.sources{margin-block:1.2rem 2rem}.sources summary,summary{cursor:pointer;color:var(--green);font-weight:650}.sources li{margin:.5rem 0;overflow-wrap:anywhere}.sources li:target{background:var(--wash)}.site-footer{background:#173336;color:#e0e9df}.site-footer .wrap{padding:1rem 0;display:flex;justify-content:space-between;gap:1rem;font-size:.84rem}.disclosure{margin-top:.8rem}small{font-size:.82rem}#view-detail p{margin:.4rem 0}
-@media(max-width:700px){.wrap{width:calc(100% - 1.6rem)}.report-hero{grid-template-columns:1fr;gap:1.2rem}.chapter-bar .wrap{flex-wrap:wrap;gap:.2rem}.chapter-bar nav{gap:.8rem;font-size:.85rem}.pin{display:none}.chapter-bar nav{justify-content:space-between;width:100%}.chapter{padding-block:1.7rem}.ruler-row{grid-template-columns:1fr 1fr;gap:.3rem .8rem}.ruler-row output{grid-column:2;grid-row:1}.ruler-track{grid-column:1/-1;grid-row:2;margin-bottom:.3rem}.site-footer .wrap{display:block}.sources ol{padding-left:1.35rem}}
-.chapter-bar .pinned-verdict{display:none;padding:.48rem 0 .2rem;border-bottom:1px solid var(--line);font-size:.9rem}.pinned-verdict summary{display:list-item}.pinned-verdict div{padding:.4rem 0;max-height:35vh;overflow:auto}.pin-preview{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}body.has-pinned-verdict .chapter-bar .pinned-verdict{display:block}body.has-pinned-verdict .pin{display:none}body.has-pinned-verdict .chapter-links{justify-content:flex-end}.control-pair{padding:.62rem .8rem;border:1px solid #c5d2c5;background:#f7faf3;border-radius:.35rem;display:grid;grid-template-rows:1fr auto auto;gap:.38rem;font-size:.86rem}.fields input[type=range]{padding:0;accent-color:var(--green);background:transparent;border:0;min-height:1.2rem;cursor:pointer}.perspective-table{margin:.7rem 0}.perspective-table td{white-space:normal}.sources a,.context,.scroll-table{overflow-wrap:break-word}
-@media(max-width:700px){.chapter-bar .chapter-links{flex-wrap:nowrap}.pinned-verdict{font-size:.8rem}.chapter-bar .wrap.pinned-verdict{display:none}body.has-pinned-verdict .chapter-bar .wrap.pinned-verdict{display:block}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:400px){.chapter-bar nav{gap:.25rem;font-size:.77rem}.ruler-row output{max-width:12rem}}
-@media(prefers-reduced-motion:no-preference){.ruler-dot{transition:left .16s ease}}
-.method-comparison{margin:.4rem 0 1rem}.method-comparison[open]{background:var(--wash);padding:.7rem .9rem}.method-comparison .muted{font-size:.85rem}
-.quote-card details{margin-top:.35rem;font-size:.84rem}.quote-card details p{color:var(--muted);padding-top:.3rem}
+  <style>:root {
+  color-scheme: light;
+  --ink: #202124;
+  --muted: #53565b;
+  --rule: #d8dadd;
+  --blue: #153d69;
+  --serif: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", SimSun, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --measure: 42em;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  color: var(--ink);
+  background: white;
+  font-family: var(--serif);
+  scroll-padding-top: 6.5rem;
+}
+html[lang="en"] { --serif: Georgia, "Times New Roman", "Songti SC", serif; }
+html[lang="en"] .zh, html:not([lang="en"]) .en, [hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 1.08rem; line-height: 1.76; }
+h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.4; font-weight: 700; }
+h1 { font-size: clamp(2.05rem, 3.7vw, 2.85rem); }
+h2 { font-size: clamp(1.5rem, 2.3vw, 1.8rem); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.09rem; }
+p, dd, a { overflow-wrap: break-word; }
+a, summary { color: var(--blue); }
+a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select { color: inherit; font: inherit; font-family: var(--sans); }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.wrap {
+  width: min(58rem, calc(100% - var(--gutter) - var(--gutter)));
+  margin-inline: auto;
+}
+.skip {
+  position: fixed;
+  top: -8rem;
+  left: var(--gutter);
+  z-index: 12;
+  padding: .5rem;
+  background: white;
+  font-family: var(--sans);
+}
+.skip:focus { top: .25rem; }
+
+.mast { border-bottom: 1px solid var(--rule); }
+.mast-row, .tools, .languages, .report-title, .chapter-links, .chapter-links nav {
+  display: flex;
+  align-items: baseline;
+}
+.mast-row { justify-content: space-between; gap: 1rem; padding-block: .72rem; }
+.brand { color: var(--ink); font-size: 1.02rem; font-weight: 700; text-decoration: none; }
+.tools, .chapter-links, .pinned-verdict, .ticker, .meta, .site-footer { font-family: var(--sans); }
+.tools { gap: 1.1rem; font-size: .85rem; line-height: 1.5; }
+.languages { gap: .6rem; }
+.languages button {
+  padding: .15rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-size: inherit;
+}
+.languages button[aria-pressed=true] { color: var(--blue); border-color: currentColor; font-weight: 650; }
+.report-hero { padding-block: clamp(1.6rem, 3vw, 2.5rem) clamp(1.6rem, 3vw, 2.2rem); }
+.report-title { gap: .7rem; flex-wrap: wrap; }
+.ticker { font-size: .9rem; color: var(--muted); letter-spacing: .035em; }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1.2rem;
+  margin-top: .45rem;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.meta div { display: flex; align-items: baseline; gap: .45em; }
+.meta dt { flex: none; }
+.verdict { margin-top: 1.55rem; max-width: var(--measure); }
+.verdict h2 { margin-bottom: .5rem; font-size: 1.17rem; }
+.verdict p + p { margin-top: .5rem; }
+.chapter-bar { position: sticky; top: 0; z-index: 9; background: white; border-block: 1px solid var(--rule); }
+.chapter-links { font-size: .88rem; line-height: 1.45; gap: 1.7rem; align-items: stretch; }
+.chapter-links nav { gap: 1.65rem; align-items: stretch; }
+.chapter-links a { display: flex; align-items: center; min-height: 2.65rem; text-decoration: none; }
+.chapter-links nav a, .chapter-links .pin { border-bottom: 2px solid transparent; }
+.chapter-links nav a { color: var(--ink); }
+.chapter-links a:hover, .chapter-links nav a[aria-current] { color: var(--blue); border-bottom-color: currentColor; }
+.pinned-verdict { display: none; }
+body.has-pinned-verdict .pinned-verdict { display: block; border-bottom: 1px solid var(--rule); }
+body.has-pinned-verdict .pin { display: none; }
+.pinned-verdict summary { padding-block: .3rem; font-size: .84rem; }
+.pinned-verdict div { max-height: 35vh; overflow: auto; }
+.pinned-verdict p { max-width: var(--measure); padding-bottom: .55rem; font: 1rem/1.65 var(--serif); }
+.pin-preview { float: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.chapter { padding-block: 2.35rem 2.75rem; }
+.chapter + .chapter { border-top: 1px solid var(--rule); }
+.chapter > h2 { margin-bottom: 1.15rem; }
+.chapter > h3, .workbench, .debate, .method-block, .loss-risk, .warnings, .ruler { margin-top: 2rem; }
+.chapter > h2 + h3 { margin-top: 0; }
+.chapter :where(.study-grid, .tradeoff, .context, .loss-risk, .redline, .warnings, .disclosure > p,
+                .details-body, .method-block > p, #view-detail > p, #method-results > p) {
+  max-width: var(--measure);
+}
+.study-card { margin-block: 1.15rem; }
+.study-card h4 { display: inline; }
+.study-card p { margin-top: .15rem; }
+.evidence-value { margin-inline-start: .6em; font-weight: 650; font-variant-numeric: tabular-nums; }
+.study-card .source-ref, .disclosure .source-ref {
+  font-family: var(--sans);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+.study-card .source-ref { margin-inline-start: .4em; }
+.tradeoff { margin-top: 1.4rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+.tradeoff strong { display: block; margin-bottom: .2rem; }
+.context, .disclosure, .details-body, .method-block > p, #view-detail p { margin-top: .6rem; }
+.disclosure, .perspective-table, .method-comparison, .quote-card details { font-size: .94rem; }
+summary { font-family: var(--sans); line-height: 1.55; }
+summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+summary + :is(p, ol, div) { margin-top: .4rem; }
+.reverse-grid { margin-top: 1rem; }
+.reverse-card {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.6fr);
+  gap: 1.6rem;
+  padding-block: .8rem;
+  border-block-start: 1px solid var(--rule);
+}
+.reverse-heading small, .reverse-heading strong { display: block; }
+.reverse-heading small, .quote-card small { color: var(--muted); font: .83rem/1.55 var(--sans); }
+.reverse-heading strong { margin-top: .15em; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+.reverse-facts { font-size: .95rem; line-height: 1.62; font-variant-numeric: tabular-nums; }
+.reverse-facts .fixed-values { margin-top: .25rem; color: var(--muted); }
+.reference-cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.5rem;
+  margin-block: .65rem 1rem;
+}
+.quote-card { padding-top: .65rem; border-top: 1px solid var(--rule); }
+.quote-card b { display: block; font-size: 1.36rem; font-variant-numeric: tabular-nums; }
+.quote-card small { display: block; }
+.quote-card details { margin-top: .4rem; }
+.quote-card details p { font-size: .96rem; }
+.loss-risk p, .redline p { margin-top: .3rem; }
+.redline, .warnings { margin-top: 1.5rem; padding-left: .9rem; border-left: 2px solid var(--ink); }
+.warnings ul { margin: .4rem 0 0; padding-left: 1.3em; }
+.warnings li + li { margin-top: .35em; }
+
+.switches, .action-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.1rem; margin-block: .7rem; }
+.switches button, .action-row button {
+  min-height: 2.25rem;
+  padding: .25rem 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--blue);
+  font: .92rem/1.5 var(--sans);
+  text-align: start;
+}
+.switches button[aria-pressed=true] { border-bottom-color: var(--blue); font-weight: 650; }
+.switches button:hover, .action-row button:hover { text-decoration: underline; text-underline-offset: .22em; }
+.action-row { gap: 1.1rem; }
+.action-row button { min-height: 2rem; font-size: .84rem; text-decoration: underline; text-underline-offset: .22em; }
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .8rem 2rem;
+  max-width: 42rem;
+  margin-block: .9rem;
+}
+.fields:empty { display: none; }
+.control-pair, .method-input { display: grid; align-items: center; min-width: 0; gap: .25rem .7rem; font: .88rem/1.45 var(--sans); }
+.control-pair { grid-template-columns: minmax(0,1fr) 5.9rem; }
+.control-pair > span { grid-column: 1 / -1; }
+.method-input { align-content: end; }
+.fields input[type=number] {
+  min-width: 0;
+  width: 100%;
+  height: 2.05rem;
+  padding: .2rem .35rem;
+  border: 1px solid #8b8e92;
+  border-radius: 0;
+  background: white;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.fields input[type=range] { width: 100%; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.fields input[aria-invalid=true] { border: 2px dashed var(--ink); }
+#personal-result { max-width: var(--measure); margin-block: .65rem; font-weight: 650; }
+.perspective-table, .method-comparison { margin-block: .75rem; }
+.muted { color: var(--muted); }
+.scroll-table {
+  margin-block: .65rem .95rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.scroll-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font: .91rem/1.52 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.scroll-table :is(th,td) { padding: .43rem .55rem; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; }
+.scroll-table th { font-weight: 550; }
+.scroll-table :is(th,td):first-child { padding-inline-start: 0; text-align: start; }
+.scroll-table :is(th,td):last-child { padding-inline-end: 0; }
+.scroll-table thead th { border-bottom-color: var(--ink); }
+.scroll-table caption { margin-bottom: .45rem; text-align: start; font-weight: 650; }
+.debate > .scroll-table, #method-results > .scroll-table:last-child { max-width: 42rem; }
+#personal-reverse :is(th,td), .perspective-table td { text-align: start; }
+#personal-reverse table { min-width: 39rem; }
+#personal-reverse th:first-child { width: 18%; }
+#personal-reverse td:nth-child(2) { width: 38%; }
+#method-results .scroll-table:has(caption) :is(th,td) { white-space: nowrap; }
+.ruler { max-width: 48rem; }
+.ruler figcaption { margin-bottom: .55rem; font-weight: 700; }
+.ruler-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0,1fr) minmax(0,39%);
+  align-items: center;
+  gap: 1.15rem;
+  padding-block: .35rem;
+  font: .88rem/1.45 var(--sans);
+}
+.ruler-track { height: 1px; position: relative; background: #adb0b3; }
+.ruler-dot { display: block; position: absolute; top: 50%; width: 2px; height: .75rem; background: var(--ink); transform: translate(-50%,-50%); }
+[data-point=quote] .ruler-dot { width: .52rem; height: .52rem; border: 1px solid var(--ink); border-radius: 50%; background: white; }
+[data-point=personal] .ruler-dot { width: .55rem; height: .55rem; background: var(--blue); }
+[data-point=personal] output { color: var(--blue); font-weight: 650; }
+.ruler-row output { text-align: end; font-variant-numeric: tabular-nums; }
+.sources { padding-block: 1.15rem 1.5rem; border-top: 1px solid var(--rule); }
+.sources ol { max-width: var(--measure); padding-inline-start: 1.5rem; margin-bottom: 0; }
+.sources li { padding: .3rem 0; overflow-wrap: anywhere; }
+.sources p { color: var(--muted); font-size: .93rem; }
+.sources li:target { outline: 1px solid var(--blue); outline-offset: 2px; }
+.site-footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .83rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.25rem; padding-block: .9rem 1.2rem; }
+@media (max-width: 700px) {
+  body { font-size: 1.025rem; }
+  .meta { display: grid; gap: .1rem; }
+  .report-hero { padding-block: 1.35rem 1.55rem; }
+  .verdict { margin-top: 1.1rem; }
+  .pin { display: none !important; }
+  .chapter-links nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: .65rem; }
+  .chapter-links nav a { line-height: 1.3; justify-content: center; text-align: center; min-height: 2.6rem; }
+  .chapter { padding-block: 1.7rem 2rem; }
+  .reverse-card { grid-template-columns: 1fr; gap: .25rem; }
+  .fields { gap: .75rem 1rem; }
+  .ruler-row { grid-template-columns: minmax(0,1fr) minmax(0,1.65fr); gap: .4rem .65rem; }
+  .ruler-track { grid-column: 1 / -1; grid-row: 2; margin-block: .2rem .5rem; }
+  .ruler-row output { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 480px) {
+  .tools { gap: .75rem; }
+  .chapter-links { font-size: .8rem; }
+  .pinned-verdict summary { font-size: .78rem; }
+  .fields, .reference-cards { grid-template-columns: 1fr; }
+  .reference-cards { gap: .85rem; }
+  .fields input[type=number] { font-size: 1rem; }
+  .switches { gap: .15rem .85rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ruler-dot { transition: left .16s ease; }
+}
+@media print {
+  .mast, .chapter-bar, .skip, .action-row { display: none; }
+  .wrap { width: 100%; }
+  .chapter, .report-hero { padding-block: 1rem; }
+  h1, h2, h3, h4, caption { break-after: avoid; }
+  .scroll-table { overflow: visible; }
+  .scroll-table tr, .ruler-row { break-inside: avoid; }
+}
 </style>
 </head>
 <body>
@@ -32,13 +296,16 @@ h1,h2,h3,h4,p,dl,dd,figure{margin:0}h1,h2,h3,h4{line-height:1.32;text-wrap:balan
     </div>
   </header>
   <div class="report-hero wrap" id="conclusion">
-    <div class="report-heading"><p class="ticker">AMZN</p><h1><span class="zh" lang="zh-CN">亚马逊</span><span class="en" lang="en">Amazon</span></h1><dl class="meta"><div><dt><span class="zh" lang="zh-CN">研究日期（香港）</span><span class="en" lang="en">Study date (Hong Kong)</span></dt><dd>2026-12-01</dd></div><div><dt><span class="zh" lang="zh-CN">财务期间</span><span class="en" lang="en">Financial period</span></dt><dd><span class="zh" lang="zh-CN">2025 财年（截至 2025-12-31）</span><span class="en" lang="en">FY2025 ended 2025-12-31</span></dd></div><div><dt><span class="zh" lang="zh-CN">历史报价</span><span class="en" lang="en">Historical quote</span></dt><dd><span class="zh" lang="zh-CN">2026-02-09 16:00 美东时间</span><span class="en" lang="en">2026-02-09 16:00 EST</span></dd></div></dl></div>
+    <div class="report-heading">
+      <div class="report-title"><h1><span class="zh" lang="zh-CN">亚马逊</span><span class="en" lang="en">Amazon</span></h1><p class="ticker">AMZN</p></div>
+      <dl class="meta"><div><dt><span class="zh" lang="zh-CN">研究日期（香港）</span><span class="en" lang="en">Study date (Hong Kong)</span></dt><dd>2026-12-01</dd></div><div><dt><span class="zh" lang="zh-CN">财务期间</span><span class="en" lang="en">Financial period</span></dt><dd><span class="zh" lang="zh-CN">2025 财年（截至 2025-12-31）</span><span class="en" lang="en">FY2025 ended 2025-12-31</span></dd></div><div><dt><span class="zh" lang="zh-CN">历史报价</span><span class="en" lang="en">Historical quote</span></dt><dd><span class="zh" lang="zh-CN">2026-02-09 16:00 美东时间</span><span class="en" lang="en">2026-02-09 16:00 EST</span></dd></div></dl>
+    </div>
     <div class="verdict"><h2><span class="zh">核心结论</span><span class="en">Investment conclusion</span></h2><p><span class="zh" lang="zh-CN">消费者和商家为商品、配送和平台服务付费，AWS 则按企业使用的云资源收费。AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？</span><span class="en" lang="en">Consumers and merchants pay for goods, fulfillment and marketplace services, while businesses pay AWS for the cloud resources they use. Can AWS profits and more efficient deliveries keep pace with spending on servers, warehouses and equipment?</span></p><p><span class="zh" lang="zh-CN">以 2026-02-09 16:00 美东时间 · USD 208.72 的历史收盘价反推，各年营业利润按相同金额调整时，Y1 营业利润 1,758.60 亿美元；Y5 营业利润 2,644.53 亿美元。</span><span class="en" lang="en">The historical close (2026-02-09 16:00 EST · USD 208.72) implies Y1 EBIT 175.86 USD billion / Y5 EBIT 264.45 USD billion when shifting all forecast years&#x27; EBIT by the same amount.</span></p></div>
   </div>
   <div class="chapter-bar">
     <details class="pinned-verdict wrap" id="pinned-conclusion">
       <summary><strong><span class="zh" lang="zh-CN">亚马逊</span><span class="en" lang="en">Amazon</span></strong> · <span class="zh">核心结论</span><span class="en">Investment conclusion</span> <span class="pin-preview">USD 208.72</span></summary>
-      <div><span class="zh" lang="zh-CN">消费者和商家为商品、配送和平台服务付费，AWS 则按企业使用的云资源收费。AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？</span><span class="en" lang="en">Consumers and merchants pay for goods, fulfillment and marketplace services, while businesses pay AWS for the cloud resources they use. Can AWS profits and more efficient deliveries keep pace with spending on servers, warehouses and equipment?</span> <span class="zh" lang="zh-CN">以 2026-02-09 16:00 美东时间 · USD 208.72 的历史收盘价反推，各年营业利润按相同金额调整时，Y1 营业利润 1,758.60 亿美元；Y5 营业利润 2,644.53 亿美元。</span><span class="en" lang="en">The historical close (2026-02-09 16:00 EST · USD 208.72) implies Y1 EBIT 175.86 USD billion / Y5 EBIT 264.45 USD billion when shifting all forecast years&#x27; EBIT by the same amount.</span></div>
+      <div><p><span class="zh" lang="zh-CN">消费者和商家为商品、配送和平台服务付费，AWS 则按企业使用的云资源收费。AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？</span><span class="en" lang="en">Consumers and merchants pay for goods, fulfillment and marketplace services, while businesses pay AWS for the cloud resources they use. Can AWS profits and more efficient deliveries keep pace with spending on servers, warehouses and equipment?</span> <span class="zh" lang="zh-CN">以 2026-02-09 16:00 美东时间 · USD 208.72 的历史收盘价反推，各年营业利润按相同金额调整时，Y1 营业利润 1,758.60 亿美元；Y5 营业利润 2,644.53 亿美元。</span><span class="en" lang="en">The historical close (2026-02-09 16:00 EST · USD 208.72) implies Y1 EBIT 175.86 USD billion / Y5 EBIT 264.45 USD billion when shifting all forecast years&#x27; EBIT by the same amount.</span></p></div>
     </details>
     <div class="wrap chapter-links">
     <a class="pin" href="#conclusion"><span class="zh">核心结论 ↑</span><span class="en">Conclusion ↑</span></a>
@@ -51,14 +318,14 @@ h1,h2,h3,h4,p,dl,dd,figure{margin:0}h1,h2,h3,h4{line-height:1.32;text-wrap:balan
   <main id="main" class="wrap reading">
     <section class="chapter" id="business-model">
       <h2><span class="zh">一、商业模式</span><span class="en">I. Business model</span></h2>
-      <div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">客户为什么留下</span><span class="en" lang="en">What keeps customers</span></h4><p><span class="zh" lang="zh-CN">Prime 配送和较多的商品选择吸引买家复购，商家为触达这些买家购买配送和广告。若商家把交易带回自营网站，平台的收费空间就会缩小。</span><span class="en" lang="en">Prime delivery and assortment bring shoppers back. Merchants buy fulfillment and ads to reach them. A shift to direct channels would weaken those fees.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">谁决定下一笔投入</span><span class="en" lang="en">Who allocates capital</span></h4><p><span class="zh" lang="zh-CN">零售先收款再向供应商结算可支持增长。管理层也可把资金投进多年才回本的云设施，付款时点和折旧年限都会拉开利润与现金的差距。</span><span class="en" lang="en">Collections ahead of supplier payments can fund retail growth. Management also commits capital to long-lived cloud facilities, separating cash spending from reported expense.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">投入和每股现金的关系</span><span class="en" lang="en">From investment to cash per share</span></h4><p><span class="zh" lang="zh-CN">设备净投入包括净购置 1,283.20 亿美元及新取得的融资租赁设备 29.11 亿美元，扣除设备折旧摊销 419 亿美元。资本桥扣除长期及当期到期债务 683.96 亿、短期融资 4.55 亿、融资租赁 122.86 亿，以及设施融资义务约 81.58 亿美元。经营租赁费用已在营业利润中扣除。 股数沿用财年加权平均稀释股数。</span><span class="en" lang="en">Net investment includes USD 128.320bn of net purchases and USD 2.911bn in new finance-leased assets less USD 41.9bn of equipment D&amp;A. The equity bridge deducts USD 68.396bn of long-term debt including current maturities, USD 0.455bn of short-term borrowing, USD 12.286bn of finance leases and about USD 8.158bn of facility financing. Operating rent remains in EBIT. Shares use the annual diluted weighted-average count.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">AWS 营业利润</span><span class="en" lang="en">AWS operating income</span></h4><strong class="evidence-value"><span class="zh" lang="zh-CN">USD 45.606 bn</span><span class="en" lang="en">USD 45.606 bn</span></strong><p><span class="zh" lang="zh-CN">对照北美和国际零售分部，再看全集团设备购建现金，云收入增长只解释了投资回报的一部分。</span><span class="en" lang="en">Compare North America and International profits with group investment. AWS revenue growth explains only part of the return.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">全年收入和营业利润</span><span class="en" lang="en">Annual revenue and operating income</span></h4><strong class="evidence-value"><span class="zh" lang="zh-CN">716.924 / 79.975 十亿美元</span><span class="en" lang="en">USD 716.924bn / 79.975bn</span></strong><p><span class="zh" lang="zh-CN">模型从披露的营业利润起算，股权薪酬保留在费用中。</span><span class="en" lang="en">The model starts from reported operating profit after stock compensation.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article></div>
+      <div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">客户为什么留下</span><span class="en" lang="en">What keeps customers</span></h4><p><span class="zh" lang="zh-CN">Prime 配送和较多的商品选择吸引买家复购，商家为触达这些买家购买配送和广告。若商家把交易带回自营网站，平台的收费空间就会缩小。</span><span class="en" lang="en">Prime delivery and assortment bring shoppers back. Merchants buy fulfillment and ads to reach them. A shift to direct channels would weaken those fees.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article><article class="study-card"><h4><span class="zh" lang="zh-CN">谁决定下一笔投入</span><span class="en" lang="en">Who allocates capital</span></h4><p><span class="zh" lang="zh-CN">零售先收款再向供应商结算可支持增长。管理层也可把资金投进多年才回本的云设施，付款时点和折旧年限都会拉开利润与现金的差距。</span><span class="en" lang="en">Collections ahead of supplier payments can fund retail growth. Management also commits capital to long-lived cloud facilities, separating cash spending from reported expense.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article><article class="study-card"><h4><span class="zh" lang="zh-CN">投入和每股现金的关系</span><span class="en" lang="en">From investment to cash per share</span></h4><p><span class="zh" lang="zh-CN">设备净投入包括净购置 1,283.20 亿美元及新取得的融资租赁设备 29.11 亿美元，扣除设备折旧摊销 419 亿美元。资本桥扣除长期及当期到期债务 683.96 亿、短期融资 4.55 亿、融资租赁 122.86 亿，以及设施融资义务约 81.58 亿美元。经营租赁费用已在营业利润中扣除。 股数沿用财年加权平均稀释股数。</span><span class="en" lang="en">Net investment includes USD 128.320bn of net purchases and USD 2.911bn in new finance-leased assets less USD 41.9bn of equipment D&amp;A. The equity bridge deducts USD 68.396bn of long-term debt including current maturities, USD 0.455bn of short-term borrowing, USD 12.286bn of finance leases and about USD 8.158bn of facility financing. Operating rent remains in EBIT. Shares use the annual diluted weighted-average count.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article><article class="study-card"><h4><span class="zh" lang="zh-CN">AWS 营业利润</span><span class="en" lang="en">AWS operating income</span></h4><strong class="evidence-value"><span class="zh" lang="zh-CN">USD 45.606 bn</span><span class="en" lang="en">USD 45.606 bn</span></strong><p><span class="zh" lang="zh-CN">对照北美和国际零售分部，再看全集团设备购建现金，云收入增长只解释了投资回报的一部分。</span><span class="en" lang="en">Compare North America and International profits with group investment. AWS revenue growth explains only part of the return.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article><article class="study-card"><h4><span class="zh" lang="zh-CN">全年收入和营业利润</span><span class="en" lang="en">Annual revenue and operating income</span></h4><strong class="evidence-value"><span class="zh" lang="zh-CN">716.924 / 79.975 十亿美元</span><span class="en" lang="en">USD 716.924bn / 79.975bn</span></strong><p><span class="zh" lang="zh-CN">模型从披露的营业利润起算，股权薪酬保留在费用中。</span><span class="en" lang="en">The model starts from reported operating profit after stock compensation.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article></div>
       <div class="tradeoff"><strong><span class="zh" lang="zh-CN">经济原型</span><span class="en" lang="en">Economic archetype</span> · <span class="zh" lang="zh-CN">主业与重投入</span><span class="en" lang="en">Capital-intensive growth</span> · capex / SOTP</strong><span class="zh" lang="zh-CN">AWS 的利润和零售配送效率，能否赶上新增服务器、仓储和设备的现金投入？</span><span class="en" lang="en">Can AWS profits and fulfillment efficiency keep pace with spending on servers, warehouses and equipment?</span></div>
     </section>
     <section class="chapter" id="valuation-analysis">
       <h2><span class="zh">二、估值分析</span><span class="en">II. Valuation analysis</span></h2>
       <h3><span class="zh">报价隐含怎样的经营条件？</span><span class="en">What does the price require?</span></h3>
       <p class="context"><span class="zh" lang="zh-CN">五年营业利润从年报基数每年增长 18%，反推将五年利润同步平移（parallel_shift）。假设税率 21%、资本成本 8.5%、永续增长 2.5%、终期投入资本回报 18%。设备净投入起点为 89.331 十亿美元，未来五年分别取其 95%、80%、65%、55%、45%；另从首年起每年扣除 7 十亿美元更新费用。首年额外扩建没有预设回报。 2025 年末现金及有价证券为 1,230.29 亿美元，扣除债务、融资租赁和设施融资义务共约 892.95 亿美元后，计入普通股价值的净额约为 337.34 亿美元。每股按 108.27 亿股摊薄股数计算。</span><span class="en" lang="en">Five years of EBIT grow 18% annually from reported EBIT. Reverse EBIT shifts the whole path (parallel_shift). Assume 21% tax, 8.5% WACC, 2.5% terminal growth and 18% terminal ROIC. Annual net investment is 95%, 80%, 65%, 55% and 45% of the USD 89.331bn starting proxy, plus USD 7bn of recurring replacement spending from Y1. Optional Y1 expansion has no assumed payoff. At FY2025 year-end, USD 123.029bn of cash and securities less about USD 89.295bn of debt, finance leases and facility financing obligations leaves about USD 33.734bn for common equity. Per-share values use 10.827bn diluted shares.</span></p>
-      <div class="reverse-grid"><article class="reverse-card"><small><span class="zh" lang="zh-CN">每年维护支出</span><span class="en" lang="en">Recurring maintenance spending</span> · 0.00 – 21.00 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></small><strong><span class="zh" lang="zh-CN">报价在区间之外</span><span class="en" lang="en">Quote outside the range</span></strong><p><span class="zh" lang="zh-CN">两端对应的每股价值</span><span class="en" lang="en">Prices at the two bounds</span> 127.63 / 97.95 · <span class="zh" lang="zh-CN">最近边界减报价</span><span class="en" lang="en">Closest boundary less quote</span> −81.09<br><span class="zh" lang="zh-CN">Y1 营业利润 943.71 亿美元、企业自由现金流 −103.12 亿美元；Y5 营业利润 1,829.63 亿美元、企业自由现金流 1,043.42 亿美元</span><span class="en" lang="en">Y1 EBIT 94.37 USD billion, FCFF −10.31 USD billion / Y5 EBIT 182.96 USD billion, FCFF 104.34 USD billion</span><br><span class="zh" lang="zh-CN">Y1／Y5 企业自由现金流相对基准的变化</span><span class="en" lang="en">Y1 / Y5 change in FCFF from base</span> +7.00 / +7.00 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></p></article><article class="reverse-card"><small><span class="zh" lang="zh-CN">首年核心营业利润</span><span class="en" lang="en">Year-one core EBIT</span> · 47.19 – 283.11 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></small><strong>175.86 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></strong><p><span class="zh" lang="zh-CN">回代每股价值</span><span class="en" lang="en">Recovered price</span> 208.72 · <span class="zh" lang="zh-CN">与报价相差</span><span class="en" lang="en">Residual</span> +0.000000<br><span class="zh" lang="zh-CN">Y1 营业利润 1,758.60 亿美元；Y5 营业利润 2,644.53 亿美元</span><span class="en" lang="en">Y1 EBIT 175.86 USD billion / Y5 EBIT 264.45 USD billion</span><br><span class="zh" lang="zh-CN">Y1／Y5 营业利润相对基准的变化</span><span class="en" lang="en">Y1 / Y5 change in EBIT from base</span> +81.49 / +81.49 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></p></article></div><details class="disclosure"><summary><span class="zh" lang="zh-CN">核对报价和模型依据</span><span class="en" lang="en">Quote and model sources</span></summary><p><a class="source-ref" href="#source-price"><span class="zh" lang="zh-CN">该证券的历史行情</span><span class="en" lang="en">Daily trading history</span></a> · <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></details>
+      <div class="reverse-grid"><article class="reverse-card"><div class="reverse-heading"><small><span class="zh" lang="zh-CN">每年维护支出</span><span class="en" lang="en">Recurring maintenance spending</span> · 0.00 – 21.00 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></small><strong><span class="zh" lang="zh-CN">报价在区间之外</span><span class="en" lang="en">Quote outside the range</span></strong></div><div class="reverse-facts"><p><span class="zh" lang="zh-CN">两端对应的每股价值</span><span class="en" lang="en">Prices at the two bounds</span> 127.63 / 97.95 · <span class="zh" lang="zh-CN">最近边界减报价</span><span class="en" lang="en">Closest boundary less quote</span> −81.09<br><span class="zh" lang="zh-CN">Y1 营业利润 943.71 亿美元、企业自由现金流 −103.12 亿美元；Y5 营业利润 1,829.63 亿美元、企业自由现金流 1,043.42 亿美元</span><span class="en" lang="en">Y1 EBIT 94.37 USD billion, FCFF −10.31 USD billion / Y5 EBIT 182.96 USD billion, FCFF 104.34 USD billion</span><br><span class="zh" lang="zh-CN">Y1／Y5 企业自由现金流相对基准的变化</span><span class="en" lang="en">Y1 / Y5 change in FCFF from base</span> +7.00 / +7.00 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></p></div></article><article class="reverse-card"><div class="reverse-heading"><small><span class="zh" lang="zh-CN">首年核心营业利润</span><span class="en" lang="en">Year-one core EBIT</span> · 47.19 – 283.11 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></small><strong>175.86 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></strong></div><div class="reverse-facts"><p><span class="zh" lang="zh-CN">回代每股价值</span><span class="en" lang="en">Recovered price</span> 208.72 · <span class="zh" lang="zh-CN">与报价相差</span><span class="en" lang="en">Residual</span> +0.000000<br><span class="zh" lang="zh-CN">Y1 营业利润 1,758.60 亿美元；Y5 营业利润 2,644.53 亿美元</span><span class="en" lang="en">Y1 EBIT 175.86 USD billion / Y5 EBIT 264.45 USD billion</span><br><span class="zh" lang="zh-CN">Y1／Y5 营业利润相对基准的变化</span><span class="en" lang="en">Y1 / Y5 change in EBIT from base</span> +81.49 / +81.49 <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></p></div></article></div><details class="disclosure"><summary><span class="zh" lang="zh-CN">核对报价和模型依据</span><span class="en" lang="en">Quote and model sources</span></summary><p><a class="source-ref" href="#source-price"><span class="zh" lang="zh-CN">该证券的历史行情</span><span class="en" lang="en">Daily trading history</span></a> · <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></details>
       <div class="workbench">
         <h3><span class="zh">换一个投资人的假设</span><span class="en">Test an investor’s assumptions</span></h3>
         <div class="switches" id="views"><button type="button" data-view="0" aria-pressed="false"><span class="zh" lang="zh-CN">云定价承压</span><span class="en" lang="en">Cloud pricing weakens</span></button><button type="button" data-view="1" aria-pressed="false"><span class="zh" lang="zh-CN">云利润增长，设备继续更新</span><span class="en" lang="en">Cloud grows, equipment needs renewal</span></button><button type="button" data-view="2" aria-pressed="false"><span class="zh" lang="zh-CN">云和配送一起增效</span><span class="en" lang="en">Cloud and fulfillment scale</span></button></div>
@@ -68,7 +335,7 @@ h1,h2,h3,h4,p,dl,dd,figure{margin:0}h1,h2,h3,h4{line-height:1.32;text-wrap:balan
         <div class="action-row"><button id="reset-study"><span class="zh">恢复基准假设</span><span class="en">Reset to base</span></button><button id="clear-study"><span class="zh">清除个人试算</span><span class="en">Clear personal estimate</span></button></div>
         <div id="personal-result" role="status" aria-live="polite"></div><div id="personal-reverse"></div>
       </div>
-      <div class="debate"><h3><span class="zh">多空质询与每股价差</span><span class="en">Bull and bear cases and the value spread</span></h3><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">支持利润改善的证据</span><span class="en" lang="en">What supports an earnings recovery</span></h4><p><span class="zh" lang="zh-CN">Prime 配送和较多的商品选择吸引买家复购，商家为触达这些买家购买配送和广告。若商家把交易带回自营网站，平台的收费空间就会缩小。</span><span class="en" lang="en">Prime delivery and assortment bring shoppers back. Merchants buy fulfillment and ads to reach them. A shift to direct channels would weaken those fees.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">什么会推翻顺利情景</span><span class="en" lang="en">What would invalidate the upside</span></h4><p><span class="zh" lang="zh-CN">用连续十二个月的同口径现金流核对新增设备。若现金支出长时间快于经营现金，提高设备更新投入。</span><span class="en" lang="en">Compare equipment purchases with trailing operating cash flow. Raise the replacement allowance if spending persistently outgrows cash generation.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article></div><div class="scroll-table"><table><caption><span class="zh" lang="zh-CN">从保守到顺利，按表中顺序逐项替换</span><span class="en" lang="en">Conservative to upside, changing one group at a time</span></caption><tbody><tr><th><span class="zh" lang="zh-CN">经营路径</span><span class="en" lang="en">Operating path</span></th><td>+31.73</td></tr><tr><th><span class="zh" lang="zh-CN">扩建与维护</span><span class="en" lang="en">Expansion and maintenance</span></th><td>+7.45</td></tr><tr><th><span class="zh" lang="zh-CN">要求回报</span><span class="en" lang="en">Required return</span></th><td>+71.54</td></tr><tr><th><span class="zh" lang="zh-CN">合计 · 每股</span><span class="en" lang="en">Total per share</span></th><td>+110.72</td></tr></tbody></table></div><details class="disclosure"><summary><span class="zh" lang="zh-CN">经营证据与估算口径</span><span class="en" lang="en">Operating evidence and assumptions</span></summary><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">这组假设的时点</span><span class="en" lang="en">Basis of this historical reconstruction</span></h4><p><span class="zh" lang="zh-CN">以报价当时已公开的年报重建。本页的增长、维护投入、回报要求和估值倍数均为分析者的条件假设，未引入后续业绩；下一次季报指估值日之后的首次可比披露。</span><span class="en" lang="en">Reconstructed from the annual filing available at the quoted close. Growth, upkeep, required returns and multiples are illustrative assumptions. Later results are excluded; the next quarter refers to the first comparable release after the valuation date.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article></div></details></div>
+      <div class="debate"><h3><span class="zh">多空质询与每股价差</span><span class="en">Bull and bear cases and the value spread</span></h3><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">支持利润改善的证据</span><span class="en" lang="en">What supports an earnings recovery</span></h4><p><span class="zh" lang="zh-CN">Prime 配送和较多的商品选择吸引买家复购，商家为触达这些买家购买配送和广告。若商家把交易带回自营网站，平台的收费空间就会缩小。</span><span class="en" lang="en">Prime delivery and assortment bring shoppers back. Merchants buy fulfillment and ads to reach them. A shift to direct channels would weaken those fees.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article><article class="study-card"><h4><span class="zh" lang="zh-CN">什么会推翻顺利情景</span><span class="en" lang="en">What would invalidate the upside</span></h4><p><span class="zh" lang="zh-CN">用连续十二个月的同口径现金流核对新增设备。若现金支出长时间快于经营现金，提高设备更新投入。</span><span class="en" lang="en">Compare equipment purchases with trailing operating cash flow. Raise the replacement allowance if spending persistently outgrows cash generation.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article></div><div class="scroll-table"><table><caption><span class="zh" lang="zh-CN">从保守到顺利，按表中顺序逐项替换</span><span class="en" lang="en">Conservative to upside, changing one group at a time</span></caption><tbody><tr><th><span class="zh" lang="zh-CN">经营路径</span><span class="en" lang="en">Operating path</span></th><td>+31.73</td></tr><tr><th><span class="zh" lang="zh-CN">扩建与维护</span><span class="en" lang="en">Expansion and maintenance</span></th><td>+7.45</td></tr><tr><th><span class="zh" lang="zh-CN">要求回报</span><span class="en" lang="en">Required return</span></th><td>+71.54</td></tr><tr><th><span class="zh" lang="zh-CN">合计 · 每股</span><span class="en" lang="en">Total per share</span></th><td>+110.72</td></tr></tbody></table></div><details class="disclosure"><summary><span class="zh" lang="zh-CN">经营证据与估算口径</span><span class="en" lang="en">Operating evidence and assumptions</span></summary><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">这组假设的时点</span><span class="en" lang="en">Basis of this historical reconstruction</span></h4><p><span class="zh" lang="zh-CN">以报价当时已公开的年报重建。本页的增长、维护投入、回报要求和估值倍数均为分析者的条件假设，未引入后续业绩；下一次季报指估值日之后的首次可比披露。</span><span class="en" lang="en">Reconstructed from the annual filing available at the quoted close. Growth, upkeep, required returns and multiples are illustrative assumptions. Later results are excluded; the next quarter refers to the first comparable release after the valuation date.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article></div></details></div>
       <div class="method-block"><h3><span class="zh">五种方法交叉验证</span><span class="en">Five valuation cross-checks</span></h3>
         <p>AMZN · USD <span class="zh" lang="zh-CN">每股</span><span class="en" lang="en">per share</span> · <span class="zh" lang="zh-CN">2026-02-09 16:00 美东时间</span><span class="en" lang="en">2026-02-09 16:00 EST</span> · <span class="zh" lang="zh-CN">模型金额</span><span class="en" lang="en">Model amounts</span> <span class="zh" lang="zh-CN">十亿美元</span><span class="en" lang="en">USD billion</span></p>
         <div id="method-tabs" class="switches" aria-label="估值方法 / Valuation method"><button type="button" data-method="dcf" aria-pressed="true">DCF</button><button type="button" data-method="epv" aria-pressed="false">EPV</button><button type="button" data-method="sotp" aria-pressed="false">SOTP</button><button type="button" data-method="forward" aria-pressed="false">EV/EBIT · EV/FCFF</button><button type="button" data-method="pe" aria-pressed="false">P/E</button></div>
@@ -83,7 +350,7 @@ h1,h2,h3,h4,p,dl,dd,figure{margin:0}h1,h2,h3,h4{line-height:1.32;text-wrap:balan
       <div class="reference-cards"><article class="quote-card"><h4><span class="zh" lang="zh-CN">第一档 · 基准值 × 80%</span><span class="en" lang="en">Tier 1 · 80% of base</span></h4><b>94.19 USD</b><small><span class="zh" lang="zh-CN">报价减参考值</span><span class="en" lang="en">Quote less reference</span> +114.53</small><details><summary><span class="zh" lang="zh-CN">这条价格线要求什么</span><span class="en" lang="en">Operating assumptions</span></summary><p><span class="zh" lang="zh-CN">Y1 营业利润 943.71 亿美元；Y5 营业利润 1,829.63 亿美元</span><span class="en" lang="en">Y1 EBIT 94.37 USD billion / Y5 EBIT 182.96 USD billion</span> · <span class="zh" lang="zh-CN">折现率</span><span class="en" lang="en">Discount rate</span> 8.50%</p></details></article><article class="quote-card"><h4><span class="zh" lang="zh-CN">第二档 · 保守估值</span><span class="en" lang="en">Tier 2 · Conservative value</span></h4><b>64.94 USD</b><small><span class="zh" lang="zh-CN">报价减参考值</span><span class="en" lang="en">Quote less reference</span> +143.78</small><details><summary><span class="zh" lang="zh-CN">这条价格线要求什么</span><span class="en" lang="en">Operating assumptions</span></summary><p><span class="zh" lang="zh-CN">Y1 营业利润 754.96 亿美元；Y5 营业利润 1,640.89 亿美元</span><span class="en" lang="en">Y1 EBIT 75.50 USD billion / Y5 EBIT 164.09 USD billion</span> · <span class="zh" lang="zh-CN">折现率</span><span class="en" lang="en">Discount rate</span> 10.50%</p></details></article></div><p class="details-body"><span class="zh" lang="zh-CN">报价尚未达到两档价格条件</span><span class="en" lang="en">The quote is above both price thresholds</span> · <span class="zh" lang="zh-CN">基准折价</span><span class="en" lang="en">Discount to base</span> −77.3%</p><p><span class="zh" lang="zh-CN">顺利／保守情景相对报价的回报</span><span class="en" lang="en">Upside / conservative return from the quote</span> −15.8% / −68.9% · <span class="zh" lang="zh-CN">潜在收益／潜在损失</span><span class="en" lang="en">Potential gain / potential loss</span> <span class="zh" lang="zh-CN">两端在报价同侧，不计算盈亏比</span><span class="en" lang="en">Both outcomes are on one side of the quote</span></p>
       <figure class="ruler"><figcaption><span class="zh">每股估值标尺</span><span class="en">Value per share</span></figcaption><div id="value-ruler"><div class="scroll-table"><table><tbody><tr><th><span class="zh" lang="zh-CN">保守</span><span class="en" lang="en">Conservative</span></th><td>64.94</td><td><span class="zh" lang="zh-CN">−221.4%（现价约为该估值的 3.2 倍）</span><span class="en" lang="en">−221.4% (price is about 3.2× this value)</span></td></tr><tr><th><span class="zh" lang="zh-CN">基准</span><span class="en" lang="en">Base</span></th><td>117.74</td><td>−77.3%</td></tr><tr><th><span class="zh" lang="zh-CN">顺利</span><span class="en" lang="en">Upside</span></th><td>175.66</td><td>−18.8%</td></tr></tbody></table></div></div></figure>
       <div class="loss-risk"><h3><span class="zh">什么会造成本金永久损失？</span><span class="en">What could cause a permanent loss?</span></h3><p><span class="zh" lang="zh-CN">云客户用量或定价低于扩建时的计划，零售配送又无法腾出足够的现金填补缺口。</span><span class="en" lang="en">Cloud usage or pricing undershoots capacity plans and fulfillment cannot release enough cash to offset the shortfall.</span></p></div>
-      <h3><span class="zh">下一次财报看什么</span><span class="en">What to check next quarter</span></h3><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">AWS 的收入与利润</span><span class="en" lang="en">AWS revenue and profit</span></h4><p><span class="zh" lang="zh-CN">下一季把 AWS 收入同比与分部营业利润率对照；增收却降利时下调集团核心利润路径。</span><span class="en" lang="en">Compare next-quarter AWS sales growth and operating margin. Cut the group profit path if earnings fall despite higher sales.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article><article class="study-card"><h4><span class="zh" lang="zh-CN">设备购置与经营现金</span><span class="en" lang="en">Equipment purchases and operating cash</span></h4><p><span class="zh" lang="zh-CN">用连续十二个月的同口径现金流核对新增设备。若现金支出长时间快于经营现金，提高设备更新投入。</span><span class="en" lang="en">Compare equipment purchases with trailing operating cash flow. Raise the replacement allowance if spending persistently outgrows cash generation.</span></p><a href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></article></div>
+      <h3><span class="zh">下一次财报看什么</span><span class="en">What to check next quarter</span></h3><div class="study-grid"><article class="study-card"><h4><span class="zh" lang="zh-CN">AWS 的收入与利润</span><span class="en" lang="en">AWS revenue and profit</span></h4><p><span class="zh" lang="zh-CN">下一季把 AWS 收入同比与分部营业利润率对照；增收却降利时下调集团核心利润路径。</span><span class="en" lang="en">Compare next-quarter AWS sales growth and operating margin. Cut the group profit path if earnings fall despite higher sales.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article><article class="study-card"><h4><span class="zh" lang="zh-CN">设备购置与经营现金</span><span class="en" lang="en">Equipment purchases and operating cash</span></h4><p><span class="zh" lang="zh-CN">用连续十二个月的同口径现金流核对新增设备。若现金支出长时间快于经营现金，提高设备更新投入。</span><span class="en" lang="en">Compare equipment purchases with trailing operating cash flow. Raise the replacement allowance if spending persistently outgrows cash generation.</span> <a class="source-ref" href="#source-annual"><span class="zh" lang="zh-CN">2025 财年年报</span><span class="en" lang="en">FY2025 annual report</span></a></p></article></div>
       <aside class="redline"><h3><span class="zh">何时重估或重新考虑持有</span><span class="en">When to revalue or reconsider holding</span></h3><p><span class="zh" lang="zh-CN">下一季把 AWS 收入同比与分部营业利润率对照；增收却降利时下调集团核心利润路径。 若前述永久损失风险持续两个可比季度、且后续披露不能解释恢复路径，重新评估继续持有的依据。</span><span class="en" lang="en">Compare next-quarter AWS sales growth and operating margin. Cut the group profit path if earnings fall despite higher sales. Reconsider holding if the permanent-loss risk persists for two comparable quarters without evidence of recovery.</span></p></aside>
     </section>
   </main>
