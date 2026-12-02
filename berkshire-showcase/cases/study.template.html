@@ -18,13 +18,16 @@
     </div>
   </header>
   <div class="report-hero wrap" id="conclusion">
-    <div class="report-heading"><p class="ticker">{{SYMBOL}}</p><h1>{{CASE_NAME}}</h1><dl class="meta">{{META}}</dl></div>
+    <div class="report-heading">
+      <div class="report-title"><h1>{{CASE_NAME}}</h1><p class="ticker">{{SYMBOL}}</p></div>
+      <dl class="meta">{{META}}</dl>
+    </div>
     <div class="verdict"><h2><span class="zh">核心结论</span><span class="en">Investment conclusion</span></h2><p>{{CONCLUSION}}</p><p>{{HERO_REVERSE}}</p></div>
   </div>
   <div class="chapter-bar">
     <details class="pinned-verdict wrap" id="pinned-conclusion">
       <summary><strong>{{PIN_NAME}}</strong> · <span class="zh">核心结论</span><span class="en">Investment conclusion</span> <span class="pin-preview">{{PIN_QUOTE}}</span></summary>
-      <div>{{PIN_TEXT}}</div>
+      <div><p>{{PIN_TEXT}}</p></div>
     </details>
     <div class="wrap chapter-links">
     <a class="pin" href="#conclusion"><span class="zh">核心结论 ↑</span><span class="en">Conclusion ↑</span></a>

@@ -148,8 +148,8 @@ def card_grid(rows, sources):
         body = row.get("body", row.get("note"))
         value = '<strong class="evidence-value">' + bilingual(row["value"]) + '</strong>' if "value" in row else ""
         ref = row.get("source")
-        link = f'<a href="#source-{escape(ref)}">{bilingual(sources[ref]["title"])}</a>' if ref else ""
-        result.append(f'<article class="study-card"><h4>{bilingual(label)}</h4>{value}<p>{bilingual(body)}</p>{link}</article>')
+        link = f' <a class="source-ref" href="#source-{escape(ref)}">{bilingual(sources[ref]["title"])}</a>' if ref else ""
+        result.append(f'<article class="study-card"><h4>{bilingual(label)}</h4>{value}<p>{bilingual(body)}{link}</p></article>')
     return '<div class="study-grid">' + ''.join(result) + '</div>'
 
 
@@ -309,7 +309,11 @@ def reverse_display(case, snap):
                                      f'Y1 / Y5 change in {measure_name[1]} from base') + f" {deltas}{unit}"
         req=case["valuation"]["reverse_cases"][idx]
         overrides=" · ".join(words(*VARIABLES.get(k,(k,k)))+" "+assumption(k,float(v)) for k,v in req.get("controls",{}).items() if isinstance(v,(int,float,str)))
-        cards.append(f'<article class="reverse-card"><small>{label} · {bounds}</small><strong>{value}</strong><p>{detail}</p>{overrides}</article>')
+        fixed = f'<p class="fixed-values">{overrides}</p>' if overrides else ""
+        cards.append(
+            f'<article class="reverse-card"><div class="reverse-heading"><small>{label} · {bounds}</small>'
+            f'<strong>{value}</strong></div><div class="reverse-facts"><p>{detail}</p>{fixed}</div></article>'
+        )
     return bilingual(text),'<div class="reverse-grid">'+''.join(cards)+'</div>'
 
 

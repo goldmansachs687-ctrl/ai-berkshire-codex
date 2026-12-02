@@ -31,6 +31,28 @@ def offline_page(browser, width):
         context.close()
 
 
+def check_directory(page, test, files):
+    page.goto((ROOT / "dist" / "index.html").as_uri())
+    expected_pages = {file.parent.name for file in files}
+    for language in ("zh", "en"):
+        page.locator(f'[data-language="{language}"]').click()
+        links = page.locator("#cases a[data-case-link]:visible")
+        targets = links.evaluate_all("""links => links.map(link => {
+            const url = new URL(link.href);
+            return [url.pathname.split('/').at(-2), url.searchParams.get('lang')];
+        })""")
+        test.assertEqual({slug for slug, _ in targets}, expected_pages)
+        test.assertTrue(all(lang == ("en" if language == "en" else None) for _, lang in targets))
+        for tab in page.locator('#demo [role="tab"]').all():
+            tab.click()
+            expect(page.locator("#" + tab.get_attribute("aria-controls"))).to_be_visible()
+            test.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+        page.locator("#tab-risk").click()
+        page.locator('[data-risk-target="10"]').click()
+        expect(page.locator(f'[data-risk-lang="{language}"] [data-live-target]')).to_have_value("10")
+    test.assertEqual(page.evaluate("window.cspViolations"), [])
+
+
 def check_controls(page, test):
     nav = page.locator(".chapter-bar nav a")
     test.assertEqual(nav.evaluate_all("links => links.map(a => a.hash.slice(1))"), CHAPTERS)
@@ -125,6 +147,7 @@ def check(executable):
         try:
             for width in (1440, 360):
                 with offline_page(browser, width) as page:
+                    check_directory(page, test, files)
                     for source, case, expected in zip(files, cases, references):
                         slug = source.parent.name
                         page.goto((dist / slug / "index.html").as_uri())
