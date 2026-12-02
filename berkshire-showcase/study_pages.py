@@ -223,6 +223,43 @@ def anchor_text(case, pair, lang, variable=None):
     return ("；" if lang=="zh" else " / ").join(lines)
 
 
+def quote_readthrough(case, rows):
+    """Format an authored opening with the historical close and both model anchors."""
+    if "quote_readthrough" not in case:
+        return None
+    quote = case["quote"]
+    day = datetime.fromisoformat(quote["date"])
+    currency = quote["currency"]
+    price = fmt(quote["value"])
+    values = {
+        "zh": {"date": f"{day.year} 年 {day.month} 月 {day.day} 日",
+               "price": price + " " + {"HKD": "港元", "USD": "美元"}.get(currency, currency)},
+        "en": {"date": f"{day:%B} {day.day}, {day.year}",
+               "price": {"HKD": "HK$", "USD": "US$"}.get(currency, currency + " ") + price},
+    }
+    spec = case["valuation"]
+    for request, row in zip(spec["reverse_cases"], rows):
+        name = request.get("anchor_name")
+        if not name:
+            continue
+        if row["status"] != "solved":
+            return None
+        controls = {**spec["reference_controls"], **request.get("controls", {})}
+        for lang, fields in values.items():
+            point = {}
+            if "liquid_credit" in controls:
+                point["credit"] = f'{100 * float(controls["liquid_credit"]):g}%'
+            for year, anchor in row["anchors"].items():
+                if "margin" in anchor:
+                    point[year + "_margin"] = fmt(100 * anchor["margin"]).rstrip("0").rstrip(".") + "%"
+                if "ebit" in anchor:
+                    ebit = anchor["ebit"]
+                    point[year + "_ebit"] = (f"RMB {fmt(ebit)} billion" if lang == "en" and amount_unit(case, lang) == "CNY bn"
+                                             else prose_amount(case, ebit, lang))
+            fields[name] = point
+    return bilingual({lang: case["quote_readthrough"][lang].format_map(fields) for lang, fields in values.items()})
+
+
 def reverse_display(case, snap):
     quote=case["quote"]
     rows=snap["reverse"]
@@ -314,7 +351,8 @@ def reverse_display(case, snap):
             f'<article class="reverse-card"><div class="reverse-heading"><small>{label} · {bounds}</small>'
             f'<strong>{value}</strong></div><div class="reverse-facts"><p>{detail}</p>{fixed}</div></article>'
         )
-    return bilingual(text),'<div class="reverse-grid">'+''.join(cards)+'</div>'
+    opening = quote_readthrough(case, rows) or bilingual(text)
+    return opening, '<div class="reverse-grid">'+''.join(cards)+'</div>'
 
 
 def reference_panel(case, snap):
@@ -354,6 +392,11 @@ def render_study(case, template, style, script, fill, *, extra="", csp=None):
     hero,reverse=reverse_display(case,snap)
     def reference(ref):
         return f'<a class="source-ref" href="#source-{escape(ref)}">{bilingual(sources[ref]["title"])}</a>'
+    revision = ""
+    if note := case.get("revision"):
+        revision = ('<details class="disclosure revision"><summary>' + escape(note["date"]) + ' · '
+                    + words("这次改了什么", "Revision note") + '</summary><p>' + bilingual(note["body"])
+                    + ' ' + reference(note["source"]) + '</p></details>')
     refs=[quote['source']]+[k for k in spec.get('sources',[]) if k!=quote['source']]
     reverse += '<details class="disclosure"><summary>'+words("核对报价和模型依据","Quote and model sources")+'</summary><p>'
     reverse += ' · '.join(reference(k) for k in dict.fromkeys(refs))+'</p></details>'
@@ -411,4 +454,4 @@ def render_study(case, template, style, script, fill, *, extra="", csp=None):
         "FIXED_NOTE":bilingual(spec['fixed_note']),"REVERSE":reverse,"VIEW_BUTTONS":switch,"CONTROLS":''.join(fields),"DEBATE":cards(spec['debate'])+attribution+supplement,
         "METHOD_UNIT":unit_info,"METHOD_TABS":method_tabs,"DEFAULT_METHOD":overview,"WARNINGS":'<noscript>'+words("启用 JavaScript 查看试算明细与模型提示。","Enable JavaScript for model details and warnings.")+'</noscript>',
         "SAFETY":reference_panel(case,snap),"RULER":overview,"RISK":'<p>'+bilingual(case['risk'])+'</p>',"MONITOR":cards(case["monitor"]),"REDLINE":'<p>'+bilingual(case['redline'])+'</p>',
-        "SOURCES":source_list,"DATA":browser_json({"case":case,"snapshot":snap}),"ENGINE":browser_engine(),"SCRIPT":script,"EXTRA":extra})
+        "REVISION":revision,"SOURCES":source_list,"DATA":browser_json({"case":case,"snapshot":snap}),"ENGINE":browser_engine(),"SCRIPT":script,"EXTRA":extra})

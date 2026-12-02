@@ -5,12 +5,12 @@
     "en": "Xiaomi"
   },
   "headline": {
-    "zh": "手机主业的毛利，能否覆盖汽车与 AI 的投入？",
-    "en": "Can the core hardware business fund EV and AI investment?"
+    "zh": "汽车和 AI 等新业务，何时能自己负担扩张？",
+    "en": "When can Xiaomi’s vehicle and AI businesses fund their own expansion?"
   },
   "summary": {
-    "zh": "小米靠硬件销售和设备上的互联网服务赚钱。汽车与 AI 的销量即使增长，只有毛利能覆盖研发、工厂和库存，扩张才能给股东留下现金。",
-    "en": "Xiaomi earns hardware margins and sells internet services on its devices. Higher EV and AI sales create cash for shareholders only when gross profit pays for development, factories and inventory."
+    "zh": "三季度，小米的汽车、AI 等新业务每 100 元收入带来约 19 元毛利，经营开支却约有 33 元。手机、家电和互联网服务为集团贡献毛利，新业务要靠自己扩张，还得赚出添设备、备库存的钱。",
+    "en": "For every RMB100 of sales in the third quarter, Xiaomi’s vehicle, AI and other new businesses earned about RMB19 in gross profit and incurred about RMB33 in operating expenses. Phones, appliances and internet services contribute to group gross profit, but the new businesses also need to generate cash for equipment and inventory if they are to fund their own expansion."
   },
   "period": {
     "zh": "2026 年第三季度",
@@ -24,34 +24,34 @@
   "business": [
     {
       "title": {
-        "zh": "手机与 AIoT 提供收入底座",
-        "en": "Smartphone and AIoT provide the revenue base"
+        "zh": "卖车的收入，能留下多少毛利？",
+        "en": "How much gross profit does a car sale leave?"
       },
       "body": {
-        "zh": "手机和生活消费产品贡献硬件收入，互联网服务贡献广告、游戏等收入。第三季度互联网服务收入约占手机与 AIoT 分部的 11.3%，却贡献约 40.9% 的分部毛利。判断主业能否支撑投入，要同时看互联网服务毛利、硬件成本和分部经营开支。",
-        "en": "Phones and lifestyle products generate hardware sales; internet services add advertising, gaming and other revenue. In Q3 internet services made up about 11.3% of segment sales and 40.9% of segment gross profit. The capacity to fund investment depends on service gross profit, hardware costs and segment operating expenses."
+        "zh": "三季度，小米交付了约 10.1 万辆车，汽车收入约 227 亿元。售后和 AI 等其他相关业务另有约 12 亿元收入。小米把这些业务合在一起披露毛利。高价的 SU7 Ultra 在交付中的占比下降，加上零部件涨价和 AI 成本上升，这个分部的毛利率从上年同期的 25.5% 降至 19.2%。",
+        "en": "Xiaomi delivered about 101,000 vehicles in the quarter and booked roughly RMB22.7bn of vehicle revenue. After-sales services, AI and other related activities brought in another RMB1.2bn. Xiaomi reports their gross profit together. The pricier SU7 Ultra accounted for fewer deliveries as a share of the total. That shift, more expensive components and higher AI costs took the combined gross margin from 25.5% a year earlier to 19.2%."
       },
       "source": "xiaomi-q3"
     },
     {
       "title": {
-        "zh": "汽车带来收入，AI 研发也要先投入",
-        "en": "Vehicle sales add revenue while AI research requires upfront spending"
+        "zh": "一部手机卖出以后，小米还能再赚一笔",
+        "en": "A handset sale can keep earning money"
       },
       "body": {
-        "zh": "创新业务分部涵盖新能源车、AI 和其他业务。第三季度新能源车收入约 227 亿元，其他相关业务约 12 亿元。交付量和售价决定收入，产品结构、元件成本、研发和营销决定毛利能否覆盖开支。",
-        "en": "The new initiatives segment combines new energy vehicles, AI and other activities. Q3 NEV revenue was about RMB22.7 billion and other related revenue about RMB1.2 billion. Deliveries and pricing determine sales, while mix, component costs, research and marketing determine whether gross profit covers expenses."
+        "zh": "顾客买手机和家电，广告主和游戏发行商则为触达设备上的用户付费。三季度，互联网服务只占手机与 AIoT 分部收入的 11.3%，却贡献了约 40.9% 的分部毛利。家里的摄像头、空调都能用米家控制，添置下一件家电也就方便些。但顾客可以推迟换机，广告主也可以少投广告，已有的设备不保证下一笔收入。",
+        "en": "Consumers pay for phones and appliances. Advertisers and game publishers pay to reach the people using them. In Q3, internet services accounted for just 11.3% of smartphone and AIoT revenue and about 40.9% of its gross profit. A household already using one app for its cameras and air conditioning has a reason to add another Xiaomi device. It can still put off replacing a phone, and advertisers can cut spending."
       },
       "source": "xiaomi-q3"
     },
     {
       "title": {
-        "zh": "谁来决定把现金投到哪里",
-        "en": "Who decides how to reinvest cash?"
+        "zh": "谁决定再建一座工厂？",
+        "en": "Who decides whether to build another factory?"
       },
       "body": {
-        "zh": "米家设备和同一套应用让用户换品牌时要重新配置设备，但芯片涨价时，用户也可以推迟换机。雷军兼任董事长及首席执行官，持有特殊投票权。股东承担新厂的投入，也承担配售和员工奖励带来的稀释，应跟踪每股经营现金。",
-        "en": "A common app and installed devices encourage repeat purchases, but buyers can delay a phone upgrade when components get dearer. Lei Jun chairs the board, serves as CEO and has enhanced voting rights. Shareholders fund capacity and bear dilution from placements and awards, making cash per share a relevant test."
+        "zh": "雷军兼任董事长和首席执行官，并持有特殊投票权。他可以把成熟业务赚的钱继续投到汽车和 AI。对普通股股东来说，还要问这笔投资何时带来现金，以及配售和员工股份奖励摊薄后，每股能分到多少。",
+        "en": "Chairman and CEO Lei Jun has enhanced voting rights and can direct earnings from the established businesses into vehicles and AI. For ordinary shareholders, the return depends on when those investments start generating cash and how many shares are outstanding after placements and employee awards."
       },
       "source": "xiaomi-h1"
     }
@@ -59,16 +59,31 @@
   "evidence": [
     {
       "label": {
-        "zh": "集团收入与经营利润",
-        "en": "Group revenue and operating profit"
+        "zh": "汽车、AI 等新业务的合计经营亏损",
+        "en": "Operating loss across vehicles, AI and other new businesses"
       },
       "value": {
-        "zh": "1,072.40 亿元 / 65.72 亿元",
-        "en": "RMB107.24bn / RMB6.57bn"
+        "zh": "约 34 亿元",
+        "en": "About RMB3.4bn"
       },
       "note": {
-        "zh": "第三季度集团收入同比下降 5.2%，经营利润同比下降 56.5%。",
-        "en": "Q3 revenue fell 5.2% year over year and operating profit fell 56.5%."
+        "zh": "三季度合并分部收入 238.84 亿元，毛利 45.85 亿元，毛利率 19.2%。扣去约 80 亿元经营开支，分部仍亏损。公司没有单列汽车业务的经营利润。",
+        "en": "The combined segment earned RMB4.59bn in gross profit on Q3 revenue of RMB23.88bn, a 19.2% margin. That left a loss after roughly RMB8.0bn of operating expenses. Xiaomi does not disclose a separate operating profit for vehicles."
+      },
+      "source": "xiaomi-q3"
+    },
+    {
+      "label": {
+        "zh": "汽车、AI 等新业务的资本开支",
+        "en": "Capital spending on vehicles, AI and other new businesses"
+      },
+      "value": {
+        "zh": "约 23 亿元",
+        "en": "About RMB2.3bn"
+      },
+      "note": {
+        "zh": "集团同期资本开支约 36 亿元，其中约 23 亿元投向这个分部。厂房设备的投入与当期经营开支分开列示。要估计分部实际用了多少现金，还需要知道备货和供应商账期各占用了多少钱。",
+        "en": "The segment accounted for about RMB2.3bn of the group’s roughly RMB3.6bn in quarterly capital expenditure. Xiaomi reports capital outlays separately from operating expenses. Estimating segment cash use would also require figures for inventories and payments to suppliers."
       },
       "source": "xiaomi-q3"
     },
@@ -82,38 +97,23 @@
         "en": "20.4% / 22.1% a year earlier"
       },
       "note": {
-        "zh": "本季分部收入 833.56 亿元，毛利 170.29 亿元。手机毛利率从上年同期 11.1% 降至 9.2%。",
-        "en": "Segment revenue was RMB83.36 billion and gross profit RMB17.03 billion. Smartphone gross margin fell from 11.1% to 9.2% year over year."
+        "zh": "三季度，手机与 AIoT 分部以 833.56 亿元收入赚取 170.29 亿元毛利。其中手机毛利率从上年同期的 11.1% 降至 9.2%。",
+        "en": "The smartphone and AIoT segment earned RMB17.03bn of gross profit on RMB83.36bn of Q3 sales. Within it, handset gross margin fell to 9.2% from 11.1% a year earlier."
       },
       "source": "xiaomi-q3"
     },
     {
       "label": {
-        "zh": "创新业务经营亏损",
-        "en": "New initiatives loss from operations"
+        "zh": "集团收入与经营利润",
+        "en": "Group revenue and operating profit"
       },
       "value": {
-        "zh": "约 34 亿元",
-        "en": "About RMB3.4bn"
+        "zh": "1,072.40 亿元 / 65.72 亿元",
+        "en": "RMB107.24bn / RMB6.57bn"
       },
       "note": {
-        "zh": "披露分部收入 238.84 亿元，毛利润 45.85 亿元，毛利率 19.2%，经营开支约 80 亿元。该项亏损按分部毛利减经营开支计算。",
-        "en": "The segment reported RMB23.88 billion of revenue, RMB4.59 billion of gross profit, a 19.2% gross margin, and about RMB8.0 billion of operating expenses. The company defines the loss as segment gross profit minus operating expenses."
-      },
-      "source": "xiaomi-q3"
-    },
-    {
-      "label": {
-        "zh": "创新业务资本开支",
-        "en": "New initiatives capital expenditure"
-      },
-      "value": {
-        "zh": "约 23 亿元",
-        "en": "About RMB2.3bn"
-      },
-      "note": {
-        "zh": "集团第三季度资本开支约 36 亿元。分部资本开支与当期经营开支各有口径，现金流重估还要跟踪营运资金与其他投入。",
-        "en": "Group Q3 capital expenditure totaled about RMB3.6 billion. Segment operating expenses and capital spending use different measures. A cash-flow model also needs working capital and other investment assumptions."
+        "zh": "三季度集团收入同比下降 5.2%，经营利润下降 56.5%。集团录得经营利润的同时，经营活动净流出 230.34 亿元。公司在现金流说明中列出的主要原因是存货增加了约 254 亿元。",
+        "en": "Q3 group sales fell 5.2% year over year and operating profit fell 56.5%. Despite reporting an operating profit, Xiaomi used RMB23.03bn of cash in operations. The company identified a roughly RMB25.4bn inventory build as the main adjustment."
       },
       "source": "xiaomi-q3"
     }
@@ -121,57 +121,57 @@
   "analysis": [
     {
       "title": {
-        "zh": "把主业利润和创新业务回报分开",
-        "en": "Separate core earnings from new business returns"
+        "zh": "手机毛利少一个百分点，能投出去的钱也会变",
+        "en": "A small move in handset margins matters"
       },
       "body": {
-        "zh": "两块业务对产品结构和经营杠杆的反应不同。手机与 AIoT 的收入基数更大，硬件毛利率的小幅变动也会影响集团盈利。创新业务这一季每 100 元收入贡献约 19 元毛利，尚不足覆盖约 33 元经营开支。",
-        "en": "The two businesses have different sensitivities to mix and operating leverage. The larger Smartphone × AIoT revenue base makes even small changes in hardware margins relevant to group earnings. New initiatives earned roughly RMB19 of gross profit per RMB100 of sales against roughly RMB33 of operating expenses."
+        "zh": "手机与 AIoT 的收入是集团里最大的一块。手机成本如果涨得比售价快，即使互联网广告仍有利润，主业能用来扩张的钱也可能减少。另一头，汽车和 AI 等业务三季度每 100 元收入只有约 19 元毛利，要负担的经营开支却约有 33 元。",
+        "en": "Smartphones and AIoT are Xiaomi’s largest source of revenue. If handset costs rise faster than selling prices, the established business may have less to invest even when advertising remains profitable. Meanwhile, each RMB100 of sales in vehicles, AI and other new initiatives brought in about RMB19 of gross profit against about RMB33 of operating expenses in Q3."
       }
     },
     {
       "title": {
-        "zh": "测算转正门槛",
-        "en": "Test what it takes to break even"
+        "zh": "什么条件下能填平这 34 亿元亏损？",
+        "en": "What would close the RMB3.4bn operating loss?"
       },
       "body": {
-        "zh": "维持本季分部收入和约 80 亿元经营开支，毛利率约需达到 33.50% 才能覆盖开支。较高收入也能降低毛利率门槛，但扩产或研发提速可能推高费用。试算可独立调整收入、毛利率和开支来核对这个变化。",
-        "en": "At disclosed segment sales and about RMB8.0 billion of spending, gross margin would need to reach about 33.50% to cover expenses. Higher revenue can lower the hurdle, while production or research expansion can raise expenses. The model lets you change revenue, margin and cost separately."
+        "zh": "假设分部季度收入仍为 238.84 亿元，经营开支约 80 亿元，毛利率要达到约 33.50% 才能收支相抵。多卖车可以摊薄费用，但若新车型和研发同时推高费用，所需毛利也会增加。",
+        "en": "At quarterly segment revenue of RMB23.88bn, covering RMB8.0bn of operating expenses would take a gross margin of about 33.50%. More deliveries spread costs over more sales. Spending on new models and research raises the gross profit needed to break even."
       }
     },
     {
       "title": {
-        "zh": "拥有什么证据才重估",
-        "en": "What would justify a revaluation?"
+        "zh": "赚到经营利润之后，还要付哪些钱？",
+        "en": "What does the factory need after it breaks even?"
       },
       "body": {
-        "zh": "更有说服力的证据是连续几个披露期内，创新业务毛利覆盖开支的程度提高，同时资本开支没有更快上升。主业也要继续跟踪手机、IoT 与互联网服务各自的毛利。把经营盈亏阈值接到集团折现模型时，需要另做现金流、资本桥和估值期限。",
-        "en": "Stronger evidence would be successive disclosures showing improving gross profit coverage without faster capital spending. Track phone, IoT and internet-service margins separately as well. Valuing the group from this operating hurdle still requires cash-flow, balance sheet and horizon assumptions."
+        "zh": "先看几个季度下来，汽车、AI 等新业务的毛利能否逐步覆盖研发和销售费用。再看产线开支和库存是否继续增加，集团的经营现金流能否回升。公告给出分部经营盈亏和集团现金流，两项不能直接相减得出汽车的自由现金流。",
+        "en": "Across successive quarters, do the new businesses earn enough gross profit to cover research and selling expenses? Then look at new production equipment, inventory and the group’s operating cash flow. The accounts give an operating result for the combined segment and a cash-flow statement for the group. They leave stand-alone automotive free cash flow undisclosed."
       }
     }
   ],
   "monitor": [
     {
       "title": {
-        "zh": "第四季度手机毛利率",
-        "en": "Q4 phone gross margin"
+        "zh": "四季度卖手机，每百元收入能留多少毛利？",
+        "en": "How much gross profit will handset sales earn in Q4?"
       },
       "body": {
-        "zh": "研究预计为 9.5%–11.0%，第三季度为 9.2%。看提价和机型组合能否抵消材料涨价。",
-        "en": "The research range is 9.5–11.0%, against 9.2% in Q3. Watch whether pricing and product mix offset component inflation."
+        "zh": "原预测为 9.5%–11.0%，当时的估计值为 10.3%，三季度实际为 9.2%。看新机售价和机型组合能否抵消材料涨价。公布四季报后，用其中的智能手机毛利率核对，IoT 和互联网服务另计。",
+        "en": "The forecast was 9.5%–11.0%, with a central estimate of 10.3%, against 9.2% in Q3. Pricing and the mix of handsets sold must offset higher component costs. Check the smartphone line in Xiaomi’s Q4 results, which reports IoT and internet services separately."
       },
       "source": "xiaomi-q3"
     },
     {
       "title": {
-        "zh": "第四季度集团经营现金流",
-        "en": "Q4 group operating cash"
+        "zh": "四季度，库存占用的钱能收回来吗？",
+        "en": "Will the cash tied up in inventory come back in Q4?"
       },
       "body": {
-        "zh": "用全年减前三季计算单季净额，研究区间为 0–180 亿元人民币。对照应付账款及库存，检验扩产能否自筹资金。",
-        "en": "Subtract nine-month operating cash from the full year. The research range is CNY0–18bn. Compare payables and inventories to assess internal funding for expansion."
+        "zh": "原预测为集团经营活动净流入 0–180 亿元人民币，当时估计为 90 亿元。上年同季净流入 6.14 亿元。用全年合并现金流量表减去前三季，再看库存和应付账款怎样变动。截至 2026 年 12 月 2 日，四季度尚未结束，两项实绩均待公布。",
+        "en": "The forecast was group operating cash flow of RMB0–18bn, with a central estimate of RMB9bn. Xiaomi generated RMB614m in the same quarter last year. Subtract the nine-month figure from full-year operating cash flow, then check inventories and payables. At December 2, 2026, Q4 was still under way and both results were pending."
       },
-      "source": "xiaomi-q3"
+      "source": "xiaomi-fy25"
     }
   ],
   "sources": [
@@ -183,8 +183,8 @@
       },
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400538.pdf",
       "note": {
-        "zh": "2026 年 11 月 24 日发布。见摘要、业务回顾、第三季度同比财务回顾及分部附注。",
-        "en": "Published November 24, 2026. See key highlights, business review, year-over-year financial review and the segment note."
+        "zh": "公告日期为 2026 年 11 月 24 日。第 6、10、12–14 页给出分部收入、毛利和费用，第 28–29 页列出集团经营现金流、库存变动及资本开支。",
+        "en": "Issued November 24, 2026. Pages 6, 10 and 12–14 cover segment revenue, margins and expenses. Pages 28–29 give group operating cash flow, the inventory movement and capital expenditure."
       }
     },
     {
@@ -246,22 +246,34 @@
         "zh": "第 48 页列示创始人的投票权。",
         "en": "Page 48 describes founder voting rights."
       }
+    },
+    {
+      "id": "xiaomi-fy25",
+      "title": {
+        "zh": "小米集团 2025 年度业绩公告",
+        "en": "Xiaomi 2025 annual results announcement"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400608.pdf",
+      "note": {
+        "zh": "第 40 页列示 2025 年第四季度集团经营活动现金流量净额，用于与本次第四季度预测比较。",
+        "en": "Page 40 gives consolidated operating cash flow for Q4 2025, the year-earlier comparison for the Q4 2026 forecast."
+      }
     }
   ],
   "labs": [
     {
       "kind": "segment",
       "title": {
-        "zh": "创新业务分部盈亏平衡",
-        "en": "New initiatives segment break-even"
+        "zh": "汽车、AI 等业务的毛利要多高才能覆盖经营开支？",
+        "en": "What gross margin would cover the new businesses’ operating expenses?"
       },
       "intro": {
-        "zh": "毛利＝收入×毛利率，经营盈亏＝毛利减经营开支，盈亏平衡毛利率＝经营开支÷收入。默认使用第三季度收入和披露的约数。",
-        "en": "Gross profit equals revenue × gross margin. Subtract operating expenses to get the segment result. Break-even gross margin equals expenses ÷ revenue. Defaults use disclosed Q3 figures and rounded inputs."
+        "zh": "用季度收入乘以毛利率，再减经营开支，就能估计分部赚了还是亏了。把经营开支除以收入，可得刚好收支相抵的毛利率。默认数取自三季报。",
+        "en": "Multiply quarterly segment sales by gross margin and subtract operating expenses to estimate operating profit or loss. Expenses divided by sales give the break-even margin. The starting values come from Q3."
       },
       "caveat": {
-        "zh": "毛利率和经营开支为四舍五入数，默认结果接近公告的约 34 亿元亏损。此处求经营门槛，资本开支不进入经营开支。",
-        "en": "Gross margin and operating expenses are rounded. The default approximates the disclosed RMB3.4 billion loss. The model isolates an operating hurdle, with capex separate."
+        "zh": "公告中的毛利率和费用取了约数，试算得到的亏损接近公司披露的 34 亿元。厂房和设备的资本开支另计，分部的实际现金流还取决于库存和付款时间。",
+        "en": "Xiaomi rounded the reported margin and expenses, so the starting estimate is close to its reported RMB3.4bn loss. Equipment spending is separate, and the timing of inventory purchases and supplier payments also affects cash flow."
       },
       "inputs": [
         {
@@ -552,7 +564,8 @@
         "key": "core_ebit",
         "low": "5",
         "high": "75",
-        "controls": {}
+        "controls": {},
+        "anchor_name": "base"
       },
       {
         "key": "core_ebit",
@@ -571,7 +584,7 @@
         "step": 1,
         "label": {
           "zh": "2027 年集团核心营业利润",
-          "en": "2027 group core EBIT"
+          "en": "Group core operating profit in 2027"
         },
         "unit": "CNY bn",
         "scale": 1
@@ -582,8 +595,8 @@
         "max": 1,
         "step": 0.05,
         "label": {
-          "zh": "计入股权价值的现金比例",
-          "en": "Share of surplus cash credited"
+          "zh": "估值计入的可动用净金融资产比例",
+          "en": "Share of available net financial assets included"
         },
         "unit": "%",
         "scale": 100
@@ -594,8 +607,8 @@
         "max": 14,
         "step": 1,
         "label": {
-          "zh": "2032 年起每年额外维护开支",
-          "en": "Added annual maintenance from 2032"
+          "zh": "从 2032 年起每年增加的维护开支",
+          "en": "Extra annual maintenance spending from 2032"
         },
         "unit": "CNY bn",
         "scale": 1
@@ -623,18 +636,18 @@
     "quote_unit": "HKD/share",
     "amount_unit": "CNY bn",
     "fixed_note": {
-      "zh": "反推将 2027–2031 年每年的集团核心 EBIT 等额移动（parallel_shift）。税率 20%，WACC 10%，长期增长 2.5%，增量资本回报率 16%。五年净再投资分别为人民币 130、125、115、100、100 亿元，基准资本桥为 873.00 亿元。2032 年起的额外维护费用与首年新增扩建分开计算。另按净资本桥只计 75% 重算。",
-      "en": "The reverse test shifts group core EBIT equally in 2027–31 (parallel_shift). Tax is 20%, WACC 10%, terminal growth 2.5% and incremental ROIC 16%. Net reinvestment is CNY13bn, 12.5bn, 11.5bn, 10bn and 10bn. The base equity bridge adds CNY87.30bn. Extra maintenance from 2032 is separate from the first-year expansion outlay. A second test credits only 75% of the equity bridge."
+      "zh": "反推时，2027 年的集团核心营业利润每增加一元，此后四年的预测也各增加一元（parallel_shift）。五年净再投资依次为 130、125、115、100、100 亿元人民币。基准按 10% 折现，经营税率 20%，长期增长 2.5%，每一元新增资本的长期回报率 16%。基准给股东计入 873.00 亿元可动用净金融资产，另算只计 75% 的结果。首年扩建是一次性投入，2032 年起的额外维护费每年都要付。",
+      "en": "In the reverse valuation, each extra yuan of 2027 group core operating profit adds one yuan to the forecast for each of the next four years (parallel_shift). Annual net reinvestment is RMB13bn, 12.5bn, 11.5bn, 10bn and 10bn. The base case uses a 10% discount rate, a 20% operating tax rate, 2.5% perpetual growth and a 16% long-run return on new capital. It credits shareholders with RMB87.30bn of available net financial assets. A second calculation credits 75%. Any extra expansion spending occurs in year one. Extra maintenance recurs annually from 2032."
     },
     "views": [
       {
         "title": {
-          "zh": "主业利润逐步恢复",
-          "en": "Core earnings recover"
+          "zh": "手机毛利企稳，新业务减亏",
+          "en": "Handset margins steady and new-business losses narrow"
         },
         "body": {
-          "zh": "手机毛利企稳，汽车亏损逐渐缩小。下季若出货恢复但分部毛利继续下降，就下调五年的利润。",
-          "en": "Phone margins stabilize and EV losses narrow. Lower the five-year EBIT path if shipments recover while segment gross margin falls."
+          "zh": "这一组把 2027 年集团核心营业利润放在 240–300 亿元，假设手机不再降毛利、汽车与 AI 等业务的亏损渐小。若出货回升，手机毛利率却继续下滑，就要重估这五年的利润。",
+          "en": "This view puts 2027 group core operating profit at RMB24–30bn. It counts on handset margins stabilizing and narrower losses in vehicles, AI and other initiatives. A rebound in shipments alongside a further fall in handset margin would argue for a lower profit path."
         },
         "endpoints": [
           {
@@ -669,12 +682,12 @@
       },
       {
         "title": {
-          "zh": "销量增长，工厂也要继续花钱",
-          "en": "Volume grows alongside capital needs"
+          "zh": "多卖车，也要多建产线",
+          "en": "Higher sales require more production capacity"
         },
         "body": {
-          "zh": "多卖车带来更高利润，首年扩建另花 80–120 亿元，第六年起每年额外维护 60–80 亿元。交付上升而经营现金流继续转弱，会支持这组假设。",
-          "en": "More deliveries lift profit but require another CNY8–12bn of expansion in year one and CNY6–8bn a year of maintenance from year six. Growing deliveries with weaker operating cash flow support this reading."
+          "zh": "销量增长能推高利润，扩产却先用掉现金。这一组在首年另花 80–120 亿元扩建，从第六年起每年多付 60–80 亿元维护费。若交付增长的同时，产线开支增加、经营现金流转弱，就要算入这笔代价。",
+          "en": "Higher deliveries improve earnings but require cash up front. This view adds RMB8–12bn of expansion spending in year one and RMB6–8bn of annual maintenance from year six. Rising deliveries accompanied by higher capital outlays and weaker operating cash flow would support counting that cost."
         },
         "endpoints": [
           {
@@ -709,12 +722,12 @@
       },
       {
         "title": {
-          "zh": "利润回升较慢，扩建放缓",
-          "en": "Slow profit recovery with less expansion"
+          "zh": "利润回来得慢，扩建也放缓",
+          "en": "Slower profit recovery and less expansion"
         },
         "body": {
-          "zh": "压住新增工厂投入能保护现金。若后续披露显示汽车产线开支继续加快，应重新提高资本需求。",
-          "en": "Slower factory expansion protects cash despite weaker earnings. Raise capital requirements if the next filing shows faster production-line spending."
+          "zh": "这一组只给 2027 年集团核心营业利润 170–210 亿元。不再追加新厂投入可少占用现金，折现率取 11%。如果产线开支继续加快，省下这笔钱的设想就难成立。",
+          "en": "This view puts 2027 group core operating profit at RMB17–21bn, assumes no expansion spending beyond the base plan and discounts cash flows at 11%. An acceleration in plant spending would weaken the case for that cash saving."
         },
         "endpoints": [
           {
@@ -749,12 +762,12 @@
       },
       {
         "title": {
-          "zh": "经营达标，仍要求更高回报",
-          "en": "Base operations, higher required return"
+          "zh": "即使利润达标，也要更高回报",
+          "en": "The earnings plan holds, but investors want a higher return"
         },
         "body": {
-          "zh": "保留基准经营路径，用 11%–12% 折现企业现金流。若汽车毛利持续覆盖固定支出，投资者可降低对风险的补偿要求。",
-          "en": "Keep the base operating path and discount FCFF at 11–12%. If EV gross profit consistently pays for fixed costs, the investor may accept a lower risk premium."
+          "zh": "沿用基准的经营利润和投资额，因新业务回款仍不确定，折现率提高到 11%–12%。如果分部毛利连续几个季度覆盖经营开支，集团现金流也改善，提高回报要求的理由就会减弱。",
+          "en": "This view keeps base-case earnings and investment but discounts cash flows at 11%–12% to allow for uncertainty about payback. Several quarters of new-business gross profit covering operating expenses, together with better group cash flow, would weaken the case for the higher rate."
         },
         "endpoints": [
           {
@@ -791,47 +804,47 @@
     "debate": [
       {
         "title": {
-          "zh": "汽车销量能否转成现金",
-          "en": "Will EV volume produce cash?"
+          "zh": "手机能多赚多少？新业务还要亏多久？",
+          "en": "How far can handset earnings recover, and when will the new businesses break even?"
         },
         "body": {
-          "zh": "多方预计 2027 年核心 EBIT 为 220–300 亿元；空方预计 170–230 亿元。统一从 2032 年起每年额外维护 50–80 亿元，按 10% 折现，两方分别得到每股 15.66–20.36 和 13.43–17.24 港元。下一季比较手机毛利和汽车分部经营亏损。",
-          "en": "Bulls see 2027 core EBIT of CNY22–30bn and bears CNY17–23bn. Applying CNY5–8bn of extra maintenance from 2032 and 10% WACC yields HK$15.66–20.36 versus HK$13.43–17.24. The next phone margin and EV segment loss test the two forecasts."
+          "zh": "多方看手机毛利回升、新业务减亏，给 2027 年集团核心营业利润 220–300 亿元。空方担心提价压低出货、研发费用先于收入发生，只给 170–230 亿元。双方都从 2032 年起每年多计 50–80 亿元维护费，按 10% 折现，多方估每股 15.66–20.36 港元，空方估 13.43–17.24 港元。下一季可对照手机毛利率和汽车、AI 等合并分部的经营亏损。",
+          "en": "Bulls expect recovering handset margins and narrowing losses in new businesses to deliver RMB22–30bn of group core operating profit in 2027. Bears allow RMB17–23bn as higher prices weigh on shipments and research costs arrive ahead of sales. With the same RMB5–8bn in annual extra maintenance from 2032 and a 10% discount rate, the bulls get HK$15.66–20.36 a share and the bears HK$13.43–17.24. Next quarter’s handset margin and the combined vehicle and AI segment’s operating loss can test their reasoning."
         },
         "source": "xiaomi-q3"
       },
       {
         "title": {
-          "zh": "利润差怎样进入每股价值",
-          "en": "How the EBIT gap reaches shareholders"
+          "zh": "两边相差的 2.68 港元从哪里来？",
+          "en": "What accounts for the HK$2.68 difference?"
         },
         "body": {
-          "zh": "固定维护支出为 65 亿元。把多空中点的首年 EBIT 从 200 亿升至 260 亿元，未来四年同步增加同一金额，解释全部每股 2.68 港元的价差。",
-          "en": "Hold maintenance at CNY6.5bn. Moving initial EBIT from the bear midpoint of CNY20bn to the bull midpoint of CNY26bn and shifting the four later years equally explains the HK$2.68 per-share gap."
+          "zh": "取两方利润区间的中点，都从 2032 年起每年多付 65 亿元维护费。2027 年集团核心营业利润由空方的 200 亿元增至多方的 260 亿元，往后四年也各多赚 60 亿元。在这些条件下，每股估值恰好多出 2.68 港元。",
+          "en": "At the midpoint of each earnings range, both sides allow RMB6.5bn of extra annual maintenance from 2032. Raising the 2027 group core operating profit estimate from RMB20bn to RMB26bn and adding the same RMB6bn in each of the next four years accounts for the full HK$2.68 per share."
         },
         "source": "xiaomi-q3"
       }
     ],
     "method_notes": {
       "dcf": {
-        "zh": "基准预测五年后，终值现值约占经营价值的 80%。末年仍需投入资金，终值现金受末年自由现金流约束。若设备使用周期缩短，应提高维持投入，再检验折现率。",
-        "en": "The terminal value supplies about 80% of base operating value after five forecast years. Reinvestment still absorbs cash in year five, limiting terminal cash to that run rate. Shorter equipment lives warrant higher upkeep and a discount-rate sensitivity check."
+        "zh": "基准先估五年的自由现金流。五年后的现金折回今天，约占经营价值的 80%，所以设备能用多久很要紧。估计以后的现金流，也要看预测最后一年扣除投资后能留下多少钱。若设备更早需要更换，应先提高维护开支，再看每股值多少。",
+        "en": "Roughly 80% of base operating value comes from cash flows beyond the five-year forecast. The model caps terminal cash flow using free cash flow in the final forecast year. Earlier equipment replacement would mean higher maintenance spending and less cash left for investors."
       },
       "epv": {
-        "zh": "以维护资本开支、折旧及正常营运资金还原零增长现金。9 月归母权益 2,722.74 亿元，折合模型每股 12.37 港元，可作账面参照；品牌、软件、产线的重建成本未独立披露。",
-        "en": "Deduct maintenance and normalized working capital to estimate zero-growth earnings power. September common equity of CNY272.27bn translates to HK$12.37 per modeled share. Separate replacement costs for brand, software and factories are unavailable."
+        "zh": "假设业务不再增长，从正常的税后经营利润出发，加回折旧，再扣维持现有生意所需的设备和营运资金。9 月归母权益为 2,722.74 亿元，按模型股数和汇率折合每股 12.37 港元。这个账面数可作参照，重建品牌、软件和产线的实际成本仍缺单独披露。",
+        "en": "With no growth, add depreciation back to normal after-tax operating earnings and deduct the equipment and working capital needed to sustain the business. September equity attributable to shareholders was RMB272.274bn, or HK$12.37 per share at the model’s share count and exchange rate. Replacement costs for the brand, software and plants are undisclosed."
       },
       "sotp": {
-        "zh": "手机与 AIoT 用 9.5% 折现，汽车与 AI 合并用 12.5%。后者价值为负 54.06 亿元，表示给定路径下的资金需求超过折现后的经营回报。集团净现金只加一次。",
-        "en": "Discount phones and AIoT at 9.5% and the combined EV and AI segment at 12.5%. The latter has negative CNY5.41bn of EV because funding needs exceed discounted operating returns. Group net cash enters once."
+        "zh": "手机与 AIoT 按 9.5% 折现，汽车、AI 等业务合计按 12.5% 折现。后一个分部估值为负 54.06 亿元，原因是按这组扩张计划，往后收到的经营现金折回今天，还抵不上前期投入。将两部分相加后，再计入一次集团可动用净金融资产。",
+        "en": "The discount rate is 9.5% for smartphones and AIoT and 12.5% for vehicles, AI and other initiatives together. The second segment is worth negative RMB5.406bn under the modeled expansion plan because the present value of later cash receipts falls short of the early outlays. Group net financial assets are credited once after adding the segments."
       },
       "forward": {
-        "zh": "使用 2027 年集团核心 EBIT 和扣全额投资后的 FCFF 反推报价倍数。手机与汽车公司的成本和现金口径不同，同期可比同行倍数不足。",
-        "en": "Implied multiples use 2027 group core EBIT and FCFF after all capital spending. Phone and auto peers have different cost and cash profiles, limiting comparable target multiples."
+        "zh": "用 2027 年集团核心营业利润，以及扣除当年全部投资后的自由现金流，分别算出 11 月 26 日报价对应的倍数。同行的手机与汽车业务组合不同，缺少成本和现金流均可比的同期目标倍数。",
+        "en": "The November 26 price implies one multiple of 2027 group core operating profit and another of free cash flow after all planned investment. Peers have different mixes of phones and vehicles, with too little comparable cost and cash-flow data to set a target multiple."
       },
       "pe": {
-        "zh": "2027 年核心 EBIT 为 230 亿元；前三季净财务费用、非控股损益和子公司奖励稀释按年化估计，税率 20%，剔除投资重估。股数用三季度 261.78 亿稀释股。列现价隐含 P/E，缺少同口径同行目标倍数。",
-        "en": "The estimate starts with CNY23bn of 2027 core EBIT. Annualize nine-month net finance costs, noncontrolling interests and subsidiary-award dilution, apply 20% tax and exclude investment marks. Use 26.178bn Q3 diluted shares. Peer estimates lack a matching basis, so the multiple is price-implied."
+        "zh": "从 2027 年集团核心营业利润 230 亿元起算，按前三季度水平年化净财务费用、少数股东损益和子公司股份奖励造成的稀释，税率取 20%，剔除投资重估。用三季度稀释股数 261.78 亿股估算每股盈利。这里列出报价对应的市盈率，同口径的同行目标倍数仍待核实。",
+        "en": "Start with RMB23bn of 2027 group core operating profit. Annualize nine-month net finance costs, minority interests and dilution from subsidiary share awards, apply 20% tax and exclude investment revaluations. The EPS estimate uses the Q3 diluted count of 26.178bn shares. The P/E shown is what the quote implies. A comparable peer target is unavailable."
       }
     },
     "sources": [
@@ -852,16 +865,28 @@
     "symbol": "1810.HK"
   },
   "tradeoff": {
-    "zh": "手机和互联网服务每年留下的现金，能否负担汽车和 AI 的扩建，以及投产后反复发生的维护开支？集团用 capex，分部另做 SOTP。",
-    "en": "Can cash from phones and services pay for EV and AI expansion and the recurring upkeep afterward? The group uses capex, with a separate segment SOTP."
+    "zh": "手机和互联网服务赚的钱，要拿出多少扩建产线？等新厂投产，还要每年花多少钱维护？下文先算整个集团，再把手机与 AIoT、汽车与 AI 等新业务分开估值。",
+    "en": "How much of the earnings from phones and internet services must go back into production lines, and what will it cost to maintain them once they are running? The valuation starts with the group, then values the two operating segments separately."
   },
   "risk": {
-    "zh": "手机提价后丢掉销量，汽车毛利又不足以负担已有工厂和售后，集团可能同时少赚服务利润、多花资本。",
-    "en": "Handset price hikes may cost volume while EV margins fail to cover existing factories and after-sales service, reducing service profits as cash needs rise."
+    "zh": "若手机涨价后流失顾客，广告和服务也会少一批用户。如果汽车同时靠降价维持交付，汽车、AI 等新业务挣得的毛利可能长期养不起工厂和售后网络。届时即使集团仍报盈利，也可能要向股东再要钱。",
+    "en": "If higher handset prices drive customers away, Xiaomi also loses people it could reach with ads and services. If vehicle discounts are needed to sustain deliveries, the new businesses may earn too little to support their plants and service network. Xiaomi could have to raise equity even while the group reports a profit."
   },
   "redline": {
-    "zh": "下一次年报若显示第四季经营现金净流出、手机毛利率又低于 9.5%，重算主业利润并延后汽车盈亏平衡；若持续依赖发股填补亏损，重新评估继续持有的理由。",
-    "en": "If the annual report shows both negative Q4 operating cash and a phone gross margin below 9.5%, lower core EBIT and push out EV break-even. Persistent equity issuance to fund losses would reopen the holding decision."
+    "zh": "若四季度集团经营现金净流出，且手机毛利率低于 9.5%，就下调主业利润预期，并将汽车、AI 等合并分部的盈亏平衡时间往后推。若此后集团仍要反复发新股弥补亏损，持有理由也需要重审。",
+    "en": "If group operating cash flow is negative in Q4 and handset gross margin is below 9.5%, cut the estimate for core earnings and push back the break-even date for the combined vehicle and AI segment. Repeated share issues to finance losses would call the investment case into question."
   },
-  "hybrid": true
+  "hybrid": true,
+  "quote_readthrough": {
+    "zh": "按 {date}每股 {price}的收盘价倒算，若把五年的利润预测都调高同一金额，集团核心营业利润第一年要达到 {base[y1_ebit]}，第五年要达到 {base[y5_ebit]}。",
+    "en": "To justify the {date} closing price of {price} a share with the same increase in each year’s forecast, group core operating profit would have to reach {base[y1_ebit]} in year one and {base[y5_ebit]} in year five."
+  },
+  "revision": {
+    "date": "2026-12-02",
+    "body": {
+      "zh": "本次修订说明了汽车、AI 等新业务的合并经营亏损，以及集团因备货付出的现金，估值沿用原假设。修订前后，保守估值都是每股 8.58 港元，基准估值都是 19.12 港元。",
+      "en": "This revision clarifies the combined operating loss in vehicles, AI and other new businesses and the cash tied up in group inventory. It retains the original valuation assumptions. Before and after the revision, the conservative estimate was HK$8.58 a share and the base estimate was HK$19.12."
+    },
+    "source": "xiaomi-q3"
+  }
 }

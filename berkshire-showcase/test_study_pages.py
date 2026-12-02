@@ -136,6 +136,41 @@ class ChapterStructure(HTMLParser):
 
 
 class ReportContractTests(TestCase):
+    def test_openings_follow_the_dated_quote_and_solved_anchors(self):
+        for slug, metric in (("pdd", "margin"), ("xiaomi", "ebit")):
+            with self.subTest(slug=slug):
+                company = load_study(build.SOURCE / "cases" / slug)
+                quote = company["quote"]
+                quote["date"] = "2027-01-08T16:00:00" + quote["date"][-6:]
+                quote["value"] = float(quote["value"]) + 1
+                data = snapshot(company)
+                hero, _ = reverse_display(company, data)
+                self.assertIn("2027 年 1 月 8 日", hero)
+                self.assertIn("January 8, 2027", hero)
+                self.assertIn(f'{quote["value"]:.2f}', hero)
+                for request, row in zip(company["valuation"]["reverse_cases"], data["reverse"]):
+                    if not request.get("anchor_name"):
+                        continue
+                    for year in ("y1", "y5"):
+                        value = row["anchors"][year][metric]
+                        if metric == "margin":
+                            self.assertIn(f"{100 * value:.2f}".rstrip("0").rstrip(".") + "%", hero)
+                        else:
+                            self.assertIn(f"{10 * value:,.2f} 亿元人民币", hero)
+                            self.assertIn(f"RMB {value:,.2f} billion", hero)
+                data["reverse"].reverse()
+                company["valuation"]["reverse_cases"].reverse()
+                self.assertEqual(reverse_display(company, data)[0], hero)
+
+    def test_cash_comparison_falls_back_when_an_alternative_cannot_recover_the_quote(self):
+        company = load_study(build.SOURCE / "cases" / "pdd")
+        company["valuation"]["reverse_cases"][1]["high"] = ".03"
+        data = snapshot(company)
+        self.assertEqual(data["reverse"][1]["status"], "outside")
+        hero, _ = reverse_display(company, data)
+        del company["quote_readthrough"]
+        self.assertEqual(hero, reverse_display(company, data)[0])
+
     def test_hero_uses_nearest_price_across_all_unsolved_paths(self):
         company = load_study(build.SOURCE / "cases" / "tesla")
         data = snapshot(company)
