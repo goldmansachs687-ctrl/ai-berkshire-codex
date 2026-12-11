@@ -7,6 +7,7 @@
     topNav: ["页面导航", "Site navigation"],
     navIntro: ["系统介绍", "Overview"],
     navCases: ["案例库", "Cases"],
+    navCio: ["CIO 工作台", "CIO Workbench"],
     navDemo: ["互动演示", "Interactive demo"],
     methodLink: ["研究方法", "Methodology"],
     heroTitle: ["公司研究与估值", "Company research and valuation"],

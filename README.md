@@ -1,5 +1,11 @@
 # AI Berkshire · AI 伯克希尔
 
+**[CIO Workbench 3.0 · 新版 CIO 工作台](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/cio/)**
+
+Explore the research workflow with a public dataset and a synthetic portfolio. The local research system handles authenticated execution and private records.
+
+新版工作台用公开资料与合成组合演示研究流程。真实研究执行和私人记录在本机系统处理。
+
 **[Open the public website · 打开公开网站](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/)** · **[Case library · 案例库](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/#cases)** · **[Interactive sandbox · 互动沙盒](https://goldmansachs687-ctrl.github.io/ai-berkshire-codex/#demo)**
 
 The website links eleven interactive company studies covering all seven Magnificent Seven companies (Apple, Microsoft, Alphabet, Amazon, NVIDIA, Meta Platforms and Tesla), plus Xiaomi, POP MART, PDD and Mastercard. Each study connects public evidence to valuation assumptions you can adjust.

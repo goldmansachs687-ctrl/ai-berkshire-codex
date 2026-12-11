@@ -32,7 +32,9 @@ class StudyPageTests(TestCase):
     @classmethod
     def setUpClass(cls):
         cls.studies = build.build_studies()
-        cls.pages = {Path("index.html"): build.build(), build.CASE_OUTPUT: build.build_case(), **cls.studies}
+        cls.cio = build.build_cio()
+        cls.pages = {Path("index.html"): build.build(), build.CASE_OUTPUT: build.build_case(), **cls.studies,
+                     Path("cio/index.html"): cls.cio[Path("cio/index.html")]}
 
     def test_homepage_introduces_the_system_before_real_cases_and_sandbox(self):
         home = Links(self.pages[Path("index.html")])
@@ -52,10 +54,21 @@ class StudyPageTests(TestCase):
             for route in page.links:
                 if route.scheme or route.netloc:
                     continue
-                target = Path(posixpath.normpath((path.parent / route.path).as_posix())) if route.path else path
+                target = path.parent / route.path if route.path else path
+                if route.path.endswith("/"):
+                    target /= "index.html"
+                target = Path(posixpath.normpath(target.as_posix()))
                 self.assertIn(target, graphs)
                 if route.fragment:
                     self.assertIn(route.fragment, graphs[target].ids)
+
+    def test_cio_publication_uses_only_explicit_local_assets(self):
+        self.assertEqual(set(self.cio), {Path("cio")/n for n in ("index.html", "app.js", "model.js", "style.css")})
+        page = self.cio[Path("cio/index.html")]
+        for asset in ("app.js", "model.js", "style.css"):
+            self.assertIn(f'"./{asset}"', page)
+        self.assertIn("connect-src 'none'", page)
+        self.assertIn("form-action 'none'", page)
 
     def test_all_study_calculators_reproduce_the_defaults_and_recompute(self):
         cases = {path.parent.name: load_study(build.SOURCE / path.parent) for path in self.studies}

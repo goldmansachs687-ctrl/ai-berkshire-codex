@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote
 
 from engines.risk_xray_live import render_live_risk
 from study_pages import HOME, LIBRARY, SLUGS, load_study, render_study, sources_of, validate_study
@@ -16,8 +17,9 @@ SOURCE = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = SOURCE / "dist" / "index.html"
 CASE_OUTPUT = Path("cases/mastercard/index.html")
 STUDY_OUTPUTS = tuple(Path(f"cases/{name}/index.html") for name in SLUGS)
+CIO_OUTPUTS = tuple(Path("cio") / name for name in ("index.html", "style.css", "app.js", "model.js"))
 REPOSITORY = "https://github.com/goldmansachs687-ctrl/ai-berkshire-codex"
-PUBLIC_LINKS = {REPOSITORY, REPOSITORY + "#mastercard--万事达卡"}
+PUBLIC_LINKS = {REPOSITORY, REPOSITORY + "#mastercard--万事达卡", "cio/"}
 for path in (CASE_OUTPUT, *STUDY_OUTPUTS):
     PUBLIC_LINKS.update({path.as_posix(), path.as_posix() + "#valuation-analysis"})
 CSP = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
@@ -147,6 +149,26 @@ def build():
     return page
 
 
+def build_cio():
+    """Read only the published static assets, with no workspace input."""
+    directory = SOURCE / "cio"
+    if directory.is_symlink() or set(directory.iterdir()) != {SOURCE / path for path in CIO_OUTPUTS}:
+        raise ValueError("Unexpected CIO publication assets")
+    pages = {}
+    for path in CIO_OUTPUTS:
+        asset = SOURCE / path
+        if not asset.is_file() or asset.is_symlink() or asset.stat().st_size > 500_000:
+            raise ValueError(f"Invalid CIO publication asset: {path}")
+        contents = asset.read_text(encoding="utf-8")
+        scan = unquote(contents)
+        if re.search(r"/Users/|file://|01 公司研报|ledger\.jsonl|institute\.sqlite|"
+                     r"-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_[a-zA-Z0-9_]+|"
+                     r"sk-[a-zA-Z0-9_-]{20,}|\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", scan):
+            raise ValueError(f"Private marker or external connection in CIO publication asset: {path}")
+        pages[path] = contents
+    return pages
+
+
 def validate_case_references(case):
     """Require the case registry for external links and nested evidence/model references."""
     sources = sources_of(case)
@@ -255,7 +277,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    pages = {Path(args.output.name): build(), CASE_OUTPUT: build_case(), **build_studies()}
+    pages = {Path(args.output.name): build(), CASE_OUTPUT: build_case(), **build_studies(), **build_cio()}
     for relative, contents in pages.items():
         output = args.output.parent / relative
         output.parent.mkdir(parents=True, exist_ok=True)
