@@ -42,6 +42,10 @@ button:disabled { cursor: default; color: #787b80; }
 
 .introduction { padding-block: 2.1rem 1.7rem; }
 .introduction p { max-width: 53rem; margin-top: .55rem; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.intro-actions a { text-decoration: none; }
+.intro-actions .primary { background: var(--blue); border-color: var(--blue); color: white; }
+.intro-actions a:hover { text-decoration: underline; }
 main > section + section { border-top: 1px solid var(--line); padding-block: 1.65rem 2rem; }
 .section-intro { margin-bottom: 1rem; }
 .section-intro p { max-width: 53rem; margin-top: .45rem; color: var(--muted); }
@@ -51,6 +55,7 @@ main > section + section { border-top: 1px solid var(--line); padding-block: 1.6
 .case-directory dt a { width: fit-content; font-weight: 650; line-height: 1.45; }
 .case-symbol { color: var(--muted); font: .76rem/1.45 var(--sans); white-space: nowrap; }
 .case-directory dd { line-height: 1.55; }
+.case-valuation { display: inline-block; padding-block: .25rem; font: .88rem/1.4 var(--sans); }
 .case-library { padding-bottom: 2.15rem; }
 
 .journey { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; border-bottom: 1px solid var(--line); }

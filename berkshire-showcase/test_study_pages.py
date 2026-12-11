@@ -41,6 +41,11 @@ class StudyPageTests(TestCase):
         visited = {route.path for route in home.links}
         self.assertTrue({path.as_posix() for path in self.studies}.issubset(visited))
 
+    def test_homepage_links_directly_to_every_valuation_chapter(self):
+        home = Links(self.pages[Path("index.html")])
+        valuations = {route.path for route in home.links if route.fragment == "valuation-analysis"}
+        self.assertEqual(valuations, {path.as_posix() for path in (build.CASE_OUTPUT, *self.studies)})
+
     def test_all_public_relative_links_and_fragments_resolve(self):
         graphs = {path: Links(page) for path, page in self.pages.items()}
         for path, page in graphs.items():

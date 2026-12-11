@@ -32,6 +32,10 @@
     <section class="introduction" id="home" aria-labelledby="hero-title">
       <h1 id="hero-title" data-copy="heroTitle">公司研究与估值</h1>
       <p data-copy="heroLead">AI 伯克希尔把财报取证、独立多空和现金流估值放进同一套流程。读者可以检查关键证据、调整估值假设，再看新披露会怎样改变判断。</p>
+      <div class="intro-actions">
+        <a class="button primary" href="#cases" data-copy="browseCases">浏览公司案例</a>
+        <a class="button" href="cases/pdd/index.html#valuation-analysis" data-case-link data-copy="tryPddValuation">试算拼多多估值</a>
+      </div>
     </section>
     <section class="case-library" id="cases" aria-labelledby="cases-title">
       <header class="section-intro">
@@ -40,48 +44,70 @@
       </header>
       <dl class="case-directory">
         <div>
-          <dt><a href="cases/xiaomi/index.html" data-case-link data-copy="caseXiaomiName">小米集团</a><span class="case-symbol">HKEX: 1810</span></dt>
-          <dd data-copy="caseXiaomiBody">小米的汽车、AI 等新业务，什么时候能靠自己挣的钱扩张？</dd>
+          <dt><a id="case-xiaomi" href="cases/xiaomi/index.html" data-case-link data-copy="caseXiaomiName">小米集团</a><span class="case-symbol">HKEX: 1810</span></dt>
+          <dd><p data-copy="caseXiaomiBody">小米的汽车、AI 等新业务，什么时候能靠自己挣的钱扩张？</p>
+            <a class="case-valuation" href="cases/xiaomi/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-xiaomi">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/pop-mart/index.html" data-case-link data-copy="casePopName">泡泡玛特</a><span class="case-symbol">HKEX: 9992</span></dt>
-          <dd data-copy="casePopBody">从 IP、渠道和库存看增速，检验利润能留下多少现金。</dd>
+          <dt><a id="case-pop-mart" href="cases/pop-mart/index.html" data-case-link data-copy="casePopName">泡泡玛特</a><span class="case-symbol">HKEX: 9992</span></dt>
+          <dd><p data-copy="casePopBody">从 IP、渠道和库存看增速，检验利润能留下多少现金。</p>
+            <a class="case-valuation" href="cases/pop-mart/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-pop-mart">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/pdd/index.html" data-case-link data-copy="casePddName">拼多多</a><span class="case-symbol">NASDAQ: PDD</span></dt>
-          <dd data-copy="casePddBody">如果少算一部分现金，拼多多的生意要多赚多少，才能撑住同一个股价？</dd>
+          <dt><a id="case-pdd" href="cases/pdd/index.html" data-case-link data-copy="casePddName">拼多多</a><span class="case-symbol">NASDAQ: PDD</span></dt>
+          <dd><p data-copy="casePddBody">如果少算一部分现金，拼多多的生意要多赚多少，才能撑住同一个股价？</p>
+            <a class="case-valuation" href="cases/pdd/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-pdd">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/nvidia/index.html" data-case-link data-copy="caseNvdaName">英伟达</a><span class="case-symbol">NASDAQ: NVDA</span></dt>
-          <dd data-copy="caseNvdaBody">算力需求能否带来持续复购？把销售、客户回款和再投资放进同一份每股估值。</dd>
+          <dt><a id="case-nvidia" href="cases/nvidia/index.html" data-case-link data-copy="caseNvdaName">英伟达</a><span class="case-symbol">NASDAQ: NVDA</span></dt>
+          <dd><p data-copy="caseNvdaBody">算力需求能否带来持续复购？把销售、客户回款和再投资放进同一份每股估值。</p>
+            <a class="case-valuation" href="cases/nvidia/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-nvidia">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/mastercard/index.html" data-case-link data-copy="caseMastercardName">万事达卡</a><span class="case-symbol">NYSE: MA</span></dt>
-          <dd data-copy="caseMastercardBody">银行续约需要更多返利时，支付网络和增值服务还能为股东留下多少现金？</dd>
+          <dt><a id="case-mastercard" href="cases/mastercard/index.html" data-case-link data-copy="caseMastercardName">万事达卡</a><span class="case-symbol">NYSE: MA</span></dt>
+          <dd><p data-copy="caseMastercardBody">银行续约需要更多返利时，支付网络和增值服务还能为股东留下多少现金？</p>
+            <a class="case-valuation" href="cases/mastercard/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-mastercard">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/apple/index.html" data-case-link data-copy="caseAppleName">苹果</a><span class="case-symbol">NASDAQ: AAPL</span></dt>
-          <dd data-copy="caseAppleBody">比较 iPhone 换机、服务毛利与研发投入，反推收盘价需要的集团盈利。</dd>
+          <dt><a id="case-apple" href="cases/apple/index.html" data-case-link data-copy="caseAppleName">苹果</a><span class="case-symbol">NASDAQ: AAPL</span></dt>
+          <dd><p data-copy="caseAppleBody">比较 iPhone 换机、服务毛利与研发投入，反推收盘价需要的集团盈利。</p>
+            <a class="case-valuation" href="cases/apple/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-apple">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/microsoft/index.html" data-case-link data-copy="caseMicrosoftName">微软</a><span class="case-symbol">NASDAQ: MSFT</span></dt>
-          <dd data-copy="caseMicrosoftBody">把软件订阅带来的现金和云基础设施投入放在一起，看设备更新怎样影响每股价值。</dd>
+          <dt><a id="case-microsoft" href="cases/microsoft/index.html" data-case-link data-copy="caseMicrosoftName">微软</a><span class="case-symbol">NASDAQ: MSFT</span></dt>
+          <dd><p data-copy="caseMicrosoftBody">把软件订阅带来的现金和云基础设施投入放在一起，看设备更新怎样影响每股价值。</p>
+            <a class="case-valuation" href="cases/microsoft/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-microsoft">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/alphabet/index.html" data-case-link data-copy="caseAlphabetName">Alphabet（谷歌）</a><span class="case-symbol">NASDAQ: GOOGL</span></dt>
-          <dd data-copy="caseAlphabetBody">搜索广告赚到的现金，能否支付云和 AI 的建设、备货和设备更新？</dd>
+          <dt><a id="case-alphabet" href="cases/alphabet/index.html" data-case-link data-copy="caseAlphabetName">Alphabet（谷歌）</a><span class="case-symbol">NASDAQ: GOOGL</span></dt>
+          <dd><p data-copy="caseAlphabetBody">搜索广告赚到的现金，能否支付云和 AI 的建设、备货和设备更新？</p>
+            <a class="case-valuation" href="cases/alphabet/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-alphabet">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/amazon/index.html" data-case-link data-copy="caseAmazonName">亚马逊</a><span class="case-symbol">NASDAQ: AMZN</span></dt>
-          <dd data-copy="caseAmazonBody">分别看零售与 AWS 的经营利润，检验物流和算力投资要多久才能收回。</dd>
+          <dt><a id="case-amazon" href="cases/amazon/index.html" data-case-link data-copy="caseAmazonName">亚马逊</a><span class="case-symbol">NASDAQ: AMZN</span></dt>
+          <dd><p data-copy="caseAmazonBody">分别看零售与 AWS 的经营利润，检验物流和算力投资要多久才能收回。</p>
+            <a class="case-valuation" href="cases/amazon/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-amazon">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/meta/index.html" data-case-link data-copy="caseMetaName">Meta Platforms</a><span class="case-symbol">NASDAQ: META</span></dt>
-          <dd data-copy="caseMetaBody">广告收入和每次展示的价值，要增长多少才能支撑新增算力投入？</dd>
+          <dt><a id="case-meta" href="cases/meta/index.html" data-case-link data-copy="caseMetaName">Meta Platforms</a><span class="case-symbol">NASDAQ: META</span></dt>
+          <dd><p data-copy="caseMetaBody">广告收入和每次展示的价值，要增长多少才能支撑新增算力投入？</p>
+            <a class="case-valuation" href="cases/meta/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-meta">估值试算</a>
+          </dd>
         </div>
         <div>
-          <dt><a href="cases/tesla/index.html" data-case-link data-copy="caseTeslaName">特斯拉</a><span class="case-symbol">NASDAQ: TSLA</span></dt>
-          <dd data-copy="caseTeslaBody">从汽车价格、利润率和资本支出出发，检验不同经营情景能留下多少现金。</dd>
+          <dt><a id="case-tesla" href="cases/tesla/index.html" data-case-link data-copy="caseTeslaName">特斯拉</a><span class="case-symbol">NASDAQ: TSLA</span></dt>
+          <dd><p data-copy="caseTeslaBody">从汽车价格、利润率和资本支出出发，检验不同经营情景能留下多少现金。</p>
+            <a class="case-valuation" href="cases/tesla/index.html#valuation-analysis" data-case-link data-copy="caseValuation" aria-describedby="case-tesla">估值试算</a>
+          </dd>
         </div>
       </dl>
     </section>

@@ -17,10 +17,9 @@ DEFAULT_OUTPUT = SOURCE / "dist" / "index.html"
 CASE_OUTPUT = Path("cases/mastercard/index.html")
 STUDY_OUTPUTS = tuple(Path(f"cases/{name}/index.html") for name in SLUGS)
 REPOSITORY = "https://github.com/goldmansachs687-ctrl/ai-berkshire-codex"
-PUBLIC_LINKS = {
-    REPOSITORY, REPOSITORY + "#mastercard--万事达卡", CASE_OUTPUT.as_posix(),
-    CASE_OUTPUT.as_posix() + "#valuation-analysis", *(path.as_posix() for path in STUDY_OUTPUTS),
-}
+PUBLIC_LINKS = {REPOSITORY, REPOSITORY + "#mastercard--万事达卡"}
+for path in (CASE_OUTPUT, *STUDY_OUTPUTS):
+    PUBLIC_LINKS.update({path.as_posix(), path.as_posix() + "#valuation-analysis"})
 CSP = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
 CASE_CSP = CSP + "; img-src data:"
 PUBLISHED_REPLAY = SOURCE / "assets/mastercard-progress.png"
