@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI 伯克希尔公开研究工作台。以合成组合、研究任务和可复算的估值模型展示投资研究流程。">
+<meta name="theme-color" content="#101824">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI 伯克希尔 · 公开研究工作台 3.0</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO/jQioAAAAASUVORK5CYII=">
+<link rel="stylesheet" href="./style.css">
+<script src="./model.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a id="skip" class="skip" href="#main">跳到主要内容</a>
+<span id="overview" class="sr-only" aria-hidden="true"></span>
+<header class="topbar">
+  <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="side-nav">目录</button>
+  <a href="#overview" class="brand"><span class="monogram" aria-hidden="true">AB</span><span id="brand-name">AI 伯克希尔</span><span class="brand-version">3.0</span></a>
+  <div class="top-controls">
+    <button type="button" id="search-button" class="top-button" aria-haspopup="dialog">搜索 <kbd>⌘ K</kbd></button>
+    <button type="button" id="theme-button" class="top-button" aria-pressed="false">浅色</button>
+    <button type="button" id="language-button" class="top-button" lang="en">EN</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav id="side-nav" aria-label="研究模块"></nav>
+    <footer class="sidebar-footer">
+      <a href="../" id="legacy-link">原版公开演示 ↗</a>
+      <span id="sidebar-note">公开数据与合成场景</span>
+    </footer>
+  </aside>
+  <main id="main" tabindex="-1">
+    <noscript>研究工作台的交互需要 JavaScript。<a href="../">打开原版公开演示</a>。 The research workspace requires JavaScript.</noscript>
+  </main>
+</div>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="dialog-head"><h2 id="search-title">全局搜索</h2><button type="button" id="search-close">关闭</button></div>
+  <label for="search-input" id="search-label" class="sr-only">公司、研究项目或模块</label>
+  <input id="search-input" type="search" autocomplete="off" maxlength="120">
+  <div id="search-results"></div>
+</dialog>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
